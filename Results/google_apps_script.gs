@@ -3,6 +3,8 @@ const TEACHER_READ_TOKEN = "35b96a07a6ce4ba4b93901a656e74ee5";
 const TAB_ROUNDS = "Підсумки раундів";
 const TAB_ATTEMPTS = "Живий лог відповідей";
 const TAB_STATS = "Статистика та слабкі місця";
+const TAB_STUDENT_CARD = "Картка учня";
+const TAB_MATRIX = "Матриця Учні × Теми";
 
 function sanitizeSheetTabName(rawTag) {
   if (!rawTag) return "";
@@ -16,11 +18,42 @@ function sanitizeSheetTabName(rawTag) {
   if (
     lower === TAB_ROUNDS.toLowerCase() ||
     lower === TAB_ATTEMPTS.toLowerCase() ||
-    lower === TAB_STATS.toLowerCase()
+    lower === TAB_STATS.toLowerCase() ||
+    lower === TAB_STUDENT_CARD.toLowerCase() ||
+    lower === TAB_MATRIX.toLowerCase()
   ) {
     return "";
   }
   return cleaned;
+}
+
+function computePaceLabel(payload) {
+  if (payload && payload.paceLabel) return String(payload.paceLabel);
+  const timeSec = Number(payload && payload.timeSec) || 0;
+  const attemptNum = Number(payload && payload.attemptNum) || 1;
+  const isCorrect = payload && payload.isCorrect === true;
+  if (!isCorrect && ((attemptNum > 1 && timeSec > 0 && timeSec <= 2.0) || (attemptNum === 1 && timeSec > 0 && timeSec <= 1.5))) {
+    return "⚡ Поспішає / вгадує";
+  }
+  if (timeSec >= 20) {
+    return "🤔 Довго думає (>20с)";
+  }
+  return "";
+}
+
+function appendStudentRow(stSheet, rowValues) {
+  const lastScan = Math.max(3, stSheet.getLastRow());
+  const colA = stSheet.getRange(1, 1, lastScan, 1).getValues();
+  let lastUsed = 3;
+  for (let i = colA.length - 1; i >= 3; i--) {
+    if (String(colA[i][0] || "").trim() !== "") {
+      lastUsed = i + 1;
+      break;
+    }
+  }
+  const targetRow = lastUsed + 1;
+  stSheet.getRange(targetRow, 1, 1, rowValues.length).setValues([rowValues]);
+  return targetRow;
 }
 
 function getOrCreateStudentSheet(ss, rawTag) {
@@ -36,9 +69,12 @@ function getOrCreateStudentSheet(ss, rawTag) {
   }
 
   const sh = ss.insertSheet(cleanTag);
+  if (sh.getMaxColumns() < 17) {
+    sh.insertColumnsAfter(sh.getMaxColumns(), 17 - sh.getMaxColumns());
+  }
   const sep = String(ss.getSpreadsheetLocale() || "").toLowerCase().indexOf("uk") === 0 ? ";" : ",";
 
-  sh.getRange(1, 1, 1, 10)
+  sh.getRange(1, 1, 1, 11)
     .setValues([[
       "Учень (код)",
       "Пройдено раундів",
@@ -46,11 +82,15 @@ function getOrCreateStudentSheet(ss, rawTag) {
       "З 1-ї спроби",
       "Всього помилок",
       "Остання активність",
-      "", "", "", ""
+      "⚡ Поспішає (кліків)",
+      "🤔 Довго думає (>20с)",
+      "", "", ""
     ]])
     .setBackground("#0F172A")
     .setFontColor("#FFFFFF")
-    .setFontWeight("bold");
+    .setFontWeight("bold")
+    .setHorizontalAlignment("center")
+    .setWrap(true);
 
   sh.getRange(2, 1).setValue(safeCellText(cleanTag));
   const buildKpiRow = (d) => [[
@@ -58,19 +98,22 @@ function getOrCreateStudentSheet(ss, rawTag) {
     `=IFERROR(ROUND(AVERAGE(H4:H)${d}1)${d}0)`,
     `=COUNTIF(G4:G${d}"*1-ша спроба*")`,
     `=COUNTIF(G4:G${d}"*Помилка*")`,
-    `=IFERROR(INDEX(A4:A${d}COUNTA(A4:A))${d}"—")`
+    `=IF(COUNTA(A4:A)=0${d}"—"${d}IFERROR(TEXT(INDEX(A4:A${d}COUNTA(A4:A))${d}"dd.mm.yyyy hh:mm")${d}"—"))`,
+    `=COUNTIF(K4:K${d}"*Поспішає*")`,
+    `=COUNTIF(K4:K${d}"*Довго думає*")`
   ]];
-  sh.getRange(2, 2, 1, 5).setFormulas(buildKpiRow(sep));
+  sh.getRange(2, 2, 1, 7).setFormulas(buildKpiRow(sep));
   SpreadsheetApp.flush();
   if (sh.getRange(2, 2).getDisplayValue() === "#ERROR!") {
-    sh.getRange(2, 2, 1, 5).setFormulas(buildKpiRow(sep === ";" ? "," : ";"));
+    sh.getRange(2, 2, 1, 7).setFormulas(buildKpiRow(sep === ";" ? "," : ";"));
   }
-  sh.getRange(2, 1, 1, 10)
+  sh.getRange(2, 1, 1, 11)
     .setBackground("#F1F5F9")
     .setFontColor("#0F172A")
-    .setFontWeight("bold");
+    .setFontWeight("bold")
+    .setHorizontalAlignment("center");
 
-  sh.getRange(3, 1, 1, 10)
+  sh.getRange(3, 1, 1, 11)
     .setValues([[
       "Дата і час",
       "Урок / Тема",
@@ -81,7 +124,8 @@ function getOrCreateStudentSheet(ss, rawTag) {
       "Результат",
       "Точність раунду (%)",
       "Правильна відповідь / Деталі помилок",
-      "Пояснення / Правило"
+      "Пояснення / Правило",
+      "Темп відповіді"
     ]])
     .setBackground("#1E293B")
     .setFontColor("#FFFFFF")
@@ -89,9 +133,35 @@ function getOrCreateStudentSheet(ss, rawTag) {
     .setHorizontalAlignment("center")
     .setWrap(true);
 
+  // Права панель: автоматична розбивка за кожною темою окремо (колонки M:Q)
+  sh.getRange(1, 13, 1, 5).merge()
+    .setValue("📊 РЕЗУЛЬТАТИ УЧНЯ ЗА ТЕМАМИ ОКРЕМО (від слабшої до сильнішої)")
+    .setBackground("#0F172A")
+    .setFontColor("#FFFFFF")
+    .setFontWeight("bold");
+  sh.getRange(2, 13, 1, 5).merge()
+    .setValue("Автоматично за всіма раундами • Червоний <50% | Жовтий 50–79% | Зелений 80%+")
+    .setBackground("#F1F5F9")
+    .setFontColor("#334155");
+
+  const topicQuerySep = (d) =>
+    `=IFERROR(QUERY(B3:I${d}"select B, count(H), avg(H), max(H), min(H) where D = '📊 ПІДСУМОК РАУНДУ' and B is not null group by B order by avg(H) asc label B 'Урок / Тема', count(H) 'Раундів', avg(H) 'Сер. точність (%)', max(H) 'Кращий (%)', min(H) 'Мін. (%)' format avg(H) '0', max(H) '0', min(H) '0'"${d}1)${d}"Ще немає завершених раундів")`;
+  sh.getRange(3, 13).setFormula(topicQuerySep(sep));
+  SpreadsheetApp.flush();
+  if (sh.getRange(3, 13).getDisplayValue() === "#ERROR!") {
+    sh.getRange(3, 13).setFormula(topicQuerySep(sep === ";" ? "," : ";"));
+  }
+  sh.getRange(3, 13, 1, 5)
+    .setBackground("#1E293B")
+    .setFontColor("#FFFFFF")
+    .setFontWeight("bold")
+    .setHorizontalAlignment("center")
+    .setWrap(true);
+  sh.getRange("N4:Q40").setHorizontalAlignment("center");
+
   sh.setFrozenRows(3);
 
-  const widths = [145, 200, 180, 165, 300, 160, 185, 130, 340, 300];
+  const widths = [145, 200, 180, 165, 300, 160, 185, 130, 340, 300, 155, 24, 220, 85, 130, 105, 95];
   for (let c = 0; c < widths.length; c++) {
     sh.setColumnWidth(c + 1, widths[c]);
   }
@@ -100,6 +170,8 @@ function getOrCreateStudentSheet(ss, rawTag) {
   sh.getRange("I4:J1000").setWrap(true);
 
   const statusRange = sh.getRange("G4:G2000");
+  const paceRange = sh.getRange("K4:K2000");
+  const topicAccRange = sh.getRange("O4:Q40");
   const rules = [
     SpreadsheetApp.newConditionalFormatRule()
       .whenTextContains("Помилка")
@@ -115,6 +187,31 @@ function getOrCreateStudentSheet(ss, rawTag) {
       .whenTextContains("після помилки")
       .setBackground("#FEF3C7")
       .setRanges([statusRange])
+      .build(),
+    SpreadsheetApp.newConditionalFormatRule()
+      .whenTextContains("Поспішає")
+      .setBackground("#FEF3C7")
+      .setRanges([paceRange])
+      .build(),
+    SpreadsheetApp.newConditionalFormatRule()
+      .whenTextContains("Довго думає")
+      .setBackground("#E0E7FF")
+      .setRanges([paceRange])
+      .build(),
+    SpreadsheetApp.newConditionalFormatRule()
+      .whenNumberBetween(80, 100)
+      .setBackground("#DCFCE7")
+      .setRanges([topicAccRange])
+      .build(),
+    SpreadsheetApp.newConditionalFormatRule()
+      .whenNumberBetween(50, 79)
+      .setBackground("#FEF3C7")
+      .setRanges([topicAccRange])
+      .build(),
+    SpreadsheetApp.newConditionalFormatRule()
+      .whenNumberBetween(0, 49)
+      .setBackground("#FEE2E2")
+      .setRanges([topicAccRange])
       .build()
   ];
   sh.setConditionalFormatRules(rules);
@@ -217,6 +314,7 @@ function processSinglePayload(ss, payload, tracker) {
   const ts = formatTs(payload);
 
   if (payload.event === "attempt") {
+    const pace = computePaceLabel(payload);
     const sheet = ss.getSheetByName(TAB_ATTEMPTS);
     if (sheet) {
       sheet.appendRow([
@@ -231,13 +329,14 @@ function processSinglePayload(ss, payload, tracker) {
         Number(payload.attemptNum || 1),
         safeCellText(payload.explanation || ""),
         Number(payload.timeSec || 0),
-        safeCellText(payload.sessionId || "")
+        safeCellText(payload.sessionId || ""),
+        safeCellText(pace)
       ]);
     }
     if (payload.studentTag) {
       const stSheet = getOrCreateStudentSheet(ss, payload.studentTag);
       if (stSheet) {
-        stSheet.appendRow([
+        appendStudentRow(stSheet, [
           ts,
           safeCellText(payload.lessonTitle || ""),
           safeCellText(payload.gameName || payload.gameId || ""),
@@ -247,7 +346,8 @@ function processSinglePayload(ss, payload, tracker) {
           safeCellText(payload.resultLabel || (payload.isCorrect ? "✅ Правильно" : "❌ Помилка")),
           "",
           safeCellText(payload.correctAnswer || ""),
-          safeCellText(payload.explanation || "")
+          safeCellText(payload.explanation || ""),
+          safeCellText(pace)
         ]);
       }
     }
@@ -278,7 +378,7 @@ function processSinglePayload(ss, payload, tracker) {
       if (stSheet) {
         const summaryText = "З 1-ї спроби: " + Number(payload.firstTryCorrect || 0) + " / " + Number(payload.totalQuestions || 0) +
           " (помилок: " + Number(payload.wrongCount || 0) + ", час: " + Number(payload.durationSec || 0) + "с)";
-        stSheet.appendRow([
+        const writtenRow = appendStudentRow(stSheet, [
           ts,
           safeCellText(payload.lessonTitle || ""),
           safeCellText(payload.gameName || payload.gameId || ""),
@@ -288,9 +388,10 @@ function processSinglePayload(ss, payload, tracker) {
           safeCellText(payload.status || "Завершено раунд"),
           Number(payload.accuracy || 0),
           safeCellText(payload.mistakesSummary || ""),
-          safeCellText(payload.grammar || "")
+          safeCellText(payload.grammar || ""),
+          ""
         ]);
-        stSheet.getRange(stSheet.getLastRow(), 1, 1, 10)
+        stSheet.getRange(writtenRow, 1, 1, 11)
           .setBackground("#EFF6FF")
           .setFontWeight("bold");
       }
@@ -413,7 +514,8 @@ function doGet(e) {
       const total = attSheet.getLastRow() - 1;
       const take = Math.min(total, 600);
       const startRow = 2 + (total - take);
-      const vals = attSheet.getRange(startRow, 1, take, 12).getDisplayValues();
+      const numCols = Math.min(13, Math.max(12, attSheet.getLastColumn()));
+      const vals = attSheet.getRange(startRow, 1, take, numCols).getDisplayValues();
       for (let i = 0; i < vals.length; i++) {
         const a = vals[i];
         attempts.push({
@@ -430,6 +532,7 @@ function doGet(e) {
           explanation: a[9],
           timeSec: Number(String(a[10]).replace(",", ".")) || 0,
           sessionId: a[11],
+          paceLabel: a[12] || "",
           isCorrect: String(a[7]).indexOf("Помилка") === -1
         });
       }

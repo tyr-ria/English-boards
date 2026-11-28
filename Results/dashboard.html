@@ -22,6 +22,9 @@
       50% { opacity: 0.4; transform: scale(0.85); }
     }
     .live-dot { animation: pulseDot 1.5s ease-in-out infinite; }
+    .matrix-scroll::-webkit-scrollbar { height: 8px; }
+    .matrix-scroll::-webkit-scrollbar-track { background: #0f172a; border-radius: 999px; }
+    .matrix-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
   </style>
 </head>
 <body class="antialiased selection:bg-sky-500/30">
@@ -90,7 +93,7 @@
           <input
             id="webhook-input"
             type="url"
-            value="https://script.google.com/macros/s/AKfycbzDVLFp9KOiGWTWl-miczbS48JWwkPp9AB0tOVkaBOijm10hHyghKnU9sFeNcyvtH1k/exec"
+            value="https://script.google.com/macros/s/AKfycbxsH1-dOPEACxPqNhvMxwmkyoiTWqjkgD-IUk1C30ZN4-3STKlRH6_kfA7NwchQ7wHV/exec"
             placeholder="https://script.google.com/macros/s/.../exec"
             class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 mono"
           />
@@ -171,6 +174,7 @@
             <option value="future-continuous-fnaf">FNAF Night 6: Future Continuous</option>
             <option value="petshop_consultant_hub">Happy PetShop Consultant</option>
             <option value="zookeeper_adventure">Zookeeper Adventure</option>
+            <option value="sunny_farm_rescue">Sunny Farm Rescue (A0)</option>
             <option value="mr_marcels_art_studio">Mr. Marcel's Art Studio</option>
           </select>
         </div>
@@ -230,32 +234,119 @@
       </div>
     </section>
 
-    <!-- DIAGNOSTIC INSIGHTS -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-      <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-5 space-y-3">
-        <div class="flex items-center justify-between">
+    <!-- HEATMAP MATRIX: STUDENTS x TOPICS -->
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div>
           <h2 class="font-bold text-base text-white flex items-center gap-2">
-            <i class="fa-solid fa-bullseye text-amber-400"></i>
-            <span>На що опертися: проблемні теми</span>
+            <i class="fa-solid fa-table-cells text-emerald-400"></i>
+            <span>Теплова матриця «Учні × Теми»</span>
           </h2>
-          <span class="text-xs text-slate-400">Сортування від найнижчої точності</span>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Натисніть на будь-яку клітинку (навіть порожню <span class="mono text-slate-300">—</span>), щоб миттєво скопіювати приховане посилання на цей урок для цього учня.
+          </p>
         </div>
-        <div id="weak-topics-list" class="space-y-2.5 text-sm">
-          <div class="text-slate-500 italic py-4 text-center">Ще немає завершених раундів.</div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="hidden sm:flex items-center gap-2 text-[11px] text-slate-400 mr-1">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500/70"></span>80–100%</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-400/70"></span>50–79%</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-500/70"></span>&lt;50%</span>
+          </div>
+          <button
+            type="button"
+            id="btn-matrix-named"
+            onclick="toggleMatrixNamed()"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-sky-500/20 border-sky-400/50 text-sky-200"
+          >
+            Тільки іменні коди
+          </button>
+          <button
+            type="button"
+            id="btn-matrix-lessons"
+            onclick="toggleMatrixAllLessons()"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-slate-800 border-slate-700 text-slate-300 hover:text-white"
+          >
+            Показати всі 16 уроків
+          </button>
         </div>
       </div>
 
-      <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-5 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="font-bold text-base text-white flex items-center gap-2">
-            <i class="fa-solid fa-triangle-exclamation text-rose-400"></i>
-            <span>Останні помилки для розбору</span>
+      <div id="heatmap-matrix-wrap" class="matrix-scroll overflow-x-auto rounded-xl border border-slate-800/80 bg-slate-950/60">
+        <div class="text-slate-500 italic py-6 text-center text-sm">Очікування результатів для побудови матриці...</div>
+      </div>
+    </section>
+
+    <!-- STUDENT TOPIC BREAKDOWN & SMART GRAMMAR DIAGNOSTICS -->
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 sm:p-5 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-800/80">
+        <div>
+          <h2 class="font-bold text-base sm:text-lg text-white flex items-center gap-2">
+            <i class="fa-solid fa-brain text-violet-400"></i>
+            <span>Розумна діагностика мікро-правил та профіль учня</span>
           </h2>
-          <span class="text-xs text-slate-400">Що саме плутають учні</span>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Автоматично групує помилки за конкретними правилами граматики та показує теми конкретного учня від найпроблемнішої.
+          </p>
         </div>
-        <div id="recent-mistakes-list" class="space-y-2.5 text-sm max-h-72 overflow-y-auto pr-1">
-          <div class="text-slate-500 italic py-4 text-center">Помилок поки не зафіксовано.</div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <label for="diag-student-select" class="text-xs font-semibold text-slate-400 whitespace-nowrap">Учень / сесія:</label>
+          <select
+            id="diag-student-select"
+            onchange="renderAll()"
+            class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white font-semibold focus:outline-none focus:border-violet-400 min-w-[190px]"
+          >
+            <option value="">Усі учні (загальна картина)</option>
+          </select>
         </div>
+      </div>
+
+      <div id="diag-student-kpis" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-sm text-white flex items-center gap-2">
+              <i class="fa-solid fa-bullseye text-amber-400"></i>
+              <span id="weak-topics-heading">Результати за темами окремо</span>
+            </h3>
+            <span class="text-[11px] text-slate-400">Від найнижчої %</span>
+          </div>
+          <div id="weak-topics-list" class="space-y-2.5 text-sm max-h-[420px] overflow-y-auto pr-1">
+            <div class="text-slate-500 italic py-4 text-center">Ще немає завершених раундів.</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-sm text-white flex items-center gap-2">
+              <i class="fa-solid fa-microscope text-sky-400"></i>
+              <span>Конкретні мікро-правила, де найчастіше помиляються</span>
+            </h3>
+            <span class="text-[11px] text-slate-400">Натисніть, щоб побачити приклади</span>
+          </div>
+          <div id="smart-rules-list" class="space-y-2.5 text-sm max-h-[420px] overflow-y-auto pr-1">
+            <div class="text-slate-500 italic py-4 text-center">Ще недостатньо помилок для діагностики правил ✨</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECENT MISTAKES STREAM -->
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 sm:p-5 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <h2 class="font-bold text-base text-white flex items-center gap-2">
+          <i class="fa-solid fa-triangle-exclamation text-rose-400"></i>
+          <span>Останні помилки для розбору (з позначками темпу)</span>
+        </h2>
+        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+          <span class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 font-semibold">⚡ Поспішає / вгадує</span>
+          <span class="px-2 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 font-semibold">🤔 Довго думає (&gt;20с)</span>
+        </div>
+      </div>
+      <div id="recent-mistakes-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm max-h-80 overflow-y-auto pr-1">
+        <div class="text-slate-500 italic py-4 text-center md:col-span-2">Помилок поки не зафіксовано.</div>
       </div>
     </section>
 
@@ -346,6 +437,7 @@
               <th class="py-2.5 px-3">Відповідь учня</th>
               <th class="py-2.5 px-3">Правильно</th>
               <th class="py-2.5 px-3">Результат</th>
+              <th class="py-2.5 px-3">Темп</th>
               <th class="py-2.5 px-3">Правило / Підказка</th>
             </tr>
           </thead>
@@ -353,6 +445,11 @@
         </table>
       </div>
     </section>
+  </div>
+
+  <div id="copy-toast" class="fixed bottom-5 right-5 z-50 hidden max-w-md px-4 py-3 rounded-xl bg-slate-900 border border-emerald-500/50 text-slate-100 text-xs sm:text-sm font-semibold shadow-2xl shadow-black/60 flex items-center gap-2.5">
+    <i class="fa-solid fa-check-circle text-emerald-400 shrink-0"></i>
+    <span id="copy-toast-text">Посилання скопійовано!</span>
   </div>
 
   <script>
@@ -398,10 +495,18 @@
       }
     }
 
-    const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzDVLFp9KOiGWTWl-miczbS48JWwkPp9AB0tOVkaBOijm10hHyghKnU9sFeNcyvtH1k/exec";
+    const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxsH1-dOPEACxPqNhvMxwmkyoiTWqjkgD-IUk1C30ZN4-3STKlRH6_kfA7NwchQ7wHV/exec";
+    const LEGACY_WEBHOOK_URLS = new Set([
+      "https://script.google.com/macros/s/AKfycbzDVLFp9KOiGWTWl-miczbS48JWwkPp9AB0tOVkaBOijm10hHyghKnU9sFeNcyvtH1k/exec"
+    ]);
 
     function getWebhookUrl() {
-      return (localStorage.getItem(WEBHOOK_KEY) || DEFAULT_WEBHOOK_URL).trim();
+      const saved = (localStorage.getItem(WEBHOOK_KEY) || "").trim();
+      if (saved && !LEGACY_WEBHOOK_URLS.has(saved)) return saved;
+      if (saved && LEGACY_WEBHOOK_URLS.has(saved)) {
+        localStorage.setItem(WEBHOOK_KEY, DEFAULT_WEBHOOK_URL);
+      }
+      return DEFAULT_WEBHOOK_URL;
     }
 
     function getReadToken() {
@@ -569,6 +674,656 @@
       }
     }
 
+    const LESSONS_LIST = [
+      { base: "minecraft_present_simple_quest", title: "Minecraft: Present Simple", shortTitle: "MC: Pres. Simple", grammar: "Present Simple • A1" },
+      { base: "minecraft_present_continuous_quest", title: "Minecraft: Present Continuous", shortTitle: "MC: Pres. Cont.", grammar: "Present Continuous • A1" },
+      { base: "minecraft_present_simple_vs_continuous_quest", title: "Minecraft: Present Simple vs Continuous", shortTitle: "MC: PS vs PC", grammar: "Present Simple vs Continuous • A0–A1" },
+      { base: "minecraft_english_quest_past_simple", title: "Minecraft: Past Simple", shortTitle: "MC: Past Simple", grammar: "Past Simple • A1–A2" },
+      { base: "minecraft_english_quest_past_continuous", title: "Minecraft: Past Continuous", shortTitle: "MC: Past Cont.", grammar: "Past Continuous • A2" },
+      { base: "minecraft_english_quest_future_expedition", title: "Minecraft: Future Expedition", shortTitle: "MC: Future", grammar: "Future Simple • A1–A2" },
+      { base: "present-simple-fnaf", title: "FNAF Night 1: Present Simple", shortTitle: "FNAF 1: PS", grammar: "Present Simple • A1–A2" },
+      { base: "present-continuous-fnaf", title: "FNAF Night 2: Present Continuous", shortTitle: "FNAF 2: PC", grammar: "Present Continuous • A2" },
+      { base: "past-simple-fnaf", title: "FNAF Night 3: Past Simple", shortTitle: "FNAF 3: Past S.", grammar: "Past Simple • A2–B1" },
+      { base: "past-continuous-fnaf", title: "FNAF Night 4: Past Continuous", shortTitle: "FNAF 4: Past C.", grammar: "Past Continuous • B1" },
+      { base: "future-simple-fnaf", title: "FNAF Night 5: Future Simple", shortTitle: "FNAF 5: Fut. S.", grammar: "Future Simple • A2" },
+      { base: "future-continuous-fnaf", title: "FNAF Night 6: Future Continuous", shortTitle: "FNAF 6: Fut. C.", grammar: "Future Continuous • A2–B1" },
+      { base: "petshop_consultant_hub", title: "Happy PetShop Consultant", shortTitle: "PetShop (A0)", grammar: "Pets & Phonics • A0" },
+      { base: "zookeeper_adventure", title: "Zookeeper Adventure", shortTitle: "Zookeeper (A0)", grammar: "Wild Animals • A0" },
+      { base: "sunny_farm_rescue", title: "Sunny Farm Rescue", shortTitle: "Sunny Farm (A0)", grammar: "Farm Animals • A0" },
+      { base: "mr_marcels_art_studio", title: "Mr. Marcel's Art Studio", shortTitle: "Art Studio (A0)", grammar: "Colors & Listening • A0" }
+    ];
+
+    const LESSON_BY_TITLE = new Map(LESSONS_LIST.map((l) => [l.title, l]));
+
+    let matrixNamedOnly = true;
+    let matrixNamedUserSet = false;
+    let matrixAllLessons = false;
+    let toastTimer = null;
+
+    function isTestRound(r) {
+      if (!r) return true;
+      return r.status === "Тестовий запис" || r.lessonTitle === "Перевірка зв'язку" || r.studentName === "Тест підключення" || r.sessionId === "test_session";
+    }
+
+    function isTestAttempt(a) {
+      if (!a) return true;
+      return a.lessonTitle === "Перевірка зв'язку" || a.studentName === "Тест підключення" || a.sessionId === "test_session";
+    }
+
+    function extractStudentTag(studentName) {
+      const s = String(studentName || "").trim();
+      if (!s || /^Сесія\s/i.test(s) || s === "Тест підключення") return "";
+      const m = s.match(/^([^\s(]+)\s*\(/);
+      const raw = m ? m[1] : s;
+      return raw.replace(/[^a-zA-Z0-9а-яА-ЯіїєґІЇЄҐ_-]/g, "").toLowerCase();
+    }
+
+    function isNamedStudent(studentName) {
+      return Boolean(extractStudentTag(studentName));
+    }
+
+    function parseTimestampMs(ts, fallbackMs) {
+      if (fallbackMs) return Number(fallbackMs);
+      if (!ts) return NaN;
+      const normalized = String(ts).trim().replace(" ", "T");
+      const ms = Date.parse(normalized);
+      return isNaN(ms) ? NaN : ms;
+    }
+
+    function enrichAttemptsWithPace(attemptsDesc) {
+      const chronological = attemptsDesc.slice().reverse();
+      const lastByQuestion = new Map();
+      const outAsc = chronological.map((orig) => {
+        const a = { ...orig };
+        const isErr = a.isCorrect === false || String(a.resultLabel || "").includes("Помилка");
+        const attNum = Number(a.attemptNum) || 1;
+        const tSec = Number(String(a.timeSec || 0).replace(",", ".")) || 0;
+        const qKey = (a.sessionId || "") + "::" + (a.lessonTitle || "") + "::" + (a.gameName || "") + "::" + (a.question || "");
+        const currMs = parseTimestampMs(a.timestamp, a.createdAtMs);
+        const prevMs = lastByQuestion.get(qKey);
+        const deltaSec = (!isNaN(currMs) && prevMs !== undefined && !isNaN(prevMs)) ? Math.max(0, (currMs - prevMs) / 1000) : null;
+        if (!isNaN(currMs)) lastByQuestion.set(qKey, currMs);
+
+        let pace = String(a.paceLabel || "").trim();
+        if (!pace) {
+          if (isErr && ((attNum > 1 && tSec > 0 && tSec <= 2.0) || (attNum === 1 && tSec > 0 && tSec <= 1.5) || (attNum > 1 && deltaSec !== null && deltaSec <= 2.0))) {
+            pace = "⚡ Поспішає / вгадує";
+          } else if (tSec >= 20) {
+            pace = "🤔 Довго думає (>20с)";
+          }
+        }
+        a._isErr = isErr;
+        a._timeSec = tSec;
+        a._paceLabel = pace;
+        return a;
+      });
+      return outAsc.reverse();
+    }
+
+    function renderPaceBadge(paceLabel, timeSec) {
+      const tText = timeSec > 0 ? `<span class="mono text-[10px] text-slate-400">${Number(timeSec.toFixed(1))}с</span>` : "";
+      if (paceLabel && paceLabel.includes("Поспішає")) {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[10px] font-semibold whitespace-nowrap">⚡ Поспішає</span> ${tText}`;
+      }
+      if (paceLabel && paceLabel.includes("Довго думає")) {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-500/35 text-indigo-300 text-[10px] font-semibold whitespace-nowrap">🤔 Довго думає</span> ${tText}`;
+      }
+      return tText || '<span class="text-slate-600 text-[10px]">—</span>';
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("copy-toast");
+      const txt = document.getElementById("copy-toast-text");
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add("hidden"), 2600);
+    }
+
+    async function copyTextSafe(url) {
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch (_) {
+        const tmp = document.createElement("textarea");
+        tmp.value = url;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+      }
+    }
+
+    async function copyStudentLessonLink(lessonBase, studentName) {
+      if (!lessonBase) return;
+      let tag = extractStudentTag(studentName);
+      let usedFallback = false;
+      if (!tag) {
+        const genEl = document.getElementById("gen-tag");
+        tag = (genEl ? genEl.value : "").trim().replace(/[^a-zA-Z0-9а-яА-ЯіїєґІЇЄҐ_-]/g, "").toLowerCase();
+        usedFallback = true;
+      }
+      const url = `https://tyr-ria.github.io/English-boards/${lessonBase}${tag}.html`;
+      await copyTextSafe(url);
+
+      const selLesson = document.getElementById("gen-lesson");
+      if (selLesson && Array.from(selLesson.options).some((o) => o.value === lessonBase)) {
+        selLesson.value = lessonBase;
+      }
+      if (tag && document.getElementById("gen-tag")) {
+        document.getElementById("gen-tag").value = tag;
+      }
+      updateGeneratedLink();
+
+      const info = LESSONS_LIST.find((l) => l.base === lessonBase);
+      const lessonLabel = info ? info.shortTitle : lessonBase;
+      if (usedFallback) {
+        showToast(`Анонімна сесія: скопійовано посилання з кодом «${tag || "без коду"}» → ${lessonLabel}`);
+      } else {
+        showToast(`Скопійовано лінк для «${tag}» (${lessonLabel}): ${lessonBase}${tag}.html`);
+      }
+    }
+
+    function copyMatrixCellFromEl(el) {
+      if (!el) return;
+      copyStudentLessonLink(el.getAttribute("data-lesson-base"), el.getAttribute("data-student-name"));
+    }
+
+    function selectStudentFromEl(el) {
+      if (!el) return;
+      const name = el.getAttribute("data-student-name") || "";
+      const sel = document.getElementById("diag-student-select");
+      if (sel) {
+        sel.value = name;
+        renderAll();
+        sel.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function toggleMatrixNamed() {
+      matrixNamedUserSet = true;
+      matrixNamedOnly = !matrixNamedOnly;
+      renderAll();
+    }
+
+    function toggleMatrixAllLessons() {
+      matrixAllLessons = !matrixAllLessons;
+      renderAll();
+    }
+
+    function renderHeatmapMatrix(roundsDesc) {
+      const wrap = document.getElementById("heatmap-matrix-wrap");
+      const btnNamed = document.getElementById("btn-matrix-named");
+      const btnLessons = document.getElementById("btn-matrix-lessons");
+      const validRounds = roundsDesc.filter((r) => !isTestRound(r) && Number(r.totalQuestions) > 0 && r.studentName && r.lessonTitle);
+
+      const allStudentsMap = new Map();
+      validRounds.forEach((r) => {
+        const sName = r.studentName;
+        if (!allStudentsMap.has(sName)) {
+          allStudentsMap.set(sName, {
+            name: sName,
+            named: isNamedStudent(sName),
+            rounds: 0,
+            accSum: 0,
+            lastTs: String(r.timestamp || ""),
+            byLesson: new Map()
+          });
+        }
+        const st = allStudentsMap.get(sName);
+        st.rounds += 1;
+        st.accSum += Number(r.accuracy) || 0;
+        const lTitle = r.lessonTitle;
+        if (!st.byLesson.has(lTitle)) {
+          st.byLesson.set(lTitle, { rounds: 0, accSum: 0, errors: 0 });
+        }
+        const ls = st.byLesson.get(lTitle);
+        ls.rounds += 1;
+        ls.accSum += Number(r.accuracy) || 0;
+        ls.errors += Number(r.wrongCount) || 0;
+      });
+
+      const allStudents = Array.from(allStudentsMap.values());
+      const namedStudents = allStudents.filter((s) => s.named);
+
+      if (!matrixNamedUserSet) {
+        matrixNamedOnly = namedStudents.length > 0;
+      }
+
+      const shownStudents = (matrixNamedOnly && namedStudents.length > 0 ? namedStudents : allStudents)
+        .sort((a, b) => {
+          if (a.named !== b.named) return a.named ? -1 : 1;
+          return a.name.localeCompare(b.name);
+        });
+
+      if (btnNamed) {
+        btnNamed.textContent = matrixNamedOnly && namedStudents.length > 0
+          ? `Тільки іменні коди (${namedStudents.length}) • Показати всі (${allStudents.length})`
+          : `Усі сесії (${allStudents.length})`;
+        btnNamed.className = matrixNamedOnly && namedStudents.length > 0
+          ? "px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-sky-500/20 border-sky-400/50 text-sky-200"
+          : "px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-slate-800 border-slate-700 text-slate-300 hover:text-white";
+      }
+
+      const activeTitles = new Set(validRounds.map((r) => r.lessonTitle));
+      let columns = LESSONS_LIST.filter((l) => matrixAllLessons || activeTitles.has(l.title));
+      activeTitles.forEach((title) => {
+        if (!LESSON_BY_TITLE.has(title)) {
+          columns.push({ base: "", title: title, shortTitle: title, grammar: "" });
+        }
+      });
+
+      if (btnLessons) {
+        btnLessons.textContent = matrixAllLessons ? "Показати лише активні теми" : `Показати всі ${LESSONS_LIST.length} уроків`;
+        btnLessons.className = matrixAllLessons
+          ? "px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-violet-500/20 border-violet-400/50 text-violet-200"
+          : "px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-slate-800 border-slate-700 text-slate-300 hover:text-white";
+      }
+
+      if (shownStudents.length === 0 || columns.length === 0) {
+        wrap.innerHTML = '<div class="text-slate-500 italic py-6 text-center text-sm">Очікування завершених раундів для побудови матриці...</div>';
+        return;
+      }
+
+      const headerHtml = columns.map((col) => `
+        <th class="py-2.5 px-2.5 text-center border-l border-slate-800/80 min-w-[106px] align-bottom" title="${esc(col.title)} (${esc(col.grammar)})">
+          <div class="text-[11px] font-bold text-slate-200 leading-tight">${esc(col.shortTitle)}</div>
+        </th>
+      `).join("");
+
+      const rowsHtml = shownStudents.map((st) => {
+        const overallAvg = Math.round(st.accSum / st.rounds);
+        const avgBadge = overallAvg >= 80
+          ? "text-emerald-300"
+          : overallAvg >= 50
+            ? "text-amber-300"
+            : "text-rose-300";
+
+        const cellsHtml = columns.map((col) => {
+          const cellData = st.byLesson.get(col.title);
+          const clickableAttrs = col.base
+            ? `data-lesson-base="${esc(col.base)}" data-student-name="${esc(st.name)}" onclick="copyMatrixCellFromEl(this)" title="Клікніть, щоб скопіювати посилання на «${esc(col.title)}» для «${esc(st.name)}»"`
+            : `title="${esc(col.title)}"`;
+          if (!cellData) {
+            return `
+              <td class="p-1.5 border-l border-slate-800/70 text-center">
+                <button type="button" ${clickableAttrs} class="w-full py-2 px-1.5 rounded-lg border border-slate-800/90 bg-slate-950/60 text-slate-500 hover:text-sky-300 hover:border-sky-500/50 transition cursor-pointer flex flex-col items-center justify-center group">
+                  <span class="mono text-xs font-bold group-hover:hidden">—</span>
+                  <span class="hidden group-hover:inline text-[10px] font-semibold">+ лінк</span>
+                </button>
+              </td>
+            `;
+          }
+          const avg = Math.round(cellData.accSum / cellData.rounds);
+          const cls = avg >= 80
+            ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-200 hover:bg-emerald-500/30"
+            : avg >= 50
+              ? "bg-amber-500/20 border-amber-500/40 text-amber-200 hover:bg-amber-500/30"
+              : "bg-rose-500/20 border-rose-500/40 text-rose-200 hover:bg-rose-500/30";
+          return `
+            <td class="p-1.5 border-l border-slate-800/70 text-center">
+              <button type="button" ${clickableAttrs} class="w-full py-1.5 px-1.5 rounded-lg border transition cursor-pointer ${cls}">
+                <div class="mono text-xs font-extrabold">${avg}%</div>
+                <div class="text-[10px] opacity-80">${cellData.rounds} р.</div>
+              </button>
+            </td>
+          `;
+        }).join("");
+
+        return `
+          <tr class="border-t border-slate-800/70 hover:bg-slate-900/60">
+            <td class="sticky left-0 z-10 bg-slate-950/95 backdrop-blur py-2 px-3 border-r border-slate-800 min-w-[175px]">
+              <button type="button" data-student-name="${esc(st.name)}" onclick="selectStudentFromEl(this)" class="text-left group cursor-pointer w-full" title="Відкрити детальну картку учня нижче">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm ${st.named ? "text-white group-hover:text-sky-300" : "text-slate-300 group-hover:text-sky-300"}">${st.named ? "⭐ " : ""}${esc(st.name)}</span>
+                  <span class="mono text-[11px] font-bold ${avgBadge}">${overallAvg}%</span>
+                </div>
+                <div class="text-[10px] text-slate-500">Раундів: ${st.rounds} • Натисніть для розбору</div>
+              </button>
+            </td>
+            ${cellsHtml}
+          </tr>
+        `;
+      }).join("");
+
+      wrap.innerHTML = `
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="bg-slate-900/95">
+              <th class="sticky left-0 z-10 bg-slate-900/95 py-2.5 px-3 text-[11px] uppercase tracking-wider text-slate-400 min-w-[175px]">Учень / Сесія</th>
+              ${headerHtml}
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+    }
+
+    function renderDiagStudentSelector(roundsDesc, attemptsAsc) {
+      const sel = document.getElementById("diag-student-select");
+      if (!sel) return "";
+      const current = sel.value;
+      const names = new Set();
+      roundsDesc.filter((r) => !isTestRound(r)).forEach((r) => r.studentName && names.add(r.studentName));
+      attemptsAsc.filter((a) => !isTestAttempt(a)).forEach((a) => a.studentName && names.add(a.studentName));
+      const sorted = Array.from(names).sort((a, b) => {
+        const na = isNamedStudent(a);
+        const nb = isNamedStudent(b);
+        if (na !== nb) return na ? -1 : 1;
+        return a.localeCompare(b);
+      });
+      sel.innerHTML = '<option value="">Усі учні (загальна картина)</option>' + sorted.map((n) => {
+        const label = isNamedStudent(n) ? `⭐ ${n}` : n;
+        return `<option value="${esc(n)}">${esc(label)}</option>`;
+      }).join("");
+      sel.value = sorted.includes(current) ? current : "";
+      return sel.value;
+    }
+
+    function classifyMistake(m) {
+      const q = String(m.question || "");
+      const ans = String(m.studentAnswer || "").trim();
+      const corr = String(m.correctAnswer || "").trim();
+      const exp = String(m.explanation || "");
+      const lesson = String(m.lessonTitle || "");
+      const qLow = q.toLowerCase();
+      const ansLow = ans.toLowerCase();
+      const corrLow = corr.toLowerCase();
+      const expLow = exp.toLowerCase();
+      const allLow = (q + " " + ans + " " + corr + " " + exp + " " + lesson).toLowerCase();
+
+      if (/order|scramble|build the.*sentence|порядок слів/.test(qLow) || /неправильний порядок слів/.test(expLow)) {
+        return {
+          id: "word_order",
+          title: "Порядок слів у реченні (Word Order / частота)",
+          tip: "Поясніть учню схему «Хто → (always/usually/often) → Дія → Що → Де/Коли». Прислівник частоти ставиться ПЕРЕД дієсловом.",
+          badgeClass: "border-cyan-500/40 bg-cyan-500/10 text-cyan-300"
+        };
+      }
+      if (/прямо зараз|слово-підказка.*every day|звичайна дія vs зараз/.test(expLow) || (lesson.toLowerCase().includes("simple vs continuous") && ((/\b(am|is|are)\s+\w+ing\b/.test(corrLow) && !/\b(am|is|are)\b/.test(ansLow)) || (/\b(am|is|are)\s+\w+ing\b/.test(ansLow) && !/\bing\b/.test(corrLow))))) {
+        return {
+          id: "ps_vs_pc",
+          title: "Плутанина Present Simple vs Present Continuous",
+          tip: "Тренуйте полювання на слова-маячки: «always / usually / every day» → проста дія; «Look! / Shh! / now / right now» → am/is/are + -ing.",
+          badgeClass: "border-amber-500/40 bg-amber-500/10 text-amber-300"
+        };
+      }
+      if (/\b(do|does|don't|doesn't)\b/.test(allLow) && (/does|do|після doesn't|після don't/.test(expLow) || /\b(do|does|don't|doesn't)\b/.test(ansLow) || /\b(do|does|don't|doesn't)\b/.test(corrLow))) {
+        return {
+          id: "do_does",
+          title: "Питання й заперечення з do / does / don't / doesn't",
+          tip: "Наголосіть на «магніті -s»: «does / doesn't» вже забрали літеру -s собі, тому головне дієслово далі чисте (без -s і без -ing).",
+          badgeClass: "border-violet-500/40 bg-violet-500/10 text-violet-300"
+        };
+      }
+      if (/закінчення -ing тут зайве/.test(expLow) || (ansLow.endsWith("ing") && /present simple/i.test(lesson))) {
+        return {
+          id: "extra_ing_ps",
+          title: "Зайве закінчення -ing у Present Simple",
+          tip: "Учень механічно додає -ing без am/is/are або в простих фактах. Повертайте до питання: «Це відбувається на фото прямо зараз чи взагалі?».",
+          badgeClass: "border-orange-500/40 bg-orange-500/10 text-orange-300"
+        };
+      }
+      if (/потрібно додати закінчення -s|для 1 героя|he \/ she \/ it/.test(expLow) || (corrLow && ansLow && (corrLow === ansLow + "s" || corrLow === ansLow + "es" || (corrLow.endsWith("ies") && ansLow.endsWith("y"))))) {
+        return {
+          id: "missing_s",
+          title: "Губить закінчення -s / -es (He / She / It / однина)",
+          tip: "Закріпіть правило одного героя: якщо підмет можна замінити на He / She / It (Glass, Steve, The fox), дієслову потрібна парасолька -s / -es.",
+          badgeClass: "border-rose-500/40 bg-rose-500/10 text-rose-300"
+        };
+      }
+      if (/закінчення -s тут зайве|залишається без -s/.test(expLow) || (corrLow && ansLow && (ansLow === corrLow + "s" || ansLow === corrLow + "es" || (ansLow.endsWith("ies") && corrLow.endsWith("y"))))) {
+        return {
+          id: "extra_s",
+          title: "Зайве закінчення -s (I / You / We / They / множина)",
+          tip: "Учень ставить -s всюди або плутає «I» та множину («Bees»). Нагадайте: для I / You / We / They дієслово «голе» (без -s).",
+          badgeClass: "border-pink-500/40 bg-pink-500/10 text-pink-300"
+        };
+      }
+      if (/\b(am|is|are|isn't|aren't)\b/.test(allLow) && (/present continuous/i.test(lesson) || /\w+ing\b/.test(corrLow) || /am \/ is \/ are/.test(expLow))) {
+        return {
+          id: "to_be_ing",
+          title: "Помічник am / is / are у Present Continuous",
+          tip: "У Present Continuous дієслово з -ing не може стояти саме без am / is / are: I am, He/She/It is, We/You/They are.",
+          badgeClass: "border-sky-500/40 bg-sky-500/10 text-sky-300"
+        };
+      }
+      if (ansLow.endsWith("ing") && corrLow.endsWith("ing")) {
+        return {
+          id: "ing_spelling",
+          title: "Правопис дієслів із -ing (німа -e, подвоєння)",
+          tip: "Відпрацюйте 2 короткі правила правопису: write → writing (німа -e тікає), run → running (подвоєння після короткого голосного).",
+          badgeClass: "border-teal-500/40 bg-teal-500/10 text-teal-300"
+        };
+      }
+      if (/\b(did|didn't)\b/.test(allLow)) {
+        return {
+          id: "past_did",
+          title: "Past Simple: did / didn't + чиста форма (V1)",
+          tip: "У минулому часі did / didn't вже показують минуле — тому друге дієслово повертається в першу форму (didn't go, а не didn't went).",
+          badgeClass: "border-purple-500/40 bg-purple-500/10 text-purple-300"
+        };
+      }
+      if (/\b(was|were|wasn't|weren't)\b/.test(allLow) || /past continuous/i.test(lesson)) {
+        return {
+          id: "was_were",
+          title: "Past Continuous: вибір was / were (+ V-ing)",
+          tip: "Однина (I / he / she / it) бере коротке «was», множина та «you» беруть «were» + дієслово з -ing.",
+          badgeClass: "border-indigo-500/40 bg-indigo-500/10 text-indigo-300"
+        };
+      }
+      if (/past simple/i.test(lesson) || /неправильн|минул|-ed|v2/.test(expLow)) {
+        return {
+          id: "past_v2",
+          title: "Past Simple: закінчення -ed та неправильні дієслова (V2)",
+          tip: "Варто повторити неправильні пари (go → went, see → saw, take → took) і впевнитись, що учень відрізняє правильні -ed від V2.",
+          badgeClass: "border-fuchsia-500/40 bg-fuchsia-500/10 text-fuchsia-300"
+        };
+      }
+      if (/future/i.test(lesson) || /\b(will|won't|will be)\b/.test(allLow)) {
+        return {
+          id: "future",
+          title: "Future Simple / Continuous: will / won't / will be + V-ing",
+          tip: "У Future Simple після will / won't іде чисте дієслово без -s/-ing/-ed, а для тривалої дії в конкретний момент — will be + V-ing.",
+          badgeClass: "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+        };
+      }
+      if (/petshop|zookeeper|sunny farm|art studio/i.test(lesson) || /\b(a0)\b/.test(allLow) || /target|letter|find the|bring /i.test(qLow + " " + expLow)) {
+        return {
+          id: "vocab_phonics",
+          title: "Лексика, аудіювання та перші літери (Starter A0)",
+          tip: "Варто ще раз озвучити схожі пари слів (наприклад Goat vs Goose або Sheep vs Pig) і закріпити звучання першої літери.",
+          badgeClass: "border-lime-500/40 bg-lime-500/10 text-lime-300"
+        };
+      }
+      return {
+        id: "other",
+        title: "Інші граматичні чи уважнісні помилки",
+        tip: "Перегляньте конкретні приклади нижче — часто це неуважність або поспішний клік.",
+        badgeClass: "border-slate-500/40 bg-slate-500/10 text-slate-300"
+      };
+    }
+
+    function renderStudentDiagnostics(roundsDesc, attemptsWithPace, lessonFilter) {
+      const selectedStudent = renderDiagStudentSelector(roundsDesc, attemptsWithPace);
+
+      const stRounds = roundsDesc.filter((r) => {
+        if (isTestRound(r) || Number(r.totalQuestions) <= 0) return false;
+        if (lessonFilter && r.lessonTitle !== lessonFilter) return false;
+        if (selectedStudent && r.studentName !== selectedStudent) return false;
+        return true;
+      });
+
+      const stAttempts = attemptsWithPace.filter((a) => {
+        if (isTestAttempt(a)) return false;
+        if (lessonFilter && a.lessonTitle !== lessonFilter) return false;
+        if (selectedStudent && a.studentName !== selectedStudent) return false;
+        return true;
+      });
+      const stMistakes = stAttempts.filter((a) => a._isErr);
+      const fastCount = stAttempts.filter((a) => String(a._paceLabel || "").includes("Поспішає")).length;
+      const slowCount = stAttempts.filter((a) => String(a._paceLabel || "").includes("Довго думає")).length;
+
+      const avgAcc = stRounds.length > 0
+        ? Math.round(stRounds.reduce((s, r) => s + (Number(r.accuracy) || 0), 0) / stRounds.length)
+        : 0;
+
+      const kpiStrip = document.getElementById("diag-student-kpis");
+      if (kpiStrip) {
+        kpiStrip.innerHTML = `
+          <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-2.5">
+            <div class="text-[10px] text-slate-400 uppercase font-semibold">Фокус</div>
+            <div class="text-sm font-bold text-white truncate mt-0.5">${esc(selectedStudent || "Усі учні")}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-2.5">
+            <div class="text-[10px] text-slate-400 uppercase font-semibold">Раундів</div>
+            <div class="text-lg font-extrabold text-white mono">${stRounds.length}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-2.5">
+            <div class="text-[10px] text-slate-400 uppercase font-semibold">Сер. точність</div>
+            <div class="text-lg font-extrabold ${avgAcc >= 80 ? "text-emerald-400" : avgAcc >= 50 ? "text-amber-300" : "text-rose-400"} mono">${avgAcc}%</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-2.5">
+            <div class="text-[10px] text-slate-400 uppercase font-semibold">Помилок</div>
+            <div class="text-lg font-extrabold text-rose-400 mono">${stMistakes.length}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-2.5">
+            <div class="text-[10px] text-slate-400 uppercase font-semibold">⚡ Поспішає</div>
+            <div class="text-lg font-extrabold text-amber-300 mono">${fastCount}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-2.5">
+            <div class="text-[10px] text-slate-400 uppercase font-semibold">🤔 Довго думає</div>
+            <div class="text-lg font-extrabold text-indigo-300 mono">${slowCount}</div>
+          </div>
+        `;
+      }
+
+      const heading = document.getElementById("weak-topics-heading");
+      if (heading) {
+        heading.textContent = selectedStudent
+          ? `Теми учня «${selectedStudent}» окремо`
+          : "Проблемні теми (усі учні)";
+      }
+
+      const topicMap = new Map();
+      stRounds.forEach((r) => {
+        const key = r.lessonTitle || "Урок";
+        if (!topicMap.has(key)) {
+          topicMap.set(key, {
+            title: key,
+            grammar: r.grammar || "",
+            rounds: 0,
+            accSum: 0,
+            best: 0,
+            errors: 0
+          });
+        }
+        const entry = topicMap.get(key);
+        const acc = Number(r.accuracy) || 0;
+        entry.rounds += 1;
+        entry.accSum += acc;
+        if (acc > entry.best) entry.best = acc;
+        entry.errors += Number(r.wrongCount) || 0;
+      });
+      const weakTopics = Array.from(topicMap.values())
+        .map((t) => ({ ...t, avg: Math.round(t.accSum / t.rounds) }))
+        .sort((a, b) => a.avg - b.avg);
+
+      const weakEl = document.getElementById("weak-topics-list");
+      if (weakTopics.length === 0) {
+        weakEl.innerHTML = '<div class="text-slate-500 italic py-4 text-center">Ще немає завершених раундів для обраного фільтра.</div>';
+      } else {
+        weakEl.innerHTML = weakTopics.map((t) => {
+          const barColor = t.avg >= 80 ? "bg-emerald-500" : t.avg >= 50 ? "bg-amber-400" : "bg-rose-500";
+          const txtColor = t.avg >= 80 ? "text-emerald-300" : t.avg >= 50 ? "text-amber-300" : "text-rose-300";
+          const meta = LESSON_BY_TITLE.get(t.title);
+          const copyBtn = meta && meta.base
+            ? `<button type="button" data-lesson-base="${esc(meta.base)}" data-student-name="${esc(selectedStudent)}" onclick="copyMatrixCellFromEl(this)" class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-sky-500/20 border border-slate-700 hover:border-sky-400/50 text-[10px] font-semibold text-sky-300 transition cursor-pointer shrink-0">Лінк ↗</button>`
+            : "";
+          return `
+            <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-bold text-white text-xs sm:text-sm truncate">${esc(t.title)}</div>
+                  <div class="text-[11px] text-slate-400">${esc(t.grammar)} • Раундів: ${t.rounds} • Кращий: ${t.best}% • Помилок: ${t.errors}</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${copyBtn}
+                  <span class="mono font-bold text-sm ${txtColor}">${t.avg}%</span>
+                </div>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full ${barColor}" style="width: ${t.avg}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Smart Micro-Rule Diagnostics
+      const smartEl = document.getElementById("smart-rules-list");
+      if (stMistakes.length === 0) {
+        smartEl.innerHTML = '<div class="text-slate-500 italic py-4 text-center">Помилок для обраного учня / фільтра не знайдено ✨</div>';
+      } else {
+        const ruleMap = new Map();
+        stMistakes.forEach((m) => {
+          const cat = classifyMistake(m);
+          if (!ruleMap.has(cat.id)) {
+            ruleMap.set(cat.id, { ...cat, count: 0, fastCount: 0, students: new Set(), lessons: new Set(), examples: [] });
+          }
+          const grp = ruleMap.get(cat.id);
+          grp.count += 1;
+          if (String(m._paceLabel || "").includes("Поспішає")) grp.fastCount += 1;
+          if (m.studentName) grp.students.add(m.studentName);
+          if (m.lessonTitle) grp.lessons.add(m.lessonTitle);
+          if (grp.examples.length < 5) grp.examples.push(m);
+        });
+
+        const totalErr = stMistakes.length;
+        const rankedRules = Array.from(ruleMap.values()).sort((a, b) => b.count - a.count);
+        smartEl.innerHTML = rankedRules.map((grp, idx) => {
+          const share = Math.round((grp.count / totalErr) * 100);
+          const examplesHtml = grp.examples.map((ex) => `
+            <div class="rounded-lg bg-slate-900/90 border border-slate-800 p-2 space-y-1 text-xs">
+              <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400">
+                <span>${esc(ex.studentName)} • ${esc(ex.lessonTitle)}</span>
+                <span>${renderPaceBadge(ex._paceLabel, ex._timeSec)}</span>
+              </div>
+              <div class="text-slate-200 font-medium">${esc(ex.question)}</div>
+              <div class="flex flex-wrap gap-1.5 text-[11px]">
+                <span class="px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/30 text-rose-300">Обрано: ${esc(ex.studentAnswer || "—")}</span>
+                <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">Треба: ${esc(ex.correctAnswer || "—")}</span>
+              </div>
+            </div>
+          `).join("");
+
+          return `
+            <details ${idx === 0 ? "open" : ""} class="rounded-xl bg-slate-950/85 border border-slate-800 p-3 space-y-2 group">
+              <summary class="cursor-pointer list-none flex items-start justify-between gap-2">
+                <div class="space-y-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-md border text-[11px] font-bold ${grp.badgeClass}">${grp.count} помир. (${share}%)</span>
+                    <span class="font-bold text-white text-xs sm:text-sm">${esc(grp.title)}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 leading-snug">
+                    💡 ${esc(grp.tip)}
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 pt-0.5 text-[10px] text-slate-400">
+                    <span>Учні: <strong class="text-slate-200">${esc(Array.from(grp.students).slice(0, 4).join(", "))}</strong></span>
+                    ${grp.fastCount > 0 ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">⚡ з них поспіхом: ${grp.fastCount}</span>` : ""}
+                  </div>
+                </div>
+                <span class="text-slate-500 text-xs shrink-0 pt-0.5 group-open:rotate-180 transition">▼</span>
+              </summary>
+              <div class="pt-2 border-t border-slate-800/80 space-y-1.5">
+                ${examplesHtml}
+              </div>
+            </details>
+          `;
+        }).join("");
+      }
+    }
+
     function switchViewTab(tab) {
       activeTab = tab;
       document.getElementById("view-rounds").classList.toggle("hidden", tab !== "rounds");
@@ -585,8 +1340,8 @@
       const sel = document.getElementById("filter-lesson");
       const current = sel.value;
       const lessons = new Set();
-      rounds.forEach((r) => r.lessonTitle && lessons.add(r.lessonTitle));
-      attempts.forEach((a) => a.lessonTitle && lessons.add(a.lessonTitle));
+      rounds.filter((r) => !isTestRound(r)).forEach((r) => r.lessonTitle && lessons.add(r.lessonTitle));
+      attempts.filter((a) => !isTestAttempt(a)).forEach((a) => a.lessonTitle && lessons.add(a.lessonTitle));
       const sorted = Array.from(lessons).sort();
       sel.innerHTML = '<option value="">Усі уроки</option>' + sorted.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join("");
       sel.value = sorted.includes(current) ? current : "";
@@ -594,7 +1349,8 @@
 
     function renderAll() {
       const { rounds, attempts } = mergeData();
-      renderLessonFilter(rounds, attempts);
+      const attemptsWithPace = enrichAttemptsWithPace(attempts);
+      renderLessonFilter(rounds, attemptsWithPace);
 
       const q = (document.getElementById("filter-search").value || "").trim().toLowerCase();
       const lessonFilter = document.getElementById("filter-lesson").value;
@@ -605,82 +1361,49 @@
         return [r.studentName, r.lessonTitle, r.grammar, r.gameName, r.mistakesSummary, r.sessionId].join(" ").toLowerCase().includes(q);
       });
 
-      const filteredAttempts = attempts.filter((a) => {
+      const filteredAttempts = attemptsWithPace.filter((a) => {
         if (lessonFilter && a.lessonTitle !== lessonFilter) return false;
         if (!q) return true;
-        return [a.studentName, a.lessonTitle, a.gameName, a.question, a.studentAnswer, a.correctAnswer, a.explanation, a.sessionId].join(" ").toLowerCase().includes(q);
+        return [a.studentName, a.lessonTitle, a.gameName, a.question, a.studentAnswer, a.correctAnswer, a.explanation, a._paceLabel, a.sessionId].join(" ").toLowerCase().includes(q);
       });
 
-      // KPIs
-      document.getElementById("kpi-rounds").textContent = filteredRounds.length;
-      const realRounds = filteredRounds.filter((r) => Number(r.totalQuestions) > 0);
+      // KPIs (exclude test ping from accuracy/counts)
+      const realRounds = filteredRounds.filter((r) => !isTestRound(r) && Number(r.totalQuestions) > 0);
+      document.getElementById("kpi-rounds").textContent = realRounds.length;
       const avgAcc = realRounds.length > 0
         ? Math.round(realRounds.reduce((sum, r) => sum + (Number(r.accuracy) || 0), 0) / realRounds.length)
         : 0;
       document.getElementById("kpi-accuracy").textContent = avgAcc + "%";
-      document.getElementById("kpi-attempts").textContent = filteredAttempts.length;
-      const errCount = filteredAttempts.filter((a) => a.isCorrect === false || String(a.resultLabel || "").includes("Помилка")).length;
+      const realAttempts = filteredAttempts.filter((a) => !isTestAttempt(a));
+      document.getElementById("kpi-attempts").textContent = realAttempts.length;
+      const errCount = realAttempts.filter((a) => a._isErr).length;
       document.getElementById("kpi-errors").textContent = errCount;
 
       document.getElementById("count-rounds-tab").textContent = filteredRounds.length;
       document.getElementById("count-attempts-tab").textContent = filteredAttempts.length;
 
-      // Weak topics
-      const topicMap = new Map();
-      realRounds.forEach((r) => {
-        const key = r.lessonTitle || "Урок";
-        if (!topicMap.has(key)) {
-          topicMap.set(key, { title: key, grammar: r.grammar || "", rounds: 0, accSum: 0, errors: 0 });
-        }
-        const entry = topicMap.get(key);
-        entry.rounds += 1;
-        entry.accSum += Number(r.accuracy) || 0;
-        entry.errors += Number(r.wrongCount) || 0;
-      });
-      const weakTopics = Array.from(topicMap.values())
-        .map((t) => ({ ...t, avg: Math.round(t.accSum / t.rounds) }))
-        .sort((a, b) => a.avg - b.avg);
+      // Heatmap Matrix & Smart Student Diagnostics
+      renderHeatmapMatrix(rounds);
+      renderStudentDiagnostics(rounds, attemptsWithPace, lessonFilter);
 
-      const weakEl = document.getElementById("weak-topics-list");
-      if (weakTopics.length === 0) {
-        weakEl.innerHTML = '<div class="text-slate-500 italic py-4 text-center">Ще немає завершених раундів.</div>';
-      } else {
-        weakEl.innerHTML = weakTopics.slice(0, 6).map((t) => {
-          const barColor = t.avg >= 80 ? "bg-emerald-500" : t.avg >= 50 ? "bg-amber-400" : "bg-rose-500";
-          const txtColor = t.avg >= 80 ? "text-emerald-300" : t.avg >= 50 ? "text-amber-300" : "text-rose-300";
-          return `
-            <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <div class="font-bold text-white text-xs sm:text-sm">${esc(t.title)}</div>
-                  <div class="text-[11px] text-slate-400">${esc(t.grammar)} • Раундів: ${t.rounds} • Помилок: ${t.errors}</div>
-                </div>
-                <span class="mono font-bold text-sm ${txtColor}">${t.avg}%</span>
-              </div>
-              <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-                <div class="h-full ${barColor}" style="width: ${t.avg}%"></div>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      // Recent mistakes
-      const mistakes = filteredAttempts.filter((a) => a.isCorrect === false || String(a.resultLabel || "").includes("Помилка"));
+      // Recent mistakes (respect search, lesson filter, AND selected student!)
+      const selectedStudent = (document.getElementById("diag-student-select") || {}).value || "";
+      const mistakes = realAttempts.filter((a) => a._isErr && (!selectedStudent || a.studentName === selectedStudent));
       const misEl = document.getElementById("recent-mistakes-list");
       if (mistakes.length === 0) {
-        misEl.innerHTML = '<div class="text-slate-500 italic py-4 text-center">Помилок поки не зафіксовано.</div>';
+        misEl.innerHTML = '<div class="text-slate-500 italic py-4 text-center md:col-span-2">Помилок поки не зафіксовано.</div>';
       } else {
-        misEl.innerHTML = mistakes.slice(0, 15).map((m) => `
-          <div class="rounded-xl bg-slate-950/80 border border-rose-900/50 p-3 space-y-1">
+        misEl.innerHTML = mistakes.slice(0, 16).map((m) => `
+          <div class="rounded-xl bg-slate-950/80 border border-rose-900/50 p-3 space-y-1.5">
             <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400">
-              <span class="font-semibold text-slate-200">${esc(m.studentName)} • ${esc(m.lessonTitle)}</span>
-              <span class="mono">${esc(m.timestamp)}</span>
+              <span class="font-semibold text-slate-200 truncate">${esc(m.studentName)} • ${esc(m.lessonTitle)}</span>
+              <span class="mono shrink-0">${esc(m.timestamp)}</span>
             </div>
             <div class="text-xs text-slate-200 font-medium">${esc(m.question)}</div>
             <div class="flex flex-wrap items-center gap-2 text-xs pt-0.5">
               <span class="px-2 py-0.5 rounded bg-rose-500/15 border border-rose-500/30 text-rose-300">Обрано: ${esc(m.studentAnswer || "—")}</span>
               <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">Треба: ${esc(m.correctAnswer || "—")}</span>
+              ${renderPaceBadge(m._paceLabel, m._timeSec)}
             </div>
             ${m.explanation ? `<div class="text-[11px] text-amber-200/80 pt-0.5">${esc(m.explanation)}</div>` : ""}
           </div>
@@ -720,10 +1443,10 @@
       // Attempts table
       const attBody = document.getElementById("attempts-tbody");
       if (filteredAttempts.length === 0) {
-        attBody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-slate-500 italic">Відповідей поки не зафіксовано.</td></tr>';
+        attBody.innerHTML = '<tr><td colspan="9" class="py-8 text-center text-slate-500 italic">Відповідей поки не зафіксовано.</td></tr>';
       } else {
         attBody.innerHTML = filteredAttempts.slice(0, 300).map((a) => {
-          const isErr = a.isCorrect === false || String(a.resultLabel || "").includes("Помилка");
+          const isErr = a._isErr;
           const isFirst = String(a.resultLabel || "").includes("1-ша");
           const resCls = isErr
             ? "bg-rose-500/15 text-rose-300 border-rose-500/35"
@@ -742,6 +1465,7 @@
               <td class="py-2.5 px-3 font-semibold ${isErr ? "text-rose-300" : "text-emerald-300"}">${esc(a.studentAnswer)}</td>
               <td class="py-2.5 px-3 text-slate-300">${esc(a.correctAnswer)}</td>
               <td class="py-2.5 px-3 whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded-lg border text-[11px] font-semibold ${resCls}">${esc(a.resultLabel)}</span></td>
+              <td class="py-2.5 px-3 whitespace-nowrap">${renderPaceBadge(a._paceLabel, a._timeSec)}</td>
               <td class="py-2.5 px-3 text-xs text-slate-400 max-w-xs">${esc(a.explanation || "—")}</td>
             </tr>
           `;
