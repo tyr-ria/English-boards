@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunny Farm Rescue - English A0 Adventure</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif']
+                    },
+                    colors: {
+                        farm: {
+                            cream: '#FFFDF5',
+                            warmCream: '#FEF9E7',
+                            sun: '#FACC15',
+                            sunDeep: '#F59E0B',
+                            green: '#22C55E',
+                            greenMid: '#16A34A',
+                            greenDark: '#15803D',
+                            red: '#DC2626',
+                            redMid: '#B91C1C',
+                            redDark: '#991B1B',
+                            wood: '#92400E',
+                            woodDark: '#78350F',
+                            woodLight: '#FDE68A'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFDF5;
+            background-image:
+                radial-gradient(#FDE68A 12%, transparent 13%),
+                radial-gradient(#DCFCE7 12%, transparent 13%);
+            background-size: 48px 48px;
+            background-position: 0 0, 24px 24px;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes pop {
+            0% { transform: scale(0.82); opacity: 0; }
+            65% { transform: scale(1.06); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop { animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px); }
+            40% { transform: translateX(7px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+        .animate-shake { animation: shake 0.42s ease-in-out; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+
+        @keyframes bounceJoy {
+            0%, 100% { transform: translateY(0) scale(1); }
+            40% { transform: translateY(-14px) scale(1.08); }
+            70% { transform: translateY(-4px) scale(1.03); }
+        }
+        .animate-joy { animation: bounceJoy 0.6s ease-out; }
+
+        @keyframes glowSun {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.45); }
+            50% { box-shadow: 0 0 24px 6px rgba(250, 204, 21, 0.75); }
+        }
+        .animate-sun-glow { animation: glowSun 2.2s ease-in-out infinite; }
+
+        /* Tactile 3D button press */
+        .btn-3d {
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+        }
+        .btn-3d:active {
+            transform: translateY(3px);
+        }
+
+        /* Crop Farm_background.jpg side white margins cleanly (3168x1344, artwork X: 199..2968) */
+        .farm-bg-crop {
+            position: absolute;
+            top: 0;
+            left: -9%;
+            width: 118%;
+            max-width: none;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* Hide & Seek Silhouette */
+        .silhouette-img {
+            filter: brightness(0) contrast(200%) opacity(0.84);
+            transition: filter 0.45s ease, transform 0.45s ease;
+        }
+        .revealed-img {
+            filter: none;
+            transform: scale(1.08);
+        }
+        .bush-left, .bush-right {
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .bushes-revealed .bush-left {
+            transform: translateX(-22px) rotate(-8deg);
+        }
+        .bushes-revealed .bush-right {
+            transform: translateX(22px) rotate(8deg);
+        }
+
+        /* Rustic Wooden Sign Styling */
+        .wooden-sign {
+            background: linear-gradient(180deg, #D97706 0%, #B45309 55%, #92400E 100%);
+            border: 5px solid #78350F;
+            box-shadow: 0 8px 0 #451A03, inset 0 2px 6px rgba(254, 243, 199, 0.45);
+        }
+
+        /* Certificate Frame & Safe Zone (Farm_Animals_Certificate.jpg is 2400x1792 => 75:56) */
+        .farm-cert-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 75 / 56;
+            overflow: hidden;
+            container-type: inline-size;
+            background-color: #FFFDF5;
+        }
+        .farm-cert-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+            pointer-events: none;
+            user-select: none;
+        }
+        .farm-cert-safe-zone {
+            position: absolute;
+            top: 24%;
+            bottom: 24%;
+            left: 16%;
+            right: 16%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+            z-index: 10;
+            padding: 0.6% 1%;
+            box-sizing: border-box;
+        }
+        .farm-cert-title {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            color: #991B1B;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-size: 3.1cqw;
+            line-height: 1.08;
+            margin: 0;
+        }
+        .farm-cert-subtitle {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            color: #15803D;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            font-size: 1.45cqw;
+            line-height: 1.2;
+            margin: 0.5% 0 0 0;
+        }
+        .farm-cert-lead {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            color: #78350F;
+            font-size: 1.4cqw;
+            line-height: 1.2;
+            margin: 0 0 1% 0;
+        }
+        .farm-cert-name {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            color: #B91C1C;
+            font-size: 3.7cqw;
+            line-height: 1.12;
+            border-bottom: 0.35cqw solid #F59E0B;
+            padding: 0 4% 0.6%;
+            min-width: 48%;
+            max-width: 96%;
+            margin: 0 auto;
+            overflow-wrap: anywhere;
+        }
+        .farm-cert-desc {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            color: #374151;
+            font-size: 1.35cqw;
+            line-height: 1.36;
+            max-width: 88%;
+            margin: 0 auto;
+        }
+        .farm-cert-badges {
+            font-size: 2.1cqw;
+            letter-spacing: 0.35cqw;
+            line-height: 1;
+        }
+        .farm-cert-footer {
+            width: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 4%;
+            padding: 0 4%;
+            box-sizing: border-box;
+        }
+        .farm-cert-sig {
+            border-top: 0.2cqw solid #92400E;
+            padding-top: 0.6%;
+            width: 34%;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            color: #78350F;
+            font-size: 1.3cqw;
+            line-height: 1.2;
+        }
+        .farm-cert-farmer-badge {
+            width: 11.5cqw;
+            height: 11.5cqw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .farm-cert-farmer-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0.25cqw 0.5cqw rgba(120, 53, 15, 0.28));
+        }
+
+        /* Print Layout */
+        @media print {
+            @page {
+                size: landscape;
+                margin: 0;
+            }
+            body * { visibility: hidden !important; }
+            #certificate-area, #certificate-area * { visibility: visible !important; }
+            #certificate-area {
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                position: fixed;
+                inset: 0;
+                width: 100vw;
+                height: 100vh;
+                margin: 0;
+                padding: 8mm;
+                box-sizing: border-box;
+                background: white !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            #certificate-area .farm-cert-frame {
+                width: min(100%, calc((100vh - 16mm) * 75 / 56));
+                max-height: 100%;
+            }
+            .no-print { display: none !important; }
+        }
+
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="font-body text-gray-800 min-h-screen flex flex-col">
+
+    <!-- ================= START OVERLAY (Unlocks AudioContext & Web Speech) ================= -->
+    <div id="start-overlay" class="fixed inset-0 bg-farm-redDark/90 z-50 flex items-center justify-center p-4 backdrop-blur-sm no-print">
+        <div class="bg-farm-cream rounded-3xl p-6 sm:p-8 max-w-lg w-full text-center shadow-2xl animate-pop border-8 border-farm-sun relative overflow-hidden">
+            <div class="flex justify-center mb-4 relative z-10">
+                <div class="w-44 h-44 sm:w-52 sm:h-52 bg-farm-warmCream rounded-3xl border-4 border-farm-sun/70 flex items-center justify-center overflow-hidden shadow-inner animate-float">
+                    <img src="Animals/Farmer_Confused.png" alt="Confused Farmer" class="w-full h-full object-cover object-center drop-shadow">
+                </div>
+            </div>
+
+            <span class="inline-block bg-farm-green/15 text-farm-greenDark border border-farm-green/40 font-extrabold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                English A0 &bull; Age 7
+            </span>
+            <h1 class="font-heading text-3xl sm:text-4xl font-bold text-farm-redDark mb-3 relative z-10">
+                Sunny Farm Rescue
+            </h1>
+            <p class="text-base sm:text-lg font-bold text-farm-woodDark bg-farm-warmCream p-4 rounded-2xl border-2 border-farm-sun/60 mb-6 leading-relaxed relative z-10">
+                Oh no! The wind opened the barn gate, and all the animals ran away! Help the farmer find them, fix the wooden signs, and bring everyone back home!
+            </p>
+
+            <button
+                onclick="startGame()"
+                class="btn-3d relative z-10 w-full bg-farm-red hover:bg-farm-redMid text-white font-heading font-bold text-2xl py-4 px-6 rounded-2xl shadow-lg border-b-4 border-farm-redDark flex items-center justify-center gap-3 cursor-pointer"
+            >
+                <span>START RESCUE!</span>
+                <span>🚜</span>
+            </button>
+
+            <img src="Animals/Cow.png" alt="" class="w-24 h-16 object-contain absolute -bottom-2 -left-3 opacity-25 -rotate-12 pointer-events-none">
+            <img src="Animals/Barn.png" alt="" class="w-24 h-16 object-contain absolute -top-2 -right-3 opacity-25 rotate-12 pointer-events-none">
+        </div>
+    </div>
+
+    <!-- ================= MAIN APP WRAPPER ================= -->
+    <div id="app-content" class="hidden flex-col min-h-screen">
+
+        <!-- STICKY HEADER -->
+        <header class="sticky top-0 bg-farm-red text-white shadow-lg z-40 border-b-4 border-farm-sun no-print">
+            <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="bg-farm-cream text-farm-red w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shadow-inner border-2 border-farm-sun shrink-0">
+                        🏡
+                    </div>
+                    <div>
+                        <h1 class="font-heading text-xl md:text-2xl font-bold tracking-wide leading-tight">
+                            Sunny Farm Rescue
+                        </h1>
+                        <p class="text-[11px] md:text-xs text-farm-woodLight font-extrabold uppercase tracking-wider">
+                            English A0 &bull; Farm Helper Mission
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a
+                        href="index.html"
+                        class="bg-black/20 hover:bg-black/30 text-white font-bold px-3 py-1.5 rounded-xl border border-white/25 text-xs sm:text-sm flex items-center gap-1.5 transition"
+                        title="Back to ESL Hub"
+                    >
+                        <i class="fa-solid fa-house"></i>
+                        <span class="hidden sm:inline">Hub</span>
+                    </a>
+                    <div class="bg-black/25 px-3 py-1.5 rounded-xl border border-white/25 flex items-center gap-1.5">
+                        <span class="text-farm-sun text-lg">⭐</span>
+                        <span id="star-count" class="font-extrabold text-lg">0</span>
+                    </div>
+                    <button
+                        onclick="switchTab('badges')"
+                        class="btn-3d bg-farm-sun hover:bg-yellow-300 text-farm-woodDark font-extrabold px-3 py-1.5 rounded-xl border-b-2 border-yellow-600 flex items-center gap-1.5 cursor-pointer"
+                    >
+                        <i class="fa-solid fa-medal"></i>
+                        <span id="badge-count">0/5</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- NAVIGATION TABS -->
+            <nav class="max-w-6xl mx-auto px-3 sm:px-4 flex overflow-x-auto gap-2 pb-2 scrollbar-hide">
+                <button
+                    onclick="switchTab('hub')"
+                    id="tab-hub"
+                    class="nav-btn flex-1 min-w-[135px] bg-farm-cream text-farm-redDark font-heading font-bold py-2 px-3 rounded-t-xl border-b-4 border-farm-sun transition cursor-pointer whitespace-nowrap"
+                >
+                    🏡 1. Farm &amp; Words
+                </button>
+                <button
+                    onclick="switchTab('games')"
+                    id="tab-games"
+                    class="nav-btn flex-1 min-w-[140px] bg-farm-redDark/60 hover:bg-farm-redDark/80 text-white font-heading font-bold py-2 px-3 rounded-t-xl border-b-4 border-transparent transition cursor-pointer whitespace-nowrap"
+                >
+                    🎮 2. Rescue Games
+                </button>
+                <button
+                    onclick="switchTab('badges')"
+                    id="tab-badges"
+                    class="nav-btn flex-1 min-w-[130px] bg-farm-redDark/60 hover:bg-farm-redDark/80 text-white font-heading font-bold py-2 px-3 rounded-t-xl border-b-4 border-transparent transition cursor-pointer whitespace-nowrap"
+                >
+                    🏆 3. Badges (<span id="tab-badge-count">0/5</span>)
+                </button>
+                <button
+                    onclick="switchTab('prize')"
+                    id="tab-prize"
+                    class="nav-btn flex-1 min-w-[145px] bg-farm-redDark/60 hover:bg-farm-redDark/80 text-white font-heading font-bold py-2 px-3 rounded-t-xl border-b-4 border-transparent transition cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5"
+                >
+                    <i class="fa-solid fa-lock text-xs" id="prize-lock"></i>
+                    <span>4. Grand Finale</span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- TOAST CONTAINER -->
+        <div id="toast-container" class="fixed top-24 right-4 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="flex-grow max-w-6xl mx-auto w-full p-4 md:p-6 pb-20">
+
+            <!-- ================= TAB 1: FARM STORY & 10-WORD DICTIONARY ================= -->
+            <section id="view-hub" class="view-section space-y-6">
+
+                <!-- Scenic Story Banner -->
+                <div class="relative rounded-3xl overflow-hidden shadow-xl border-4 border-farm-sun bg-farm-warmCream animate-pop">
+                    <div class="relative h-48 sm:h-56 w-full overflow-hidden border-b-4 border-farm-green/60">
+                        <img src="Animals/Farm_background.jpg" alt="Sunny Farm" class="farm-bg-crop">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-3 left-4 bg-farm-cream/95 border-2 border-farm-sun px-3 py-1.5 rounded-xl shadow flex items-center gap-2">
+                            <span class="text-lg">🌬️</span>
+                            <span class="font-heading font-bold text-farm-redDark text-sm sm:text-base">
+                                Oh no! The barn gate blew open!
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-7 flex flex-col md:flex-row items-center gap-6 bg-farm-cream">
+                        <div class="w-44 h-44 sm:w-52 sm:h-52 bg-farm-warmCream rounded-3xl border-4 border-farm-sun flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
+                            <img src="Animals/Farmer_Confused.png" alt="Farmer Ben" class="w-full h-full object-cover object-center drop-shadow">
+                        </div>
+
+                        <div class="flex-grow text-center md:text-left space-y-3">
+                            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-farm-redDark">
+                                Hello, Farm Helper!
+                            </h2>
+                            <div class="bg-farm-warmCream p-4 rounded-2xl border-2 border-farm-sun/60">
+                                <p class="text-base sm:text-lg font-extrabold text-farm-woodDark">
+                                    "Oh no! The wind opened the barn gate! My animals ran away. Let's learn their names and bring them back to the barn!"
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
+                                <button
+                                    onclick="speakStory()"
+                                    class="btn-3d bg-farm-sun hover:bg-yellow-300 text-farm-woodDark font-heading font-bold py-2.5 px-5 rounded-xl border-b-4 border-yellow-600 flex items-center gap-2 cursor-pointer"
+                                >
+                                    <i class="fa-solid fa-volume-high"></i>
+                                    <span>Listen to Farmer</span>
+                                </button>
+                                <button
+                                    onclick="switchTab('games')"
+                                    class="btn-3d bg-farm-green hover:bg-farm-greenMid text-white font-heading font-bold py-2.5 px-5 rounded-xl border-b-4 border-farm-greenDark flex items-center gap-2 cursor-pointer"
+                                >
+                                    <i class="fa-solid fa-gamepad"></i>
+                                    <span>Go to Rescue Games</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10-Word Interactive Dictionary -->
+                <div class="bg-farm-cream rounded-3xl p-5 sm:p-7 shadow-xl border-4 border-farm-green">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                        <div>
+                            <h3 class="font-heading text-2xl sm:text-3xl font-bold text-farm-greenDark flex items-center gap-2">
+                                <i class="fa-solid fa-book-open text-farm-red"></i>
+                                <span>Farm Dictionary (10 Words)</span>
+                            </h3>
+                            <p class="text-sm font-bold text-gray-600 mt-1">
+                                Click a card to hear the word! Click the sound button to hear the animal!
+                            </p>
+                        </div>
+                        <div class="bg-farm-warmCream border-2 border-farm-sun px-4 py-2 rounded-xl text-sm font-extrabold text-farm-woodDark shrink-0">
+                            Practiced: <span id="dict-practiced-count" class="text-farm-redDark">0</span> / 10
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4" id="dictionary-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 2: 5 UNTIMED MINI-GAMES ================= -->
+            <section id="view-games" class="view-section hidden space-y-6">
+
+                <!-- Training Polygon Header & Game Selector -->
+                <div class="bg-farm-cream rounded-3xl p-4 sm:p-5 shadow-lg border-4 border-farm-sun space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-farm-redDark">
+                                🚜 Rescue Training Polygon
+                            </h2>
+                            <p class="text-sm font-bold text-gray-600">
+                                No timers! Complete all 5 games to collect 5 badges and unlock the Grand Finale.
+                            </p>
+                        </div>
+                        <div class="bg-farm-green/15 border border-farm-green/40 text-farm-greenDark px-3.5 py-1.5 rounded-xl text-xs font-extrabold uppercase tracking-wider w-fit">
+                            No Timers &bull; Play at Your Pace
+                        </div>
+                    </div>
+
+                    <!-- 5 Game Switcher Pills -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5" id="game-selector-bar">
+                        <button onclick="selectGame('listen_click')" id="game-pill-listen_click" class="game-pill btn-3d rounded-2xl p-2.5 border-2 font-heading font-bold text-sm flex items-center justify-between gap-2 cursor-pointer">
+                            <span class="truncate">1. Listen &amp; Click</span>
+                            <span class="pill-status text-xs px-2 py-0.5 rounded-full">0/6</span>
+                        </button>
+                        <button onclick="selectGame('guess_who')" id="game-pill-guess_who" class="game-pill btn-3d rounded-2xl p-2.5 border-2 font-heading font-bold text-sm flex items-center justify-between gap-2 cursor-pointer">
+                            <span class="truncate">2. Guess Who</span>
+                            <span class="pill-status text-xs px-2 py-0.5 rounded-full">0/6</span>
+                        </button>
+                        <button onclick="selectGame('hide_seek')" id="game-pill-hide_seek" class="game-pill btn-3d rounded-2xl p-2.5 border-2 font-heading font-bold text-sm flex items-center justify-between gap-2 cursor-pointer">
+                            <span class="truncate">3. Hide &amp; Seek</span>
+                            <span class="pill-status text-xs px-2 py-0.5 rounded-full">0/6</span>
+                        </button>
+                        <button onclick="selectGame('fix_sign')" id="game-pill-fix_sign" class="game-pill btn-3d rounded-2xl p-2.5 border-2 font-heading font-bold text-sm flex items-center justify-between gap-2 cursor-pointer">
+                            <span class="truncate">4. Fix the Sign</span>
+                            <span class="pill-status text-xs px-2 py-0.5 rounded-full">0/6</span>
+                        </button>
+                        <button onclick="selectGame('back_to_barn')" id="game-pill-back_to_barn" class="game-pill btn-3d rounded-2xl p-2.5 border-2 font-heading font-bold text-sm flex items-center justify-between gap-2 cursor-pointer col-span-2 sm:col-span-1">
+                            <span class="truncate">5. Back to Barn</span>
+                            <span class="pill-status text-xs px-2 py-0.5 rounded-full">0/10</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MINI-GAME 1: LISTEN & CLICK -->
+                <div id="panel-listen_click" class="game-panel bg-farm-cream rounded-3xl p-5 sm:p-8 shadow-xl border-4 border-farm-sun relative overflow-hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                        <div>
+                            <span class="inline-block bg-farm-sun text-farm-woodDark font-extrabold text-xs uppercase px-3 py-1 rounded-full mb-1">
+                                Mission 1 &bull; 🎧 Keen Listener
+                            </span>
+                            <h3 class="font-heading text-2xl sm:text-3xl font-bold text-farm-redDark">
+                                Listen &amp; Click
+                            </h3>
+                            <p class="text-sm font-bold text-gray-600">
+                                Listen to the word and click the right picture!
+                            </p>
+                        </div>
+                        <div class="bg-farm-warmCream border-2 border-farm-sun px-4 py-2 rounded-2xl font-heading font-bold text-farm-woodDark">
+                            Progress: <span id="progress-listen_click" class="text-farm-redDark">0</span> / 6
+                        </div>
+                    </div>
+
+                    <div class="bg-farm-warmCream rounded-3xl p-5 sm:p-8 border-2 border-farm-sun/60 flex flex-col items-center gap-6">
+                        <div class="flex flex-col items-center gap-2">
+                            <button
+                                onclick="playListenAudio()"
+                                class="btn-3d w-24 h-24 rounded-full bg-farm-red hover:bg-farm-redMid text-white text-4xl shadow-xl border-b-4 border-farm-redDark flex items-center justify-center cursor-pointer animate-sun-glow"
+                                aria-label="Listen to word"
+                            >
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-farm-woodDark">
+                                Click to Listen 🔊
+                            </span>
+                        </div>
+
+                        <div id="listen-options" class="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full max-w-3xl">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <div id="listen-feedback" class="min-h-[2rem] font-heading font-bold text-lg text-center"></div>
+
+                        <div class="flex justify-end w-full">
+                            <button onclick="selectGame('guess_who')" class="text-sm font-extrabold text-farm-greenDark hover:underline flex items-center gap-1 cursor-pointer">
+                                <span>Next Game: Guess Who</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MINI-GAME 2: GUESS WHO -->
+                <div id="panel-guess_who" class="game-panel hidden bg-farm-cream rounded-3xl p-5 sm:p-8 shadow-xl border-4 border-farm-green relative overflow-hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                        <div>
+                            <span class="inline-block bg-farm-green text-white font-extrabold text-xs uppercase px-3 py-1 rounded-full mb-1">
+                                Mission 2 &bull; 🐮 Sound Expert
+                            </span>
+                            <h3 class="font-heading text-2xl sm:text-3xl font-bold text-farm-greenDark">
+                                Guess Who
+                            </h3>
+                            <p class="text-sm font-bold text-gray-600">
+                                Listen to the animal sound and choose who makes it!
+                            </p>
+                        </div>
+                        <div class="bg-green-50 border-2 border-farm-green px-4 py-2 rounded-2xl font-heading font-bold text-farm-greenDark">
+                            Progress: <span id="progress-guess_who">0</span> / 6
+                        </div>
+                    </div>
+
+                    <div class="bg-green-50/70 rounded-3xl p-5 sm:p-8 border-2 border-farm-green/40 flex flex-col items-center gap-6">
+                        <div class="bg-white rounded-3xl p-5 sm:p-6 border-4 border-farm-sun shadow-md max-w-2xl w-full flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+                            <div class="w-36 h-36 sm:w-44 sm:h-44 bg-farm-warmCream rounded-3xl border-4 border-farm-sun flex items-center justify-center p-2 shrink-0 shadow-inner">
+                                <img src="Animals/Farmer_Thinking.png" alt="Thinking Farmer" class="w-full h-full object-contain drop-shadow">
+                            </div>
+                            <div class="space-y-4 flex-grow flex flex-col items-center sm:items-start">
+                                <p class="font-heading font-bold text-2xl sm:text-3xl text-farm-greenDark">
+                                    Who makes this sound?
+                                </p>
+                                <button
+                                    onclick="playGuessAudio()"
+                                    class="btn-3d bg-farm-sun hover:bg-yellow-300 text-farm-woodDark font-heading font-bold text-lg px-6 py-3 rounded-2xl border-b-4 border-yellow-600 inline-flex items-center gap-2.5 shadow cursor-pointer"
+                                >
+                                    <i class="fa-solid fa-volume-high"></i>
+                                    <span>Listen to Sound 🔊</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="guess-options" class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-3xl">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <div id="guess-feedback" class="min-h-[2rem] font-heading font-bold text-lg text-center"></div>
+
+                        <div class="flex justify-between w-full">
+                            <button onclick="selectGame('listen_click')" class="text-sm font-extrabold text-gray-500 hover:underline flex items-center gap-1 cursor-pointer">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                <span>Listen &amp; Click</span>
+                            </button>
+                            <button onclick="selectGame('hide_seek')" class="text-sm font-extrabold text-farm-greenDark hover:underline flex items-center gap-1 cursor-pointer">
+                                <span>Next Game: Hide &amp; Seek</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MINI-GAME 3: HIDE & SEEK -->
+                <div id="panel-hide_seek" class="game-panel hidden bg-farm-cream rounded-3xl p-5 sm:p-8 shadow-xl border-4 border-emerald-600 relative overflow-hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                        <div>
+                            <span class="inline-block bg-emerald-600 text-white font-extrabold text-xs uppercase px-3 py-1 rounded-full mb-1">
+                                Mission 3 &bull; 🌿 Bush Detective
+                            </span>
+                            <h3 class="font-heading text-2xl sm:text-3xl font-bold text-emerald-800">
+                                Hide &amp; Seek
+                            </h3>
+                            <p class="text-sm font-bold text-gray-600">
+                                Someone is hiding behind the bushes! Look at the shadow and pull the animal out!
+                            </p>
+                        </div>
+                        <div class="bg-emerald-50 border-2 border-emerald-500 px-4 py-2 rounded-2xl font-heading font-bold text-emerald-800">
+                            Progress: <span id="progress-hide_seek">0</span> / 6
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-b from-sky-50 to-emerald-100/70 rounded-3xl p-5 sm:p-8 border-2 border-emerald-300 flex flex-col items-center gap-6">
+                        <!-- Bush Stage -->
+                        <div id="bush-stage" class="relative w-full max-w-md h-52 bg-gradient-to-b from-sky-100 via-green-100 to-green-300 rounded-3xl border-4 border-emerald-500 shadow-inner flex items-center justify-center overflow-hidden">
+                            <!-- Decorative sky sun -->
+                            <div class="absolute top-3 right-5 w-10 h-10 rounded-full bg-farm-sun shadow-md opacity-85"></div>
+
+                            <!-- Silhouette Target -->
+                            <div class="relative z-10 w-52 h-36 flex items-center justify-center">
+                                <img id="hide-target-img" src="Animals/Cow.png" alt="Mystery Silhouette" class="w-full h-full object-contain silhouette-img pointer-events-none">
+                            </div>
+
+                            <!-- Left Bush -->
+                            <div class="bush-left absolute -bottom-4 -left-4 z-20 pointer-events-none flex items-end">
+                                <div class="w-24 h-20 bg-farm-greenDark rounded-full border-4 border-emerald-900"></div>
+                                <div class="w-20 h-16 bg-farm-greenMid rounded-full border-4 border-emerald-900 -ml-10"></div>
+                            </div>
+                            <!-- Right Bush -->
+                            <div class="bush-right absolute -bottom-4 -right-4 z-20 pointer-events-none flex items-end">
+                                <div class="w-20 h-16 bg-farm-greenMid rounded-full border-4 border-emerald-900 -mr-10 z-10"></div>
+                                <div class="w-24 h-20 bg-farm-greenDark rounded-full border-4 border-emerald-900"></div>
+                            </div>
+                        </div>
+
+                        <div id="hide-options" class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-3xl">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <div id="hide-feedback" class="min-h-[2rem] font-heading font-bold text-lg text-center"></div>
+
+                        <div class="flex justify-between w-full">
+                            <button onclick="selectGame('guess_who')" class="text-sm font-extrabold text-gray-500 hover:underline flex items-center gap-1 cursor-pointer">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                <span>Guess Who</span>
+                            </button>
+                            <button onclick="selectGame('fix_sign')" class="text-sm font-extrabold text-farm-greenDark hover:underline flex items-center gap-1 cursor-pointer">
+                                <span>Next Game: Fix the Sign</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MINI-GAME 4: FIX THE SIGN -->
+                <div id="panel-fix_sign" class="game-panel hidden bg-farm-cream rounded-3xl p-5 sm:p-8 shadow-xl border-4 border-amber-700 relative overflow-hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                        <div>
+                            <span class="inline-block bg-amber-700 text-white font-extrabold text-xs uppercase px-3 py-1 rounded-full mb-1">
+                                Mission 4 &bull; 🪧 Sign Builder
+                            </span>
+                            <h3 class="font-heading text-2xl sm:text-3xl font-bold text-farm-woodDark">
+                                Fix the Sign
+                            </h3>
+                            <p class="text-sm font-bold text-gray-600">
+                                The wind blew away the first letter on the wooden sign! Choose the right letter to fix it.
+                            </p>
+                        </div>
+                        <div class="bg-amber-50 border-2 border-amber-600 px-4 py-2 rounded-2xl font-heading font-bold text-farm-woodDark">
+                            Progress: <span id="progress-fix_sign">0</span> / 6
+                        </div>
+                    </div>
+
+                    <div class="bg-farm-warmCream rounded-3xl p-5 sm:p-8 border-2 border-amber-400 flex flex-col items-center gap-6">
+                        <div class="flex flex-col md:flex-row items-center justify-center gap-6 w-full max-w-2xl">
+                            <div class="w-52 h-36 bg-white rounded-3xl border-4 border-farm-sun shadow-md flex items-center justify-center p-3 shrink-0">
+                                <img id="sign-target-img" src="Animals/Cow.png" alt="Target Animal" class="w-full h-full object-contain drop-shadow">
+                            </div>
+
+                            <div class="flex flex-col items-center gap-3 w-full">
+                                <!-- Wooden Sign Board -->
+                                <div id="wooden-sign-board" class="wooden-sign rounded-2xl px-6 py-5 text-center w-full max-w-sm relative transition-all">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-950/60 absolute top-2.5 left-3"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-950/60 absolute top-2.5 right-3"></span>
+                                    <div id="sign-word-display" class="font-heading font-bold text-3xl sm:text-4xl tracking-[0.2em] text-farm-cream drop-shadow">
+                                        _ O W
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-center">
+                                    <button
+                                        onclick="playSignAudio()"
+                                        class="btn-3d bg-farm-sun hover:bg-yellow-300 text-farm-woodDark font-bold text-sm px-5 py-2 rounded-xl border-b-2 border-yellow-600 flex items-center gap-1.5 cursor-pointer"
+                                    >
+                                        <i class="fa-solid fa-volume-high"></i>
+                                        <span>Listen Word</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-sm font-extrabold text-farm-woodDark uppercase tracking-wider">
+                            Choose the missing first letter:
+                        </p>
+
+                        <div id="sign-letter-options" class="flex flex-wrap justify-center gap-4">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <div id="sign-feedback" class="min-h-[2rem] font-heading font-bold text-lg text-center"></div>
+
+                        <div class="flex justify-between w-full">
+                            <button onclick="selectGame('hide_seek')" class="text-sm font-extrabold text-gray-500 hover:underline flex items-center gap-1 cursor-pointer">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                <span>Hide &amp; Seek</span>
+                            </button>
+                            <button onclick="selectGame('back_to_barn')" class="text-sm font-extrabold text-farm-greenDark hover:underline flex items-center gap-1 cursor-pointer">
+                                <span>Next Game: Back to the Barn</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MINI-GAME 5: BACK TO THE BARN -->
+                <div id="panel-back_to_barn" class="game-panel hidden bg-farm-cream rounded-3xl p-5 sm:p-7 shadow-xl border-4 border-farm-red relative overflow-hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div>
+                            <span class="inline-block bg-farm-red text-white font-extrabold text-xs uppercase px-3 py-1 rounded-full mb-1">
+                                Mission 5 &bull; 🏡 Barn Rescuer
+                            </span>
+                            <h3 class="font-heading text-2xl sm:text-3xl font-bold text-farm-redDark">
+                                Back to the Barn
+                            </h3>
+                            <p class="text-sm font-bold text-gray-600">
+                                Look at the word on the barn gate, find the matching animal in the meadow, and click it!
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="bg-red-50 border-2 border-farm-red px-4 py-2 rounded-2xl font-heading font-bold text-farm-redDark">
+                                Rescued: <span id="progress-back_to_barn">0</span> / 10
+                            </div>
+                            <button
+                                onclick="initBarnGame(true)"
+                                class="btn-3d bg-white hover:bg-farm-warmCream border-2 border-farm-sun text-farm-woodDark font-bold px-3 py-2 rounded-xl text-sm cursor-pointer"
+                                title="Restart Back to the Barn"
+                            >
+                                🔄
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Farm Meadow Scene -->
+                    <div class="relative rounded-3xl overflow-hidden border-4 border-farm-green shadow-inner bg-green-100">
+                        <!-- Top Scenic Barn & Gate Target Banner -->
+                        <div class="relative min-h-[210px] sm:min-h-[230px] flex items-center justify-center p-4 overflow-hidden border-b-4 border-farm-greenDark/30">
+                            <img src="Animals/Farm_background.jpg" alt="Farm Meadow" class="farm-bg-crop">
+                            <div class="absolute inset-0 bg-black/15 pointer-events-none"></div>
+
+                            <!-- Barn Gate Sign Overlay -->
+                            <div id="barn-gate-card" class="relative z-10 bg-farm-cream/95 backdrop-blur-sm rounded-3xl p-4 sm:p-5 border-4 border-farm-red shadow-2xl max-w-md w-full text-center space-y-3">
+                                <div class="flex items-center justify-center gap-2 text-xs font-extrabold uppercase tracking-wider text-farm-woodDark">
+                                    <span>🚪 Barn Gate Sign</span>
+                                    <span>&bull;</span>
+                                    <span id="barn-step-label">Step 1 of 10</span>
+                                </div>
+                                <div class="wooden-sign rounded-2xl py-3 px-5">
+                                    <div id="barn-target-word" class="font-heading font-bold text-3xl sm:text-4xl text-white tracking-wider uppercase">
+                                        COW
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap items-center justify-center gap-2">
+                                    <button
+                                        onclick="playBarnAudio()"
+                                        class="btn-3d bg-farm-sun hover:bg-yellow-300 text-farm-woodDark font-heading font-bold px-5 py-2 rounded-xl border-b-4 border-yellow-600 flex items-center gap-2 cursor-pointer"
+                                    >
+                                        <i class="fa-solid fa-volume-high"></i>
+                                        <span>Listen 🔊</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Meadow Grid with 9 Animals + Barn -->
+                        <div class="p-4 sm:p-6 bg-gradient-to-b from-green-200/80 via-emerald-100 to-green-200">
+                            <div id="barn-meadow-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
+                                <!-- Populated by JS -->
+                            </div>
+                            <div id="barn-feedback" class="min-h-[2rem] font-heading font-bold text-lg text-center mt-4"></div>
+
+                            <!-- Completion Callout -->
+                            <div id="barn-complete-banner" class="hidden mt-4 bg-white border-4 border-farm-sun rounded-2xl p-4 text-center animate-pop space-y-3">
+                                <p class="font-heading text-2xl font-bold text-farm-greenDark">
+                                    🎉 Hooray! All 9 animals are back and the Barn gate is safely closed!
+                                </p>
+                                <div class="flex flex-wrap justify-center gap-3">
+                                    <button
+                                        onclick="initBarnGame(true)"
+                                        class="btn-3d bg-farm-sun hover:bg-yellow-300 text-farm-woodDark font-heading font-bold px-5 py-2.5 rounded-xl border-b-4 border-yellow-600 cursor-pointer"
+                                    >
+                                        Play Again 🔄
+                                    </button>
+                                    <button
+                                        onclick="switchTab('badges')"
+                                        class="btn-3d bg-farm-green hover:bg-farm-greenMid text-white font-heading font-bold px-5 py-2.5 rounded-xl border-b-4 border-farm-greenDark cursor-pointer"
+                                    >
+                                        Check My Badges 🏆
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-start w-full mt-4">
+                        <button onclick="selectGame('fix_sign')" class="text-sm font-extrabold text-gray-500 hover:underline flex items-center gap-1 cursor-pointer">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Fix the Sign</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 3: ACHIEVEMENT BADGES (5 BADGES) ================= -->
+            <section id="view-badges" class="view-section hidden space-y-6">
+                <div class="bg-farm-cream rounded-3xl p-6 md:p-8 shadow-xl border-4 border-farm-sun text-center">
+                    <h2 class="font-heading text-3xl md:text-4xl font-bold text-farm-redDark mb-2">
+                        🏆 Farm Helper Badges
+                    </h2>
+                    <p class="text-gray-600 font-bold mb-8">
+                        Collect all 5 badges in the Rescue Games to unlock the Grand Finale and your certificate!
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" id="badges-grid">
+                        <!-- Badge 1 -->
+                        <div id="badge-listen_click" class="bg-gray-100 rounded-2xl p-5 border-4 border-gray-200 flex flex-col items-center gap-3 transition-all">
+                            <div class="w-20 h-20 bg-gray-300 rounded-full flex items-center justify-center text-4xl badge-icon filter grayscale shadow-inner">
+                                🎧
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-gray-400 badge-title">Keen Listener</h3>
+                            <p class="text-xs font-bold text-gray-500">Listen &amp; Click (6/6)</p>
+                            <div class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-gray-200 text-gray-500 badge-status">
+                                <span id="badge-prog-listen_click">0</span> / 6
+                            </div>
+                            <button onclick="goToGameFromBadge('listen_click')" class="mt-auto text-xs font-extrabold text-farm-redDark hover:underline cursor-pointer">
+                                Play Game 1 →
+                            </button>
+                        </div>
+
+                        <!-- Badge 2 -->
+                        <div id="badge-guess_who" class="bg-gray-100 rounded-2xl p-5 border-4 border-gray-200 flex flex-col items-center gap-3 transition-all">
+                            <div class="w-20 h-20 bg-gray-300 rounded-full flex items-center justify-center text-4xl badge-icon filter grayscale shadow-inner">
+                                🐮
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-gray-400 badge-title">Sound Expert</h3>
+                            <p class="text-xs font-bold text-gray-500">Guess Who (6/6)</p>
+                            <div class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-gray-200 text-gray-500 badge-status">
+                                <span id="badge-prog-guess_who">0</span> / 6
+                            </div>
+                            <button onclick="goToGameFromBadge('guess_who')" class="mt-auto text-xs font-extrabold text-farm-redDark hover:underline cursor-pointer">
+                                Play Game 2 →
+                            </button>
+                        </div>
+
+                        <!-- Badge 3 -->
+                        <div id="badge-hide_seek" class="bg-gray-100 rounded-2xl p-5 border-4 border-gray-200 flex flex-col items-center gap-3 transition-all">
+                            <div class="w-20 h-20 bg-gray-300 rounded-full flex items-center justify-center text-4xl badge-icon filter grayscale shadow-inner">
+                                🌿
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-gray-400 badge-title">Bush Detective</h3>
+                            <p class="text-xs font-bold text-gray-500">Hide &amp; Seek (6/6)</p>
+                            <div class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-gray-200 text-gray-500 badge-status">
+                                <span id="badge-prog-hide_seek">0</span> / 6
+                            </div>
+                            <button onclick="goToGameFromBadge('hide_seek')" class="mt-auto text-xs font-extrabold text-farm-redDark hover:underline cursor-pointer">
+                                Play Game 3 →
+                            </button>
+                        </div>
+
+                        <!-- Badge 4 -->
+                        <div id="badge-fix_sign" class="bg-gray-100 rounded-2xl p-5 border-4 border-gray-200 flex flex-col items-center gap-3 transition-all">
+                            <div class="w-20 h-20 bg-gray-300 rounded-full flex items-center justify-center text-4xl badge-icon filter grayscale shadow-inner">
+                                🪧
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-gray-400 badge-title">Sign Builder</h3>
+                            <p class="text-xs font-bold text-gray-500">Fix the Sign (6/6)</p>
+                            <div class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-gray-200 text-gray-500 badge-status">
+                                <span id="badge-prog-fix_sign">0</span> / 6
+                            </div>
+                            <button onclick="goToGameFromBadge('fix_sign')" class="mt-auto text-xs font-extrabold text-farm-redDark hover:underline cursor-pointer">
+                                Play Game 4 →
+                            </button>
+                        </div>
+
+                        <!-- Badge 5 -->
+                        <div id="badge-back_to_barn" class="bg-gray-100 rounded-2xl p-5 border-4 border-gray-200 flex flex-col items-center gap-3 transition-all">
+                            <div class="w-20 h-20 bg-gray-300 rounded-full flex items-center justify-center text-4xl badge-icon filter grayscale shadow-inner">
+                                🏡
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-gray-400 badge-title">Barn Rescuer</h3>
+                            <p class="text-xs font-bold text-gray-500">Back to the Barn (10/10)</p>
+                            <div class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-gray-200 text-gray-500 badge-status">
+                                <span id="badge-prog-back_to_barn">0</span> / 10
+                            </div>
+                            <button onclick="goToGameFromBadge('back_to_barn')" class="mt-auto text-xs font-extrabold text-farm-redDark hover:underline cursor-pointer">
+                                Play Game 5 →
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="all-badges-msg" class="hidden mt-8 bg-green-100 border-4 border-farm-green text-farm-greenDark font-bold p-5 rounded-2xl animate-pop space-y-3">
+                        <p class="font-heading text-2xl">
+                            🌟 AMAZING! You collected all 5 badges! The Grand Finale is OPEN! 🌟
+                        </p>
+                        <button
+                            onclick="switchTab('prize')"
+                            class="btn-3d bg-farm-red hover:bg-farm-redMid text-white font-heading font-bold text-lg px-6 py-3 rounded-xl border-b-4 border-farm-redDark cursor-pointer"
+                        >
+                            Open Grand Finale 🎉
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 4: GRAND FINALE & CERTIFICATE ================= -->
+            <section id="view-prize" class="view-section hidden space-y-6">
+                <div class="bg-farm-cream rounded-3xl p-5 sm:p-8 shadow-2xl border-8 border-farm-sun text-center relative overflow-hidden min-h-[500px] flex flex-col items-center justify-center">
+
+                    <!-- Locked View (Before 5/5 Badges) -->
+                    <div id="prize-locked-view" class="max-w-lg mx-auto space-y-5 z-10 py-6">
+                        <div class="w-24 h-24 mx-auto bg-farm-warmCream border-4 border-farm-sun rounded-full flex items-center justify-center text-5xl shadow-inner">
+                            🔒
+                        </div>
+                        <h2 class="font-heading text-3xl font-bold text-farm-redDark">
+                            Grand Finale Locked!
+                        </h2>
+                        <p class="text-base font-bold text-gray-600">
+                            Collect all 5 badges in <strong>Rescue Games</strong> to unlock the farm party scene and get your certificate!
+                        </p>
+                        <div class="bg-farm-warmCream border-2 border-farm-sun rounded-2xl p-4 font-heading font-bold text-lg text-farm-woodDark">
+                            Badges collected: <span id="locked-badge-progress" class="text-farm-redDark">0</span> / 5
+                        </div>
+                        <div class="flex flex-col items-center gap-3">
+                            <button
+                                onclick="switchTab('games')"
+                                class="btn-3d bg-farm-green hover:bg-farm-greenMid text-white font-heading font-bold text-xl px-7 py-3 rounded-2xl border-b-4 border-farm-greenDark cursor-pointer"
+                            >
+                                Go to Rescue Games 🎮
+                            </button>
+                            <button
+                                onclick="teacherQuickUnlock()"
+                                class="text-xs font-bold text-gray-400 hover:text-farm-woodDark underline mt-3 cursor-pointer"
+                            >
+                                Teacher Quick-Unlock (Preview Finale &amp; Certificate)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Finale Scene (Unlocked when 5/5 badges or teacher unlock) -->
+                    <div id="prize-interaction" class="hidden flex-col items-center animate-pop z-10 w-full space-y-6">
+                        <div>
+                            <span class="inline-block bg-farm-sun text-farm-woodDark font-extrabold text-xs uppercase tracking-wider px-4 py-1 rounded-full mb-2">
+                                🎉 Mission Complete!
+                            </span>
+                            <h2 class="font-heading text-3xl sm:text-5xl font-bold text-farm-redDark uppercase tracking-wide">
+                                Sunny Farm Party!
+                            </h2>
+                            <p class="text-base sm:text-lg font-bold text-gray-600 mt-1">
+                                Click the animals to celebrate with them, then claim your certificate!
+                            </p>
+                        </div>
+
+                        <!-- Interactive Celebration Farm Scene -->
+                        <div class="relative w-full rounded-3xl overflow-hidden border-4 border-farm-green shadow-xl bg-green-100">
+                            <div class="relative py-6 px-4 sm:px-6 overflow-hidden">
+                                <img src="Animals/Farm_background.jpg" alt="Farm Party" class="farm-bg-crop opacity-90">
+                                <div class="relative z-10 flex flex-col items-center gap-5">
+                                    <!-- Happy Farmer + Barn Row -->
+                                    <div class="flex flex-col sm:flex-row items-center justify-center gap-5 bg-farm-cream/95 rounded-3xl p-4 sm:p-5 border-4 border-farm-sun shadow-lg max-w-3xl w-full">
+                                        <div class="w-44 h-44 sm:w-52 sm:h-52 bg-farm-warmCream rounded-3xl border-4 border-farm-sun overflow-hidden shrink-0 shadow-inner">
+                                            <img src="Animals/Farmer_Happy.png" alt="Happy Farmer" class="w-full h-full object-cover object-center drop-shadow">
+                                        </div>
+                                        <div class="text-center sm:text-left flex-grow space-y-1.5">
+                                            <p class="font-heading text-2xl sm:text-3xl font-bold text-farm-redDark">
+                                                "Hooray! All animals are home!"
+                                            </p>
+                                            <p class="text-sm sm:text-base font-bold text-farm-woodDark">
+                                                Thank you, Farm Helper! Every animal is safe in the barn!
+                                            </p>
+                                        </div>
+                                        <button
+                                            onclick="celebratePartyItem('barn', this)"
+                                            class="btn-3d w-28 h-24 bg-farm-warmCream hover:bg-yellow-100 rounded-2xl border-2 border-farm-red p-1.5 shrink-0 cursor-pointer"
+                                            title="Click Barn"
+                                        >
+                                            <img src="Animals/Barn.png" alt="Barn" class="w-full h-full object-contain">
+                                        </button>
+                                    </div>
+
+                                    <!-- All 9 Animals Interactive Party Grid -->
+                                    <div id="finale-party-grid" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2.5 w-full">
+                                        <!-- Populated by JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button
+                            onclick="revealCertificate()"
+                            class="btn-3d bg-farm-red hover:bg-farm-redMid text-white font-heading font-bold text-xl sm:text-2xl py-4 px-8 rounded-2xl shadow-xl border-b-4 border-farm-redDark flex items-center gap-3 cursor-pointer animate-sun-glow"
+                        >
+                            <span>Claim Your Official Farm Helper Certificate!</span>
+                            <span>🏆</span>
+                        </button>
+                    </div>
+
+                    <!-- Certificate Form & On-Screen Preview -->
+                    <div id="certificate-container" class="hidden flex-col items-center z-10 w-full">
+                        <div class="bg-white rounded-2xl p-5 sm:p-6 border-4 border-farm-wood max-w-2xl mx-auto w-full no-print mb-6 space-y-4 shadow-lg">
+                            <div class="w-36 h-36 sm:w-44 sm:h-44 mx-auto bg-farm-warmCream rounded-3xl border-4 border-farm-sun overflow-hidden shadow-inner">
+                                <img src="Animals/Farmer_Happy.png" alt="Happy Farmer" class="w-full h-full object-cover object-center drop-shadow">
+                            </div>
+                            <h3 class="font-heading text-2xl font-bold text-farm-redDark">
+                                🏆 Official Farm Helper Certificate
+                            </h3>
+                            <p class="font-bold text-gray-600 text-sm sm:text-base">
+                                Type your name below to personalize your certificate:
+                            </p>
+                            <input
+                                type="text"
+                                id="student-name"
+                                placeholder="Type your name here..."
+                                class="w-full max-w-sm px-4 py-3 rounded-xl border-2 border-farm-sun font-bold text-center text-xl focus:outline-none focus:border-farm-red focus:ring-2 focus:ring-farm-red/30"
+                            >
+
+                            <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                                <button
+                                    onclick="printCertificate()"
+                                    class="btn-3d bg-farm-green hover:bg-farm-greenMid text-white font-heading font-bold text-lg py-3 px-7 rounded-xl shadow-lg border-b-4 border-farm-greenDark flex items-center gap-2 cursor-pointer"
+                                >
+                                    <i class="fa-solid fa-print"></i>
+                                    <span>Print Certificate</span>
+                                </button>
+                                <button
+                                    onclick="fireConfettiBurst()"
+                                    class="btn-3d bg-farm-sun hover:bg-yellow-300 text-farm-woodDark font-heading font-bold text-lg py-3 px-5 rounded-xl shadow border-b-4 border-yellow-600 flex items-center gap-2 cursor-pointer"
+                                >
+                                    <span>🎊 More Confetti!</span>
+                                </button>
+                                <button
+                                    onclick="backToParty()"
+                                    class="text-sm font-extrabold text-gray-500 hover:text-farm-redDark underline px-3 py-2 cursor-pointer"
+                                >
+                                    ← Back to Farm Party
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- On-Screen Certificate Preview -->
+                        <div id="cert-preview" class="farm-cert-frame max-w-4xl mx-auto rounded-2xl shadow-2xl border-4 border-farm-sun">
+                            <img src="Certificates/Farm_Animals_Certificate.jpg" alt="Farm Certificate Background" class="farm-cert-bg">
+                            <div class="farm-cert-safe-zone">
+                                <div class="w-full">
+                                    <h1 class="farm-cert-title">Certificate of Achievement</h1>
+                                    <h2 class="farm-cert-subtitle">Sunny Farm Rescue &bull; English A0</h2>
+                                </div>
+
+                                <div class="w-full flex flex-col items-center">
+                                    <p class="farm-cert-lead">This proudly certifies that</p>
+                                    <div id="cert-name-preview" class="farm-cert-name">
+                                        Farm Helper
+                                    </div>
+                                </div>
+
+                                <p class="farm-cert-desc">
+                                    Has found all the farm animals, fixed the wooden signs, brought everyone safely back to the barn, and mastered 10 English farm words!
+                                </p>
+
+                                <div class="farm-cert-badges">🎧 🐮 🌿 🪧 🏡</div>
+
+                                <div class="farm-cert-footer">
+                                    <div class="farm-cert-sig">Farmer Ben</div>
+                                    <div class="farm-cert-farmer-badge">
+                                        <img src="Certificates/Sunny_Farm_Seal.png" alt="Sunny Farm Seal" class="farm-cert-farmer-img">
+                                    </div>
+                                    <div class="farm-cert-sig" id="cert-date-preview">Date</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ================= PRINTABLE CERTIFICATE (Hidden unless printing) ================= -->
+    <div id="certificate-area" class="hidden">
+        <div class="farm-cert-frame">
+            <img src="Certificates/Farm_Animals_Certificate.jpg" alt="Farm Certificate Background" class="farm-cert-bg">
+            <div class="farm-cert-safe-zone">
+                <div class="w-full">
+                    <h1 class="farm-cert-title">Certificate of Achievement</h1>
+                    <h2 class="farm-cert-subtitle">Sunny Farm Rescue &bull; English A0</h2>
+                </div>
+
+                <div class="w-full flex flex-col items-center">
+                    <p class="farm-cert-lead">This proudly certifies that</p>
+                    <div id="cert-name-print" class="farm-cert-name">
+                        Farm Helper
+                    </div>
+                </div>
+
+                <p class="farm-cert-desc">
+                    Has found all the farm animals, fixed the wooden signs, brought everyone safely back to the barn, and mastered 10 English farm words!
+                </p>
+
+                <div class="farm-cert-badges">🎧 🐮 🌿 🪧 🏡</div>
+
+                <div class="farm-cert-footer">
+                    <div class="farm-cert-sig">Farmer Ben</div>
+                    <div class="farm-cert-farmer-badge">
+                        <img src="Certificates/Sunny_Farm_Seal.png" alt="Sunny Farm Seal" class="farm-cert-farmer-img">
+                    </div>
+                    <div class="farm-cert-sig" id="cert-date-print">Date</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // --- 10 Farm Rescue Vocabulary Items ---
+        const farmItems = [
+            {
+                id: 'cow',
+                name: 'Cow',
+                img: 'Animals/Cow.png',
+                audioFile: 'Animals/cow-mooing.mp3',
+                soundText: 'Moo! Moo!',
+                firstLetter: 'C'
+            },
+            {
+                id: 'pig',
+                name: 'Pig',
+                img: 'Animals/Pig.png',
+                audioFile: 'Animals/pig-oink.mp3',
+                soundText: 'Oink! Oink!',
+                firstLetter: 'P'
+            },
+            {
+                id: 'sheep',
+                name: 'Sheep',
+                img: 'Animals/Sheep.png',
+                audioFile: 'Animals/sheep.mp3',
+                soundText: 'Baa! Baa!',
+                firstLetter: 'S'
+            },
+            {
+                id: 'horse',
+                name: 'Horse',
+                img: 'Animals/Horse.png',
+                audioFile: 'Animals/horse-neigh.mp3',
+                soundText: 'Neigh! Neigh!',
+                firstLetter: 'H'
+            },
+            {
+                id: 'goat',
+                name: 'Goat',
+                img: 'Animals/Goat.png',
+                audioFile: 'Animals/goat.mp3',
+                soundText: 'Maa! Maa!',
+                firstLetter: 'G'
+            },
+            {
+                id: 'chicken',
+                name: 'Chicken',
+                img: 'Animals/Chicken.png',
+                audioFile: 'Animals/chicken.mp3',
+                soundText: 'Cluck! Cluck!',
+                firstLetter: 'C'
+            },
+            {
+                id: 'rooster',
+                name: 'Rooster',
+                img: 'Animals/Rooster.png',
+                audioFile: 'Animals/rooster-crowing.mp3',
+                soundText: 'Cock-a-doodle-doo!',
+                firstLetter: 'R'
+            },
+            {
+                id: 'duck',
+                name: 'Duck',
+                img: 'Animals/Duck.png',
+                audioFile: 'Animals/duck-quack.mp3',
+                soundText: 'Quack! Quack!',
+                firstLetter: 'D'
+            },
+            {
+                id: 'goose',
+                name: 'Goose',
+                img: 'Animals/Goose.png',
+                audioFile: 'Animals/goose-honking.mp3',
+                soundText: 'Honk! Honk!',
+                firstLetter: 'G'
+            },
+            {
+                id: 'barn',
+                name: 'Barn',
+                img: 'Animals/Barn.png',
+                audioFile: null,
+                soundText: null,
+                firstLetter: 'B',
+                isPlace: true
+            }
+        ];
+
+        const REQUIRED_ANSWERS = {
+            listen_click: 6,
+            guess_who: 6,
+            hide_seek: 6,
+            fix_sign: 6,
+            back_to_barn: 10
+        };
+
+        const GAME_LABELS = {
+            listen_click: 'Listen & Click',
+            guess_who: 'Guess Who',
+            hide_seek: 'Hide & Seek',
+            fix_sign: 'Fix the Sign',
+            back_to_barn: 'Back to the Barn'
+        };
+
+        // --- State ---
+        const state = {
+            audioContext: null,
+            audioUnlocked: false,
+            currentAnimalAudio: null,
+            stars: 0,
+            activeTab: 'hub',
+            activeGame: 'listen_click',
+            practicedDict: new Set(),
+            unlockedBadges: new Set(),
+            finaleUnlocked: false,
+            progress: {
+                listen_click: 0,
+                guess_who: 0,
+                hide_seek: 0,
+                fix_sign: 0,
+                back_to_barn: 0
+            },
+            queues: {
+                listen_click: [],
+                guess_who: [],
+                hide_seek: [],
+                fix_sign: []
+            },
+            // Per-game targets and locks
+            listenTarget: null,
+            listenLocked: false,
+
+            guessTarget: null,
+            guessLocked: false,
+
+            hideTarget: null,
+            hideLocked: false,
+
+            signTarget: null,
+            signLocked: false,
+
+            barnOrder: [],
+            barnStep: 0,
+            barnRescuedIds: new Set(),
+            barnLocked: false
+        };
+
+        // --- Audio System (Web Audio API + Web Speech API) ---
+        function initAudio() {
+            if (!state.audioContext) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) state.audioContext = new AudioCtx();
+            }
+            if (state.audioContext && state.audioContext.state === 'suspended') {
+                state.audioContext.resume();
+            }
+            state.audioUnlocked = true;
+        }
+
+        function playSound(type) {
+            if (!state.audioContext) return;
+            const ctx = state.audioContext;
+            const now = ctx.currentTime;
+
+            if (type === 'pop') {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+                osc.start(now);
+                osc.stop(now + 0.1);
+                return;
+            }
+
+            if (type === 'success') {
+                const notes = [523.25, 659.25, 783.99]; // C5 E5 G5
+                notes.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.type = 'triangle';
+                    const t = now + idx * 0.07;
+                    osc.frequency.setValueAtTime(freq, t);
+                    gain.gain.setValueAtTime(0, t);
+                    gain.gain.linearRampToValueAtTime(0.24, t + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.01, t + 0.25);
+                    osc.start(t);
+                    osc.stop(t + 0.26);
+                });
+                return;
+            }
+
+            if (type === 'wrong') {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(190, now);
+                osc.frequency.exponentialRampToValueAtTime(120, now + 0.26);
+                gain.gain.setValueAtTime(0, now);
+                gain.gain.linearRampToValueAtTime(0.16, now + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+                osc.start(now);
+                osc.stop(now + 0.28);
+                return;
+            }
+
+            if (type === 'unlock') {
+                const fanfare = [523.25, 659.25, 783.99, 1046.5];
+                fanfare.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.type = 'sine';
+                    const t = now + idx * 0.1;
+                    osc.frequency.setValueAtTime(freq, t);
+                    gain.gain.setValueAtTime(0, t);
+                    gain.gain.linearRampToValueAtTime(0.28, t + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.01, t + 0.45);
+                    osc.start(t);
+                    osc.stop(t + 0.46);
+                });
+            }
+        }
+
+        function stopAnimalAudio() {
+            try {
+                if (state.currentAnimalAudio) {
+                    state.currentAnimalAudio.pause();
+                    state.currentAnimalAudio.currentTime = 0;
+                    state.currentAnimalAudio = null;
+                }
+            } catch (_) {}
+        }
+
+        function playAnimalAudio(item) {
+            if (!item || !item.audioFile) return;
+            try {
+                stopAnimalAudio();
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                }
+                const audio = new Audio(item.audioFile);
+                state.currentAnimalAudio = audio;
+                audio.play().catch(() => {});
+            } catch (_) {}
+        }
+
+        function speak(text, rate = 0.85) {
+            if (!('speechSynthesis' in window) || !text) return;
+            try {
+                stopAnimalAudio();
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = rate;
+                utterance.pitch = 1.1;
+                window.speechSynthesis.speak(utterance);
+            } catch (_) {}
+        }
+
+        // --- Helpers ---
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function nextFromReserve(queueKey) {
+            if (!state.queues[queueKey] || state.queues[queueKey].length === 0) {
+                const pool = queueKey === 'guess_who'
+                    ? farmItems.filter(i => Boolean(i.audioFile))
+                    : farmItems;
+                state.queues[queueKey] = shuffleArray(pool);
+            }
+            return state.queues[queueKey].pop();
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-farm-green' : 'bg-farm-sunDeep';
+            const icon = type === 'success' ? '🌟' : '💡';
+            toast.className = `${bgColor} text-white px-4 py-3 rounded-2xl shadow-xl font-bold flex items-center gap-2.5 animate-pop border-2 border-white`;
+            toast.innerHTML = `<span class="text-xl">${icon}</span><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-10px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 320);
+            }, 2800);
+        }
+
+        function addStar(amount = 1) {
+            state.stars += amount;
+            const starEl = document.getElementById('star-count');
+            starEl.innerText = state.stars;
+            starEl.parentElement.classList.add('animate-pop');
+            setTimeout(() => starEl.parentElement.classList.remove('animate-pop'), 400);
+        }
+
+        function fireConfettiBurst(particleCount = 110) {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount,
+                    spread: 80,
+                    origin: { y: 0.6 },
+                    colors: ['#FACC15', '#22C55E', '#DC2626', '#FFFFFF']
+                });
+            }
+        }
+
+        // --- Initialization ---
+        function startGame() {
+            initAudio();
+            document.getElementById('start-overlay').classList.add('hidden');
+            document.getElementById('app-content').classList.remove('hidden');
+            document.getElementById('app-content').classList.add('flex');
+
+            playSound('success');
+            speak("Welcome to Sunny Farm Rescue! Let's learn the animals and help the farmer!");
+
+            initDictionary();
+            initListenGame(false);
+            initGuessGame(false);
+            initHideGame(false);
+            initSignGame(false);
+            initBarnGame(false);
+            initFinalePartyGrid();
+            updateGamePills();
+            updateDateLabels();
+
+            const nameInput = document.getElementById('student-name');
+            nameInput.addEventListener('input', (e) => {
+                const val = e.target.value.trim() || 'Farm Helper';
+                document.getElementById('cert-name-preview').innerText = val;
+                document.getElementById('cert-name-print').innerText = val;
+            });
+        }
+
+        function updateDateLabels() {
+            const dateStr = new Date().toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+            document.getElementById('cert-date-preview').innerText = dateStr;
+            document.getElementById('cert-date-print').innerText = dateStr;
+        }
+
+        // --- Navigation ---
+        function switchTab(tabId) {
+            playSound('pop');
+            state.activeTab = tabId;
+
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(el => {
+                el.classList.remove('bg-farm-cream', 'text-farm-redDark', 'border-farm-sun');
+                el.classList.add('bg-farm-redDark/60', 'text-white', 'border-transparent');
+            });
+
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.remove('bg-farm-redDark/60', 'text-white', 'border-transparent');
+            activeBtn.classList.add('bg-farm-cream', 'text-farm-redDark', 'border-farm-sun');
+
+            if (tabId === 'games') {
+                updateGamePills();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectGame(gameId) {
+            playSound('pop');
+            state.activeGame = gameId;
+
+            document.querySelectorAll('.game-panel').forEach(panel => panel.classList.add('hidden'));
+            document.getElementById(`panel-${gameId}`).classList.remove('hidden');
+            updateGamePills();
+
+            if (state.audioUnlocked) {
+                stopAnimalAudio();
+                if (gameId === 'listen_click') playListenAudio();
+                else if (gameId === 'guess_who') playGuessAudio();
+                else if (gameId === 'fix_sign') playSignAudio();
+                else if (gameId === 'back_to_barn') playBarnAudio();
+            }
+        }
+
+        function goToGameFromBadge(gameId) {
+            switchTab('games');
+            selectGame(gameId);
+        }
+
+        function updateGamePills() {
+            const order = ['listen_click', 'guess_who', 'hide_seek', 'fix_sign', 'back_to_barn'];
+            order.forEach(id => {
+                const pill = document.getElementById(`game-pill-${id}`);
+                const statusEl = pill.querySelector('.pill-status');
+                const isActive = state.activeGame === id;
+                const isDone = state.unlockedBadges.has(id);
+                const req = REQUIRED_ANSWERS[id];
+                const prog = Math.min(state.progress[id], req);
+
+                pill.classList.remove(
+                    'bg-farm-red', 'text-white', 'border-farm-redDark',
+                    'bg-farm-green', 'border-farm-greenDark',
+                    'bg-white', 'text-farm-woodDark', 'border-farm-sun',
+                    'bg-green-50', 'text-farm-greenDark', 'border-farm-green'
+                );
+
+                if (isActive) {
+                    pill.classList.add('bg-farm-red', 'text-white', 'border-farm-redDark');
+                    statusEl.className = 'pill-status text-xs px-2 py-0.5 rounded-full bg-white/20 text-white font-extrabold';
+                } else if (isDone) {
+                    pill.classList.add('bg-green-50', 'text-farm-greenDark', 'border-farm-green');
+                    statusEl.className = 'pill-status text-xs px-2 py-0.5 rounded-full bg-farm-green text-white font-extrabold';
+                } else {
+                    pill.classList.add('bg-white', 'text-farm-woodDark', 'border-farm-sun');
+                    statusEl.className = 'pill-status text-xs px-2 py-0.5 rounded-full bg-farm-warmCream text-farm-woodDark font-extrabold';
+                }
+
+                statusEl.innerText = isDone ? '✓' : `${prog}/${req}`;
+            });
+        }
+
+        // --- Badge & Finale Unlocking ---
+        function unlockBadge(badgeId) {
+            updateGamePills();
+            const badgeCard = document.getElementById(`badge-${badgeId}`);
+            if (badgeCard) {
+                const progSpan = document.getElementById(`badge-prog-${badgeId}`);
+                if (progSpan) progSpan.innerText = Math.min(state.progress[badgeId], REQUIRED_ANSWERS[badgeId]);
+            }
+
+            if (state.unlockedBadges.has(badgeId)) return;
+            state.unlockedBadges.add(badgeId);
+
+            const total = state.unlockedBadges.size;
+            document.getElementById('badge-count').innerText = `${total}/5`;
+            document.getElementById('tab-badge-count').innerText = `${total}/5`;
+            document.getElementById('locked-badge-progress').innerText = total;
+
+            if (badgeCard) {
+                badgeCard.classList.remove('bg-gray-100', 'border-gray-200');
+                badgeCard.classList.add('bg-yellow-50', 'border-farm-sun', 'shadow-lg', 'animate-pop');
+
+                const iconEl = badgeCard.querySelector('.badge-icon');
+                iconEl.classList.remove('bg-gray-300', 'filter', 'grayscale');
+                iconEl.classList.add('bg-farm-sun');
+
+                const titleEl = badgeCard.querySelector('.badge-title');
+                titleEl.classList.remove('text-gray-400');
+                titleEl.classList.add('text-farm-redDark');
+
+                const statusBadge = badgeCard.querySelector('.badge-status');
+                statusBadge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-farm-green text-white badge-status';
+                statusBadge.innerText = 'UNLOCKED ✓';
+            }
+
+            playSound('unlock');
+            fireConfettiBurst(120);
+            showToast(`Badge Unlocked: ${GAME_LABELS[badgeId]}!`, 'success');
+            updateGamePills();
+
+            if (total === 5) {
+                unlockGrandFinale(true);
+            }
+        }
+
+        function updateBadgeProgressUI(badgeId) {
+            const req = REQUIRED_ANSWERS[badgeId];
+            const val = badgeId === 'back_to_barn'
+                ? Math.min(state.barnStep, req)
+                : Math.min(state.progress[badgeId], req);
+            const progEl = document.getElementById(`progress-${badgeId}`);
+            if (progEl) progEl.innerText = val;
+            const badgeProgEl = document.getElementById(`badge-prog-${badgeId}`);
+            if (badgeProgEl && !state.unlockedBadges.has(badgeId)) {
+                badgeProgEl.innerText = Math.min(state.progress[badgeId], req);
+            }
+            updateGamePills();
+        }
+
+        function unlockGrandFinale(announce = true) {
+            if (state.finaleUnlocked) return;
+            state.finaleUnlocked = true;
+
+            document.getElementById('all-badges-msg').classList.remove('hidden');
+            document.getElementById('prize-locked-view').classList.add('hidden');
+            document.getElementById('prize-interaction').classList.remove('hidden');
+            document.getElementById('prize-interaction').classList.add('flex');
+
+            const lockIcon = document.getElementById('prize-lock');
+            lockIcon.classList.remove('fa-lock');
+            lockIcon.classList.add('fa-gift', 'text-farm-sun');
+
+            if (announce) {
+                setTimeout(() => {
+                    fireConfettiBurst(200);
+                    speak('Amazing! You collected all five badges! The Grand Finale is open!');
+                }, 700);
+            }
+        }
+
+        function teacherQuickUnlock() {
+            playSound('unlock');
+            unlockGrandFinale(false);
+            fireConfettiBurst(120);
+            showToast('Grand Finale unlocked by teacher!', 'success');
+        }
+
+        // --- TAB 1: Story & Dictionary ---
+        function speakStory() {
+            playSound('pop');
+            speak("Oh no! The wind opened the barn gate! My animals ran away. Let's learn their names and bring them back to the barn!");
+        }
+
+        function initDictionary() {
+            const grid = document.getElementById('dictionary-grid');
+            grid.innerHTML = '';
+
+            farmItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-farm-warmCream hover:bg-yellow-100 border-2 border-farm-sun/70 rounded-2xl p-3.5 flex flex-col items-center justify-between gap-2 transition shadow-sm hover:shadow-md cursor-pointer relative';
+                card.onclick = () => {
+                    playSound('pop');
+                    speak(`${item.name}. It is a ${item.name}.`);
+                    card.classList.add('animate-pop', 'border-farm-green', 'bg-green-50');
+                    state.practicedDict.add(item.id);
+                    document.getElementById('dict-practiced-count').innerText = state.practicedDict.size;
+                    const badge = card.querySelector('.dict-check');
+                    if (badge) {
+                        badge.classList.remove('opacity-0');
+                        badge.classList.add('opacity-100');
+                    }
+                    setTimeout(() => card.classList.remove('animate-pop'), 400);
+                };
+
+                const soundButtonHtml = item.audioFile
+                    ? `<button
+                        type="button"
+                        class="dict-sound-btn w-full bg-white hover:bg-farm-sun/30 border border-farm-sun/70 text-farm-woodDark text-xs font-extrabold py-1.5 px-2 rounded-xl flex items-center justify-center gap-1 transition cursor-pointer"
+                    >
+                        <span>🔊</span>
+                        <span class="truncate">${item.soundText}</span>
+                    </button>`
+                    : '';
+
+                card.innerHTML = `
+                    <span class="dict-check opacity-0 transition-opacity absolute top-2 right-2 w-5 h-5 rounded-full bg-farm-green text-white text-[10px] font-bold flex items-center justify-center">✓</span>
+                    <div class="w-full h-24 flex items-center justify-center">
+                        <img src="${item.img}" alt="${item.name}" class="w-full h-full object-contain drop-shadow-sm pointer-events-none">
+                    </div>
+                    <div class="text-center ${item.audioFile ? '' : 'my-auto pb-2'}">
+                        <div class="font-heading font-bold text-lg text-farm-redDark leading-tight">${item.name}</div>
+                    </div>
+                    ${soundButtonHtml}
+                `;
+
+                const soundBtn = card.querySelector('.dict-sound-btn');
+                if (soundBtn) {
+                    soundBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        playAnimalAudio(item);
+                        state.practicedDict.add(item.id);
+                        document.getElementById('dict-practiced-count').innerText = state.practicedDict.size;
+                        const badge = card.querySelector('.dict-check');
+                        if (badge) {
+                            badge.classList.remove('opacity-0');
+                            badge.classList.add('opacity-100');
+                        }
+                    };
+                }
+
+                grid.appendChild(card);
+            });
+        }
+
+        // --- GAME 1: LISTEN & CLICK ---
+        function initListenGame(autoSpeak = true) {
+            state.listenLocked = false;
+            const target = nextFromReserve('listen_click');
+            const distractors = shuffleArray(farmItems.filter(i => i.id !== target.id)).slice(0, 3);
+            const options = shuffleArray([target, ...distractors]);
+            state.listenTarget = target;
+
+            const container = document.getElementById('listen-options');
+            container.innerHTML = '';
+
+            options.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-3d bg-white hover:bg-yellow-50 border-4 border-farm-sun/70 rounded-3xl p-4 h-36 sm:h-40 flex items-center justify-center shadow-md transition cursor-pointer';
+                btn.innerHTML = `<img src="${item.img}" alt="${item.name}" class="w-full h-full object-contain drop-shadow pointer-events-none">`;
+                btn.onclick = () => handleListenClick(item, btn);
+                container.appendChild(btn);
+            });
+
+            const fb = document.getElementById('listen-feedback');
+            fb.innerText = '';
+            fb.className = 'min-h-[2rem] font-heading font-bold text-lg text-center';
+
+            if (autoSpeak && state.audioUnlocked && state.activeTab === 'games' && state.activeGame === 'listen_click') {
+                playListenAudio();
+            }
+        }
+
+        function playListenAudio() {
+            if (state.listenTarget) {
+                speak(`Find the ${state.listenTarget.name}!`);
+            }
+        }
+
+        function handleListenClick(item, btnEl) {
+            if (state.listenLocked || !state.listenTarget) return;
+            const target = state.listenTarget;
+            const isCorrect = item.id === target.id;
+            const fb = document.getElementById('listen-feedback');
+
+            window.__ESL_TRACKER__?.recordAttempt({
+                gameId: 'listen_click',
+                gameName: 'Listen & Click',
+                totalQuestions: REQUIRED_ANSWERS.listen_click,
+                questionKey: state.progress.listen_click + ':' + target.id,
+                question: 'Find the ' + target.name,
+                studentAnswer: item.name,
+                correctAnswer: target.name,
+                isCorrect: isCorrect,
+                explanation: isCorrect ? '' : ('Target word was ' + target.name)
+            });
+
+            if (isCorrect) {
+                state.listenLocked = true;
+                playSound('success');
+                addStar(1);
+                btnEl.classList.remove('border-farm-sun/70');
+                btnEl.classList.add('border-farm-green', 'bg-green-50', 'ring-4', 'ring-farm-green/40', 'animate-pop');
+
+                state.progress.listen_click++;
+                updateBadgeProgressUI('listen_click');
+
+                if (state.progress.listen_click % REQUIRED_ANSWERS.listen_click === 0) {
+                    window.__ESL_TRACKER__?.endRound({
+                        gameId: 'listen_click',
+                        gameName: 'Listen & Click',
+                        totalQuestions: REQUIRED_ANSWERS.listen_click
+                    });
+                }
+
+                fb.innerText = `Yes! It is a ${target.name}! 🌟`;
+                fb.className = 'min-h-[2rem] font-heading font-bold text-lg text-center text-farm-greenDark animate-pop';
+                speak(`${target.name}!`);
+
+                if (state.progress.listen_click === REQUIRED_ANSWERS.listen_click) {
+                    unlockBadge('listen_click');
+                }
+
+                setTimeout(() => initListenGame(true), 1500);
+            } else {
+                playSound('wrong');
+                btnEl.classList.add('animate-shake', 'border-farm-red', 'bg-red-50');
+                fb.innerText = `That is a ${item.name}. Listen again and find the ${target.name}!`;
+                fb.className = 'min-h-[2rem] font-heading font-bold text-base sm:text-lg text-center text-farm-red';
+                speak(`No, that is a ${item.name}.`);
+
+                setTimeout(() => {
+                    btnEl.classList.remove('animate-shake', 'border-farm-red', 'bg-red-50');
+                }, 500);
+            }
+        }
+
+        // --- GAME 2: GUESS WHO ---
+        function initGuessGame(autoSpeak = true) {
+            state.guessLocked = false;
+            const target = nextFromReserve('guess_who');
+            const distractors = shuffleArray(farmItems.filter(i => Boolean(i.audioFile) && i.id !== target.id)).slice(0, 2);
+            const options = shuffleArray([target, ...distractors]);
+            state.guessTarget = target;
+
+            const container = document.getElementById('guess-options');
+            container.innerHTML = '';
+
+            options.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-3d bg-white hover:bg-green-50 border-4 border-farm-green/50 rounded-3xl p-4 flex flex-col items-center justify-center gap-2 shadow-md transition cursor-pointer';
+                btn.innerHTML = `
+                    <div class="w-full h-28 flex items-center justify-center">
+                        <img src="${item.img}" alt="${item.name}" class="w-full h-full object-contain drop-shadow pointer-events-none">
+                    </div>
+                    <span class="font-heading font-bold text-xl text-farm-woodDark">${item.name}</span>
+                `;
+                btn.onclick = () => handleGuessClick(item, btn);
+                container.appendChild(btn);
+            });
+
+            const fb = document.getElementById('guess-feedback');
+            fb.innerText = '';
+            fb.className = 'min-h-[2rem] font-heading font-bold text-lg text-center';
+
+            if (autoSpeak && state.audioUnlocked && state.activeTab === 'games' && state.activeGame === 'guess_who') {
+                playGuessAudio();
+            }
+        }
+
+        function playGuessAudio() {
+            if (state.guessTarget) {
+                playAnimalAudio(state.guessTarget);
+            }
+        }
+
+        function handleGuessClick(item, btnEl) {
+            if (state.guessLocked || !state.guessTarget) return;
+            const target = state.guessTarget;
+            const isCorrect = item.id === target.id;
+            const fb = document.getElementById('guess-feedback');
+
+            window.__ESL_TRACKER__?.recordAttempt({
+                gameId: 'guess_who',
+                gameName: 'Guess Who',
+                totalQuestions: REQUIRED_ANSWERS.guess_who,
+                questionKey: state.progress.guess_who + ':' + target.id,
+                question: 'Guess sound: ' + target.name,
+                studentAnswer: item.name,
+                correctAnswer: target.name,
+                isCorrect: isCorrect,
+                explanation: isCorrect ? '' : ('Sound belonged to ' + target.name)
+            });
+
+            if (isCorrect) {
+                state.guessLocked = true;
+                playSound('success');
+                addStar(1);
+                btnEl.classList.remove('border-farm-green/50');
+                btnEl.classList.add('border-farm-green', 'bg-green-100', 'ring-4', 'ring-farm-green/40', 'animate-pop');
+
+                state.progress.guess_who++;
+                updateBadgeProgressUI('guess_who');
+
+                if (state.progress.guess_who % REQUIRED_ANSWERS.guess_who === 0) {
+                    window.__ESL_TRACKER__?.endRound({
+                        gameId: 'guess_who',
+                        gameName: 'Guess Who',
+                        totalQuestions: REQUIRED_ANSWERS.guess_who
+                    });
+                }
+
+                fb.innerText = `Yes! The ${target.name}! 🌟`;
+                fb.className = 'min-h-[2rem] font-heading font-bold text-lg text-center text-farm-greenDark animate-pop';
+                speak(`Yes! The ${target.name}!`);
+
+                if (state.progress.guess_who === REQUIRED_ANSWERS.guess_who) {
+                    unlockBadge('guess_who');
+                }
+
+                setTimeout(() => initGuessGame(true), 1600);
+            } else {
+                playSound('wrong');
+                btnEl.classList.add('animate-shake', 'border-farm-red', 'bg-red-50');
+                fb.innerText = `Oops! That is a ${item.name}. Listen again!`;
+                fb.className = 'min-h-[2rem] font-heading font-bold text-base sm:text-lg text-center text-farm-red';
+                speak(`Oops, that is a ${item.name}. Try again!`);
+
+                setTimeout(() => {
+                    btnEl.classList.remove('animate-shake', 'border-farm-red', 'bg-red-50');
+                }, 500);
+            }
+        }
+
+        // --- GAME 3: HIDE & SEEK ---
+        function initHideGame() {
+            state.hideLocked = false;
+            const target = nextFromReserve('hide_seek');
+            const distractors = shuffleArray(farmItems.filter(i => i.id !== target.id)).slice(0, 2);
+            const options = shuffleArray([target, ...distractors]);
+            state.hideTarget = target;
+
+            const stage = document.getElementById('bush-stage');
+            stage.classList.remove('bushes-revealed');
+
+            const targetImg = document.getElementById('hide-target-img');
+            targetImg.src = target.img;
+            targetImg.classList.add('silhouette-img');
+            targetImg.classList.remove('revealed-img', 'animate-pop');
+
+            const container = document.getElementById('hide-options');
+            container.innerHTML = '';
+
+            options.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-3d bg-white hover:bg-emerald-50 border-4 border-emerald-400 rounded-3xl py-4 px-6 flex items-center justify-center shadow-md transition cursor-pointer font-heading font-bold text-2xl text-emerald-900';
+                btn.innerText = item.name;
+                btn.onclick = () => handleHideClick(item, btn);
+                container.appendChild(btn);
+            });
+
+            const fb = document.getElementById('hide-feedback');
+            fb.innerText = '';
+            fb.className = 'min-h-[2rem] font-heading font-bold text-lg text-center';
+        }
+
+        function handleHideClick(item, btnEl) {
+            if (state.hideLocked || !state.hideTarget) return;
+            const target = state.hideTarget;
+            const isCorrect = item.id === target.id;
+            const fb = document.getElementById('hide-feedback');
+
+            window.__ESL_TRACKER__?.recordAttempt({
+                gameId: 'hide_seek',
+                gameName: 'Hide & Seek',
+                totalQuestions: REQUIRED_ANSWERS.hide_seek,
+                questionKey: state.progress.hide_seek + ':' + target.id,
+                question: 'Shadow in bushes: ' + target.name,
+                studentAnswer: item.name,
+                correctAnswer: target.name,
+                isCorrect: isCorrect,
+                explanation: isCorrect ? '' : ('Shadow belonged to ' + target.name)
+            });
+
+            if (isCorrect) {
+                state.hideLocked = true;
+                playSound('success');
+                addStar(1);
+
+                document.getElementById('bush-stage').classList.add('bushes-revealed');
+                const targetImg = document.getElementById('hide-target-img');
+                targetImg.classList.remove('silhouette-img');
+                targetImg.classList.add('revealed-img', 'animate-pop');
+
+                btnEl.classList.add('bg-emerald-100', 'border-emerald-700', 'ring-4', 'ring-emerald-400/50');
+
+                state.progress.hide_seek++;
+                updateBadgeProgressUI('hide_seek');
+
+                if (state.progress.hide_seek % REQUIRED_ANSWERS.hide_seek === 0) {
+                    window.__ESL_TRACKER__?.endRound({
+                        gameId: 'hide_seek',
+                        gameName: 'Hide & Seek',
+                        totalQuestions: REQUIRED_ANSWERS.hide_seek
+                    });
+                }
+
+                fb.innerText = `You found the ${target.name}! 🌿✨`;
+                fb.className = 'min-h-[2rem] font-heading font-bold text-lg text-center text-emerald-800 animate-pop';
+                speak(`You found the ${target.name}!`);
+
+                if (state.progress.hide_seek === REQUIRED_ANSWERS.hide_seek) {
+                    unlockBadge('hide_seek');
+                }
+
+                setTimeout(() => initHideGame(), 1850);
+            } else {
+                playSound('wrong');
+                btnEl.classList.add('animate-shake', 'border-farm-red', 'bg-red-50');
+                fb.innerText = `Not the ${item.name}! Look closely at the shadow!`;
+                fb.className = 'min-h-[2rem] font-heading font-bold text-base sm:text-lg text-center text-farm-red';
+                speak(`No, try again!`);
+
+                setTimeout(() => {
+                    btnEl.classList.remove('animate-shake', 'border-farm-red', 'bg-red-50');
+                }, 500);
+            }
+        }
+
+        // --- GAME 4: FIX THE SIGN ---
+        function formatSignBlank(word, revealFirst = false) {
+            const upper = word.toUpperCase();
+            const first = revealFirst ? upper.charAt(0) : '_';
+            return [first, ...upper.slice(1).split('')].join(' ');
+        }
+
+        function initSignGame(autoSpeak = true) {
+            state.signLocked = false;
+            const target = nextFromReserve('fix_sign');
+            state.signTarget = target;
+
+            document.getElementById('sign-target-img').src = target.img;
+            const signBoard = document.getElementById('wooden-sign-board');
+            signBoard.classList.remove('ring-4', 'ring-farm-green');
+
+            const wordDisplay = document.getElementById('sign-word-display');
+            wordDisplay.innerText = formatSignBlank(target.name, false);
+            wordDisplay.classList.remove('text-yellow-200', 'animate-pop');
+
+            // Pick 2 distinct distractor letters
+            const pool = [...new Set([...farmItems.map(i => i.firstLetter), 'M', 'T', 'F', 'L'])];
+            const wrongLetters = shuffleArray(pool.filter(l => l !== target.firstLetter)).slice(0, 2);
+            const letterOptions = shuffleArray([target.firstLetter, ...wrongLetters]);
+
+            const container = document.getElementById('sign-letter-options');
+            container.innerHTML = '';
+
+            letterOptions.forEach(letter => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-3d w-20 h-20 bg-white hover:bg-amber-100 border-4 border-amber-700 rounded-2xl font-heading font-bold text-4xl text-farm-woodDark shadow-lg flex items-center justify-center cursor-pointer';
+                btn.innerText = letter;
+                btn.onclick = () => handleSignClick(letter, btn);
+                container.appendChild(btn);
+            });
+
+            const fb = document.getElementById('sign-feedback');
+            fb.innerText = '';
+            fb.className = 'min-h-[2rem] font-heading font-bold text-lg text-center';
+
+            if (autoSpeak && state.audioUnlocked && state.activeTab === 'games' && state.activeGame === 'fix_sign') {
+                playSignAudio();
+            }
+        }
+
+        function playSignAudio() {
+            if (state.signTarget) {
+                speak(state.signTarget.name);
+            }
+        }
+
+        function handleSignClick(letter, btnEl) {
+            if (state.signLocked || !state.signTarget) return;
+            const target = state.signTarget;
+            const isCorrect = letter === target.firstLetter;
+            const fb = document.getElementById('sign-feedback');
+
+            window.__ESL_TRACKER__?.recordAttempt({
+                gameId: 'fix_sign',
+                gameName: 'Fix the Sign',
+                totalQuestions: REQUIRED_ANSWERS.fix_sign,
+                questionKey: state.progress.fix_sign + ':' + target.id,
+                question: 'First letter of ' + target.name,
+                studentAnswer: letter,
+                correctAnswer: target.firstLetter,
+                isCorrect: isCorrect,
+                explanation: isCorrect ? '' : (target.name + ' starts with ' + target.firstLetter)
+            });
+
+            if (isCorrect) {
+                state.signLocked = true;
+                playSound('success');
+                addStar(1);
+
+                const signBoard = document.getElementById('wooden-sign-board');
+                signBoard.classList.add('ring-4', 'ring-farm-green');
+                const wordDisplay = document.getElementById('sign-word-display');
+                wordDisplay.innerText = formatSignBlank(target.name, true);
+                wordDisplay.classList.add('text-yellow-200', 'animate-pop');
+
+                btnEl.classList.remove('bg-white', 'border-amber-700', 'text-farm-woodDark');
+                btnEl.classList.add('bg-farm-green', 'border-farm-greenDark', 'text-white', 'animate-pop');
+
+                state.progress.fix_sign++;
+                updateBadgeProgressUI('fix_sign');
+
+                if (state.progress.fix_sign % REQUIRED_ANSWERS.fix_sign === 0) {
+                    window.__ESL_TRACKER__?.endRound({
+                        gameId: 'fix_sign',
+                        gameName: 'Fix the Sign',
+                        totalQuestions: REQUIRED_ANSWERS.fix_sign
+                    });
+                }
+
+                fb.innerText = `Great! ${letter} — ${target.name}! Sign fixed! 🪧✨`;
+                fb.className = 'min-h-[2rem] font-heading font-bold text-lg text-center text-farm-greenDark animate-pop';
+                speak(`${letter}! ${target.name}!`);
+
+                if (state.progress.fix_sign === REQUIRED_ANSWERS.fix_sign) {
+                    unlockBadge('fix_sign');
+                }
+
+                setTimeout(() => initSignGame(true), 1600);
+            } else {
+                playSound('wrong');
+                btnEl.classList.add('animate-shake', 'bg-red-50', 'border-farm-red', 'text-farm-red');
+                fb.innerText = `Oops! Try another letter for ${target.name}!`;
+                fb.className = 'min-h-[2rem] font-heading font-bold text-base sm:text-lg text-center text-farm-red';
+                speak(`Try again! ${target.name}.`);
+
+                setTimeout(() => {
+                    btnEl.classList.remove('animate-shake', 'bg-red-50', 'border-farm-red', 'text-farm-red');
+                }, 500);
+            }
+        }
+
+        // --- GAME 5: BACK TO THE BARN ---
+        function initBarnGame(autoSpeak = true) {
+            state.barnLocked = false;
+            const animalsOnly = farmItems.filter(i => !i.isPlace);
+            const barnItem = farmItems.find(i => i.isPlace);
+            // Steps 1-9: shuffled animals; Step 10: close the Barn gate!
+            state.barnOrder = [...shuffleArray(animalsOnly), barnItem];
+            state.barnStep = 0;
+            state.barnRescuedIds = new Set();
+
+            document.getElementById('barn-complete-banner').classList.add('hidden');
+            document.getElementById('barn-gate-card').classList.remove('hidden');
+            document.getElementById('progress-back_to_barn').innerText = 0;
+            const fb = document.getElementById('barn-feedback');
+            fb.innerText = '';
+            fb.className = 'min-h-[2rem] font-heading font-bold text-lg text-center mt-4';
+
+            renderBarnMeadow();
+            updateBarnSign(autoSpeak);
+        }
+
+        function updateBarnSign(autoSpeak = false) {
+            const target = state.barnOrder[state.barnStep];
+            if (!target) return;
+            document.getElementById('barn-step-label').innerText = `Step ${state.barnStep + 1} of 10`;
+            document.getElementById('barn-target-word').innerText = target.name.toUpperCase();
+
+            if (autoSpeak && state.audioUnlocked && state.activeTab === 'games' && state.activeGame === 'back_to_barn') {
+                playBarnAudio();
+            }
+        }
+
+        function renderBarnMeadow() {
+            const grid = document.getElementById('barn-meadow-grid');
+            grid.innerHTML = '';
+
+            // Randomize meadow positions at start of round
+            const meadowItems = shuffleArray(farmItems);
+
+            meadowItems.forEach(item => {
+                const isRescued = state.barnRescuedIds.has(item.id);
+                const btn = document.createElement('button');
+                btn.id = `meadow-item-${item.id}`;
+                btn.className = isRescued
+                    ? 'relative bg-green-100/70 border-4 border-farm-green rounded-3xl p-3 h-32 flex items-center justify-center opacity-60 pointer-events-none transition'
+                    : 'btn-3d relative bg-white/95 hover:bg-yellow-50 border-4 border-farm-green/60 hover:border-farm-sun rounded-3xl p-3 h-32 flex items-center justify-center shadow-md transition cursor-pointer';
+
+                btn.innerHTML = `
+                    <img src="${item.img}" alt="${item.name}" class="w-full h-full object-contain drop-shadow pointer-events-none">
+                    <span class="rescued-tag ${isRescued ? '' : 'hidden'} absolute bottom-1.5 right-1.5 bg-farm-green text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow">
+                        In Barn ✓
+                    </span>
+                `;
+                btn.onclick = () => handleBarnClick(item, btn);
+                grid.appendChild(btn);
+            });
+        }
+
+        function playBarnAudio() {
+            const target = state.barnOrder[state.barnStep];
+            if (!target) return;
+            if (target.isPlace) {
+                speak('Everyone is inside! Now click the Barn to close the gate!');
+            } else {
+                speak(`Bring the ${target.name} to the barn!`);
+            }
+        }
+
+        function handleBarnClick(item, btnEl) {
+            if (state.barnLocked || state.barnStep >= state.barnOrder.length) return;
+            if (state.barnRescuedIds.has(item.id)) return;
+
+            const target = state.barnOrder[state.barnStep];
+            const isCorrect = item.id === target.id;
+            const fb = document.getElementById('barn-feedback');
+
+            window.__ESL_TRACKER__?.recordAttempt({
+                gameId: 'back_to_barn',
+                gameName: 'Back to the Barn',
+                totalQuestions: REQUIRED_ANSWERS.back_to_barn,
+                questionKey: state.barnStep + ':' + target.id,
+                question: target.isPlace ? 'Close the Barn' : ('Bring ' + target.name + ' to the barn'),
+                studentAnswer: item.name,
+                correctAnswer: target.name,
+                isCorrect: isCorrect,
+                explanation: isCorrect ? '' : ('Target on barn gate was ' + target.name)
+            });
+
+            if (isCorrect) {
+                state.barnLocked = true;
+                playSound('success');
+                addStar(1);
+
+                state.barnRescuedIds.add(item.id);
+                btnEl.classList.remove('bg-white/95', 'hover:bg-yellow-50', 'border-farm-green/60', 'hover:border-farm-sun', 'cursor-pointer');
+                btnEl.classList.add('bg-green-100/80', 'border-farm-green', 'opacity-65', 'pointer-events-none', 'animate-pop');
+                const tag = btnEl.querySelector('.rescued-tag');
+                if (tag) tag.classList.remove('hidden');
+
+                state.barnStep++;
+                state.progress.back_to_barn = Math.max(state.progress.back_to_barn, state.barnStep);
+                document.getElementById('progress-back_to_barn').innerText = state.barnStep;
+                updateBadgeProgressUI('back_to_barn');
+
+                if (target.isPlace) {
+                    fb.innerText = 'Great! The Barn is safe and locked! 🏡🌟';
+                    speak('Great! The Barn is safe and locked!');
+                } else {
+                    fb.innerText = `Great! The ${target.name} is back in the barn! 🏡`;
+                    speak(`Great! The ${target.name} is back in the barn!`);
+                }
+                fb.className = 'min-h-[2rem] font-heading font-bold text-lg text-center mt-4 text-farm-greenDark animate-pop';
+
+                if (state.barnStep >= state.barnOrder.length) {
+                    window.__ESL_TRACKER__?.endRound({
+                        gameId: 'back_to_barn',
+                        gameName: 'Back to the Barn',
+                        totalQuestions: REQUIRED_ANSWERS.back_to_barn
+                    });
+                    unlockBadge('back_to_barn');
+                    document.getElementById('barn-complete-banner').classList.remove('hidden');
+                    fireConfettiBurst(130);
+                } else {
+                    setTimeout(() => {
+                        state.barnLocked = false;
+                        updateBarnSign(true);
+                    }, 1250);
+                }
+            } else {
+                playSound('wrong');
+                btnEl.classList.add('animate-shake', 'border-farm-red', 'bg-red-50');
+                fb.innerText = `Oops! That is the ${item.name}. Find the ${target.name}!`;
+                fb.className = 'min-h-[2rem] font-heading font-bold text-base sm:text-lg text-center mt-4 text-farm-red';
+                speak(`That is the ${item.name}. Find the ${target.name}.`);
+
+                setTimeout(() => {
+                    btnEl.classList.remove('animate-shake', 'border-farm-red', 'bg-red-50');
+                }, 500);
+            }
+        }
+
+        // --- TAB 4: GRAND FINALE & CERTIFICATE ---
+        function initFinalePartyGrid() {
+            const grid = document.getElementById('finale-party-grid');
+            grid.innerHTML = '';
+
+            farmItems.filter(i => !i.isPlace).forEach(animal => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-3d bg-farm-cream/95 hover:bg-yellow-100 border-2 border-farm-sun rounded-2xl p-2 flex flex-col items-center justify-center gap-1 shadow-md cursor-pointer';
+                btn.innerHTML = `
+                    <img src="${animal.img}" alt="${animal.name}" class="w-full h-16 object-contain drop-shadow pointer-events-none">
+                    <span class="font-heading font-bold text-xs text-farm-redDark">${animal.name}</span>
+                `;
+                btn.onclick = () => celebratePartyItem(animal.id, btn);
+                grid.appendChild(btn);
+            });
+        }
+
+        function celebratePartyItem(itemId, btnEl) {
+            const item = farmItems.find(i => i.id === itemId);
+            if (!item) return;
+            playSound('success');
+            btnEl.classList.remove('animate-joy');
+            void btnEl.offsetWidth;
+            btnEl.classList.add('animate-joy');
+
+            if (item.isPlace) {
+                speak('Welcome home to the big red barn!');
+            } else {
+                speak(`Hooray! I am a happy ${item.name}! ${item.soundText}`);
+            }
+
+            if (typeof confetti === 'function') {
+                const rect = btnEl.getBoundingClientRect();
+                const x = (rect.left + rect.width / 2) / window.innerWidth;
+                const y = (rect.top + rect.height / 2) / window.innerHeight;
+                confetti({
+                    particleCount: 35,
+                    spread: 55,
+                    origin: { x, y },
+                    colors: ['#FACC15', '#22C55E', '#DC2626']
+                });
+            }
+        }
+
+        function revealCertificate() {
+            playSound('unlock');
+            document.getElementById('prize-interaction').classList.add('hidden');
+            document.getElementById('prize-interaction').classList.remove('flex');
+
+            const certContainer = document.getElementById('certificate-container');
+            certContainer.classList.remove('hidden');
+            certContainer.classList.add('flex', 'animate-pop');
+
+            fireConfettiBurst(160);
+            speak('Congratulations! Here is your Sunny Farm Rescue certificate!');
+        }
+
+        function backToParty() {
+            playSound('pop');
+            document.getElementById('certificate-container').classList.add('hidden');
+            document.getElementById('certificate-container').classList.remove('flex');
+            document.getElementById('prize-interaction').classList.remove('hidden');
+            document.getElementById('prize-interaction').classList.add('flex');
+        }
+
+        function printCertificate() {
+            const rawName = document.getElementById('student-name').value.trim();
+            if (!rawName) {
+                showToast('Please type your name before printing!', 'error');
+                document.getElementById('student-name').focus();
+                return;
+            }
+            document.getElementById('cert-name-preview').innerText = rawName;
+            document.getElementById('cert-name-print').innerText = rawName;
+            updateDateLabels();
+            window.print();
+        }
+    </script>
+    <script src="session-sync.js"></script>
+</body>
+</html>

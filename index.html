@@ -185,7 +185,7 @@
                     <!-- Tabs injected by JS; see THEME_CATEGORIES below to add future themes -->
                 </div>
                 <div class="text-xs text-slate-400 shrink-0">
-                    Showing <span id="visible-count" class="text-white font-semibold">15</span> of <span id="total-count" class="text-slate-300">15</span> lessons
+                    Showing <span id="visible-count" class="text-white font-semibold">16</span> of <span id="total-count" class="text-slate-300">16</span> lessons
                 </div>
             </div>
         </section>
@@ -498,6 +498,28 @@
                 paletteKey: 'petshop',
             },
             {
+                id: 'sunny-farm-rescue',
+                href: 'sunny_farm_rescue.html',
+                theme: 'pets',
+                themeLabel: 'Sunny Farm • Rescue Mission',
+                timePeriod: 'vocabulary',
+                timePeriodLabel: 'VOCABULARY & PHONICS',
+                aspect: 'vocabulary',
+                aspectLabel: 'Farm Animals & Phonics',
+                nightBadge: 'Farm Rescue',
+                tenseName: 'Sunny Farm Rescue',
+                subtitle: 'Farm Animals, Sounds & First Letters Hub',
+                level: 'Starter (A0)',
+                formula: '10 Farm Words • Sounds • First Letters',
+                description: 'The wind opened the barn gate and the animals ran away! Help the farmer find 10 farm animals, guess sounds, spot shadows in the bushes, fix wooden signs, and bring everyone back to the barn!',
+                modules: ['Farm Dictionary', 'Listen & Click', 'Guess Who', 'Hide & Seek', 'Fix the Sign', 'Back to the Barn'],
+                icon: 'fa-tractor',
+                characterName: 'Farmer & Cow',
+                emoji: '🐮',
+                imageUrl: 'Animals/Cow.png',
+                paletteKey: 'sunny_farm',
+            },
+            {
                 id: 'mr-marcels-art-studio',
                 href: 'mr_marcels_art_studio.html',
                 theme: 'art',
@@ -784,6 +806,16 @@
 
         // Unified Card Palettes matching each time-period pair
         const CARD_PALETTES = {
+            sunny_farm: {
+                cardBorder: 'border-amber-400/35 hover:border-red-400/75 hover:shadow-[0_0_28px_rgba(250,204,21,0.22)]',
+                topStrip: 'bg-gradient-to-r from-amber-400 via-green-400 to-red-500',
+                periodPill: 'bg-amber-400/15 text-amber-200 border-amber-400/40',
+                nightPill: 'bg-red-500/15 text-red-300 border-red-500/40',
+                formulaText: 'text-amber-300',
+                btnBg: 'bg-gradient-to-r from-amber-400 via-yellow-400 to-red-500 hover:from-amber-300 hover:via-yellow-300 hover:to-red-400 text-zinc-950',
+                glowBg: 'from-amber-400/14 via-green-500/6 to-transparent',
+                iconColor: 'text-amber-400',
+            },
             petshop: {
                 cardBorder: 'border-sky-500/30 hover:border-amber-400/75 hover:shadow-[0_0_28px_rgba(14,165,233,0.22)]',
                 topStrip: 'bg-gradient-to-r from-sky-400 via-cyan-400 to-amber-400',

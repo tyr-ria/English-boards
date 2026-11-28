@@ -3,7 +3,10 @@
 
   // Вставте сюди URL веб-додатку Google Apps Script (.../exec), якщо хочете,
   // щоб результати з GitHub Pages автоматично летіли у вашу Google Таблицю з будь-якого пристрою.
-  var DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzDVLFp9KOiGWTWl-miczbS48JWwkPp9AB0tOVkaBOijm10hHyghKnU9sFeNcyvtH1k/exec";
+  var DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxsH1-dOPEACxPqNhvMxwmkyoiTWqjkgD-IUk1C30ZN4-3STKlRH6_kfA7NwchQ7wHV/exec";
+  var LEGACY_WEBHOOK_URLS = {
+    "https://script.google.com/macros/s/AKfycbzDVLFp9KOiGWTWl-miczbS48JWwkPp9AB0tOVkaBOijm10hHyghKnU9sFeNcyvtH1k/exec": true
+  };
 
   var STORAGE_KEY = "esl_hub_results_v1";
   var QUEUE_KEY = "esl_hub_pending_queue_v1";
@@ -29,6 +32,7 @@
     "minecraft_english_quest_future_expedition.html": { title: "Minecraft: Future Expedition", grammar: "Future Simple (will/won't) • A1–A2" },
     "petshop_consultant_hub.html": { title: "Happy PetShop Consultant", grammar: "Pets Vocabulary & Phonics • A0" },
     "zookeeper_adventure.html": { title: "Zookeeper Adventure", grammar: "Wild Animals & Numbers 1–6 • A0" },
+    "sunny_farm_rescue.html": { title: "Sunny Farm Rescue", grammar: "Farm Animals Vocabulary & Phonics • A0" },
     "mr_marcels_art_studio.html": { title: "Mr. Marcel's Art Studio", grammar: "Colors & Listening • A0" }
   };
 
@@ -46,7 +50,9 @@
     "future explorer": true,
     "super artist": true,
     "patron": true,
-    "consultant": true
+    "consultant": true,
+    "farm helper": true,
+    "student name": true
   };
 
   function pad2(n) {
@@ -198,7 +204,10 @@
 
   function getWebhookUrl() {
     var saved = cleanText(safeStorageGet(WEBHOOK_KEY));
-    if (saved) return saved;
+    if (saved && !LEGACY_WEBHOOK_URLS[saved]) return saved;
+    if (saved && LEGACY_WEBHOOK_URLS[saved]) {
+      safeStorageSet(WEBHOOK_KEY, cleanText(DEFAULT_WEBHOOK_URL));
+    }
     return cleanText(DEFAULT_WEBHOOK_URL);
   }
 
@@ -364,6 +373,7 @@
         gameName: gameName,
         totalQuestions: totalQuestions,
         startedAt: started,
+        lastActionAt: started,
         firstTryCorrect: 0,
         solvedCount: 0,
         wrongCount: 0,
@@ -391,6 +401,9 @@
       }
 
       var now = Date.now();
+      var stepSec = Math.max(0, Math.round((now - (activeRound.lastActionAt || now)) / 100) / 10);
+      activeRound.lastActionAt = now;
+
       var question = cleanText(opts.question || "");
       var qKey = gameId + "::" + cleanText(opts.questionKey !== undefined ? opts.questionKey : question);
       if (qKey !== activeRound.lastQKey) {
@@ -401,12 +414,19 @@
 
       activeRound.qAttempts += 1;
       var attemptNum = activeRound.qAttempts;
-      var timeSec = Math.max(0, Math.round((now - activeRound.qStartedAt) / 100) / 10);
+      var timeSec = stepSec;
       var isCorrect = Boolean(opts.isCorrect);
       var studentAnswer = cleanText(opts.studentAnswer);
       var correctAnswer = cleanText(opts.correctAnswer);
       var explanation = cleanText(opts.explanation || "");
       var resultLabel = "";
+      var paceLabel = "";
+
+      if (!isCorrect && ((attemptNum > 1 && timeSec <= 2.0) || (attemptNum === 1 && timeSec > 0 && timeSec <= 1.5))) {
+        paceLabel = "⚡ Поспішає / вгадує";
+      } else if (timeSec >= 20) {
+        paceLabel = "🤔 Довго думає (>20с)";
+      }
 
       if (!isCorrect) {
         activeRound.wrongCount += 1;
@@ -415,7 +435,9 @@
           question: question,
           studentAnswer: studentAnswer,
           correctAnswer: correctAnswer,
-          explanation: explanation
+          explanation: explanation,
+          timeSec: timeSec,
+          paceLabel: paceLabel
         });
       } else {
         var firstTry = attemptNum === 1;
@@ -450,7 +472,8 @@
         resultLabel: resultLabel,
         attemptNum: attemptNum,
         explanation: explanation,
-        timeSec: timeSec
+        timeSec: timeSec,
+        paceLabel: paceLabel
       };
 
       emitPayload(payload);
@@ -485,6 +508,7 @@
           gameName: gameName,
           totalQuestions: Number(opts.totalQuestions) || 0,
           startedAt: now,
+          lastActionAt: now,
           firstTryCorrect: 0,
           solvedCount: 0,
           wrongCount: 0,
@@ -496,7 +520,12 @@
         };
       }
 
-      var total = Number(opts.totalQuestions) || activeRound.totalQuestions || activeRound.solvedCount || 1;
+      var status = cleanText(opts.status || "Завершено раунд");
+      var isInterrupted = status.indexOf("Перервано") === 0;
+      var attemptedCount = activeRound.solvedCount + (activeRound.lastQKey ? 1 : 0);
+      var total = isInterrupted
+        ? Math.max(1, attemptedCount || activeRound.solvedCount || 1)
+        : (Number(opts.totalQuestions) || activeRound.totalQuestions || activeRound.solvedCount || 1);
       var firstTry = (opts.scoreFirstTry !== undefined && opts.scoreFirstTry !== null)
         ? Number(opts.scoreFirstTry)
         : activeRound.firstTryCorrect;
@@ -506,7 +535,6 @@
       var accuracy = total > 0 ? Math.min(100, Math.round((firstTry / total) * 100)) : 100;
       var durationSec = Math.max(1, Math.round((now - activeRound.startedAt) / 1000));
       var mistakesSummary = buildMistakesSummary(activeRound.mistakes);
-      var status = cleanText(opts.status || "Завершено раунд");
 
       activeRound.completed = true;
 
