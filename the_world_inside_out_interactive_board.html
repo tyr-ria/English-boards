@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The World Inside Out - Travel Board with Dmytro Komarov</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for kids -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        fun: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif']
+                    },
+                    colors: {
+                        jungleDark: '#08170d',
+                        jungleCard: '#112916',
+                        jungleBorder: '#1f4d29',
+                        goldWarm: '#f6bd60',
+                        emeraldAccent: '#2ec4b6',
+                        toxicRed: '#8b0000'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: radial-gradient(circle at 50% 10%, #15381e 0%, #08170d 60%, #040d07 100%);
+            color: #f1f5f9;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, .font-fun {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Interactive Vector World Map Container */
+        #map-viewport {
+            width: 100%;
+            height: 480px;
+            background: radial-gradient(ellipse at center, #0f3422 0%, #092114 65%, #05140b 100%);
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.25rem;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+        }
+
+        #map-viewport:active {
+            cursor: grabbing;
+        }
+
+        .map-grid-line {
+            stroke: rgba(46, 196, 182, 0.15);
+            stroke-dasharray: 4 4;
+            stroke-width: 1;
+        }
+
+        .map-equator {
+            stroke: rgba(246, 189, 96, 0.35);
+            stroke-dasharray: 6 3;
+            stroke-width: 1.5;
+        }
+
+        .continent-land {
+            fill: #1a4d29;
+            stroke: #2b7a43;
+            stroke-width: 1.2;
+            transition: fill 0.3s ease;
+        }
+
+        .continent-land:hover {
+            fill: #225f34;
+        }
+
+        .svg-pin {
+            cursor: pointer;
+        }
+
+        .svg-pin .pin-body {
+            transition: r 0.2s ease, stroke-width 0.2s ease, filter 0.2s ease;
+        }
+
+        .svg-pin .pin-center {
+            transition: r 0.2s ease;
+        }
+
+        .svg-pin text {
+            transition: font-size 0.2s ease, fill 0.2s ease;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .svg-pin:hover .pin-body {
+            r: 9;
+            stroke-width: 2.5;
+            filter: drop-shadow(0 0 8px rgba(246, 189, 96, 0.95));
+        }
+
+        .svg-pin:hover .pin-center {
+            r: 3.5;
+        }
+
+        .svg-pin:hover text {
+            font-size: 9px;
+            fill: #ffd700;
+        }
+
+        .radar-ring {
+            animation: radarPulse 2s infinite ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes radarPulse {
+            0% { r: 8px; opacity: 0.9; stroke-width: 2.5px; }
+            100% { r: 24px; opacity: 0; stroke-width: 0.5px; }
+        }
+
+        .pulse-ukraine-star {
+            animation: starGlow 2s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes starGlow {
+            from { filter: drop-shadow(0 0 4px #ffd700); }
+            to { filter: drop-shadow(0 0 14px #00e1ff); }
+        }
+
+        .card-highlight-pulse {
+            animation: flashHighlight 2s ease;
+        }
+        @keyframes flashHighlight {
+            0% { box-shadow: 0 0 0 0 rgba(246, 189, 96, 0.9); transform: scale(1.02); }
+            50% { box-shadow: 0 0 30px 8px rgba(246, 189, 96, 0.5); transform: scale(1.02); }
+            100% { box-shadow: 0 0 0 0 rgba(246, 189, 96, 0); transform: scale(1); }
+        }
+
+        /* Printable Explorer Certificate */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-cert-area, #printable-cert-area * {
+                visibility: visible;
+            }
+            #printable-cert-area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100vw;
+                height: 100vh;
+                margin: 0;
+                padding: 30px;
+                background: #fffdf5 !important;
+                color: #1e293b !important;
+                display: block !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col selection:bg-goldWarm selection:text-jungleDark">
+
+    <header class="sticky top-0 z-40 bg-[#07150c]/95 backdrop-blur-md border-b border-[#1b4424] px-4 py-3 shadow-xl">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-goldWarm to-emeraldAccent flex items-center justify-center text-2xl shadow-md rotate-2 border border-yellow-200/40">
+                    🧭
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold font-fun text-white flex items-center gap-2">
+                        The World Inside Out
+                        <span class="text-[10px] sm:text-xs bg-goldWarm text-jungleDark font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                            Junior TV Expedition
+                        </span>
+                    </h1>
+                    <p class="text-xs text-emerald-300 font-semibold">Travel with Dmytro Komarov and Cameraman Sasha</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 bg-[#0f2815] border border-[#23582e] px-4 py-1.5 rounded-2xl shadow-inner">
+                <div>
+                    <div class="flex justify-between text-xs text-emerald-200 mb-1 font-bold">
+                        <span>Visited:</span>
+                        <span id="stat-count" class="text-goldWarm">0/16</span>
+                    </div>
+                    <div class="w-28 sm:w-36 bg-[#061209] h-2.5 rounded-full overflow-hidden border border-emerald-900">
+                        <div id="stat-progress-bar" class="bg-gradient-to-r from-goldWarm to-emerald-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+                <button onclick="toggleAchievementsModal()" class="bg-goldWarm hover:bg-yellow-300 active:scale-95 text-jungleDark font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow">
+                    <i class="fa-solid fa-trophy text-amber-700"></i>
+                    <span>Badges</span> (<span id="stat-badge-count">0</span>/7)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto w-full p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-4 gap-6">
+
+        <div class="lg:col-span-1 flex flex-col gap-4">
+
+            <div class="bg-[#0e2413] border border-[#1f4e28] rounded-3xl p-4 shadow-xl">
+                <h3 class="text-xs font-bold font-fun text-goldWarm uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                    <i class="fa-solid fa-compass"></i> Expedition Menu
+                </h3>
+                <div class="space-y-2">
+                    <button onclick="switchTab('expedition')" id="tab-btn-expedition" class="w-full text-left px-3.5 py-2.5 rounded-2xl font-bold flex items-center justify-between transition bg-goldWarm text-jungleDark shadow-md">
+                        <span class="flex items-center gap-2.5 text-sm"><i class="fa-solid fa-earth-americas text-base"></i> Real Map &amp; Cards</span>
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                    <button onclick="switchTab('games')" id="tab-btn-games" class="w-full text-left px-3.5 py-2.5 rounded-2xl font-bold flex items-center justify-between transition bg-[#173a1e] hover:bg-[#204e29] text-white">
+                        <span class="flex items-center gap-2.5 text-sm"><i class="fa-solid fa-gamepad text-base text-emerald-300"></i> 6 Mini-Games (A0–A2)</span>
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-[#13301a] to-[#1c4524] border border-[#275c30] rounded-3xl p-4 shadow-xl">
+                <div class="flex items-center gap-3 mb-2.5">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-2xl">
+                        🎬
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-goldWarm font-fun">Dmytro Komarov</h4>
+                        <p class="text-[11px] text-emerald-200">Travel Show Host</p>
+                    </div>
+                </div>
+                <p id="host-speech" class="text-xs text-emerald-100 leading-relaxed italic bg-[#08170d]/70 p-3 rounded-2xl border border-emerald-900/60 mb-3">
+                    "Welcome to our junior TV expedition! Beginners can start by learning country names with audio, while advanced travelers can explore facts and pack our backpack!"
+                </p>
+                <div class="space-y-2">
+                    <button onclick="resetMapView()" class="w-full bg-[#1b4322] hover:bg-[#255a2f] active:scale-95 text-xs text-emerald-100 font-bold py-2 rounded-xl border border-emerald-700 transition flex items-center justify-center gap-2 shadow">
+                        <i class="fa-solid fa-arrows-rotate"></i> Reset Map View (Скинути вигляд)
+                    </button>
+                    <button onclick="shuffleMiddleCountries()" class="w-full bg-[#0d2313] hover:bg-[#15341d] active:scale-95 text-xs text-goldWarm font-bold py-2 rounded-xl border border-emerald-800 transition flex items-center justify-center gap-2 shadow">
+                        <i class="fa-solid fa-shuffle"></i> Shuffle Cards Route
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-[#0b1c0f] border border-[#193d20] rounded-3xl p-4 text-xs text-emerald-200 space-y-2 shadow-lg">
+                <p class="font-bold text-goldWarm flex items-center gap-1.5">
+                    <i class="fa-solid fa-flag-checkered"></i> Expedition Rules:
+                </p>
+                <p class="leading-relaxed">1. <strong>Ukraine</strong> is our glorious home country and always #1!</p>
+                <p class="leading-relaxed">2. <strong>russia</strong> is toxic and dangerous. We strictly place it last with warnings.</p>
+                <p class="leading-relaxed">3. Earn <strong>any 5 of 7 badges</strong> (Beginner or Advanced!) to unlock your Official Certificate!</p>
+            </div>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-6">
+
+            <!-- TAB 1: EXPEDITION (OFFLINE SELF-CONTAINED VECTOR MAP + CARDS) -->
+            <div id="view-expedition" class="space-y-6">
+
+                <div class="bg-[#0e2413] border border-[#1f4e28] rounded-3xl p-4 sm:p-5 shadow-2xl relative">
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                        <div>
+                            <h2 class="text-lg sm:text-2xl font-bold font-fun text-white flex items-center gap-2">
+                                <i class="fa-solid fa-map-location-dot text-goldWarm"></i> Interactive World Expedition Map
+                            </h2>
+                            <p class="text-xs text-emerald-200">
+                                100% Offline &amp; Embedded Vector Map. Click any pin to jump to its card and listen!
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="zoomMap(1.3)" class="w-8 h-8 rounded-xl bg-[#183d20] hover:bg-[#22572e] text-white flex items-center justify-center font-bold text-base shadow border border-emerald-700" title="Zoom In">+</button>
+                            <button onclick="zoomMap(0.7)" class="w-8 h-8 rounded-xl bg-[#183d20] hover:bg-[#22572e] text-white flex items-center justify-center font-bold text-base shadow border border-emerald-700" title="Zoom Out">-</button>
+                            <button onclick="resetMapView()" class="text-xs bg-[#193e20] hover:bg-[#23552d] text-goldWarm font-bold px-3 py-1.5 rounded-xl border border-emerald-700 transition flex items-center gap-1.5 shadow">
+                                <i class="fa-solid fa-globe"></i> Reset View
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Vector Map Viewport -->
+                    <div id="map-viewport" class="border-2 border-[#1c4825] shadow-inner">
+                        <svg id="world-svg-root" viewBox="0 0 1000 500" class="w-full h-full">
+                            <defs>
+                                <radialGradient id="waterGlow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#14422b" stop-opacity="0.6"/>
+                                    <stop offset="100%" stop-color="#07190f" stop-opacity="0.95"/>
+                                </radialGradient>
+                            </defs>
+
+                            <g id="map-transform-group">
+                                <rect x="0" y="0" width="1000" height="500" fill="url(#waterGlow)"/>
+
+                                <line x1="0" y1="125" x2="1000" y2="125" class="map-grid-line"/>
+                                <line x1="0" y1="250" x2="1000" y2="250" class="map-equator"/>
+                                <line x1="0" y1="375" x2="1000" y2="375" class="map-grid-line"/>
+
+                                <line x1="250" y1="0" x2="250" y2="500" class="map-grid-line"/>
+                                <line x1="500" y1="0" x2="500" y2="500" class="map-equator"/>
+                                <line x1="750" y1="0" x2="750" y2="500" class="map-grid-line"/>
+
+                                <text x="505" y="245" fill="#f6bd60" font-size="10" font-weight="bold" opacity="0.6">Equator 0°</text>
+                                <text x="505" y="15" fill="#2ec4b6" font-size="10" font-weight="bold" opacity="0.6">Prime Meridian 0°</text>
+
+                                <g id="continents-layer">
+                                    <path class="continent-land" d="M 65 75 Q 85 55 130 50 L 190 48 Q 230 45 285 60 L 320 85 L 290 120 L 260 145 L 235 155 L 245 190 L 220 220 L 200 235 L 180 200 L 160 170 L 130 145 L 90 115 Z"/>
+                                    <path class="continent-land" d="M 330 35 L 390 30 L 415 55 L 380 85 L 340 70 Z"/>
+                                    <path class="continent-land" d="M 270 235 Q 315 220 355 240 L 385 270 L 375 330 L 335 410 L 315 440 L 305 400 L 295 320 L 270 260 Z"/>
+                                    <path class="continent-land" d="M 470 145 L 510 110 L 540 95 L 580 95 L 590 140 L 530 160 L 485 160 Z"/>
+                                    <path class="continent-land" d="M 480 85 L 500 85 L 500 115 L 485 115 Z"/>
+                                    <path class="continent-land" d="M 525 50 L 565 45 L 560 90 L 530 85 Z"/>
+                                    <path class="continent-land" d="M 465 170 Q 530 165 575 185 L 590 240 L 555 330 L 525 365 L 485 300 L 460 220 Z"/>
+                                    <path class="continent-land" d="M 610 320 L 625 320 L 620 365 L 605 360 Z"/>
+                                    <path class="continent-land" d="M 585 95 Q 670 65 790 60 L 880 75 L 890 120 L 830 165 L 810 225 L 750 220 L 730 175 L 680 180 L 635 185 L 600 150 Z"/>
+                                    <path class="continent-land" d="M 690 180 L 740 180 L 725 240 L 705 240 Z"/>
+                                    <path class="continent-land" d="M 875 130 L 895 135 L 885 165 L 870 160 Z"/>
+                                    <path class="continent-land" d="M 780 230 L 825 230 L 805 270 Z"/>
+                                    <path class="continent-land" d="M 810 270 L 860 270 L 850 285 L 815 285 Z"/>
+                                    <path class="continent-land" d="M 825 295 Q 890 280 920 315 L 910 375 L 860 380 L 830 345 Z"/>
+                                    <path class="continent-land" d="M 945 350 L 960 355 L 945 390 L 935 385 Z"/>
+                                </g>
+
+                                <g id="map-pins-layer"></g>
+                            </g>
+                        </svg>
+
+                        <div id="map-tooltip" class="absolute hidden pointer-events-none bg-[#07170c]/95 border border-goldWarm text-white text-xs px-3 py-1.5 rounded-xl shadow-2xl z-20 font-bold backdrop-blur-md"></div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between text-[11px] text-emerald-200 mt-3 pt-2 border-t border-[#193e20] gap-2">
+                        <div class="flex flex-wrap items-center gap-4">
+                            <span class="flex items-center gap-1.5">
+                                <span class="w-3.5 h-3.5 rounded-full bg-yellow-400 border border-white inline-block shadow"></span> 🇺🇦 Ukraine (#1 Home)
+                            </span>
+                            <span class="flex items-center gap-1.5">
+                                <span class="w-3.5 h-3.5 rounded-full bg-[#f6bd60] inline-block"></span> Country to Explore
+                            </span>
+                            <span class="flex items-center gap-1.5">
+                                <span class="w-3.5 h-3.5 rounded-full bg-emerald-400 inline-block"></span> Explored ✓
+                            </span>
+                            <span class="flex items-center gap-1.5">
+                                <span class="w-3.5 h-3.5 rounded-full bg-rose-600 inline-block"></span> 🚫 russia (Warning)
+                            </span>
+                        </div>
+                        <span class="italic text-emerald-400">Drag to pan • Scroll to zoom</span>
+                    </div>
+                </div>
+
+                <div class="bg-[#0e2413] border border-[#1f4e28] rounded-3xl p-4 sm:p-5 shadow-2xl">
+                    <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-bold font-fun text-white flex items-center gap-2">
+                                <i class="fa-solid fa-passport text-goldWarm"></i> Country Expedition Cards
+                            </h3>
+                            <p class="text-xs text-emerald-200">
+                                Click 🔊 Listen to hear every country name in English! Ukraine is first, russia is last.
+                            </p>
+                        </div>
+                        <div class="text-xs font-bold bg-[#08170d] text-emerald-300 px-3 py-1.5 rounded-xl border border-emerald-800">
+                            Route: 16 Expedition Stops
+                        </div>
+                    </div>
+
+                    <div id="countries-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TAB 2: MINI-GAMES (TWO-TIER: BEGINNERS & ADVANCED) -->
+            <div id="view-games" class="hidden space-y-6">
+
+                <div class="bg-[#0e2413] border border-[#1f4e28] rounded-3xl p-4 sm:p-5 shadow-2xl space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-lg sm:text-2xl font-bold font-fun text-goldWarm flex items-center gap-2">
+                                <i class="fa-solid fa-gamepad"></i> Expedition Mini-Games
+                            </h2>
+                            <p class="text-xs text-emerald-200">Start with Step 1 to master Country Names, then try Step 2 for Expedition &amp; Facts! Earn any 5 of 7 badges for your Certificate.</p>
+                        </div>
+                    </div>
+
+                    <!-- TIER 1: FOR BEGINNERS -->
+                    <div class="bg-emerald-950/50 border border-emerald-500/40 rounded-2xl p-3 space-y-2.5">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <span class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider flex items-center gap-1.5">
+                                🟢 Step 1: For Beginners — Learn Country Names (Для новачків: назви країн)
+                            </span>
+                            <span class="text-[10px] bg-emerald-500/20 text-emerald-200 border border-emerald-500/40 px-2 py-0.5 rounded-full font-bold">Starter A0</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button onclick="switchSubGame('names_listen')" id="sub-btn-names_listen" class="p-3 rounded-2xl border border-goldWarm bg-[#1a4122] font-bold text-left transition flex items-center gap-3 text-white shadow-md">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/30 flex items-center justify-center text-xl shrink-0">🎧</div>
+                                <div>
+                                    <div class="text-[10px] text-goldWarm uppercase font-bold">Beginner 1</div>
+                                    <div class="text-sm font-fun">Flag &amp; Listen</div>
+                                </div>
+                            </button>
+                            <button onclick="switchSubGame('names_match')" id="sub-btn-names_match" class="p-3 rounded-2xl border border-[#1f4e28] bg-[#112a17] hover:bg-[#18391f] font-bold text-left transition flex items-center gap-3 text-emerald-200 shadow-md">
+                                <div class="w-10 h-10 rounded-xl bg-sky-500/30 flex items-center justify-center text-xl shrink-0">🌍</div>
+                                <div>
+                                    <div class="text-[10px] text-emerald-300 uppercase font-bold">Beginner 2</div>
+                                    <div class="text-sm font-fun">Country Pairs UA⇄EN</div>
+                                </div>
+                            </button>
+                            <button onclick="switchSubGame('names_spell')" id="sub-btn-names_spell" class="p-3 rounded-2xl border border-[#1f4e28] bg-[#112a17] hover:bg-[#18391f] font-bold text-left transition flex items-center gap-3 text-emerald-200 shadow-md">
+                                <div class="w-10 h-10 rounded-xl bg-teal-500/30 flex items-center justify-center text-xl shrink-0">🔤</div>
+                                <div>
+                                    <div class="text-[10px] text-emerald-300 uppercase font-bold">Beginner 3</div>
+                                    <div class="text-sm font-fun">Spell Country Name</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TIER 2: FOR ADVANCED EXPLORERS -->
+                    <div class="bg-amber-950/30 border border-amber-500/35 rounded-2xl p-3 space-y-2.5">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <span class="text-xs font-extrabold text-goldWarm uppercase tracking-wider flex items-center gap-1.5">
+                                🟡 Step 2: For Advanced Explorers — Expedition &amp; Facts (Для просунутих)
+                            </span>
+                            <span class="text-[10px] bg-amber-500/20 text-amber-200 border border-amber-500/40 px-2 py-0.5 rounded-full font-bold">Level A1–A2</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button onclick="switchSubGame('backpack')" id="sub-btn-backpack" class="p-3 rounded-2xl border border-[#1f4e28] bg-[#112a17] hover:bg-[#18391f] font-bold text-left transition flex items-center gap-3 text-emerald-200 shadow-md">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/30 flex items-center justify-center text-xl shrink-0">🎒</div>
+                                <div>
+                                    <div class="text-[10px] text-emerald-300 uppercase font-bold">Advanced 1</div>
+                                    <div class="text-sm font-fun">Pack Backpack</div>
+                                </div>
+                            </button>
+                            <button onclick="switchSubGame('trivia')" id="sub-btn-trivia" class="p-3 rounded-2xl border border-[#1f4e28] bg-[#112a17] hover:bg-[#18391f] font-bold text-left transition flex items-center gap-3 text-emerald-200 shadow-md">
+                                <div class="w-10 h-10 rounded-xl bg-blue-500/30 flex items-center justify-center text-xl shrink-0">❓</div>
+                                <div>
+                                    <div class="text-[10px] text-emerald-300 uppercase font-bold">Advanced 2</div>
+                                    <div class="text-sm font-fun">True or False</div>
+                                </div>
+                            </button>
+                            <button onclick="switchSubGame('flashcards')" id="sub-btn-flashcards" class="p-3 rounded-2xl border border-[#1f4e28] bg-[#112a17] hover:bg-[#18391f] font-bold text-left transition flex items-center gap-3 text-emerald-200 shadow-md">
+                                <div class="w-10 h-10 rounded-xl bg-purple-500/30 flex items-center justify-center text-xl shrink-0">💡</div>
+                                <div>
+                                    <div class="text-[10px] text-emerald-300 uppercase font-bold">Advanced 3</div>
+                                    <div class="text-sm font-fun">Secret Facts</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BEGINNER GAME 1: FLAG & LISTEN -->
+                <div id="subgame-names_listen-panel" class="bg-[#0e2413] border border-[#1f4e28] rounded-3xl p-5 shadow-2xl space-y-4">
+                    <div class="flex flex-wrap justify-between items-center gap-3">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold font-fun text-goldWarm">🎧 Flag &amp; Listen: Find the Country</h3>
+                            <p class="text-xs text-emerald-200">Вивчай назви країн на слух і за прапорами! Натискай 🔊, щоб почути ще раз.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-[#08170d] px-3 py-1 rounded-xl border border-emerald-800 text-xs font-bold text-emerald-300">
+                                Score: <span id="nl-score" class="text-goldWarm">0</span>
+                            </span>
+                            <span class="bg-[#08170d] px-3 py-1 rounded-xl border border-emerald-800 text-xs font-bold text-emerald-300">
+                                Q: <span id="nl-q-num" class="text-goldWarm">1</span> / 10
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Mode Switcher -->
+                    <div class="flex flex-wrap gap-2 justify-center bg-[#091a0e] p-2 rounded-2xl border border-[#1b4322]">
+                        <button onclick="setListenMode('flagToName')" id="nl-mode-flagToName" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-goldWarm text-jungleDark transition">
+                            🏳️ Flag + Audio ➔ English Name
+                        </button>
+                        <button onclick="setListenMode('nameToFlag')" id="nl-mode-nameToFlag" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#14341b] text-emerald-200 hover:bg-[#1e4b28] transition">
+                            🔊 English Name ➔ Flag &amp; UA
+                        </button>
+                    </div>
+
+                    <div id="nl-stage" class="bg-[#091a0e] rounded-2xl border border-[#1b4322] p-5 sm:p-6 max-w-xl mx-auto text-center space-y-4">
+                        <div id="nl-prompt-area" class="flex flex-col items-center gap-2"></div>
+
+                        <div id="nl-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2"></div>
+
+                        <div id="nl-feedback" class="min-h-[24px] text-xs sm:text-sm font-bold"></div>
+                    </div>
+
+                    <div id="nl-complete" class="hidden bg-[#091a0e] rounded-2xl border border-goldWarm p-6 max-w-lg mx-auto text-center space-y-3">
+                        <div class="text-4xl">🎉🌍</div>
+                        <h4 class="text-xl font-bold font-fun text-goldWarm" id="nl-complete-title">Great job!</h4>
+                        <p class="text-xs sm:text-sm text-emerald-200" id="nl-complete-desc"></p>
+                        <button onclick="initNamesListenGame()" class="bg-goldWarm hover:bg-yellow-300 text-jungleDark font-extrabold px-5 py-2 rounded-xl text-xs sm:text-sm transition">
+                            🔄 Play Another 10 Countries
+                        </button>
+                    </div>
+                </div>
+
+                <!-- BEGINNER GAME 2: COUNTRY PAIRS UA <-> EN -->
+                <div id="subgame-names_match-panel" class="hidden bg-[#0e2413] border border-[#1f4e28] rounded-3xl p-5 shadow-2xl space-y-4">
+                    <div class="flex flex-wrap justify-between items-center gap-3">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold font-fun text-goldWarm">🌍 Country Name Pairs (UA ⇄ EN)</h3>
+                            <p class="text-xs text-emerald-200">Натисни прапор з українською назвою, а потім — пару англійською! Кожна англійська картка озвучується.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-[#08170d] px-3 py-1 rounded-xl border border-emerald-800 text-xs font-bold text-emerald-300">
+                                Matched: <span id="nm-matched-count" class="text-goldWarm">0</span> / 6
+                            </span>
+                            <button onclick="initNamesMatchGame()" class="text-xs bg-[#16391d] hover:bg-[#204e28] text-goldWarm font-bold px-3 py-1.5 rounded-xl border border-emerald-700 transition">
+                                🔄 New 6 Countries
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-[#091a0e] rounded-2xl border border-[#1b4322] p-4 space-y-2.5">
+                            <div class="text-xs font-extrabold text-emerald-300 uppercase text-center">1. Прапор та назва (Українською)</div>
+                            <div id="nm-left-col" class="space-y-2"></div>
+                        </div>
+                        <div class="bg-[#091a0e] rounded-2xl border border-[#1b4322] p-4 space-y-2.5">
+                            <div class="text-xs font-extrabold text-goldWarm uppercase text-center">2. English Country Name 🔊</div>
+                            <div id="nm-right-col" class="space-y-2"></div>
+                        </div>
+                    </div>
+
+                    <div id="nm-feedback" class="min-h-[26px] text-center text-xs sm:text-sm font-bold text-emerald-300"></div>
+                </div>
+
+                <!-- BEGINNER GAME 3: SPELL THE COUNTRY NAME -->
+                <div id="subgame-names_spell-panel" class="hidden bg-[#0e2413] border border-[#1f4e28] rounded-3xl p-5 shadow-2xl space-y-4">
+                    <div class="flex flex-wrap justify-between items-center gap-3">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold font-fun text-goldWarm">🔤 Spell the Country Name (Склади слово з літер)</h3>
+                            <p class="text-xs text-emerald-200">Подивись на прапор, послухай і склади англійську назву країни по літерах!</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-[#08170d] px-3 py-1 rounded-xl border border-emerald-800 text-xs font-bold text-emerald-300">
+                                Score: <span id="ns-score" class="text-goldWarm">0</span>
+                            </span>
+                            <span class="bg-[#08170d] px-3 py-1 rounded-xl border border-emerald-800 text-xs font-bold text-emerald-300">
+                                Word: <span id="ns-q-num" class="text-goldWarm">1</span> / 8
+                            </span>
+                        </div>
+                    </div>
+
+                    <div id="ns-stage" class="bg-[#091a0e] rounded-2xl border border-[#1b4322] p-5 sm:p-6 max-w-xl mx-auto text-center space-y-4">
+                        <div class="flex flex-col items-center gap-2">
+                            <div id="ns-flag-box" class="w-24 h-16 rounded-lg overflow-hidden border border-emerald-700 shadow-lg"></div>
+                            <div id="ns-ua-name" class="text-lg font-bold font-fun text-white">Україна</div>
+                            <button onclick="speakCurrentSpellCountry()" class="bg-[#183d20] hover:bg-[#23542d] text-goldWarm text-xs font-bold px-4 py-1.5 rounded-xl border border-emerald-700 transition">
+                                🔊 Listen Country Name
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center gap-2">
+                            <span id="ns-prefix-badge" class="hidden bg-amber-500/20 border border-amber-400 text-goldWarm font-bold text-sm px-2.5 py-1.5 rounded-xl">the</span>
+                            <div id="ns-slots" class="flex flex-wrap justify-center gap-1.5"></div>
+                        </div>
+
+                        <div id="ns-letters" class="flex flex-wrap justify-center gap-2 pt-2"></div>
+
+                        <div class="flex flex-wrap justify-center gap-2 pt-1">
+                            <button onclick="clearSpellAttempt()" class="bg-[#16381d] hover:bg-[#204e28] text-emerald-200 font-bold px-3.5 py-1.5 rounded-xl text-xs border border-emerald-800">
+                                ↩️ Clear
+                            </button>
+                            <button onclick="giveSpellHint()" class="bg-amber-500/20 hover:bg-amber-500/30 text-goldWarm font-bold px-3.5 py-1.5 rounded-xl text-xs border border-amber-500/50">
+                                💡 Підказка (Next Letter)
+                            </button>
+                        </div>
+
+                        <div id="ns-feedback" class="min-h-[24px] text-xs sm:text-sm font-bold"></div>
+                    </div>
+
+                    <div id="ns-complete" class="hidden bg-[#091a0e] rounded-2xl border border-goldWarm p-6 max-w-lg mx-auto text-center space-y-3">
+                        <div class="text-4xl">🏆🔤</div>
+                        <h4 class="text-xl font-bold font-fun text-goldWarm">Spelling Complete!</h4>
+                        <p class="text-xs sm:text-sm text-emerald-200" id="ns-complete-desc"></p>
+                        <button onclick="initNamesSpellGame()" class="bg-goldWarm hover:bg-yellow-300 text-jungleDark font-extrabold px-5 py-2 rounded-xl text-xs sm:text-sm transition">
+                            🔄 Spell 8 More Countries
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ADVANCED GAME 1: PACK THE BACKPACK (WITH SASHA) -->
+                <div id="subgame-backpack-panel" class="hidden bg-[#0e2413] border border-[#1f4e28] rounded-3xl p-5 shadow-2xl">
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold font-fun text-goldWarm flex items-center gap-2">
+                                🎒 Pack the Backpack with Komarov &amp; Sasha
+                            </h3>
+                            <p class="text-xs text-emerald-200">
+                                Pack 5 useful travel items. Do not forget <strong class="text-white">Cameraman Sasha</strong>! Reject heavy silly things!
+                            </p>
+                        </div>
+                        <div class="bg-[#08170d] px-3.5 py-1.5 rounded-xl border border-emerald-800 text-xs font-bold text-emerald-300">
+                            Packed: <span id="backpack-score" class="text-goldWarm font-extrabold text-sm">0</span> / 5
+                        </div>
+                    </div>
+
+                    <div id="backpack-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4"></div>
+
+                    <div id="backpack-feedback" class="min-h-[28px] text-center text-xs sm:text-sm font-bold text-emerald-300 py-1"></div>
+
+                    <div class="flex justify-center mt-2">
+                        <button onclick="initBackpackGame()" class="text-xs bg-[#16391d] hover:bg-[#204e28] text-goldWarm font-bold px-4 py-2 rounded-xl transition flex items-center gap-1.5 border border-emerald-700">
+                            <i class="fa-solid fa-arrows-rotate"></i> New Backpack Round
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ADVANCED GAME 2: TRUE OR FALSE (10 QUESTIONS) -->
+                <div id="subgame-trivia-panel" class="hidden bg-[#0e2413] border border-[#1f4e28] rounded-3xl p-5 shadow-2xl">
+                    <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold font-fun text-goldWarm">❓ True or False Quiz</h3>
+                            <p class="text-xs text-emerald-200">10 simple questions for kids. Read English and Ukrainian, then choose!</p>
+                        </div>
+                        <div class="bg-[#08170d] px-3 py-1 rounded-xl border border-emerald-800 text-xs font-bold text-emerald-300">
+                            Question: <span id="trivia-q-num" class="text-goldWarm font-bold">1</span> / 10
+                        </div>
+                    </div>
+
+                    <div class="bg-[#091a0e] rounded-2xl border border-[#1b4322] p-6 text-center max-w-lg mx-auto my-3 shadow-inner">
+                        <div id="trivia-flag-box" class="w-16 h-11 mx-auto mb-3 flex items-center justify-center rounded overflow-hidden"></div>
+                        <div class="flex items-center justify-center gap-2 mb-1.5">
+                            <h4 id="trivia-en-text" class="text-base sm:text-lg font-bold text-white font-fun"></h4>
+                            <button onclick="speakCurrentTrivia()" class="px-2 py-1 rounded-lg bg-[#16381d] text-goldWarm text-xs border border-emerald-700" title="Listen">🔊</button>
+                        </div>
+                        <p id="trivia-ua-text" class="text-xs text-emerald-300 italic mb-5"></p>
+
+                        <div id="trivia-btns" class="flex justify-center gap-4">
+                            <button onclick="answerTrivia(true)" class="bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-[#071609] font-extrabold px-6 py-2 rounded-xl text-xs sm:text-sm transition flex items-center gap-2 shadow-lg">
+                                <i class="fa-solid fa-check"></i> TRUE (Правда)
+                            </button>
+                            <button onclick="answerTrivia(false)" class="bg-rose-500 hover:bg-rose-400 active:scale-95 text-white font-extrabold px-6 py-2 rounded-xl text-xs sm:text-sm transition flex items-center gap-2 shadow-lg">
+                                <i class="fa-solid fa-xmark"></i> FALSE (Неправда)
+                            </button>
+                        </div>
+                        <div id="trivia-restart-wrap" class="hidden mt-3">
+                            <button onclick="initTriviaGame()" class="bg-goldWarm hover:bg-yellow-300 text-jungleDark font-extrabold px-5 py-2 rounded-xl text-xs transition">
+                                🔄 Play Quiz Again
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="trivia-feedback" class="text-center text-xs font-bold text-emerald-300 min-h-[22px]"></div>
+                </div>
+
+                <!-- ADVANCED GAME 3: SECRET FLASHCARDS -->
+                <div id="subgame-flashcards-panel" class="hidden bg-[#0e2413] border border-[#1f4e28] rounded-3xl p-5 shadow-2xl">
+                    <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold font-fun text-goldWarm">💡 Secret Country Flashcards</h3>
+                            <p class="text-xs text-emerald-200">Surprising facts that kids usually do not know! 3 secrets per country.</p>
+                        </div>
+                        <div class="bg-[#08170d] px-3 py-1 rounded-xl border border-emerald-800 text-xs font-bold text-emerald-300">
+                            Card <span id="fc-counter" class="text-goldWarm font-bold">1</span> / 16
+                        </div>
+                    </div>
+
+                    <div class="bg-[#091a0e] rounded-2xl border border-[#1f4a26] p-5 sm:p-6 max-w-lg mx-auto shadow-xl">
+                        <div class="flex items-center justify-between gap-3 mb-4 border-b border-[#18391e] pb-3">
+                            <div class="flex items-center gap-3">
+                                <div id="fc-flag" class="w-12 h-9 rounded shadow overflow-hidden flex-shrink-0"></div>
+                                <div>
+                                    <h4 id="fc-country-name" class="text-base sm:text-lg font-bold font-fun text-goldWarm"></h4>
+                                    <span id="fc-secret-badge" class="text-[11px] text-emerald-300 font-semibold">Secret Fact #1 of 3</span>
+                                </div>
+                            </div>
+                            <button onclick="speakCurrentFlashcard()" class="bg-[#183d20] hover:bg-[#22532c] text-goldWarm font-bold px-3 py-1.5 rounded-xl text-xs border border-emerald-700" title="Listen">
+                                🔊 Listen
+                            </button>
+                        </div>
+
+                        <div class="space-y-3 mb-5">
+                            <div class="bg-[#122e17] p-3.5 rounded-xl border border-emerald-800">
+                                <p class="text-[10px] uppercase font-extrabold text-emerald-300 mb-1">Easy English (A1-A2):</p>
+                                <p id="fc-text-en" class="text-sm font-semibold text-white leading-relaxed"></p>
+                            </div>
+
+                            <div class="bg-[#122e17] p-3.5 rounded-xl border border-emerald-800">
+                                <p class="text-[10px] uppercase font-extrabold text-goldWarm mb-1">Український переклад:</p>
+                                <p id="fc-text-ua" class="text-xs text-emerald-200 italic leading-relaxed"></p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <div class="flex gap-2">
+                                <button onclick="prevFlashcard()" class="bg-[#18391d] hover:bg-[#204d27] text-emerald-200 font-bold px-3 py-1.5 rounded-xl text-xs transition">
+                                    <i class="fa-solid fa-chevron-left mr-1"></i> Back
+                                </button>
+                                <button onclick="nextFlashcard()" class="bg-[#18391d] hover:bg-[#204d27] text-emerald-200 font-bold px-3 py-1.5 rounded-xl text-xs transition">
+                                    Next <i class="fa-solid fa-chevron-right ml-1"></i>
+                                </button>
+                            </div>
+                            <button onclick="rerollCurrentSecretFact()" class="bg-goldWarm hover:bg-yellow-300 text-jungleDark font-bold px-3.5 py-1.5 rounded-xl text-xs transition flex items-center gap-1.5 shadow">
+                                <i class="fa-solid fa-dice"></i> Show Another Secret Fact
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- BADGES MODAL -->
+    <div id="achievements-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-[#0b1f11] border-2 border-[#24592d] rounded-3xl max-w-lg w-full p-5 sm:p-6 text-white shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="toggleAchievementsModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#16381d] hover:bg-[#204e28] flex items-center justify-center text-emerald-300 text-sm">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-goldWarm/20 border border-goldWarm/40 flex items-center justify-center text-2xl text-goldWarm">
+                    🏆
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold font-fun text-goldWarm">Expedition Badges</h3>
+                    <p class="text-xs text-emerald-300">Unlock any 5 of 7 badges to get your Official Explorer Certificate!</p>
+                </div>
+            </div>
+
+            <div id="badges-container" class="space-y-2.5 mb-5"></div>
+
+            <div id="cert-banner" class="hidden bg-gradient-to-r from-amber-500/20 to-emerald-500/20 border border-goldWarm rounded-2xl p-4 text-center">
+                <div class="text-2xl mb-1">🎉📜✨</div>
+                <h4 class="font-bold font-fun text-goldWarm text-base">5+ Badges Unlocked!</h4>
+                <p class="text-xs text-emerald-200 mb-3">Dmytro Komarov invites you to claim your Official Certificate!</p>
+                <button onclick="openCertificateModal()" class="bg-goldWarm hover:bg-yellow-300 text-jungleDark font-extrabold px-5 py-2 rounded-xl text-xs sm:text-sm shadow-lg transition">
+                    View &amp; Print Certificate 📜
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Official Explorer Certificate Modal -->
+    <div id="certificate-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden overflow-y-auto">
+        <div class="max-w-2xl w-full my-auto">
+            <div class="flex justify-end mb-2 no-print">
+                <button onclick="closeCertificateModal()" class="w-9 h-9 rounded-full bg-emerald-900 hover:bg-emerald-800 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div id="printable-cert-area" class="bg-gradient-to-b from-[#fffef5] to-[#fbf7eb] text-slate-900 border-8 border-[#b48a3c] rounded-3xl p-6 sm:p-10 shadow-2xl relative">
+                <div class="text-center relative z-10">
+                    <div class="text-3xl mb-1">🌟🌍🌟</div>
+                    <p class="text-[11px] font-extrabold uppercase tracking-widest text-[#8a6828]">The World Inside Out with Dmytro Komarov</p>
+                    <h2 class="text-2xl sm:text-3xl font-bold font-fun text-[#785312] my-2">Official Explorer Certificate</h2>
+                    <p class="text-xs text-slate-600 italic mb-5">Сертифікат юного мандрівника та головного помічника телепередачі</p>
+
+                    <div class="border-y-2 border-[#e6cb95] py-4 my-3">
+                        <p class="text-xs font-semibold text-slate-700 mb-2">This certificate is proudly awarded to:</p>
+                        <div class="max-w-md mx-auto mb-2">
+                            <input type="text" id="cert-student-name" value="Super Explorer" class="w-full text-center text-xl sm:text-2xl font-bold font-fun text-slate-900 bg-amber-50/60 border-b-2 border-[#b48a3c] focus:outline-none pb-1" placeholder="Enter student name here">
+                        </div>
+                        <p class="text-xs text-slate-600 max-w-lg mx-auto leading-relaxed">
+                            For exploring countries on the real world map, learning English country names, packing the backpack with Cameraman Sasha, and completing expedition challenges!
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 items-end pt-3 text-left">
+                        <div>
+                            <p class="text-[10px] text-slate-500 font-bold uppercase">Expedition Leader:</p>
+                            <p class="text-sm sm:text-base font-fun font-bold text-slate-800">Dmytro Komarov ✍️</p>
+                            <p class="text-[10px] text-slate-400">The World Inside Out TV Show</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="inline-block bg-[#eddcb4] border-2 border-[#b48a3c] rounded-full px-3 py-1 text-[11px] font-extrabold text-[#704f14]">
+                                ★ Certified Junior Traveler ★
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-center gap-3 no-print">
+                    <button onclick="window.print()" class="bg-[#b48a3c] hover:bg-[#97712b] text-white font-extrabold px-6 py-2 rounded-xl text-xs sm:text-sm transition flex items-center gap-2 shadow-lg">
+                        <i class="fa-solid fa-print"></i> Print / Save Certificate
+                    </button>
+                    <button onclick="closeCertificateModal()" class="bg-slate-700 hover:bg-slate-800 text-white font-bold px-5 py-2 rounded-xl text-xs sm:text-sm transition">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* Audio chime effects */
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playChime(freq, type = 'sine', duration = 0.15) {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playSuccessSound() {
+            playChime(523.25, 'triangle', 0.1);
+            setTimeout(() => playChime(659.25, 'triangle', 0.1), 90);
+            setTimeout(() => playChime(783.99, 'triangle', 0.2), 180);
+        }
+
+        function playWrongSound() {
+            playChime(220, 'sawtooth', 0.18);
+        }
+
+        /* Text-to-Speech Pronunciation */
+        function speakCountry(text, rate = 0.85) {
+            if (!('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'en-US';
+                utter.rate = rate;
+                utter.pitch = 1.05;
+                const voices = window.speechSynthesis.getVoices();
+                const preferred = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Natural') || v.name.includes('Samantha') || v.name.includes('Google')));
+                if (preferred) utter.voice = preferred;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {}
+        }
+
+        /* Pure Inline SVG Flags */
+        const flagSvgs = {
+            ukraine: `<svg viewBox="0 0 640 480" class="w-full h-full"><path fill="#005bbb" d="M0 0h640v240H0z"/><path fill="#ffd700" d="M0 240h640v240H0z"/></svg>`,
+            uk: `<svg viewBox="0 0 600 300" class="w-full h-full"><path fill="#012169" d="M0 0h600v300H0z"/><path d="M0 0l600 300m0-300L0 300" stroke="#fff" stroke-width="60"/><path d="M0 0l600 300m0-300L0 300" stroke="#C8102E" stroke-width="40"/><path d="M300 0v300M0 150h600" stroke="#fff" stroke-width="100"/><path d="M300 0v300M0 150h600" stroke="#C8102E" stroke-width="60"/></svg>`,
+            usa: `<svg viewBox="0 0 7410 3900" class="w-full h-full"><path fill="#b22234" d="M0 0h7410v3900H0z"/><path fill="#fff" d="M0 300h7410v300H0zm0 600h7410v300H0zm0 600h7410v300H0zm0 600h7410v300H0zm0 600h7410v300H0zm0 600h7410v300H0z"/><path fill="#3c3b6e" d="M0 0h2964v2100H0z"/></svg>`,
+            argentina: `<svg viewBox="0 0 640 480" class="w-full h-full"><path fill="#74acdf" d="M0 0h640v480H0z"/><path fill="#fff" d="M0 160h640v160H0z"/><circle cx="320" cy="240" r="30" fill="#f6b40e"/></svg>`,
+            france: `<svg viewBox="0 0 640 480" class="w-full h-full"><path fill="#002654" d="M0 0h213.3v480H0z"/><path fill="#fff" d="M213.3 0h213.4v480H213.3z"/><path fill="#ce1126" d="M426.7 0H640v480H426.7z"/></svg>`,
+            turkey: `<svg viewBox="0 0 1200 800" class="w-full h-full"><path fill="#e30a17" d="M0 0h1200v800H0z"/><circle cx="500" cy="400" r="240" fill="#fff"/><circle cx="550" cy="400" r="192" fill="#e30a17"/><polygon fill="#fff" points="700,400 750,420 730,370 770,340 720,340 700,290 680,340 630,340 670,370 650,420"/></svg>`,
+            poland: `<svg viewBox="0 0 640 480" class="w-full h-full"><path fill="#fff" d="M0 0h640v240H0z"/><path fill="#dc143c" d="M0 240h640v240H0z"/></svg>`,
+            spain: `<svg viewBox="0 0 750 500" class="w-full h-full"><path fill="#aa151b" d="M0 0h750v500H0z"/><path fill="#f1bf00" d="M0 125h750v250H0z"/></svg>`,
+            australia: `<svg viewBox="0 0 640 320" class="w-full h-full"><path fill="#012169" d="M0 0h640v320H0z"/><path d="M0 0l320 160m0-160L0 160" stroke="#fff" stroke-width="30"/><path d="M160 0v160M0 80h320" stroke="#fff" stroke-width="50"/><path d="M160 0v160M0 80h320" stroke="#e4002b" stroke-width="30"/><circle cx="480" cy="180" r="18" fill="#fff"/><circle cx="540" cy="120" r="14" fill="#fff"/><circle cx="560" cy="190" r="14" fill="#fff"/></svg>`,
+            japan: `<svg viewBox="0 0 900 600" class="w-full h-full"><path fill="#fff" d="M0 0h900v600H0z"/><circle fill="#bc002d" cx="450" cy="300" r="180"/></svg>`,
+            india: `<svg viewBox="0 0 900 600" class="w-full h-full"><path fill="#ff9933" d="M0 0h900v200H0z"/><path fill="#fff" d="M0 200h900v200H0z"/><path fill="#128807" d="M0 400h900v200H0z"/><circle cx="450" cy="300" r="60" fill="none" stroke="#000080" stroke-width="8"/></svg>`,
+            china: `<svg viewBox="0 0 900 600" class="w-full h-full"><path fill="#de2910" d="M0 0h900v600H0z"/><polygon fill="#ffde00" points="150,50 180,140 90,85 210,85 120,140"/></svg>`,
+            canada: `<svg viewBox="0 0 640 320" class="w-full h-full"><path fill="#d80621" d="M0 0h160v320H0zM480 0h160v320H480z"/><path fill="#fff" d="M160 0h320v320H160z"/><path fill="#d80621" d="M320 70l20 60 40-20-15 50 40 10-40 30 15 50-60-20v40h-20v-40l-60 20 15-50-40-30 40-10-15-50 40 20z"/></svg>`,
+            brazil: `<svg viewBox="0 0 720 500" class="w-full h-full"><path fill="#009c3b" d="M0 0h720v500H0z"/><polygon fill="#ffdf00" points="360,40 680,250 360,460 40,250"/><circle fill="#002776" cx="360" cy="250" r="120"/></svg>`,
+            germany: `<svg viewBox="0 0 640 480" class="w-full h-full"><path fill="#000" d="M0 0h640v160H0z"/><path fill="#d00" d="M0 160h640v160H0z"/><path fill="#ffce00" d="M0 320h640v160H0z"/></svg>`,
+            russia: `<svg viewBox="0 0 640 480" class="w-full h-full"><path fill="#fff" d="M0 0h640v160H0z"/><path fill="#0039a6" d="M0 160h640v160H0z"/><path fill="#d52b1e" d="M0 320h640v160H0z"/></svg>`
+        };
+
+        const masterCountries = [
+            {
+                id: 'ukraine',
+                shortName: 'Ukraine',
+                nameUa: 'Україна',
+                displayName: 'Ukraine',
+                isToxic: false,
+                mapX: 588, mapY: 114,
+                capital: 'Kyiv',
+                language: 'Ukrainian',
+                symbol: 'Sunflower and golden trident',
+                nature: 'Golden wheat fields and Carpathian mountains',
+                secrets: [
+                    { en: 'The deepest metro station in the world is Arsenalna in Kyiv. It is 105 meters underground!', ua: 'Найглибша станція метро у світі: Арсенальна у Києві (105 метрів під землею)!' },
+                    { en: 'The largest cargo airplane in history, the Mriya (Dream), was created in Ukraine.', ua: 'Найбільший вантажний літак в історії, Мрія, був створений в Україні.' },
+                    { en: 'Ukraine has a romantic green Tunnel of Love made naturally by trees over railway tracks.', ua: 'В Україні є казковий зелений Тунель кохання, створений живими деревами над коліями.' }
+                ]
+            },
+            {
+                id: 'uk',
+                shortName: 'the UK',
+                nameUa: 'Велика Британія',
+                displayName: 'the UK (the United Kingdom)',
+                isToxic: false,
+                mapX: 494, mapY: 100,
+                capital: 'London',
+                language: 'English',
+                symbol: 'Big Ben clock and red double-decker buses',
+                nature: 'Green hills and foggy lakes',
+                secrets: [
+                    { en: 'British people drink more than 100 million hot cups of tea every day!', ua: 'У Британії щодня випивають понад 100 мільйонів чашок чаю!' },
+                    { en: 'In the UK, cars drive on the left side of the road.', ua: 'У Великій Британії машини їздять по лівій стороні дороги.' },
+                    { en: 'Windsor Castle in England is the oldest lived-in royal castle in the world.', ua: 'Віндзорський замок в Англії: найстаріший заселений королівський замок світу.' }
+                ]
+            },
+            {
+                id: 'usa',
+                shortName: 'the USA',
+                nameUa: 'США',
+                displayName: 'the USA (the United States of America)',
+                isToxic: false,
+                mapX: 230, mapY: 144,
+                capital: 'Washington, D.C.',
+                language: 'English',
+                symbol: 'The Statue of Liberty and bald eagle',
+                nature: 'Huge Grand Canyon and sunny California beaches',
+                secrets: [
+                    { en: 'Giant sequoia trees in the USA are taller than a 25-floor house!', ua: 'Гігантські дерева секвої у США вищі за 25-поверховий будинок!' },
+                    { en: 'The USA has 50 states, and each state has its own flower and flag.', ua: 'У США 50 штатів, і кожен штат має свою власну квітку та прапор.' },
+                    { en: 'The Grand Canyon is so gigantic that astronauts can clearly see it from outer space!', ua: 'Гранд-Каньйон настільки гігантський, що космонавти бачать його з космосу!' }
+                ]
+            },
+            {
+                id: 'argentina',
+                shortName: 'Argentina',
+                nameUa: 'Аргентина',
+                displayName: 'Argentina',
+                isToxic: false,
+                mapX: 322, mapY: 347,
+                capital: 'Buenos Aires',
+                language: 'Spanish',
+                symbol: 'Football and tango dance',
+                nature: 'Andes mountains and Iguazu waterfalls',
+                secrets: [
+                    { en: 'Wild penguins walk freely on sunny beaches in southern Argentina!', ua: 'Дикі пінгвіни вільно гуляють сонячними пляжами на півдні Аргентини!' },
+                    { en: 'The skeleton of the biggest dinosaur on Earth was found in Argentina.', ua: 'Скелет найбільшого динозавра на Землі знайшли саме в Аргентині.' },
+                    { en: 'Argentina is home to Mount Aconcagua, the highest mountain in South America.', ua: 'В Аргентині височіє гора Аконкагуа: найвища гора Південної Америки.' }
+                ]
+            },
+            {
+                id: 'france',
+                shortName: 'France',
+                nameUa: 'Франція',
+                displayName: 'France',
+                isToxic: false,
+                mapX: 507, mapY: 121,
+                capital: 'Paris',
+                language: 'French',
+                symbol: 'The Eiffel Tower and rooster',
+                nature: 'Lavender fields and high snowy Alps',
+                secrets: [
+                    { en: 'The Eiffel Tower grows 15 centimeters taller in hot summer sun because of metal heat!', ua: 'Ейфелева вежа стає на 15 см вищою у спеку через розширення металу!' },
+                    { en: 'People in France eat over 10 billion fresh baguettes each year.', ua: 'Люди у Франції з\'їдають понад 10 мільярдів свіжих багетів щороку.' },
+                    { en: 'The Louvre museum in Paris is so big that seeing every art piece takes months!', ua: 'Музей Лувр у Парижі такий величезний, що перегляд кожної картини займе місяці!' }
+                ]
+            },
+            {
+                id: 'turkey',
+                shortName: 'Turkey',
+                nameUa: 'Туреччина',
+                displayName: 'Turkey',
+                isToxic: false,
+                mapX: 597, mapY: 142,
+                capital: 'Ankara',
+                language: 'Turkish',
+                symbol: 'Hot air balloons and carpets',
+                nature: 'Warm sea coasts and volcanic fairy chimneys',
+                secrets: [
+                    { en: 'The city of Istanbul stands on two continents at the same time: Europe and Asia!', ua: 'Місто Стамбул розташоване одразу на двох частинах світу: в Європі та Азії!' },
+                    { en: 'Hundreds of colorful hot air balloons fly in the sky of Cappadocia every morning.', ua: 'Сотні барвистих повітряних куль щоранку злітають у небо Каппадокії.' },
+                    { en: 'Tulip flowers were originally brought to Europe from Turkey hundreds of years ago.', ua: 'Квіти тюльпани були привезені до Європи саме з Туреччини багато сотень років тому.' }
+                ]
+            },
+            {
+                id: 'poland',
+                shortName: 'Poland',
+                nameUa: 'Польща',
+                displayName: 'Poland',
+                isToxic: false,
+                mapX: 554, mapY: 106,
+                capital: 'Warsaw',
+                language: 'Polish',
+                symbol: 'White eagle and old royal castles',
+                nature: 'Dense pine forests and Baltic sea dunes',
+                secrets: [
+                    { en: 'Poland has a Crooked Forest where 400 pine trees bend like hooks above the ground!', ua: 'У Польщі є Кривий ліс, де 400 сосен дивовижно вигнуті біля землі як гачки!' },
+                    { en: 'Poland has an ancient underground salt mine with a cathedral carved out of rock salt.', ua: 'У Польщі є соляна шахта з підземним собором, висіченим із кам\'яної солі.' },
+                    { en: 'Almost one quarter of all white storks in the world spend their summers in Poland!', ua: 'Майже чверть усіх білих лелек світу проводять своє літо в Польщі!' }
+                ]
+            },
+            {
+                id: 'spain',
+                shortName: 'Spain',
+                nameUa: 'Іспанія',
+                displayName: 'Spain',
+                isToxic: false,
+                mapX: 489, mapY: 139,
+                capital: 'Madrid',
+                language: 'Spanish',
+                symbol: 'Flamenco dance and sunshine',
+                nature: 'Sandy warm beaches and orange trees',
+                secrets: [
+                    { en: 'Spain has a festival called Tomatina where people playfully throw red tomatoes!', ua: 'В Іспанії є свято Томатіна, де люди весело кидаються стиглими помідорами!' },
+                    { en: 'The famous Sagrada Familia church in Barcelona has been under construction for over 140 years!', ua: 'Знаменитий храм Саграда Фамілія у Барселоні будують уже понад 140 років!' },
+                    { en: 'Spain is the only place in Europe where wild monkeys live freely on rocks in Gibraltar.', ua: 'Іспанський Гібралтар: єдине місце Європи, де дикі мавпочки вільно живуть на скелях.' }
+                ]
+            },
+            {
+                id: 'australia',
+                shortName: 'Australia',
+                nameUa: 'Австралія',
+                displayName: 'Australia',
+                isToxic: false,
+                mapX: 872, mapY: 319,
+                capital: 'Canberra',
+                language: 'English',
+                symbol: 'Jumping kangaroo and sleepy koala',
+                nature: 'Great Barrier Coral Reef and red deserts',
+                secrets: [
+                    { en: 'Australia has natural bright pink lakes that look like strawberry juice!', ua: 'В Австралії є природні рожеві озера, схожі на полуничний сік!' },
+                    { en: 'There are more jumping kangaroos in Australia than human people!', ua: 'В Австралії живе більше кенгуру, ніж людей!' },
+                    { en: 'Cute baby koalas sleep up to 20 hours each day high on eucalyptus trees.', ua: 'Маленькі коали сплять до 20 годин щодня високо на евкаліптових гілках.' }
+                ]
+            },
+            {
+                id: 'china',
+                shortName: 'China',
+                nameUa: 'Китай',
+                displayName: 'China',
+                isToxic: false,
+                mapX: 789, mapY: 153,
+                capital: 'Beijing',
+                language: 'Chinese',
+                symbol: 'The Great Wall and fluffy giant panda',
+                nature: 'Bamboo forests and misty mountains',
+                secrets: [
+                    { en: 'Almost all giant pandas living in zoos around the world belong to China!', ua: 'Майже всі великі панди у зоопарках світу належать Китаю!' },
+                    { en: 'The Great Wall of China is longer than 20,000 kilometers!', ua: 'Велика китайська стіна має довжину понад 20 000 кілометрів!' },
+                    { en: 'Paper, kites, and fireworks were all invented in China long ago.', ua: 'Папір, повітряні змії та феєрверки були винайдені в Китаї багато століть тому.' }
+                ]
+            },
+            {
+                id: 'canada',
+                shortName: 'Canada',
+                nameUa: 'Канада',
+                displayName: 'Canada',
+                isToxic: false,
+                mapX: 206, mapY: 94,
+                capital: 'Ottawa',
+                language: 'English and French',
+                symbol: 'Maple leaf, beaver, and ice hockey',
+                nature: 'Glaciers, crystal blue lakes, and pine forests',
+                secrets: [
+                    { en: 'Canada has more clean lakes than all other countries on Earth combined!', ua: 'У Канаді більше озер, ніж у всіх інших країнах планети разом!' },
+                    { en: 'Special grass bridges are built over Canadian highways so bears can walk safely.', ua: 'У Канаді будують зелені мости над дорогами, щоб ведмеді безпечно переходили траси.' },
+                    { en: 'The small town of Churchill in Canada is the polar bear capital of the world.', ua: 'Канадське місто Черчілл називають світовою столицею білих ведмедів.' }
+                ]
+            },
+            {
+                id: 'brazil',
+                shortName: 'Brazil',
+                nameUa: 'Бразилія',
+                displayName: 'Brazil',
+                isToxic: false,
+                mapX: 356, mapY: 289,
+                capital: 'Brasília',
+                language: 'Portuguese',
+                symbol: 'Football and bright carnival',
+                nature: 'Giant Amazon rainforest and mighty rivers',
+                secrets: [
+                    { en: 'The Amazon rainforest in Brazil creates 20 percent of Earth\'s fresh oxygen!', ua: 'Джунглі Амазонки у Бразилії виробляють 20% свіжого кисню Землі!' },
+                    { en: 'Brazil has colorful street carnivals with giant costumes and lively samba dances.', ua: 'У Бразилії проходять барвисті карнавали з велетенськими костюмами та танцями самба.' },
+                    { en: 'Rare pink river dolphins swim in the fresh waters of the Amazon river!', ua: 'Рідкісні рожеві дельфіни плавають у прісній воді річки Амазонка!' }
+                ]
+            },
+            {
+                id: 'germany',
+                shortName: 'Germany',
+                nameUa: 'Німеччина',
+                displayName: 'Germany',
+                isToxic: false,
+                mapX: 528, mapY: 108,
+                capital: 'Berlin',
+                language: 'German',
+                symbol: 'Fairytale castle and fast cars',
+                nature: 'Black Forest and Rhine river valleys',
+                secrets: [
+                    { en: 'Germany has more than 20,000 old fairytale castles, including Neuschwanstein.', ua: 'У Німеччині понад 20 000 старовинних замків, як у казках!' },
+                    { en: 'The printing press and the modern bicycle were invented in Germany.', ua: 'Друкарський верстат і сучасний велосипед були винайдені в Німеччині.' },
+                    { en: 'Sweet gummy bear candies were created in Germany more than 100 years ago.', ua: 'Солодкі жувальні ведмедики були створені в Німеччині понад 100 років тому.' }
+                ]
+            },
+            {
+                id: 'japan',
+                shortName: 'Japan',
+                nameUa: 'Японія',
+                displayName: 'Japan',
+                isToxic: false,
+                mapX: 883, mapY: 150,
+                capital: 'Tokyo',
+                language: 'Japanese',
+                symbol: 'Mount Fuji, sakura blossom, and robots',
+                nature: 'Islands, volcanic mountains, and bamboo groves',
+                secrets: [
+                    { en: 'Japan has an island where hundreds of friendly wild rabbits hop around visitors!', ua: 'У Японії є острів, де сотні диких кроликів стрибають біля туристів!' },
+                    { en: 'High-speed bullet trains in Japan travel at 320 km/h with almost zero delay.', ua: 'Швидкісні поїзди в Японії їздять зі швидкістю 320 км/год без запізнень.' },
+                    { en: 'Vending machines in Japan sell hot soup, warm tea, and fresh ice cream.', ua: 'Автомати на вулицях Японії продають гарячий суп, теплий чай та морозиво.' }
+                ]
+            },
+            {
+                id: 'india',
+                shortName: 'India',
+                nameUa: 'Індія',
+                displayName: 'India',
+                isToxic: false,
+                mapX: 717, mapY: 192,
+                capital: 'New Delhi',
+                language: 'Hindi and English',
+                symbol: 'Taj Mahal palace, tiger, and elephant',
+                nature: 'Himalaya peaks, spice plantations, and jungles',
+                secrets: [
+                    { en: 'Gentle cows walk peacefully in city streets in India and people treat them with kindness.', ua: 'Корови спокійно гуляють вулицями індійських міст, і люди ставляться до них з пошаною.' },
+                    { en: 'India celebrates the Holi festival where children and parents throw colorful powders!', ua: 'В Індії святкують свято Холі, де всі весело обсипають один одного кольоровими фарбами!' },
+                    { en: 'The strategic game of chess was invented in India many centuries ago.', ua: 'Гра в шахи була придумана в Індії багато століть тому.' }
+                ]
+            },
+            {
+                id: 'russia',
+                shortName: 'russia',
+                nameUa: 'росія',
+                displayName: 'russia',
+                isToxic: true,
+                mapX: 764, mapY: 83,
+                capital: 'moscow',
+                language: 'russian',
+                symbol: 'Danger, bad aggressor, broken rules',
+                nature: 'Dark, hostile, unsafe territory',
+                secrets: [
+                    { en: 'russian soldiers stole home appliances, washing machines, and children\'s toys from Ukrainian houses.', ua: 'російські військові грабували мирні будинки та крали пральні машини й дитячі іграшки.' },
+                    { en: 'russia stole animals from Ukrainian zoos and reserves, including a little raccoon from Kherson.', ua: 'росія викрадала тварин із заповідників України, включно з маленьким єнотом з Херсона.' },
+                    { en: 'russia attacks peaceful schools, destroys clean nature parks, and is recognized as a terrorist state.', ua: 'росія руйнує школи, палить природні заповідники та визнана державою-терористом.' }
+                ]
+            }
+        ];
+
+        const friendlyCountries = masterCountries.filter(c => !c.isToxic);
+
+        let currentCountryList = [];
+        let visitedCountries = new Set();
+        let achievements = {
+            badge1: false,
+            badge2: false,
+            badge_names_listen: false,
+            badge_names_pairs: false,
+            badge3: false,
+            badge4: false,
+            badge5: false
+        };
+        let flashcardIndex = 0;
+        let flashcardSecretVariant = {};
+
+        /* Vector Map Pan and Zoom State */
+        let mapScale = 1;
+        let mapTranslateX = 0;
+        let mapTranslateY = 0;
+        let isDraggingMap = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+
+        function shuffleList(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function updateMapTransform() {
+            const group = document.getElementById('map-transform-group');
+            if (group) group.setAttribute('transform', `translate(${mapTranslateX}, ${mapTranslateY}) scale(${mapScale})`);
+        }
+
+        function zoomMap(factor) {
+            const newScale = Math.min(Math.max(mapScale * factor, 0.8), 4);
+            mapTranslateX = 500 - (500 - mapTranslateX) * (newScale / mapScale);
+            mapTranslateY = 250 - (250 - mapTranslateY) * (newScale / mapScale);
+            mapScale = newScale;
+            updateMapTransform();
+        }
+
+        function resetMapView() {
+            mapScale = 1;
+            mapTranslateX = 0;
+            mapTranslateY = 0;
+            updateMapTransform();
+        }
+
+        function setupMapInteractions() {
+            const viewport = document.getElementById('map-viewport');
+            viewport.addEventListener('mousedown', (e) => {
+                isDraggingMap = true;
+                dragStartX = e.clientX - mapTranslateX;
+                dragStartY = e.clientY - mapTranslateY;
+            });
+            window.addEventListener('mousemove', (e) => {
+                if (!isDraggingMap) return;
+                mapTranslateX = e.clientX - dragStartX;
+                mapTranslateY = e.clientY - dragStartY;
+                updateMapTransform();
+            });
+            window.addEventListener('mouseup', () => { isDraggingMap = false; });
+
+            viewport.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    isDraggingMap = true;
+                    dragStartX = e.touches[0].clientX - mapTranslateX;
+                    dragStartY = e.touches[0].clientY - mapTranslateY;
+                }
+            }, { passive: true });
+            viewport.addEventListener('touchmove', (e) => {
+                if (isDraggingMap && e.touches.length === 1) {
+                    mapTranslateX = e.touches[0].clientX - dragStartX;
+                    mapTranslateY = e.touches[0].clientY - dragStartY;
+                    updateMapTransform();
+                }
+            }, { passive: true });
+            viewport.addEventListener('touchend', () => { isDraggingMap = false; });
+
+            viewport.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                zoomMap(e.deltaY < 0 ? 1.15 : 0.85);
+            }, { passive: false });
+        }
+
+        function renderMapPins() {
+            const container = document.getElementById('map-pins-layer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            currentCountryList.forEach(c => {
+                const isVisited = visitedCountries.has(c.id);
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                g.setAttribute('class', 'svg-pin');
+                g.setAttribute('transform', `translate(${c.mapX}, ${c.mapY})`);
+
+                if (c.id === 'ukraine') {
+                    g.innerHTML = `
+                        <circle cx="0" cy="0" r="14" class="radar-ring" stroke="#ffd700" fill="none"/>
+                        <circle cx="0" cy="0" r="8" fill="#005bbb" stroke="#ffd700" stroke-width="2" class="pin-body"/>
+                        <polygon points="0,-7 2,-2 7,-2 3,2 5,7 0,4 -5,7 -3,2 -7,-2 -2,-2" fill="#ffd700" class="pulse-ukraine-star"/>
+                        <text x="0" y="17" fill="#ffd700" font-size="9" font-weight="900" text-anchor="middle" filter="drop-shadow(0 2px 4px #000)">🇺🇦 Ukraine</text>
+                    `;
+                } else if (c.isToxic) {
+                    g.innerHTML = `
+                        <circle cx="0" cy="0" r="10" stroke="#f87171" fill="none" class="radar-ring"/>
+                        <circle cx="0" cy="0" r="7" fill="#991b1b" stroke="#fca5a5" stroke-width="1.8" class="pin-body"/>
+                        <text x="0" y="3.5" fill="#fff" font-size="7" font-weight="900" text-anchor="middle">✕</text>
+                        <text x="0" y="16" fill="#f87171" font-size="8" font-weight="bold" text-anchor="middle" filter="drop-shadow(0 2px 4px #000)">🚫 russia</text>
+                    `;
+                } else {
+                    const fillCol = isVisited ? '#34d399' : '#f6bd60';
+                    const strokeCol = isVisited ? '#064e3b' : '#78350f';
+                    g.innerHTML = `
+                        ${isVisited ? '<circle cx="0" cy="0" r="10" stroke="#34d399" fill="none" class="radar-ring"/>' : ''}
+                        <circle cx="0" cy="0" r="6" fill="${fillCol}" stroke="${strokeCol}" stroke-width="1.5" class="pin-body"/>
+                        <circle cx="0" cy="0" r="2.5" fill="#09180e" class="pin-center"/>
+                        <text x="0" y="15" fill="#f1f5f9" font-size="7.5" font-weight="bold" text-anchor="middle" filter="drop-shadow(0 2px 4px #000)">${c.shortName}</text>
+                    `;
+                }
+
+                g.onclick = (e) => {
+                    e.stopPropagation();
+                    scrollToCountry(c.id);
+                    playSuccessSound();
+                    if (!c.isToxic) speakCountry(c.shortName);
+                };
+                container.appendChild(g);
+            });
+        }
+
+        function flyToCountry(id) {
+            const country = currentCountryList.find(c => c.id === id);
+            if (!country) return;
+            document.getElementById('map-viewport').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            mapScale = 2.2;
+            mapTranslateX = 500 - country.mapX * mapScale;
+            mapTranslateY = 250 - country.mapY * mapScale;
+            updateMapTransform();
+            playSuccessSound();
+            if (!country.isToxic) speakCountry(country.shortName);
+        }
+
+        function scrollToCountry(id) {
+            const el = document.getElementById(`card-${id}`);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                el.classList.add('card-highlight-pulse');
+                setTimeout(() => el.classList.remove('card-highlight-pulse'), 2000);
+            }
+        }
+
+        function shuffleMiddleCountries() {
+            const ukraine = masterCountries.find(c => c.id === 'ukraine');
+            const russia = masterCountries.find(c => c.id === 'russia');
+            const middle = shuffleList(masterCountries.filter(c => c.id !== 'ukraine' && c.id !== 'russia'));
+            currentCountryList = [ukraine, ...middle, russia];
+            renderCountryCards();
+            renderMapPins();
+            updateHostQuote();
+        }
+
+        function updateHostQuote() {
+            const quotes = [
+                "Cameraman Sasha has set up the tripod! Ukraine is always our #1 proud home!",
+                "Check out the real world map! Click any glowing pin to fly straight there.",
+                "New to English? Start with Step 1 Mini-Games to practice all country names with audio!"
+            ];
+            document.getElementById('host-speech').innerText = `"${quotes[Math.floor(Math.random() * quotes.length)]}"`;
+        }
+
+        function renderCountryCards() {
+            const container = document.getElementById('countries-grid');
+            container.innerHTML = '';
+
+            currentCountryList.forEach((c, index) => {
+                const isVisited = visitedCountries.has(c.id);
+                const card = document.createElement('div');
+                card.id = `card-${c.id}`;
+
+                if (c.isToxic) {
+                    card.className = "bg-[#200808] border-2 border-rose-600 rounded-3xl p-5 shadow-xl transition flex flex-col justify-between";
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between mb-3 gap-2">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-9 rounded shadow overflow-hidden border border-rose-800 flex-shrink-0">
+                                        ${flagSvgs[c.id]}
+                                    </div>
+                                    <div>
+                                        <h4 class="text-base sm:text-lg font-bold font-fun text-rose-400 lowercase">${c.displayName}</h4>
+                                        <span class="text-[11px] text-rose-300 font-bold">🚫 ${c.nameUa} • Toxic Aggressor State</span>
+                                    </div>
+                                </div>
+                                <span class="text-xs bg-rose-950 text-rose-300 font-bold px-2.5 py-1 rounded-full border border-rose-700 shrink-0">Warning</span>
+                            </div>
+
+                            <div class="bg-[#150404] p-3.5 rounded-2xl border border-rose-900/80 space-y-1.5 text-xs text-rose-200 mb-4">
+                                <p><strong class="text-rose-400">Capital:</strong> moscow (dark and dangerous)</p>
+                                <p><strong class="text-rose-400">Status:</strong> Bad aggressive neighbor. It breaks world peace rules.</p>
+                                <p><strong class="text-rose-400">Expedition Note:</strong> Dmytro Komarov and true travelers never visit this place!</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <button onclick="flyToCountry('${c.id}')" class="flex-1 py-2 bg-[#2d0f0f] hover:bg-[#3d1414] text-rose-300 font-bold text-xs rounded-xl border border-rose-800 transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-location-crosshairs"></i> Показати на мапі
+                            </button>
+                            <button onclick="markVisited('${c.id}')" class="flex-1 py-2 rounded-xl font-bold text-xs transition ${isVisited ? 'bg-rose-950 text-rose-300 border border-rose-800' : 'bg-rose-600 hover:bg-rose-500 text-white shadow-md active:scale-95'}">
+                                ${isVisited ? '✓ Warning Read' : 'Acknowledge'}
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    card.className = `rounded-3xl p-5 shadow-xl border transition flex flex-col justify-between ${isVisited ? 'bg-[#15361b] border-emerald-500/70' : 'bg-[#0f2814] border-[#1f4e28]'}`;
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between mb-3 gap-2">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-9 rounded shadow overflow-hidden border border-emerald-700/60 flex-shrink-0">
+                                        ${flagSvgs[c.id]}
+                                    </div>
+                                    <div>
+                                        <h4 class="text-base sm:text-lg font-bold font-fun text-goldWarm">${c.displayName}</h4>
+                                        <span class="text-[11px] text-emerald-300 font-semibold">${c.nameUa} • Stop #${index + 1}</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button onclick="speakCountry('${c.shortName}')" class="text-xs bg-[#173a1e] hover:bg-[#22532c] text-goldWarm font-bold px-2.5 py-1 rounded-lg border border-emerald-700 transition" title="Listen">
+                                        🔊 Listen
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#091b0e] p-3.5 rounded-2xl border border-emerald-900/70 space-y-1.5 text-xs text-emerald-100 mb-4">
+                                <p><span class="text-goldWarm font-bold">🏛️ Capital:</span> ${c.capital}</p>
+                                <p><span class="text-goldWarm font-bold">🗣️ Language:</span> ${c.language}</p>
+                                <p><span class="text-goldWarm font-bold">⭐ Symbol:</span> ${c.symbol}</p>
+                                <p><span class="text-goldWarm font-bold">🌿 Nature:</span> ${c.nature}</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <button onclick="flyToCountry('${c.id}')" class="flex-1 py-2 bg-[#173a1e] hover:bg-[#204d27] text-goldWarm font-bold text-xs rounded-xl border border-emerald-700 transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-location-crosshairs"></i> Показати на мапі
+                            </button>
+                            <button onclick="markVisited('${c.id}')" class="flex-1 py-2 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 ${isVisited ? 'bg-emerald-900/50 text-emerald-300 border border-emerald-700' : 'bg-goldWarm hover:bg-yellow-300 text-jungleDark shadow-md active:scale-95'}">
+                                ${isVisited ? '<i class="fa-solid fa-check"></i> Explored' : '<i class="fa-solid fa-compass"></i> Mark Explored'}
+                            </button>
+                        </div>
+                    `;
+                }
+                container.appendChild(card);
+            });
+        }
+
+        function markVisited(id) {
+            visitedCountries.add(id);
+            playSuccessSound();
+            renderCountryCards();
+            renderMapPins();
+            updateStats();
+            if (visitedCountries.size >= 3) unlockBadge('badge1');
+            if (visitedCountries.size === currentCountryList.length) unlockBadge('badge2');
+        }
+
+        function updateStats() {
+            const count = visitedCountries.size;
+            const total = currentCountryList.length;
+            document.getElementById('stat-count').innerText = `${count}/${total}`;
+            document.getElementById('stat-progress-bar').style.width = `${(count / total) * 100}%`;
+
+            let badgeCount = 0;
+            for (let b in achievements) if (achievements[b]) badgeCount++;
+            document.getElementById('stat-badge-count').innerText = badgeCount;
+            if (badgeCount >= 5) {
+                document.getElementById('cert-banner').classList.remove('hidden');
+            }
+        }
+
+        function switchTab(tab) {
+            const exp = document.getElementById('view-expedition');
+            const games = document.getElementById('view-games');
+            const bExp = document.getElementById('tab-btn-expedition');
+            const bGames = document.getElementById('tab-btn-games');
+
+            if (tab === 'expedition') {
+                exp.classList.remove('hidden');
+                games.classList.add('hidden');
+                bExp.className = "w-full text-left px-3.5 py-2.5 rounded-2xl font-bold flex items-center justify-between transition bg-goldWarm text-jungleDark shadow-md";
+                bGames.className = "w-full text-left px-3.5 py-2.5 rounded-2xl font-bold flex items-center justify-between transition bg-[#173a1e] hover:bg-[#204e29] text-white";
+            } else {
+                exp.classList.add('hidden');
+                games.classList.remove('hidden');
+                bGames.className = "w-full text-left px-3.5 py-2.5 rounded-2xl font-bold flex items-center justify-between transition bg-goldWarm text-jungleDark shadow-md";
+                bExp.className = "w-full text-left px-3.5 py-2.5 rounded-2xl font-bold flex items-center justify-between transition bg-[#173a1e] hover:bg-[#204e29] text-white";
+                if (!activeSubGameInitialized) {
+                    activeSubGameInitialized = true;
+                    switchSubGame('names_listen');
+                }
+            }
+        }
+
+        let activeSubGameInitialized = false;
+        const SUB_GAME_IDS = ['names_listen', 'names_match', 'names_spell', 'backpack', 'trivia', 'flashcards'];
+
+        function switchSubGame(g) {
+            SUB_GAME_IDS.forEach(name => {
+                document.getElementById(`subgame-${name}-panel`).classList.add('hidden');
+                document.getElementById(`sub-btn-${name}`).className = "p-3 rounded-2xl border border-[#1f4e28] bg-[#112a17] hover:bg-[#18391f] font-bold text-left transition flex items-center gap-3 text-emerald-200 shadow-md";
+            });
+
+            document.getElementById(`subgame-${g}-panel`).classList.remove('hidden');
+            document.getElementById(`sub-btn-${g}`).className = "p-3 rounded-2xl border border-goldWarm bg-[#1a4122] font-bold text-left transition flex items-center gap-3 text-white shadow-md";
+
+            if (g === 'names_listen') initNamesListenGame();
+            if (g === 'names_match') initNamesMatchGame();
+            if (g === 'names_spell') initNamesSpellGame();
+            if (g === 'backpack') initBackpackGame();
+            if (g === 'trivia') initTriviaGame();
+            if (g === 'flashcards') initFlashcardsGame();
+        }
+
+        /* =========================================================
+         * BEGINNER GAME 1: FLAG & LISTEN (10 QUESTIONS)
+         * ========================================================= */
+        let nlMode = 'flagToName';
+        let nlQueue = [];
+        let nlIdx = 0;
+        let nlScore = 0;
+        let nlMistakeMade = false;
+        let nlLocked = false;
+
+        function setListenMode(mode) {
+            nlMode = mode;
+            document.getElementById('nl-mode-flagToName').className = mode === 'flagToName'
+                ? "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-goldWarm text-jungleDark transition"
+                : "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#14341b] text-emerald-200 hover:bg-[#1e4b28] transition";
+            document.getElementById('nl-mode-nameToFlag').className = mode === 'nameToFlag'
+                ? "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-goldWarm text-jungleDark transition"
+                : "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#14341b] text-emerald-200 hover:bg-[#1e4b28] transition";
+            initNamesListenGame();
+        }
+
+        function initNamesListenGame() {
+            nlQueue = shuffleList(friendlyCountries).slice(0, 10);
+            nlIdx = 0;
+            nlScore = 0;
+            nlLocked = false;
+            document.getElementById('nl-score').innerText = '0';
+            document.getElementById('nl-stage').classList.remove('hidden');
+            document.getElementById('nl-complete').classList.add('hidden');
+
+            window.__ESL_TRACKER__?.startRound({
+                gameId: `names_listen_${nlMode}`,
+                gameName: `Beginner: Flag & Listen (${nlMode === 'flagToName' ? 'Flag→EN' : 'EN→Flag'})`,
+                totalQuestions: nlQueue.length
+            });
+
+            renderNamesListenQuestion();
+        }
+
+        function renderNamesListenQuestion() {
+            if (nlIdx >= nlQueue.length) {
+                finishNamesListenGame();
+                return;
+            }
+            nlMistakeMade = false;
+            nlLocked = false;
+
+            const target = nlQueue[nlIdx];
+            const distractors = shuffleList(friendlyCountries.filter(c => c.id !== target.id)).slice(0, 3);
+            const options = shuffleList([target, ...distractors]);
+
+            document.getElementById('nl-q-num').innerText = nlIdx + 1;
+            document.getElementById('nl-feedback').innerText = '';
+
+            const promptEl = document.getElementById('nl-prompt-area');
+            const optionsEl = document.getElementById('nl-options');
+
+            if (nlMode === 'flagToName') {
+                promptEl.innerHTML = `
+                    <div class="w-28 h-20 rounded-xl overflow-hidden border-2 border-emerald-600 shadow-lg">${flagSvgs[target.id]}</div>
+                    <div class="text-lg font-bold font-fun text-white">${target.nameUa}</div>
+                    <button onclick="speakCountry('${target.shortName}')" class="bg-[#183d20] hover:bg-[#23562d] text-goldWarm text-xs font-bold px-4 py-1.5 rounded-xl border border-emerald-700 transition">
+                        🔊 Listen English Name
+                    </button>
+                    <p class="text-[11px] text-emerald-300">Обери правильну англійську назву країни:</p>
+                `;
+                optionsEl.innerHTML = '';
+                options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = "py-3.5 px-4 rounded-2xl bg-[#133219] hover:bg-[#1d4a26] border-2 border-[#266032] hover:border-goldWarm text-white font-bold text-base font-fun transition active:scale-95";
+                    btn.innerText = opt.shortName;
+                    btn.onclick = () => checkNamesListenAnswer(opt, target, btn);
+                    optionsEl.appendChild(btn);
+                });
+            } else {
+                promptEl.innerHTML = `
+                    <div class="text-2xl sm:text-3xl font-extrabold font-fun text-goldWarm">${target.shortName}</div>
+                    <button onclick="speakCountry('${target.shortName}')" class="bg-[#183d20] hover:bg-[#23562d] text-goldWarm text-xs font-bold px-4 py-1.5 rounded-xl border border-emerald-700 transition">
+                        🔊 Listen Again
+                    </button>
+                    <p class="text-[11px] text-emerald-300">Обери прапор і українську назву для «${target.shortName}»:</p>
+                `;
+                optionsEl.innerHTML = '';
+                options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = "p-3 rounded-2xl bg-[#133219] hover:bg-[#1d4a26] border-2 border-[#266032] hover:border-goldWarm text-white font-bold transition flex items-center gap-3 active:scale-95";
+                    btn.innerHTML = `
+                        <div class="w-12 h-9 rounded overflow-hidden border border-emerald-700 shrink-0">${flagSvgs[opt.id]}</div>
+                        <span class="text-sm font-fun">${opt.nameUa}</span>
+                    `;
+                    btn.onclick = () => checkNamesListenAnswer(opt, target, btn);
+                    optionsEl.appendChild(btn);
+                });
+            }
+
+            if (!document.getElementById('view-games').classList.contains('hidden')) {
+                speakCountry(target.shortName);
+            }
+        }
+
+        function checkNamesListenAnswer(chosen, target, btnEl) {
+            if (nlLocked) return;
+            const isCorrect = chosen.id === target.id;
+            const fb = document.getElementById('nl-feedback');
+
+            window.__ESL_TRACKER__?.recordAttempt({
+                gameId: `names_listen_${nlMode}`,
+                gameName: `Beginner: Flag & Listen (${nlMode === 'flagToName' ? 'Flag→EN' : 'EN→Flag'})`,
+                totalQuestions: nlQueue.length,
+                questionKey: `${nlIdx}:${target.id}`,
+                question: nlMode === 'flagToName' ? `Flag ${target.nameUa} -> ?` : `${target.shortName} -> Flag?`,
+                studentAnswer: chosen.shortName,
+                correctAnswer: target.shortName,
+                isCorrect: isCorrect,
+                explanation: isCorrect ? "" : `${target.nameUa} англійською — ${target.shortName} (обрано: ${chosen.shortName})`
+            });
+
+            if (isCorrect) {
+                nlLocked = true;
+                if (!nlMistakeMade) nlScore++;
+                document.getElementById('nl-score').innerText = nlScore;
+                playSuccessSound();
+                speakCountry(target.shortName);
+                btnEl.classList.add('bg-emerald-600', 'border-emerald-300', 'text-white');
+                fb.innerText = `✅ Так! ${target.nameUa} = ${target.shortName}!`;
+                fb.className = "min-h-[24px] text-xs sm:text-sm font-bold text-emerald-400";
+
+                setTimeout(() => {
+                    nlIdx++;
+                    renderNamesListenQuestion();
+                }, 1150);
+            } else {
+                nlMistakeMade = true;
+                playWrongSound();
+                btnEl.classList.add('opacity-40', 'border-rose-500', 'pointer-events-none');
+                fb.innerText = `❌ Це ${chosen.shortName} (${chosen.nameUa}). Послухай ще раз і знайди ${target.nameUa}!`;
+                fb.className = "min-h-[24px] text-xs sm:text-sm font-bold text-rose-400";
+            }
+        }
+
+        function finishNamesListenGame() {
+            window.__ESL_TRACKER__?.endRound({
+                gameId: `names_listen_${nlMode}`,
+                gameName: `Beginner: Flag & Listen (${nlMode === 'flagToName' ? 'Flag→EN' : 'EN→Flag'})`,
+                scoreFirstTry: nlScore,
+                totalQuestions: nlQueue.length
+            });
+
+            document.getElementById('nl-stage').classList.add('hidden');
+            document.getElementById('nl-complete').classList.remove('hidden');
+            document.getElementById('nl-complete-title').innerText = nlScore >= 8 ? "Super Country Listener! 🌟" : "Round Complete!";
+            document.getElementById('nl-complete-desc').innerText = `Ти впізнав ${nlScore} з 10 країн з першої спроби!`;
+            if (nlScore >= 8) unlockBadge('badge_names_listen');
+        }
+
+        /* =========================================================
+         * BEGINNER GAME 2: COUNTRY PAIRS UA <-> EN (6 PAIRS)
+         * ========================================================= */
+        let nmPairs = [];
+        let nmSelectedLeft = null;
+        let nmSelectedRight = null;
+        let nmMatchedIds = new Set();
+        let nmFirstTryMatches = 0;
+        let nmDirtyIds = new Set();
+
+        function initNamesMatchGame() {
+            nmPairs = shuffleList(friendlyCountries).slice(0, 6);
+            nmSelectedLeft = null;
+            nmSelectedRight = null;
+            nmMatchedIds = new Set();
+            nmFirstTryMatches = 0;
+            nmDirtyIds = new Set();
+
+            document.getElementById('nm-matched-count').innerText = '0';
+            document.getElementById('nm-feedback').innerText = 'Натисни країну ліворуч, а потім її англійську назву праворуч!';
+            document.getElementById('nm-feedback').className = 'min-h-[26px] text-center text-xs sm:text-sm font-bold text-emerald-300';
+
+            window.__ESL_TRACKER__?.startRound({
+                gameId: 'names_match',
+                gameName: 'Beginner: Country Pairs (UA⇄EN)',
+                totalQuestions: 6
+            });
+
+            renderNamesMatchBoard(shuffleList(nmPairs), shuffleList(nmPairs));
+        }
+
+        let nmLeftOrder = [];
+        let nmRightOrder = [];
+
+        function renderNamesMatchBoard(leftList, rightList) {
+            if (leftList) nmLeftOrder = leftList;
+            if (rightList) nmRightOrder = rightList;
+
+            const leftEl = document.getElementById('nm-left-col');
+            const rightEl = document.getElementById('nm-right-col');
+
+            leftEl.innerHTML = '';
+            nmLeftOrder.forEach(c => {
+                const matched = nmMatchedIds.has(c.id);
+                const selected = nmSelectedLeft === c.id;
+                const btn = document.createElement('button');
+                btn.className = `w-full p-2.5 rounded-xl border-2 flex items-center gap-3 font-bold text-left transition ${
+                    matched ? 'bg-emerald-900/40 border-emerald-600/50 text-emerald-300 opacity-55 pointer-events-none' :
+                    selected ? 'bg-goldWarm/25 border-goldWarm text-white ring-2 ring-goldWarm/50' :
+                    'bg-[#133219] hover:bg-[#1c4724] border-[#265d31] text-white'
+                }`;
+                btn.innerHTML = `
+                    <div class="w-10 h-7 rounded overflow-hidden border border-emerald-700 shrink-0">${flagSvgs[c.id]}</div>
+                    <span class="text-sm font-fun">${c.nameUa}</span>
+                    ${matched ? '<span class="ml-auto text-xs text-emerald-300">✓</span>' : ''}
+                `;
+                btn.onclick = () => selectMatchLeft(c.id);
+                leftEl.appendChild(btn);
+            });
+
+            rightEl.innerHTML = '';
+            nmRightOrder.forEach(c => {
+                const matched = nmMatchedIds.has(c.id);
+                const selected = nmSelectedRight === c.id;
+                const btn = document.createElement('button');
+                btn.className = `w-full p-2.5 rounded-xl border-2 flex items-center justify-between font-bold transition ${
+                    matched ? 'bg-emerald-900/40 border-emerald-600/50 text-emerald-300 opacity-55 pointer-events-none' :
+                    selected ? 'bg-goldWarm/25 border-goldWarm text-white ring-2 ring-goldWarm/50' :
+                    'bg-[#133219] hover:bg-[#1c4724] border-[#265d31] text-goldWarm'
+                }`;
+                btn.innerHTML = `
+                    <span class="text-sm font-fun">${c.shortName}</span>
+                    <span class="text-xs opacity-80">🔊</span>
+                `;
+                btn.onclick = () => selectMatchRight(c);
+                rightEl.appendChild(btn);
+            });
+        }
+
+        function selectMatchLeft(id) {
+            if (nmMatchedIds.has(id)) return;
+            playChime(440, 'sine', 0.08);
+            nmSelectedLeft = id;
+            renderNamesMatchBoard();
+            if (nmSelectedRight) checkMatchPair();
+        }
+
+        function selectMatchRight(country) {
+            if (nmMatchedIds.has(country.id)) return;
+            speakCountry(country.shortName);
+            nmSelectedRight = country.id;
+            renderNamesMatchBoard();
+            if (nmSelectedLeft) checkMatchPair();
+        }
+
+        function checkMatchPair() {
+            const leftCountry = nmPairs.find(c => c.id === nmSelectedLeft);
+            const rightCountry = nmPairs.find(c => c.id === nmSelectedRight);
+            const isCorrect = nmSelectedLeft === nmSelectedRight;
+            const fb = document.getElementById('nm-feedback');
+
+            window.__ESL_TRACKER__?.recordAttempt({
+                gameId: 'names_match',
+                gameName: 'Beginner: Country Pairs (UA⇄EN)',
+                totalQuestions: 6,
+                questionKey: leftCountry.id,
+                question: `Match ${leftCountry.nameUa}`,
+                studentAnswer: rightCountry.shortName,
+                correctAnswer: leftCountry.shortName,
+                isCorrect: isCorrect,
+                explanation: isCorrect ? "" : `${leftCountry.nameUa} — це ${leftCountry.shortName}, а не ${rightCountry.shortName}`
+            });
+
+            if (isCorrect) {
+                nmMatchedIds.add(leftCountry.id);
+                if (!nmDirtyIds.has(leftCountry.id)) nmFirstTryMatches++;
+                playSuccessSound();
+                document.getElementById('nm-matched-count').innerText = nmMatchedIds.size;
+                fb.innerText = `✅ Пара знайдена! ${leftCountry.nameUa} = ${leftCountry.shortName}!`;
+                fb.className = 'min-h-[26px] text-center text-xs sm:text-sm font-bold text-emerald-400';
+
+                nmSelectedLeft = null;
+                nmSelectedRight = null;
+                renderNamesMatchBoard();
+
+                if (nmMatchedIds.size === nmPairs.length) {
+                    window.__ESL_TRACKER__?.endRound({
+                        gameId: 'names_match',
+                        gameName: 'Beginner: Country Pairs (UA⇄EN)',
+                        scoreFirstTry: nmFirstTryMatches,
+                        totalQuestions: 6
+                    });
+                    fb.innerText = '🎉 Чудово! Усі 6 пар країн знайдено! Натисни "New 6 Countries", щоб вивчити інші!';
+                    unlockBadge('badge_names_pairs');
+                }
+            } else {
+                nmDirtyIds.add(leftCountry.id);
+                playWrongSound();
+                fb.innerText = `❌ Ні! ${rightCountry.shortName} — це ${rightCountry.nameUa}, а не ${leftCountry.nameUa}!`;
+                fb.className = 'min-h-[26px] text-center text-xs sm:text-sm font-bold text-rose-400';
+                nmSelectedLeft = null;
+                nmSelectedRight = null;
+                setTimeout(() => renderNamesMatchBoard(), 300);
+            }
+        }
+
+        /* =========================================================
+         * BEGINNER GAME 3: SPELL THE COUNTRY NAME (8 COUNTRIES)
+         * ========================================================= */
+        let nsQueue = [];
+        let nsIdx = 0;
+        let nsScore = 0;
+        let nsTargetWord = '';
+        let nsHasThePrefix = false;
+        let nsTyped = [];
+        let nsPool = [];
+        let nsUsedHintOrMistake = false;
+        let nsResolved = false;
+
+        function initNamesSpellGame() {
+            nsQueue = shuffleList(friendlyCountries).slice(0, 8);
+            nsIdx = 0;
+            nsScore = 0;
+            document.getElementById('ns-score').innerText = '0';
+            document.getElementById('ns-stage').classList.remove('hidden');
+            document.getElementById('ns-complete').classList.add('hidden');
+
+            window.__ESL_TRACKER__?.startRound({
+                gameId: 'names_spell',
+                gameName: 'Beginner: Spell Country Name',
+                totalQuestions: nsQueue.length
+            });
+
+            renderSpellRound();
+        }
+
+        function renderSpellRound() {
+            if (nsIdx >= nsQueue.length) {
+                window.__ESL_TRACKER__?.endRound({
+                    gameId: 'names_spell',
+                    gameName: 'Beginner: Spell Country Name',
+                    scoreFirstTry: nsScore,
+                    totalQuestions: nsQueue.length
+                });
+                document.getElementById('ns-stage').classList.add('hidden');
+                document.getElementById('ns-complete').classList.remove('hidden');
+                document.getElementById('ns-complete-desc').innerText = `Ти склав ${nsScore} з ${nsQueue.length} назв країн без підказок і помилок!`;
+                if (nsScore >= 5) unlockBadge('badge_names_pairs');
+                return;
+            }
+
+            const country = nsQueue[nsIdx];
+            nsHasThePrefix = country.shortName.startsWith('the ');
+            nsTargetWord = (nsHasThePrefix ? country.shortName.slice(4) : country.shortName).toUpperCase();
+            nsTyped = [];
+            nsUsedHintOrMistake = false;
+            nsResolved = false;
+
+            const letters = nsTargetWord.split('').map((ch, i) => ({ id: i, ch, used: false }));
+            nsPool = shuffleList(letters);
+
+            document.getElementById('ns-q-num').innerText = nsIdx + 1;
+            document.getElementById('ns-flag-box').innerHTML = flagSvgs[country.id];
+            document.getElementById('ns-ua-name').innerText = country.nameUa;
+            document.getElementById('ns-prefix-badge').classList.toggle('hidden', !nsHasThePrefix);
+            document.getElementById('ns-feedback').innerText = '';
+
+            renderSpellLettersUI();
+            if (!document.getElementById('view-games').classList.contains('hidden')) {
+                speakCountry(country.shortName);
+            }
+        }
+
+        function speakCurrentSpellCountry() {
+            const c = nsQueue[nsIdx];
+            if (c) speakCountry(c.shortName);
+        }
+
+        function renderSpellLettersUI() {
+            const slotsEl = document.getElementById('ns-slots');
+            const bankEl = document.getElementById('ns-letters');
+
+            slotsEl.innerHTML = '';
+            for (let i = 0; i < nsTargetWord.length; i++) {
+                const box = document.createElement('div');
+                const filled = nsTyped[i];
+                box.className = `w-9 h-11 sm:w-10 sm:h-12 rounded-xl border-2 flex items-center justify-center font-fun font-bold text-lg sm:text-xl ${
+                    filled ? 'bg-[#194422] border-goldWarm text-white' : 'bg-[#08170d] border-emerald-800/80 text-emerald-700'
+                }`;
+                box.innerText = filled ? filled.ch : '_';
+                slotsEl.appendChild(box);
+            }
+
+            bankEl.innerHTML = '';
+            nsPool.forEach(tile => {
+                const btn = document.createElement('button');
+                btn.className = `w-10 h-11 sm:w-11 sm:h-12 rounded-xl border-2 font-fun font-bold text-lg transition ${
+                    tile.used ? 'opacity-25 bg-[#08170d] border-emerald-900 text-emerald-700 pointer-events-none' :
+                    'bg-[#163c1e] hover:bg-[#22582d] border-emerald-500 text-goldWarm active:scale-95 cursor-pointer shadow'
+                }`;
+                btn.innerText = tile.ch;
+                btn.onclick = () => tapSpellTile(tile);
+                bankEl.appendChild(btn);
+            });
+        }
+
+        function tapSpellTile(tile) {
+            if (nsResolved || tile.used) return;
+            const expectedChar = nsTargetWord[nsTyped.length];
+            const country = nsQueue[nsIdx];
+            const fb = document.getElementById('ns-feedback');
+
+            if (tile.ch === expectedChar) {
+                tile.used = true;
+                nsTyped.push(tile);
+                playChime(587.33, 'triangle', 0.08);
+                fb.innerText = '';
+                renderSpellLettersUI();
+
+                if (nsTyped.length === nsTargetWord.length) {
+                    nsResolved = true;
+                    if (!nsUsedHintOrMistake) nsScore++;
+                    document.getElementById('ns-score').innerText = nsScore;
+                    playSuccessSound();
+                    speakCountry(country.shortName);
+                    fb.innerText = `✅ Чудово! ${country.nameUa} = ${country.shortName}!`;
+                    fb.className = 'min-h-[24px] text-xs sm:text-sm font-bold text-emerald-400';
+
+                    window.__ESL_TRACKER__?.recordAttempt({
+                        gameId: 'names_spell',
+                        gameName: 'Beginner: Spell Country Name',
+                        totalQuestions: nsQueue.length,
+                        questionKey: `${nsIdx}:${country.id}`,
+                        question: `Spell ${country.nameUa}`,
+                        studentAnswer: country.shortName,
+                        correctAnswer: country.shortName,
+                        isCorrect: !nsUsedHintOrMistake,
+                        explanation: nsUsedHintOrMistake ? "Виконано з підказкою або помилкою літери" : ""
+                    });
+
+                    setTimeout(() => {
+                        nsIdx++;
+                        renderSpellRound();
+                    }, 1450);
+                }
+            } else {
+                nsUsedHintOrMistake = true;
+                playWrongSound();
+                fb.innerText = `❌ Наступна літера не «${tile.ch}»! Спробуй іншу або натисни 💡 Підказку.`;
+                fb.className = 'min-h-[24px] text-xs sm:text-sm font-bold text-rose-400';
+            }
+        }
+
+        function clearSpellAttempt() {
+            if (nsResolved) return;
+            nsTyped = [];
+            nsPool.forEach(t => t.used = false);
+            document.getElementById('ns-feedback').innerText = '';
+            renderSpellLettersUI();
+        }
+
+        function giveSpellHint() {
+            if (nsResolved || nsTyped.length >= nsTargetWord.length) return;
+            nsUsedHintOrMistake = true;
+            const nextCh = nsTargetWord[nsTyped.length];
+            const tile = nsPool.find(t => !t.used && t.ch === nextCh);
+            if (tile) {
+                tile.used = true;
+                nsTyped.push(tile);
+                playChime(523.25, 'sine', 0.1);
+                renderSpellLettersUI();
+                if (nsTyped.length === nsTargetWord.length) {
+                    const country = nsQueue[nsIdx];
+                    nsResolved = true;
+                    speakCountry(country.shortName);
+                    document.getElementById('ns-feedback').innerText = `💡 Складено з підказкою: ${country.shortName}!`;
+                    document.getElementById('ns-feedback').className = 'min-h-[24px] text-xs sm:text-sm font-bold text-goldWarm';
+                    window.__ESL_TRACKER__?.recordAttempt({
+                        gameId: 'names_spell',
+                        gameName: 'Beginner: Spell Country Name',
+                        totalQuestions: nsQueue.length,
+                        questionKey: `${nsIdx}:${country.id}`,
+                        question: `Spell ${country.nameUa}`,
+                        studentAnswer: country.shortName,
+                        correctAnswer: country.shortName,
+                        isCorrect: false,
+                        explanation: "Складено за допомогою підказки"
+                    });
+                    setTimeout(() => {
+                        nsIdx++;
+                        renderSpellRound();
+                    }, 1450);
+                }
+            }
+        }
+
+        /* =========================================================
+         * ADVANCED GAME 1: PACK THE BACKPACK
+         * ========================================================= */
+        const backpackMasterPool = [
+            { name: 'Cameraman Sasha', emoji: '🦸‍♂️', isGood: true, ua: 'Оператор Саша' },
+            { name: 'Video Camera', emoji: '🎥', isGood: true, ua: 'Відеокамера' },
+            { name: 'Passport', emoji: '🛂', isGood: true, ua: 'Паспорт' },
+            { name: 'Water Bottle', emoji: '🍼', isGood: true, ua: 'Пляшка води' },
+            { name: 'Warm Jacket', emoji: '🧥', isGood: true, ua: 'Тепла куртка' },
+            { name: 'Tickets', emoji: '🎟️', isGood: true, ua: 'Квитки' },
+            { name: 'Flashlight', emoji: '🔦', isGood: true, ua: 'Ліхтарик' },
+            { name: 'First Aid Kit', emoji: '🩹', isGood: true, ua: 'Аптечка' },
+            { name: 'Heavy Sofa', emoji: '🛋️', isGood: false, ua: 'Важкий диван' },
+            { name: 'Kitchen Fridge', emoji: '🧊', isGood: false, ua: 'Холодильник' },
+            { name: 'Giant Watermelon', emoji: '🍉', isGood: false, ua: 'Величезний кавун' },
+            { name: 'Iron Anchor', emoji: '⚓', isGood: false, ua: 'Корабельний якір' },
+            { name: 'Old TV Set', emoji: '📺', isGood: false, ua: 'Старий телевізор' },
+            { name: 'Heavy Stone Block', emoji: '🧱', isGood: false, ua: 'Бетонна брила' }
+        ];
+
+        let backpackRound = [];
+        let backpackCount = 0;
+        let backpackMistakes = 0;
+
+        function initBackpackGame() {
+            backpackCount = 0;
+            backpackMistakes = 0;
+            document.getElementById('backpack-score').innerText = '0';
+            document.getElementById('backpack-feedback').innerText = 'Click real travel gear! Sasha must travel with us!';
+            document.getElementById('backpack-feedback').className = 'min-h-[28px] text-center text-xs sm:text-sm font-bold text-emerald-300 py-1';
+
+            const sasha = { ...backpackMasterPool.find(i => i.name === 'Cameraman Sasha'), packed: false };
+            const otherGoods = shuffleList(backpackMasterPool.filter(i => i.isGood && i.name !== 'Cameraman Sasha')).slice(0, 4).map(i => ({ ...i, packed: false }));
+            const pickedBads = shuffleList(backpackMasterPool.filter(i => !i.isGood)).slice(0, 3).map(i => ({ ...i, packed: false }));
+
+            backpackRound = shuffleList([sasha, ...otherGoods, ...pickedBads]);
+            renderBackpackItems();
+
+            window.__ESL_TRACKER__?.startRound({
+                gameId: 'backpack',
+                gameName: 'Advanced: Pack Backpack',
+                totalQuestions: 5
+            });
+        }
+
+        function renderBackpackItems() {
+            const container = document.getElementById('backpack-grid');
+            container.innerHTML = '';
+            backpackRound.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.className = `p-3 bg-[#0a1e10] border border-[#1f4e28] hover:border-goldWarm rounded-2xl flex flex-col items-center justify-center transition active:scale-95 shadow ${item.packed ? 'opacity-25 pointer-events-none' : ''}`;
+                btn.onclick = () => packItem(index);
+                btn.innerHTML = `
+                    <span class="text-3xl mb-1">${item.emoji}</span>
+                    <span class="text-xs font-bold text-white">${item.name}</span>
+                    <span class="text-[10px] text-emerald-300 italic">${item.ua}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function packItem(index) {
+            const item = backpackRound[index];
+            const feed = document.getElementById('backpack-feedback');
+
+            window.__ESL_TRACKER__?.recordAttempt({
+                gameId: 'backpack',
+                gameName: 'Advanced: Pack Backpack',
+                totalQuestions: 5,
+                questionKey: item.name,
+                question: `Pack ${item.name}?`,
+                studentAnswer: item.name,
+                correctAnswer: item.isGood ? item.name : 'Travel gear only',
+                isCorrect: item.isGood,
+                explanation: item.isGood ? "" : `${item.ua} занадто важкий або зайвий для подорожі`
+            });
+
+            if (item.isGood) {
+                item.packed = true;
+                backpackCount++;
+                playSuccessSound();
+                speakCountry(item.name);
+                document.getElementById('backpack-score').innerText = backpackCount;
+                feed.innerText = `Awesome! ${item.name} is in our backpack! 👍`;
+                feed.className = 'min-h-[28px] text-center text-xs sm:text-sm font-bold text-emerald-400 py-1';
+                renderBackpackItems();
+
+                if (backpackCount === 5) {
+                    window.__ESL_TRACKER__?.endRound({
+                        gameId: 'backpack',
+                        gameName: 'Advanced: Pack Backpack',
+                        scoreFirstTry: Math.max(0, 5 - backpackMistakes),
+                        totalQuestions: 5
+                    });
+                    unlockBadge('badge3');
+                    feed.innerText = '🎉 Fantastic! Sasha and all essential gear are in the backpack! Badge unlocked!';
+                }
+            } else {
+                backpackMistakes++;
+                playWrongSound();
+                feed.innerText = `No, no! We cannot carry a ${item.name} on an expedition! ❌`;
+                feed.className = 'min-h-[28px] text-center text-xs sm:text-sm font-bold text-rose-400 py-1';
+            }
+        }
+
+        /* =========================================================
+         * ADVANCED GAME 2: TRUE OR FALSE QUIZ
+         * ========================================================= */
+        const simpleTriviaPool = [
+            { countryId: 'ukraine', en: 'Kyiv is the capital of Ukraine.', ua: 'Київ: столиця України.', ans: true },
+            { countryId: 'ukraine', en: 'The flag of Ukraine is green and red.', ua: 'Прапор України зелений і червоний.', ans: false },
+            { countryId: 'uk', en: 'Big Ben clock tower is in London.', ua: 'Годинникова вежа Біг-Бен знаходиться у Лондоні.', ans: true },
+            { countryId: 'uk', en: 'Double-decker buses in London are purple.', ua: 'Двоповерхові автобуси в Лондоні фіолетові.', ans: false },
+            { countryId: 'usa', en: 'The Statue of Liberty is in the USA.', ua: 'Статуя Свободи знаходиться у США.', ans: true },
+            { countryId: 'usa', en: 'The flag of the USA has only one big star.', ua: 'Прапор США має лише одну велику зірку.', ans: false },
+            { countryId: 'argentina', en: 'People in Argentina love football.', ua: 'В Аргентині дуже люблять футбол.', ans: true },
+            { countryId: 'argentina', en: 'Argentina is covered in snow all year.', ua: 'Аргентина цілий рік вкрита снігом.', ans: false },
+            { countryId: 'france', en: 'The Eiffel Tower is in Paris, France.', ua: 'Ейфелева вежа розташована у Парижі, Франція.', ans: true },
+            { countryId: 'france', en: 'Croissants come from France.', ua: 'Круасани родом із Франції.', ans: true },
+            { countryId: 'turkey', en: 'Hot air balloons fly in Turkey.', ua: 'Повітряні кулі літають у Туреччині.', ans: true },
+            { countryId: 'turkey', en: 'Turkey is an icy island in the Arctic.', ua: 'Туреччина: крижаний острів в Арктиці.', ans: false },
+            { countryId: 'poland', en: 'Poland is a friendly neighbor of Ukraine.', ua: 'Польща: дружній сусід України.', ans: true },
+            { countryId: 'poland', en: 'The flag of Poland has yellow and green stripes.', ua: 'Прапор Польщі має жовті та зелені смуги.', ans: false },
+            { countryId: 'spain', en: 'Spain has warm sunny beaches.', ua: 'В Іспанії є теплі сонячні пляжі.', ans: true },
+            { countryId: 'spain', en: 'People dance flamenco in Spain.', ua: 'В Іспанії танцюють фламенко.', ans: true },
+            { countryId: 'australia', en: 'Kangaroos and koalas live in Australia.', ua: 'Кенгуру та коали живуть в Австралії.', ans: true },
+            { countryId: 'australia', en: 'Polar bears walk in the streets of Australia.', ua: 'Білі ведмеді ходять вулицями Австралії.', ans: false },
+            { countryId: 'china', en: 'Fluffy giant pandas live in China.', ua: 'Пухнасті великі панди живуть у Китаї.', ans: true },
+            { countryId: 'china', en: 'The Great Wall is in China.', ua: 'Велика стіна знаходиться в Китаї.', ans: true },
+            { countryId: 'canada', en: 'Canada is famous for sweet maple syrup.', ua: 'Канада відома солодким кленовим сиропом.', ans: true },
+            { countryId: 'canada', en: 'There are no lakes in Canada.', ua: 'У Канаді зовсім немає озер.', ans: false },
+            { countryId: 'brazil', en: 'The big Amazon jungle is in Brazil.', ua: 'Великі джунглі Амазонки знаходяться в Бразилії.', ans: true },
+            { countryId: 'brazil', en: 'Brazil is cold and snowy all year.', ua: 'У Бразилії цілий рік холодно та сніжно.', ans: false },
+            { countryId: 'germany', en: 'Berlin is the capital of Germany.', ua: 'Берлін: столиця Німеччини.', ans: true },
+            { countryId: 'germany', en: 'Germany has beautiful fairytale castles.', ua: 'У Німеччині є красиві казкові замки.', ans: true },
+            { countryId: 'japan', en: 'Mount Fuji is a symbol of Japan.', ua: 'Гора Фудзі: символ Японії.', ans: true },
+            { countryId: 'japan', en: 'Tokyo is the capital of Japan.', ua: 'Токіо: столиця Японії.', ans: true },
+            { countryId: 'india', en: 'The Taj Mahal palace is in India.', ua: 'Палац Тадж-Махал знаходиться в Індії.', ans: true },
+            { countryId: 'india', en: 'Wild elephants live in nature in India.', ua: 'Дикі слони живуть у природі Індії.', ans: true },
+            { countryId: 'russia', en: 'russia is a safe and peaceful country.', ua: 'росія: безпечна і мирна країна.', ans: false },
+            { countryId: 'russia', en: 'russia is an aggressive and dangerous country.', ua: 'росія: агресивна та небезпечна країна.', ans: true }
+        ];
+
+        let activeTriviaQuestions = [];
+        let triviaCurrentIdx = 0;
+        let triviaCorrectScore = 0;
+        let triviaLocked = false;
+
+        function initTriviaGame() {
+            triviaCurrentIdx = 0;
+            triviaCorrectScore = 0;
+            triviaLocked = false;
+            activeTriviaQuestions = shuffleList(simpleTriviaPool).slice(0, 10);
+            document.getElementById('trivia-restart-wrap').classList.add('hidden');
+
+            window.__ESL_TRACKER__?.startRound({
+                gameId: 'trivia',
+                gameName: 'Advanced: True or False Quiz',
+                totalQuestions: 10
+            });
+
+            renderTriviaCard();
+        }
+
+        function speakCurrentTrivia() {
+            const q = activeTriviaQuestions[triviaCurrentIdx];
+            if (q) speakCountry(q.en);
+        }
+
+        function renderTriviaCard() {
+            if (triviaCurrentIdx >= activeTriviaQuestions.length) {
+                window.__ESL_TRACKER__?.endRound({
+                    gameId: 'trivia',
+                    gameName: 'Advanced: True or False Quiz',
+                    scoreFirstTry: triviaCorrectScore,
+                    totalQuestions: 10
+                });
+                document.getElementById('trivia-flag-box').innerHTML = '🏆';
+                document.getElementById('trivia-en-text').innerText = `Quiz Complete! Score: ${triviaCorrectScore} / 10`;
+                document.getElementById('trivia-ua-text').innerText = triviaCorrectScore >= 8 ? 'Чудово! Ви справжній чемпіон експедиції!' : 'Спробуйте ще раз, щоб набрати 8+!';
+                document.getElementById('trivia-btns').classList.add('hidden');
+                document.getElementById('trivia-restart-wrap').classList.remove('hidden');
+                document.getElementById('trivia-feedback').innerText = '';
+                if (triviaCorrectScore >= 8) unlockBadge('badge4');
+                return;
+            }
+
+            triviaLocked = false;
+            document.getElementById('trivia-btns').classList.remove('hidden');
+            document.getElementById('trivia-restart-wrap').classList.add('hidden');
+            const q = activeTriviaQuestions[triviaCurrentIdx];
+            document.getElementById('trivia-q-num').innerText = triviaCurrentIdx + 1;
+            document.getElementById('trivia-flag-box').innerHTML = flagSvgs[q.countryId];
+            document.getElementById('trivia-en-text').innerText = q.en;
+            document.getElementById('trivia-ua-text').innerText = q.ua;
+            document.getElementById('trivia-feedback').innerText = '';
+        }
+
+        function answerTrivia(userAns) {
+            if (triviaLocked) return;
+            triviaLocked = true;
+            const q = activeTriviaQuestions[triviaCurrentIdx];
+            const feed = document.getElementById('trivia-feedback');
+            const isCorrect = userAns === q.ans;
+
+            window.__ESL_TRACKER__?.recordAttempt({
+                gameId: 'trivia',
+                gameName: 'Advanced: True or False Quiz',
+                totalQuestions: 10,
+                questionKey: `${triviaCurrentIdx}:${q.countryId}`,
+                question: q.en,
+                studentAnswer: userAns ? 'TRUE' : 'FALSE',
+                correctAnswer: q.ans ? 'TRUE' : 'FALSE',
+                isCorrect: isCorrect,
+                explanation: isCorrect ? "" : q.ua
+            });
+
+            if (isCorrect) {
+                triviaCorrectScore++;
+                playSuccessSound();
+                feed.innerText = 'Correct! Молодець! ⭐';
+                feed.className = 'text-center text-xs font-bold text-emerald-400 min-h-[22px]';
+            } else {
+                playWrongSound();
+                feed.innerText = 'Oops! Не так! 💡';
+                feed.className = 'text-center text-xs font-bold text-rose-400 min-h-[22px]';
+            }
+
+            triviaCurrentIdx++;
+            setTimeout(renderTriviaCard, 950);
+        }
+
+        /* =========================================================
+         * ADVANCED GAME 3: SECRET FLASHCARDS
+         * ========================================================= */
+        let cardsFlippedTotal = 0;
+
+        function initFlashcardsGame() {
+            flashcardIndex = 0;
+            currentCountryList.forEach(c => {
+                flashcardSecretVariant[c.id] = Math.floor(Math.random() * 3);
+            });
+            renderFlashcard();
+        }
+
+        function speakCurrentFlashcard() {
+            const country = currentCountryList[flashcardIndex];
+            const fact = country.secrets[flashcardSecretVariant[country.id] || 0];
+            speakCountry(`${country.shortName}. ${fact.en}`);
+        }
+
+        function renderFlashcard() {
+            const country = currentCountryList[flashcardIndex];
+            if (flashcardSecretVariant[country.id] === undefined) {
+                flashcardSecretVariant[country.id] = Math.floor(Math.random() * 3);
+            }
+            const secretIdx = flashcardSecretVariant[country.id];
+            const fact = country.secrets[secretIdx];
+
+            document.getElementById('fc-counter').innerText = flashcardIndex + 1;
+            document.getElementById('fc-flag').innerHTML = flagSvgs[country.id];
+            document.getElementById('fc-country-name').innerText = country.isToxic ? 'russia 🚫' : `${country.displayName} (${country.nameUa})`;
+            document.getElementById('fc-secret-badge').innerText = `Secret Fact #${secretIdx + 1} of 3`;
+            document.getElementById('fc-text-en').innerText = fact.en;
+            document.getElementById('fc-text-ua').innerText = fact.ua;
+
+            cardsFlippedTotal++;
+            if (cardsFlippedTotal >= 5) unlockBadge('badge5');
+        }
+
+        function rerollCurrentSecretFact() {
+            const country = currentCountryList[flashcardIndex];
+            const current = flashcardSecretVariant[country.id] || 0;
+            flashcardSecretVariant[country.id] = (current + 1) % 3;
+            playSuccessSound();
+            renderFlashcard();
+        }
+
+        function nextFlashcard() {
+            flashcardIndex = (flashcardIndex + 1) % currentCountryList.length;
+            renderFlashcard();
+        }
+
+        function prevFlashcard() {
+            flashcardIndex = (flashcardIndex - 1 + currentCountryList.length) % currentCountryList.length;
+            renderFlashcard();
+        }
+
+        /* =========================================================
+         * 7 BADGES & CERTIFICATE (ANY 5 UNLOCKS CERTIFICATE!)
+         * ========================================================= */
+        const badgeDefinitions = [
+            {
+                id: 'badge1',
+                name: 'First Discoveries (Перші відкриття)',
+                desc: 'Explore at least 3 countries on the map.',
+                hint: 'Click "Mark Explored" on 3 country cards.'
+            },
+            {
+                id: 'badge2',
+                name: 'Global Traveler (Глобальний мандрівник)',
+                desc: 'Explore all 16 countries on the map.',
+                hint: 'Mark all 16 countries (including russia warning).'
+            },
+            {
+                id: 'badge_names_listen',
+                name: 'Country Ear (Знавець назв на слух • A0)',
+                desc: 'Score 8/10 or more in Beginner Game 1: Flag & Listen.',
+                hint: 'Play "Flag & Listen" and answer at least 8/10 correctly.'
+            },
+            {
+                id: 'badge_names_pairs',
+                name: 'Word Explorer (Майстер назв країн • A0)',
+                desc: 'Complete Beginner Game 2 (Country Pairs) or score 5+ in Spell Country.',
+                hint: 'Match all 6 pairs in "Country Pairs" or spell 5 countries.'
+            },
+            {
+                id: 'badge3',
+                name: 'Super Packer (Збори з Сашею)',
+                desc: 'Pack 5 essential travel items including Cameraman Sasha.',
+                hint: 'Play "Pack Backpack" and pick real gear and Sasha.'
+            },
+            {
+                id: 'badge4',
+                name: 'Quiz Master (Майстер вікторини)',
+                desc: 'Score at least 8/10 in the True or False quiz.',
+                hint: 'Answer 8 or more questions correctly in True or False.'
+            },
+            {
+                id: 'badge5',
+                name: 'Curious Mind (Таємні секрети)',
+                desc: 'View at least 5 secret country flashcards.',
+                hint: 'Flip cards or click "Show Another Secret Fact" 5 times.'
+            }
+        ];
+
+        function unlockBadge(id) {
+            if (!achievements[id]) {
+                achievements[id] = true;
+                playSuccessSound();
+                renderBadges();
+                updateStats();
+            }
+        }
+
+        function renderBadges() {
+            const container = document.getElementById('badges-container');
+            container.innerHTML = '';
+            badgeDefinitions.forEach(b => {
+                const unlocked = achievements[b.id];
+                const div = document.createElement('div');
+                div.className = `p-3 rounded-2xl border ${unlocked ? 'bg-amber-500/20 border-goldWarm' : 'bg-[#0b1f11] border-[#1f4e28] opacity-70'} flex items-center gap-3`;
+                div.innerHTML = `
+                    <div class="w-10 h-10 rounded-xl ${unlocked ? 'bg-goldWarm text-jungleDark font-bold' : 'bg-[#07160c] text-emerald-600'} flex items-center justify-center text-lg flex-shrink-0">
+                        ${unlocked ? '🏆' : '🔒'}
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xs sm:text-sm font-fun ${unlocked ? 'text-goldWarm' : 'text-emerald-300'}">${b.name}</h4>
+                        <p class="text-[11px] text-emerald-200 leading-tight">${b.desc}</p>
+                        ${!unlocked ? `<p class="text-[10px] text-amber-300 mt-1 italic">💡 Як отримати: ${b.hint}</p>` : '<p class="text-[10px] text-emerald-400 font-bold mt-0.5">✓ Unlocked!</p>'}
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function toggleAchievementsModal() {
+            renderBadges();
+            document.getElementById('achievements-modal').classList.toggle('hidden');
+        }
+
+        function openCertificateModal() {
+            document.getElementById('achievements-modal').classList.add('hidden');
+            document.getElementById('certificate-modal').classList.remove('hidden');
+        }
+
+        function closeCertificateModal() {
+            document.getElementById('certificate-modal').classList.add('hidden');
+        }
+
+        window.addEventListener('load', () => {
+            shuffleMiddleCountries();
+            setupMapInteractions();
+            renderBadges();
+            updateStats();
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+            }
+        });
+    </script>
+    <script src="session-sync.js"></script>
+</body>
+</html>

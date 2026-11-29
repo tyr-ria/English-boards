@@ -1,0 +1,3537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minecraft English: To Be Adventure</title>
+
+  <!-- Fonts: Fredoka for cheerful reading and Press Start 2P for authentic Minecraft pixel aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --mc-green: #5b8731;
+      --mc-dirt: #866043;
+      --mc-stone: #686567;
+      --mc-wood: #b88344;
+      --mc-diamond: #4deeea;
+      --mc-gold: #fcee21;
+      --mc-emerald: #10b981;
+      --mc-purple: #9333ea;
+    }
+
+    body {
+      font-family: 'Fredoka', cursive, sans-serif;
+      background-color: #201c1a;
+      background-image:
+        linear-gradient(rgba(22, 19, 17, 0.88), rgba(22, 19, 17, 0.92)),
+        url('Minecraft/Minecraft_Forest.jpg');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      color: #f3f4f6;
+      user-select: none;
+      -webkit-user-select: none;
+      padding-bottom: 145px;
+    }
+
+    .pixel-font {
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    .mc-sprite {
+      image-rendering: pixelated;
+      object-fit: contain;
+    }
+
+    /* Classic Minecraft Beveled Frame */
+    .mc-frame {
+      background-color: #c6c6c6;
+      border: 4px solid #ffffff;
+      border-right-color: #555555;
+      border-bottom-color: #555555;
+      box-shadow: 0 6px 0 #121010;
+    }
+
+    /* Dark Obsidian/Stone Frame */
+    .mc-frame-dark {
+      background-color: #252325;
+      border: 4px solid #5a5a5a;
+      border-right-color: #141414;
+      border-bottom-color: #141414;
+      box-shadow: inset 0 0 14px rgba(0,0,0,0.85);
+    }
+
+    /* Glowing Ender Portal Frame */
+    .mc-frame-ender {
+      background-color: #1a102b;
+      border: 4px solid #c084fc;
+      border-right-color: #3b0764;
+      border-bottom-color: #3b0764;
+      box-shadow: 0 0 25px rgba(168, 85, 247, 0.45), inset 0 0 15px rgba(147, 51, 234, 0.3);
+    }
+
+    /* Retro 3D Minecraft Buttons */
+    .mc-btn {
+      font-family: 'Press Start 2P', monospace;
+      position: relative;
+      background: #737373;
+      border: 3px solid #ffffff;
+      border-right-color: #373737;
+      border-bottom-color: #373737;
+      color: #f5f5f5;
+      text-shadow: 2px 2px #1f1f1f;
+      transition: transform 0.05s, filter 0.1s;
+      cursor: pointer;
+    }
+
+    .mc-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .mc-btn:active {
+      transform: translateY(2px);
+      border-top-color: #373737;
+      border-left-color: #373737;
+      border-right-color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    /* Grammar Option Buttons */
+    .mc-btn-am {
+      background: #2e7d32;
+      border-color: #81c784 #1b5e20 #1b5e20 #81c784;
+    }
+    .mc-btn-am:hover { background: #388e3c; }
+
+    .mc-btn-is {
+      background: #0277bd;
+      border-color: #4fc3f7 #01579b #01579b #4fc3f7;
+    }
+    .mc-btn-is:hover { background: #0288d1; }
+
+    .mc-btn-are {
+      background: #d97706;
+      border-color: #fcd34d #92400e #92400e #fcd34d;
+    }
+    .mc-btn-are:hover { background: #b45309; }
+
+    .mc-btn-neg {
+      background: #991b1b;
+      border-color: #fca5a5 #450a0a #450a0a #fca5a5;
+    }
+    .mc-btn-neg:hover { background: #b91c1c; }
+
+    .mc-btn-purple {
+      background: #6b21a8;
+      border-color: #d8b4fe #3b0764 #3b0764 #d8b4fe;
+    }
+    .mc-btn-purple:hover { background: #7e22ce; }
+
+    /* Inventory Slot */
+    .mc-slot {
+      background: #8b8b8b;
+      border: 3px solid #373737;
+      border-right-color: #ffffff;
+      border-bottom-color: #ffffff;
+      box-shadow: inset 3px 3px 6px rgba(0,0,0,0.75);
+      position: relative;
+    }
+
+    .mc-slot-target {
+      background: #47403a;
+      border: 3px dashed #fcee21;
+      animation: pulseTarget 1.6s infinite;
+    }
+
+    @keyframes pulseTarget {
+      0%, 100% { border-color: #fcee21; }
+      50% { border-color: #4deeea; }
+    }
+
+    /* Ender Chest Glowing Pulse */
+    .ender-glow {
+      animation: enderPulse 2s infinite ease-in-out;
+    }
+    @keyframes enderPulse {
+      0%, 100% { box-shadow: 0 0 10px #9333ea, inset 0 0 6px #a855f7; border-color: #c084fc; }
+      50% { box-shadow: 0 0 25px #c084fc, inset 0 0 14px #d8b4fe; border-color: #f3e8ff; }
+    }
+
+    /* Enchanted Collar Glow */
+    .collar-glow {
+      animation: collarShine 1.5s infinite alternate ease-in-out;
+    }
+    @keyframes collarShine {
+      0% { box-shadow: 0 0 6px #ef4444; border-color: #f87171; }
+      100% { box-shadow: 0 0 16px #fbbf24, 0 0 22px #ef4444; border-color: #fef08a; }
+    }
+
+    /* Drawer Transition */
+    #hotbarDrawer {
+      transition: transform 0.3s cubic-bezier(0.2, 0.85, 0.3, 1);
+    }
+    #hotbarDrawer.minimized {
+      transform: translateY(calc(100% - 32px));
+    }
+
+    /* Advancement Toast */
+    .mc-advancement-toast {
+      background: #1e1e1e;
+      border: 3px solid #5a5a5a;
+      border-right-color: #111111;
+      border-bottom-color: #111111;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.8);
+      transform: translateY(-140%);
+      transition: transform 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+    .mc-advancement-toast.show {
+      transform: translateY(0);
+    }
+
+    /* Floating Particles */
+    @keyframes floatParticle {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-75px) scale(1.4); opacity: 0; }
+    }
+    .float-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      animation: floatParticle 0.9s ease-out forwards;
+    }
+
+    /* Mob Hit Shake */
+    .mob-shake {
+      animation: hitShake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+    @keyframes hitShake {
+      10%, 90% { transform: translate3d(-4px, 0, 0) scale(0.96); filter: brightness(2) saturate(0) sepia(1) hue-rotate(-50deg); }
+      30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+      20%, 40%, 60%, 80% { transform: translate3d(6px, 0, 0); }
+    }
+
+    /* Pet Idle Animation */
+    @keyframes petBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-5px) scale(1.05); }
+    }
+    .pet-active {
+      animation: petBounce 1.4s ease-in-out infinite;
+    }
+
+    /* Minecraft Certificate Parchment */
+    .mc-parchment {
+      background-color: #f7eed7;
+      background-image:
+        radial-gradient(#ecd8b4 20%, transparent 20%),
+        radial-gradient(#ebd6b0 20%, transparent 20%);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
+      border: 8px solid #6b4423;
+      box-shadow: 0 0 25px rgba(0,0,0,0.7), inset 0 0 35px rgba(175, 120, 60, 0.35);
+      color: #2b1d0c;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printArea, #printArea * {
+        visibility: visible !important;
+      }
+      #printArea {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 24px !important;
+        background: white !important;
+        display: block !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col justify-between p-2 md:p-4 text-gray-100">
+
+  <!-- MODAL 1: CHOOSE STARTER COMPANION (SHOWN ON STARTUP) -->
+  <div id="starterPetModal" class="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-3 backdrop-blur-md">
+    <div class="mc-frame max-w-xl w-full p-4 sm:p-6 text-stone-900 border-4 relative">
+
+      <div class="text-center border-b-2 border-stone-400 pb-3 mb-4">
+        <div class="inline-flex items-center justify-center p-2 bg-[#5b8731] border-2 border-black mb-2">
+          <img src="Minecraft/Wolf-removebg-preview.png" alt="Companion" class="w-10 h-10 mc-sprite">
+        </div>
+        <h2 class="pixel-font text-sm sm:text-base text-[#1f2937] font-bold">
+          CHOOSE YOUR STARTER COMPANION!
+        </h2>
+        <p class="text-xs sm:text-sm text-stone-700 font-semibold mt-1">
+          Pick your Minecraft friend to explore <strong>TO BE (AM / IS / ARE)</strong> across 5 games &amp; 15 levels:
+        </p>
+      </div>
+
+      <!-- 3 Starter Companion Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+
+        <!-- CAT OPTION -->
+        <div onclick="selectStarterPet('cat')" id="card-pet-cat" class="cursor-pointer bg-white border-4 border-stone-300 hover:border-amber-500 p-3 flex flex-col items-center text-center transition-all">
+          <img src="Minecraft/Cat-removebg-preview.png" alt="Cute Cat" class="w-20 h-20 mc-sprite mb-2 pet-active drop-shadow">
+          <div class="pixel-font text-xs text-amber-800 font-bold mb-1">CUTE CAT</div>
+          <p class="text-[11px] text-stone-600 font-semibold">
+            Meows softly, purrs on correct answers, keeps creepers away!
+          </p>
+          <div class="mt-2 text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 border border-emerald-300">
+            SOUND: MEOW
+          </div>
+        </div>
+
+        <!-- WOLF / DOG OPTION -->
+        <div onclick="selectStarterPet('dog')" id="card-pet-dog" class="cursor-pointer bg-amber-50 border-4 border-amber-500 p-3 flex flex-col items-center text-center transition-all">
+          <img src="Minecraft/Wolf-removebg-preview.png" alt="Loyal Wolf" class="w-20 h-20 mc-sprite mb-2 pet-active drop-shadow">
+          <div class="pixel-font text-xs text-stone-800 font-bold mb-1">LOYAL WOLF</div>
+          <p class="text-[11px] text-stone-600 font-semibold">
+            Barks excitedly, wags tail, guards against monster mistakes!
+          </p>
+          <div class="mt-2 text-xs font-bold text-sky-700 bg-sky-100 px-2 py-0.5 border border-sky-300">
+            SOUND: WOOF
+          </div>
+        </div>
+
+        <!-- PARROT OPTION -->
+        <div onclick="selectStarterPet('parrot')" id="card-pet-parrot" class="cursor-pointer bg-white border-4 border-stone-300 hover:border-emerald-500 p-3 flex flex-col items-center text-center transition-all">
+          <img src="Minecraft/Parrot-removebg-preview.png" alt="Bright Parrot" class="w-20 h-20 mc-sprite mb-2 pet-active drop-shadow">
+          <div class="pixel-font text-xs text-emerald-800 font-bold mb-1">BRIGHT PARROT</div>
+          <p class="text-[11px] text-stone-600 font-semibold">
+            Chirps lively melodies, flaps wings, loves to repeat words!
+          </p>
+          <div class="mt-2 text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 border border-amber-300">
+            SOUND: CHIRP
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Pet Name Input -->
+      <div class="bg-stone-200 border-2 border-stone-400 p-3 mb-4">
+        <label for="starterPetNameInput" class="pixel-font text-[10px] text-stone-800 block mb-1">
+          GIVE YOUR PET A NAME:
+        </label>
+        <div class="flex items-center gap-2">
+          <input type="text" id="starterPetNameInput" maxlength="16" value="Buddy" class="w-full p-2 border-2 border-stone-500 bg-white font-bold text-stone-900 text-sm focus:outline-none focus:border-emerald-600">
+          <button onclick="previewPetSound()" class="mc-btn px-3 py-2 text-xs bg-stone-700 text-white flex-shrink-0" title="Listen to pet sound">
+            🔊 TEST
+          </button>
+        </div>
+      </div>
+
+      <!-- Confirm Button -->
+      <div class="text-center">
+        <button onclick="confirmStarterPet()" class="mc-btn px-6 py-3 text-xs sm:text-sm bg-[#5b8731] hover:bg-green-700 text-white w-full shadow-lg">
+          LET US START THE ADVENTURE! ➔
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ADVANCEMENT MADE POPUP -->
+  <div id="advancementToast" class="fixed top-3 right-3 sm:right-6 z-50 mc-advancement-toast p-3 flex items-center gap-3 w-80 sm:w-96 rounded-none pointer-events-none">
+    <div id="advIconBox" class="w-12 h-12 bg-black/60 border-2 border-yellow-500 flex items-center justify-center flex-shrink-0 p-1">
+      <span id="advIcon" class="text-3xl">🏆</span>
+    </div>
+    <div class="overflow-hidden">
+      <div class="pixel-font text-[9px] text-[#fcee21] uppercase tracking-wider mb-0.5">
+        Advancement Made!
+      </div>
+      <div id="advTitle" class="pixel-font text-xs text-white font-bold truncate">
+        First Craft
+      </div>
+      <div id="advDesc" class="text-xs text-stone-300 font-medium truncate mt-0.5">
+        Crafted your first English sentence!
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP HEADER HUD -->
+  <header class="max-w-6xl mx-auto w-full mb-3">
+    <div class="mc-frame p-3 md:p-4 text-gray-900 rounded-none flex flex-wrap items-center justify-between gap-3 border-4">
+
+      <!-- Brand & Title -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('recipe')">
+        <div class="w-12 h-12 bg-[#5b8731] border-2 border-black flex items-center justify-center p-1 shadow-inner">
+          <img src="Minecraft/crafting_table_icon-removebg-preview.png" alt="To Be Craft" class="w-full h-full mc-sprite">
+        </div>
+        <div>
+          <h1 class="pixel-font text-xs sm:text-sm md:text-base font-bold text-[#1f2937] tracking-tight">
+            TO BE CRAFT ADVENTURE
+          </h1>
+          <p class="text-xs text-stone-700 font-bold uppercase tracking-wider">
+            5 Games • 15 Levels: <span class="text-emerald-700 font-black">AM</span> • <span class="text-sky-700 font-black">IS</span> • <span class="text-amber-700 font-black">ARE</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Health Hearts & XP Progress -->
+      <div class="flex flex-col items-end gap-1">
+        <div class="flex items-center gap-1" id="heartsContainer" title="Student Health">
+          <span class="text-xl">❤️</span>
+          <span class="text-xl">❤️</span>
+          <span class="text-xl">❤️</span>
+          <span class="text-xl">❤️</span>
+          <span class="text-xl">❤️</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="relative w-28 sm:w-40 h-4 bg-stone-900 border-2 border-stone-700 rounded-none overflow-hidden">
+            <div id="xpProgress" class="h-full bg-gradient-to-r from-lime-500 to-emerald-400 transition-all duration-300" style="width: 20%;"></div>
+          </div>
+          <span id="levelBadge" class="pixel-font text-xs bg-lime-800 text-lime-200 px-1.5 py-0.5 border border-black">
+            LVL 1
+          </span>
+        </div>
+      </div>
+
+      <!-- Action Buttons & Teacher Bonus -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Ender Chest Status Button -->
+        <button id="btnEnderChestHeader" onclick="openEnderChestModal()" class="mc-btn px-2.5 py-1.5 text-[10px] bg-purple-900 hover:bg-purple-800 text-purple-200 border-purple-400 flex items-center gap-1.5 shadow" title="Open the Ender Chest">
+          <img src="Minecraft/Ender_Chest-removebg-preview.png" alt="Ender Chest" class="w-5 h-5 mc-sprite">
+          <span class="hidden sm:inline font-bold">ENDER CHEST:</span>
+          <span id="enderHeaderCount" class="text-yellow-300 font-bold">0/8</span>
+        </button>
+
+        <!-- Teacher's Bonus Star -->
+        <button onclick="giveTeacherBonus(event)" class="mc-btn px-2.5 py-1.5 text-[10px] bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5" title="Award instant star XP for great speaking!">
+          <img src="Minecraft/nether_star.png" alt="Star" class="w-4 h-4 mc-sprite">
+          <span class="hidden sm:inline">TEACHER STAR</span>
+        </button>
+
+        <!-- Sound FX Toggle -->
+        <button id="btnAudioToggle" class="mc-btn px-2.5 py-1.5 text-[10px]" title="Toggle 8-bit Audio">
+          <span>🔊</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Bar (7 Tabs) -->
+    <nav class="flex flex-wrap gap-1.5 sm:gap-2 mt-2 justify-center">
+      <button onclick="switchTab('recipe')" id="tabBtn-recipe" class="mc-btn px-2.5 sm:px-3 py-2 text-[9px] sm:text-[11px] bg-[#5b8731] text-white flex items-center gap-1.5">
+        <img src="Minecraft/bookshelf-removebg-preview.png" alt="" class="w-4 h-4 mc-sprite">
+        <span>1. RECIPE BOOK</span>
+      </button>
+      <button onclick="switchTab('crafting')" id="tabBtn-crafting" class="mc-btn px-2.5 sm:px-3 py-2 text-[9px] sm:text-[11px] bg-[#737373] text-stone-200 flex items-center gap-1.5">
+        <img src="Minecraft/crafting_table_icon-removebg-preview.png" alt="" class="w-4 h-4 mc-sprite">
+        <span>2. CRAFTING BENCH</span>
+      </button>
+      <button onclick="switchTab('battle')" id="tabBtn-battle" class="mc-btn px-2.5 sm:px-3 py-2 text-[9px] sm:text-[11px] bg-[#737373] text-stone-200 flex items-center gap-1.5">
+        <img src="Minecraft/Diamond_Sword-removebg-preview.png" alt="" class="w-4 h-4 mc-sprite">
+        <span>3. MOB BATTLE</span>
+      </button>
+      <button onclick="switchTab('negative')" id="tabBtn-negative" class="mc-btn px-2.5 sm:px-3 py-2 text-[9px] sm:text-[11px] bg-[#737373] text-stone-200 flex items-center gap-1.5">
+        <img src="Minecraft/Shield-removebg-preview.png" alt="" class="w-4 h-4 mc-sprite">
+        <span>4. NEGATIVE SHIELD</span>
+      </button>
+      <button onclick="switchTab('questions')" id="tabBtn-questions" class="mc-btn px-2.5 sm:px-3 py-2 text-[9px] sm:text-[11px] bg-[#737373] text-stone-200 flex items-center gap-1.5">
+        <img src="Minecraft/Lantern-removebg-preview.png" alt="" class="w-4 h-4 mc-sprite">
+        <span>5. PORTAL QUESTIONS</span>
+      </button>
+      <button onclick="switchTab('sorter')" id="tabBtn-sorter" class="mc-btn px-2.5 sm:px-3 py-2 text-[9px] sm:text-[11px] bg-[#737373] text-stone-200 flex items-center gap-1.5">
+        <img src="Minecraft/chest-removebg-preview.png" alt="" class="w-4 h-4 mc-sprite">
+        <span>6. CHEST SORTER</span>
+      </button>
+      <button onclick="switchTab('sandbox')" id="tabBtn-sandbox" class="mc-btn px-2.5 sm:px-3 py-2 text-[9px] sm:text-[11px] bg-[#737373] text-stone-200 flex items-center gap-1.5">
+        <img src="Minecraft/enchanted_book.png" alt="" class="w-4 h-4 mc-sprite">
+        <span>7. TUTOR SANDBOX</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- MAIN INTERACTIVE CONTAINER -->
+  <main class="max-w-6xl mx-auto w-full flex-1">
+
+    <!-- ===================================================== -->
+    <!-- SECTION 1: RECIPE BOOK                                -->
+    <!-- ===================================================== -->
+    <section id="tab-recipe" class="space-y-4">
+      <div class="mc-frame p-4 md:p-6 text-stone-900 border-4">
+
+        <!-- Atmospheric Overworld Banner -->
+        <div class="relative overflow-hidden border-4 border-stone-800 mb-4 p-4 sm:p-5 text-white" style="background: linear-gradient(90deg, rgba(16, 40, 18, 0.88), rgba(20, 26, 22, 0.76)), url('Minecraft/Minecraft_field.jpg') center/cover;">
+          <div class="flex flex-wrap items-center justify-between gap-4 relative z-10">
+            <div class="flex items-center gap-3">
+              <img src="Minecraft/bookshelf-removebg-preview.png" alt="Recipe Book" class="w-14 h-14 mc-sprite drop-shadow-lg">
+              <div>
+                <h2 class="pixel-font text-sm sm:text-lg text-[#fcee21]">
+                  THE SECRET TO BE RECIPE BOOK
+                </h2>
+                <p class="text-xs sm:text-sm text-stone-200 font-semibold mt-1">
+                  Click any card to listen! Master positive, negative, and question forms across 5 games &amp; 15 levels!
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <img src="Minecraft/Steve-removebg-preview.png" alt="Steve" class="w-12 h-12 mc-sprite hidden sm:block">
+              <img src="Minecraft/Alex-removebg-preview.png" alt="Alex" class="w-12 h-12 mc-sprite hidden sm:block">
+              <button onclick="speakRecipeIntro()" class="mc-btn px-3 py-2 text-xs bg-emerald-700 hover:bg-emerald-600 text-white">
+                🗣️ Listen Intro
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 1: AFFIRMATIVE AM / IS / ARE -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+          <!-- AM COLUMN -->
+          <div class="bg-emerald-50 border-4 border-emerald-600 p-4 shadow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="pixel-font text-[10px] bg-emerald-700 text-white px-2 py-1">ONLY FOR I</span>
+                <img src="Minecraft/Steve-removebg-preview.png" alt="Steve" class="w-9 h-9 mc-sprite">
+              </div>
+              <div class="text-center py-2 bg-emerald-200 border-2 border-emerald-400 mb-3">
+                <span class="text-3xl font-extrabold text-emerald-900">I</span>
+                <span class="text-xl mx-2 text-emerald-800">➔</span>
+                <span class="pixel-font text-2xl font-black text-emerald-700 bg-white px-3 py-1 border-2 border-emerald-600 inline-block">AM</span>
+              </div>
+
+              <ul class="space-y-2 text-stone-800 text-sm font-semibold">
+                <li onclick="playSentenceWithAchievement('I am Steve.')" class="cursor-pointer p-2 bg-white border border-emerald-300 hover:bg-emerald-100 flex items-center justify-between transition-transform active:scale-95">
+                  <div class="flex items-center gap-2">
+                    <img src="Minecraft/Steve-removebg-preview.png" alt="Steve" class="w-7 h-7 mc-sprite">
+                    <span><strong>I am</strong> Steve.</span>
+                  </div>
+                  <span class="text-xs bg-emerald-100 text-emerald-800 p-1">🔊</span>
+                </li>
+                <li onclick="playSentenceWithAchievement('I am a miner.')" class="cursor-pointer p-2 bg-white border border-emerald-300 hover:bg-emerald-100 flex items-center justify-between transition-transform active:scale-95">
+                  <div class="flex items-center gap-2">
+                    <img src="Minecraft/diamond_pickaxe-removebg-preview.png" alt="Pickaxe" class="w-7 h-7 mc-sprite">
+                    <span><strong>I am</strong> a miner.</span>
+                  </div>
+                  <span class="text-xs bg-emerald-100 text-emerald-800 p-1">🔊</span>
+                </li>
+                <li onclick="playSentenceWithAchievement('I am strong!')" class="cursor-pointer p-2 bg-white border border-emerald-300 hover:bg-emerald-100 flex items-center justify-between transition-transform active:scale-95">
+                  <div class="flex items-center gap-2">
+                    <img src="Minecraft/Diamond_Sword-removebg-preview.png" alt="Sword" class="w-7 h-7 mc-sprite">
+                    <span><strong>I am</strong> strong!</span>
+                  </div>
+                  <span class="text-xs bg-emerald-100 text-emerald-800 p-1">🔊</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-3 text-center text-xs font-bold text-emerald-800 bg-emerald-100 py-1.5 border border-emerald-300">
+              Rule: "I" завжди дружить з AM!
+            </div>
+          </div>
+
+          <!-- IS COLUMN -->
+          <div class="bg-sky-50 border-4 border-sky-600 p-4 shadow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="pixel-font text-[10px] bg-sky-700 text-white px-2 py-1">SOLO (1 HERO/ITEM)</span>
+                <img src="Minecraft/Alex-removebg-preview.png" alt="Alex" class="w-9 h-9 mc-sprite">
+              </div>
+              <div class="text-center py-2 bg-sky-200 border-2 border-sky-400 mb-3">
+                <span class="text-2xl font-extrabold text-sky-900 leading-tight">He / She / It</span>
+                <div class="text-lg text-sky-800">➔</div>
+                <span class="pixel-font text-2xl font-black text-sky-700 bg-white px-3 py-1 border-2 border-sky-600 inline-block">IS</span>
+              </div>
+
+              <ul class="space-y-2 text-stone-800 text-sm font-semibold">
+                <li onclick="playSentenceWithAchievement('He is a villager.')" class="cursor-pointer p-2 bg-white border border-sky-300 hover:bg-sky-100 flex items-center justify-between transition-transform active:scale-95">
+                  <div class="flex items-center gap-2">
+                    <img src="Minecraft/Villager-removebg-preview.png" alt="Villager" class="w-7 h-7 mc-sprite">
+                    <span><strong>He is</strong> a villager.</span>
+                  </div>
+                  <span class="text-xs bg-sky-100 text-sky-800 p-1">🔊</span>
+                </li>
+                <li onclick="playSentenceWithAchievement('She is Alex.')" class="cursor-pointer p-2 bg-white border border-sky-300 hover:bg-sky-100 flex items-center justify-between transition-transform active:scale-95">
+                  <div class="flex items-center gap-2">
+                    <img src="Minecraft/Alex-removebg-preview.png" alt="Alex" class="w-7 h-7 mc-sprite">
+                    <span><strong>She is</strong> Alex.</span>
+                  </div>
+                  <span class="text-xs bg-sky-100 text-sky-800 p-1">🔊</span>
+                </li>
+                <li onclick="playSentenceWithAchievement('It is a wolf.')" class="cursor-pointer p-2 bg-white border border-sky-300 hover:bg-sky-100 flex items-center justify-between transition-transform active:scale-95">
+                  <div class="flex items-center gap-2">
+                    <img src="Minecraft/Wolf-removebg-preview.png" alt="Wolf" class="w-7 h-7 mc-sprite">
+                    <span><strong>It is</strong> a wolf.</span>
+                  </div>
+                  <span class="text-xs bg-sky-100 text-sky-800 p-1">🔊</span>
+                </li>
+                <li onclick="playSentenceWithAchievement('The creeper is green.')" class="cursor-pointer p-2 bg-white border border-sky-300 hover:bg-sky-100 flex items-center justify-between transition-transform active:scale-95">
+                  <div class="flex items-center gap-2">
+                    <img src="Minecraft/Creeper-removebg-preview.png" alt="Creeper" class="w-7 h-7 mc-sprite">
+                    <span>The creeper <strong>is</strong> green.</span>
+                  </div>
+                  <span class="text-xs bg-sky-100 text-sky-800 p-1">🔊</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-3 text-center text-xs font-bold text-sky-800 bg-sky-100 py-1.5 border border-sky-300">
+              Rule: 1 герой, 1 моб або 1 предмет = IS!
+            </div>
+          </div>
+
+          <!-- ARE COLUMN -->
+          <div class="bg-amber-50 border-4 border-amber-600 p-4 shadow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="pixel-font text-[10px] bg-amber-700 text-white px-2 py-1">TEAM (MANY / YOU)</span>
+                <img src="Minecraft/Zombie-removebg-preview.png" alt="Team" class="w-9 h-9 mc-sprite">
+              </div>
+              <div class="text-center py-2 bg-amber-200 border-2 border-amber-400 mb-3">
+                <span class="text-2xl font-extrabold text-amber-900 leading-tight">We / You / They</span>
+                <div class="text-lg text-amber-800">➔</div>
+                <span class="pixel-font text-2xl font-black text-amber-700 bg-white px-3 py-1 border-2 border-amber-600 inline-block">ARE</span>
+              </div>
+
+              <ul class="space-y-2 text-stone-800 text-sm font-semibold">
+                <li onclick="playSentenceWithAchievement('We are friends.')" class="cursor-pointer p-2 bg-white border border-amber-300 hover:bg-amber-100 flex items-center justify-between transition-transform active:scale-95">
+                  <div class="flex items-center gap-2">
+                    <img src="Minecraft/Iron_Golem_with_flower-removebg-preview.png" alt="Friends" class="w-7 h-7 mc-sprite">
+                    <span><strong>We are</strong> friends.</span>
+                  </div>
+                  <span class="text-xs bg-amber-100 text-amber-800 p-1">🔊</span>
+                </li>
+                <li onclick="playSentenceWithAchievement('You are fast!')" class="cursor-pointer p-2 bg-white border border-amber-300 hover:bg-amber-100 flex items-center justify-between transition-transform active:scale-95">
+                  <div class="flex items-center gap-2">
+                    <img src="Minecraft/Minecraft_Horse-removebg-preview.png" alt="Horse" class="w-7 h-7 mc-sprite">
+                    <span><strong>You are</strong> fast!</span>
+                  </div>
+                  <span class="text-xs bg-amber-100 text-amber-800 p-1">🔊</span>
+                </li>
+                <li onclick="playSentenceWithAchievement('They are zombies.')" class="cursor-pointer p-2 bg-white border border-amber-300 hover:bg-amber-100 flex items-center justify-between transition-transform active:scale-95">
+                  <div class="flex items-center gap-2">
+                    <img src="Minecraft/Zombie-removebg-preview.png" alt="Zombies" class="w-7 h-7 mc-sprite">
+                    <span><strong>They are</strong> zombies.</span>
+                  </div>
+                  <span class="text-xs bg-amber-100 text-amber-800 p-1">🔊</span>
+                </li>
+                <li onclick="playSentenceWithAchievement('Diamonds are shiny.')" class="cursor-pointer p-2 bg-white border border-amber-300 hover:bg-amber-100 flex items-center justify-between transition-transform active:scale-95">
+                  <div class="flex items-center gap-2">
+                    <img src="Minecraft/Diamond-removebg-preview.png" alt="Diamond" class="w-7 h-7 mc-sprite">
+                    <span>Diamonds <strong>are</strong> shiny.</span>
+                  </div>
+                  <span class="text-xs bg-amber-100 text-amber-800 p-1">🔊</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-3 text-center text-xs font-bold text-amber-800 bg-amber-100 py-1.5 border border-amber-300">
+              Rule: 2+ предметів/героїв або YOU = ARE!
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ROW 2: NEGATIVE SHIELD & PORTAL QUESTIONS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+
+          <!-- NEGATIVES CARD -->
+          <div class="bg-rose-50 border-4 border-rose-700 p-4 shadow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="pixel-font text-[10px] bg-rose-800 text-white px-2 py-1">NEGATIVE SHIELD (-)</span>
+                <img src="Minecraft/Shield-removebg-preview.png" alt="Shield" class="w-9 h-9 mc-sprite">
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center mb-3 text-xs font-black">
+                <div class="bg-emerald-100 border-2 border-emerald-500 p-2 text-emerald-900">I ➔ am not</div>
+                <div class="bg-sky-100 border-2 border-sky-500 p-2 text-sky-900">He/She/It ➔ isn't</div>
+                <div class="bg-amber-100 border-2 border-amber-500 p-2 text-amber-900">We/You/They ➔ aren't</div>
+              </div>
+              <ul class="space-y-2 text-stone-800 text-sm font-semibold">
+                <li onclick="playSentenceWithAchievement('I am not scared.')" class="cursor-pointer p-2 bg-white border border-rose-300 hover:bg-rose-100 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <img src="Minecraft/Shield-removebg-preview.png" alt="" class="w-6 h-6 mc-sprite">
+                    <span>I <strong>am not</strong> scared.</span>
+                  </div>
+                  <span class="text-xs bg-rose-100 text-rose-800 p-1">🔊</span>
+                </li>
+                <li onclick="playSentenceWithAchievement('The creeper is not friendly.')" class="cursor-pointer p-2 bg-white border border-rose-300 hover:bg-rose-100 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <img src="Minecraft/Creeper-removebg-preview.png" alt="" class="w-6 h-6 mc-sprite">
+                    <span>The creeper <strong>isn't</strong> friendly.</span>
+                  </div>
+                  <span class="text-xs bg-rose-100 text-rose-800 p-1">🔊</span>
+                </li>
+                <li onclick="playSentenceWithAchievement('Skeletons are not quiet.')" class="cursor-pointer p-2 bg-white border border-rose-300 hover:bg-rose-100 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <img src="Minecraft/Skeleton-removebg-preview.png" alt="" class="w-6 h-6 mc-sprite">
+                    <span>Skeletons <strong>aren't</strong> quiet.</span>
+                  </div>
+                  <span class="text-xs bg-rose-100 text-rose-800 p-1">🔊</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-3 text-center text-xs font-bold text-rose-900 bg-rose-100 py-1.5 border border-rose-300">
+              Tip: isn't = is not • aren't = are not! (Немає "amn't"!)
+            </div>
+          </div>
+
+          <!-- QUESTIONS CARD -->
+          <div class="bg-purple-50 border-4 border-purple-700 p-4 shadow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="pixel-font text-[10px] bg-purple-800 text-white px-2 py-1">PORTAL QUESTIONS (?)</span>
+                <img src="Minecraft/Lantern-removebg-preview.png" alt="Lantern" class="w-9 h-9 mc-sprite">
+              </div>
+              <div class="bg-purple-100 border-2 border-purple-400 p-2 text-center text-xs sm:text-sm font-extrabold text-purple-950 mb-3">
+                Swap! <span class="bg-white px-2 py-0.5 border border-purple-400">AM / IS / ARE</span> + Hero + ... ?
+              </div>
+              <ul class="space-y-2 text-stone-800 text-sm font-semibold">
+                <li onclick="playSentenceWithAchievement('Am I ready? Yes, I am!')" class="cursor-pointer p-2 bg-white border border-purple-300 hover:bg-purple-100 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <img src="Minecraft/Steve-removebg-preview.png" alt="" class="w-6 h-6 mc-sprite">
+                    <span><strong>Am I</strong> ready? — Yes, I <strong>am</strong>!</span>
+                  </div>
+                  <span class="text-xs bg-purple-100 text-purple-800 p-1">🔊</span>
+                </li>
+                <li onclick="playSentenceWithAchievement('Is the bee cute? Yes, it is!')" class="cursor-pointer p-2 bg-white border border-purple-300 hover:bg-purple-100 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <img src="Minecraft/Bee-removebg-preview.png" alt="" class="w-6 h-6 mc-sprite">
+                    <span><strong>Is</strong> the bee cute? — Yes, it <strong>is</strong>!</span>
+                  </div>
+                  <span class="text-xs bg-purple-100 text-purple-800 p-1">🔊</span>
+                </li>
+                <li onclick="playSentenceWithAchievement('Are we in a cave? No, we are not!')" class="cursor-pointer p-2 bg-white border border-purple-300 hover:bg-purple-100 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <img src="Minecraft/Lantern-removebg-preview.png" alt="" class="w-6 h-6 mc-sprite">
+                    <span><strong>Are</strong> we in a cave? — No, we <strong>aren't</strong>!</span>
+                  </div>
+                  <span class="text-xs bg-purple-100 text-purple-800 p-1">🔊</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-3 text-center text-xs font-bold text-purple-900 bg-purple-100 py-1.5 border border-purple-300">
+              Tip: У питанні AM / IS / ARE стрибає на перше місце!
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mt-4 p-3 bg-stone-200 border-2 border-stone-400 flex items-center justify-between flex-wrap gap-2">
+          <div class="text-stone-800 font-bold text-sm flex items-center gap-2">
+            <img src="Minecraft/Ender_Chest-removebg-preview.png" alt="Ender Chest" class="w-7 h-7 mc-sprite">
+            <span><strong>Quest:</strong> Play all 5 games &amp; 15 levels, collect 8 trophies, and open the Ender Chest!</span>
+          </div>
+          <button onclick="switchTab('crafting')" class="mc-btn px-4 py-2 text-xs bg-[#5b8731] hover:bg-green-700 text-white">
+            GO TO GAME 1 ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION 2: GAME 1 — CRAFTING BENCH (3 LEVELS)         -->
+    <!-- ===================================================== -->
+    <section id="tab-crafting" class="space-y-4 hidden">
+      <div class="mc-frame p-4 md:p-6 text-stone-900 border-4">
+
+        <div class="flex items-center justify-between border-b-2 border-stone-400 pb-3 mb-3 flex-wrap gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 bg-amber-800 flex items-center justify-center p-1 border-2 border-black">
+              <img src="Minecraft/crafting_table_icon-removebg-preview.png" alt="Crafting Bench" class="w-full h-full mc-sprite">
+            </div>
+            <div>
+              <h2 class="pixel-font text-sm sm:text-base text-stone-900">
+                GAME 1: THE CRAFTING BENCH (+)
+              </h2>
+              <p class="text-xs sm:text-sm text-stone-600 font-semibold">
+                Choose a level and tap AM, IS, or ARE into the crafting slot!
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="pixel-font text-[10px] sm:text-xs bg-emerald-900 text-emerald-200 px-3 py-1.5 border-2 border-black">
+              SCORE <span id="craftScore">0</span>
+            </div>
+            <div class="pixel-font text-[10px] sm:text-xs bg-stone-800 text-amber-300 px-3 py-1.5 border-2 border-black">
+              RECIPE <span id="craftStep">1</span> / <span id="craftTotal">10</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level Selector Bar -->
+        <div class="flex flex-wrap items-center gap-2 mb-4 bg-stone-300 p-2 border-2 border-stone-500">
+          <span class="pixel-font text-[9px] text-stone-700 mr-1">LEVEL:</span>
+          <button onclick="setCraftLevel(1)" id="craftLvlBtn-1" class="mc-btn mc-btn-am px-3 py-1.5 text-[10px]">LVL 1: Village</button>
+          <button onclick="setCraftLevel(2)" id="craftLvlBtn-2" class="mc-btn px-3 py-1.5 text-[10px]">LVL 2: Deep Caves</button>
+          <button onclick="setCraftLevel(3)" id="craftLvlBtn-3" class="mc-btn px-3 py-1.5 text-[10px]">LVL 3: End Dimension</button>
+        </div>
+
+        <!-- Crafting Stage -->
+        <div id="craftStageBox" class="mc-frame-dark p-5 sm:p-6 rounded-none text-center my-3 relative">
+
+          <div class="flex flex-col items-center justify-center mb-5">
+            <div id="craftMobSpriteWrap" onclick="readCurrentCraftSentence()" class="w-24 h-24 sm:w-28 sm:h-28 bg-black/40 border-2 border-stone-600 p-2 mb-3 flex items-center justify-center cursor-pointer hover:scale-105 transition-transform">
+              <img id="craftMobImg" src="Minecraft/Steve-removebg-preview.png" alt="Craft subject" class="w-full h-full mc-sprite">
+            </div>
+            <div class="pixel-font text-[10px] sm:text-xs text-amber-400 mb-2 tracking-wider" id="craftHintHeader">
+              LEVEL 1 — OVERWORLD VILLAGE:
+            </div>
+
+            <!-- Sentence Display with Drop Slot -->
+            <div class="flex flex-wrap items-center justify-center gap-2 text-xl sm:text-3xl font-black text-white bg-black/45 p-4 border-2 border-stone-600 rounded-none w-full max-w-2xl">
+              <span id="sentencePart1" class="text-yellow-300">I</span>
+
+              <div id="craftDropTarget" class="mc-slot mc-slot-target min-w-[88px] sm:min-w-[115px] h-12 sm:h-14 flex items-center justify-center text-xl sm:text-2xl font-black text-white px-2">
+                <span class="text-stone-400 text-sm pixel-font">?</span>
+              </div>
+
+              <span id="sentencePart2" class="text-white">Steve the miner.</span>
+
+              <button onclick="readCurrentCraftSentence()" class="ml-2 p-2 bg-stone-700 hover:bg-stone-600 text-white border border-stone-500 text-base transition-transform active:scale-90" title="Listen to sentence">
+                🔊
+              </button>
+            </div>
+
+            <!-- Ukrainian Helper Hint -->
+            <div id="uaHintBox" class="mt-3 text-xs sm:text-sm text-stone-200 font-semibold bg-stone-800/90 px-3 py-1.5 border border-stone-600">
+              💡 <span id="uaHintText">Підказка: Я Стів шахтар.</span>
+            </div>
+          </div>
+
+          <!-- Word Choice Buttons -->
+          <div class="mt-5 pt-4 border-t border-stone-700">
+            <p class="pixel-font text-[10px] text-stone-400 mb-3">TAP THE CORRECT BLOCK:</p>
+            <div class="flex flex-wrap justify-center gap-4">
+              <button onclick="checkCraftAnswer('am')" class="mc-btn mc-btn-am text-base sm:text-xl py-3 px-6 sm:px-8 tracking-wider">
+                AM
+              </button>
+              <button onclick="checkCraftAnswer('is')" class="mc-btn mc-btn-is text-base sm:text-xl py-3 px-6 sm:px-8 tracking-wider">
+                IS
+              </button>
+              <button onclick="checkCraftAnswer('are')" class="mc-btn mc-btn-are text-base sm:text-xl py-3 px-6 sm:px-8 tracking-wider">
+                ARE
+              </button>
+            </div>
+          </div>
+
+          <!-- Feedback Toast -->
+          <div id="craftFeedback" class="hidden mt-4 p-3 font-bold text-center pixel-font text-[10px] sm:text-xs border-2"></div>
+        </div>
+
+        <!-- Level Complete Banner -->
+        <div id="craftCompleteBox" class="hidden mc-frame-dark p-6 text-center space-y-4 border-4 border-emerald-400">
+          <img src="Minecraft/Enchanted_golden_apple-removebg-preview.png" alt="Level Clear" class="w-20 h-20 mc-sprite mx-auto animate-bounce">
+          <h3 class="pixel-font text-sm sm:text-base text-yellow-300" id="craftCompleteTitle">LEVEL 1 COMPLETE!</h3>
+          <p class="text-sm text-stone-200 font-semibold" id="craftCompleteDesc">First-try score: 10 / 10!</p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="setCraftLevel(gameState.craftLevel)" class="mc-btn px-4 py-2 text-xs bg-stone-700 text-white">🔄 REPLAY LEVEL</button>
+            <button onclick="advanceCraftLevel()" id="craftNextLvlBtn" class="mc-btn mc-btn-am px-5 py-2 text-xs text-white">NEXT LEVEL ➔</button>
+          </div>
+        </div>
+
+        <!-- Pagination Controls -->
+        <div class="flex justify-between items-center mt-4">
+          <button onclick="prevCraftSentence()" class="mc-btn px-4 py-2 text-xs bg-stone-600 text-white">
+            ◀ PREV
+          </button>
+          <button onclick="randomCraftSentence()" class="mc-btn px-3 py-2 text-xs bg-amber-700 text-white">
+            🎲 RANDOM
+          </button>
+          <button onclick="nextCraftSentence()" class="mc-btn px-4 py-2 text-xs bg-emerald-700 text-white">
+            NEXT ➔
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION 3: GAME 2 — SURVIVAL MOB BATTLE (3 LEVELS)    -->
+    <!-- ===================================================== -->
+    <section id="tab-battle" class="space-y-4 hidden">
+      <div class="mc-frame p-4 md:p-6 text-stone-900 border-4">
+
+        <div class="flex items-center justify-between border-b-2 border-stone-400 pb-3 mb-3 flex-wrap gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 bg-red-800 flex items-center justify-center p-1 border-2 border-black">
+              <img src="Minecraft/Diamond_Sword-removebg-preview.png" alt="Sword" class="w-full h-full mc-sprite">
+            </div>
+            <div>
+              <h2 class="pixel-font text-sm sm:text-base text-red-900">
+                GAME 2: SURVIVAL MOB BATTLE
+              </h2>
+              <p class="text-xs sm:text-sm text-stone-600 font-semibold">
+                Strike the Minecraft mob with AM, IS, or ARE across 3 arenas!
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="pixel-font text-[10px] sm:text-xs bg-emerald-900 text-emerald-200 px-3 py-1.5 border-2 border-black">
+              SCORE <span id="battleScore">0</span>
+            </div>
+            <div class="pixel-font text-[10px] sm:text-xs bg-red-800 text-white px-3 py-1.5 border-2 border-black">
+              MOB <span id="mobWaveNum">1</span> / 6
+            </div>
+          </div>
+        </div>
+
+        <!-- Level Selector Bar -->
+        <div class="flex flex-wrap items-center gap-2 mb-4 bg-stone-300 p-2 border-2 border-stone-500">
+          <span class="pixel-font text-[9px] text-stone-700 mr-1">ARENA:</span>
+          <button onclick="setBattleLevel(1)" id="battleLvlBtn-1" class="mc-btn mc-btn-am px-3 py-1.5 text-[10px]">LVL 1: Overworld Night</button>
+          <button onclick="setBattleLevel(2)" id="battleLvlBtn-2" class="mc-btn px-3 py-1.5 text-[10px]">LVL 2: Nether Fortress</button>
+          <button onclick="setBattleLevel(3)" id="battleLvlBtn-3" class="mc-btn px-3 py-1.5 text-[10px]">LVL 3: Boss Arena</button>
+        </div>
+
+        <div id="battleStageBox" class="mc-frame-dark p-5 sm:p-6 rounded-none text-center relative overflow-hidden">
+
+          <!-- Mob Health Bar -->
+          <div class="max-w-md mx-auto mb-3">
+            <div class="flex justify-between items-center text-xs pixel-font text-stone-300 mb-1">
+              <span id="mobName">ZOMBIE</span>
+              <span id="mobHpText">HP: 100/100</span>
+            </div>
+            <div class="w-full bg-stone-900 h-4 border-2 border-stone-600">
+              <div id="mobHpBar" class="h-full bg-red-600 transition-all duration-300" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <!-- Mob Visual Avatar -->
+          <div class="py-2 flex flex-col items-center">
+            <div class="w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center bg-black/35 border-2 border-stone-700 p-2">
+              <img id="mobSpriteImg" src="Minecraft/Zombie-removebg-preview.png" alt="Mob" class="w-full h-full mc-sprite transition-transform duration-200 drop-shadow-xl">
+            </div>
+            <div id="mobDialogue" class="text-xs sm:text-sm font-bold text-amber-200 mt-2 pixel-font">
+              "Complete the sentence to strike me!"
+            </div>
+          </div>
+
+          <!-- Question Prompt -->
+          <div class="bg-black/55 border-2 border-stone-500 p-4 max-w-xl mx-auto my-3">
+            <div class="text-xl sm:text-2xl font-bold text-white mb-2 flex items-center justify-center gap-2">
+              <span id="battleSentence">They ___ slow zombies.</span>
+              <button onclick="readBattleSentence()" class="p-1.5 bg-stone-700 hover:bg-stone-600 text-sm border border-stone-500" title="Listen">
+                🔊
+              </button>
+            </div>
+            <p id="battleHint" class="text-xs text-stone-300">
+              💡 Підказка: "They" = множина ➔ ARE!
+            </p>
+          </div>
+
+          <!-- Strike Actions -->
+          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mt-4">
+            <button onclick="battleAttack('am')" class="mc-btn mc-btn-am py-3 px-2 text-sm sm:text-base flex flex-col items-center gap-1">
+              <span>AM</span>
+              <span class="text-[9px] opacity-85">⚔️ Strike</span>
+            </button>
+            <button onclick="battleAttack('is')" class="mc-btn mc-btn-is py-3 px-2 text-sm sm:text-base flex flex-col items-center gap-1">
+              <span>IS</span>
+              <span class="text-[9px] opacity-85">⚔️ Strike</span>
+            </button>
+            <button onclick="battleAttack('are')" class="mc-btn mc-btn-are py-3 px-2 text-sm sm:text-base flex flex-col items-center gap-1">
+              <span>ARE</span>
+              <span class="text-[9px] opacity-85">⚔️ Strike</span>
+            </button>
+          </div>
+
+          <div id="battleFeedback" class="mt-4 p-2 font-bold pixel-font text-[10px] sm:text-xs text-white hidden"></div>
+        </div>
+
+        <!-- Arena Complete Banner -->
+        <div id="battleCompleteBox" class="hidden mc-frame-dark p-6 text-center space-y-4 border-4 border-amber-400">
+          <img src="Minecraft/Diamond_Sword-removebg-preview.png" alt="Victory" class="w-20 h-20 mc-sprite mx-auto animate-bounce">
+          <h3 class="pixel-font text-sm sm:text-base text-yellow-300" id="battleCompleteTitle">ARENA CLEARED!</h3>
+          <p class="text-sm text-stone-200 font-semibold" id="battleCompleteDesc">Score: 6 / 6!</p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="setBattleLevel(gameState.battleLevel)" class="mc-btn px-4 py-2 text-xs bg-stone-700 text-white">🔄 FIGHT AGAIN</button>
+            <button onclick="advanceBattleLevel()" id="battleNextLvlBtn" class="mc-btn mc-btn-am px-5 py-2 text-xs text-white">NEXT ARENA ➔</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION 4: GAME 3 — NEGATIVE SHIELD (3 LEVELS)        -->
+    <!-- ===================================================== -->
+    <section id="tab-negative" class="space-y-4 hidden">
+      <div class="mc-frame p-4 md:p-6 text-stone-900 border-4">
+
+        <div class="flex items-center justify-between border-b-2 border-stone-400 pb-3 mb-3 flex-wrap gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 bg-rose-900 flex items-center justify-center p-1 border-2 border-black">
+              <img src="Minecraft/Shield-removebg-preview.png" alt="Shield" class="w-full h-full mc-sprite">
+            </div>
+            <div>
+              <h2 class="pixel-font text-sm sm:text-base text-rose-950">
+                GAME 3: NEGATIVE SHIELD (-)
+              </h2>
+              <p class="text-xs sm:text-sm text-stone-600 font-semibold">
+                Block false monster statements with AM NOT, ISN'T, or AREN'T!
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="pixel-font text-[10px] sm:text-xs bg-emerald-900 text-emerald-200 px-3 py-1.5 border-2 border-black">
+              SCORE <span id="negScore">0</span>
+            </div>
+            <div class="pixel-font text-[10px] sm:text-xs bg-rose-900 text-white px-3 py-1.5 border-2 border-black">
+              BLOCK <span id="negStep">1</span> / <span id="negTotal">8</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level Selector Bar -->
+        <div class="flex flex-wrap items-center gap-2 mb-4 bg-stone-300 p-2 border-2 border-stone-500">
+          <span class="pixel-font text-[9px] text-stone-700 mr-1">SHIELD:</span>
+          <button onclick="setNegLevel(1)" id="negLvlBtn-1" class="mc-btn mc-btn-am px-3 py-1.5 text-[10px]">LVL 1: Wooden Shield</button>
+          <button onclick="setNegLevel(2)" id="negLvlBtn-2" class="mc-btn px-3 py-1.5 text-[10px]">LVL 2: Iron Shield</button>
+          <button onclick="setNegLevel(3)" id="negLvlBtn-3" class="mc-btn px-3 py-1.5 text-[10px]">LVL 3: Diamond Shield</button>
+        </div>
+
+        <div id="negStageBox" class="mc-frame-dark p-5 sm:p-6 text-center space-y-4">
+          <div class="flex flex-col items-center">
+            <div class="flex items-center gap-4 mb-3">
+              <img src="Minecraft/Shield-removebg-preview.png" alt="Shield" class="w-16 h-16 mc-sprite">
+              <img id="negMobImg" src="Minecraft/Creeper-removebg-preview.png" alt="Mob" class="w-24 h-24 mc-sprite drop-shadow-xl">
+            </div>
+            <div class="pixel-font text-[10px] text-rose-300 mb-2" id="negLvlTitle">
+              LEVEL 1 — WOODEN SHIELD (PRONOUNS)
+            </div>
+            <div class="bg-black/50 border-2 border-stone-500 p-4 max-w-2xl w-full flex flex-wrap items-center justify-center gap-2 text-xl sm:text-2xl font-black text-white">
+              <span id="negSentenceText">I ___ a zombie.</span>
+              <button onclick="readNegSentence()" class="p-1.5 bg-stone-700 hover:bg-stone-600 text-sm border border-stone-500" title="Listen">🔊</button>
+            </div>
+            <div id="negHintBox" class="mt-2 text-xs sm:text-sm text-stone-200 font-semibold bg-stone-800 px-3 py-1.5 border border-stone-600">
+              💡 Підказка: Я не зомбі.
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl mx-auto pt-2">
+            <button onclick="checkNegAnswer('am not')" class="mc-btn mc-btn-am py-3 px-4 text-sm">
+              🛡️ AM NOT
+            </button>
+            <button onclick="checkNegAnswer(&quot;isn't&quot;)" class="mc-btn mc-btn-is py-3 px-4 text-sm">
+              🛡️ ISN'T
+            </button>
+            <button onclick="checkNegAnswer(&quot;aren't&quot;)" class="mc-btn mc-btn-are py-3 px-4 text-sm">
+              🛡️ AREN'T
+            </button>
+          </div>
+
+          <div id="negFeedback" class="hidden mt-3 p-3 font-bold pixel-font text-[10px] sm:text-xs border-2"></div>
+        </div>
+
+        <div id="negCompleteBox" class="hidden mc-frame-dark p-6 text-center space-y-4 border-4 border-rose-400">
+          <img src="Minecraft/Shield-removebg-preview.png" alt="Shield Victory" class="w-20 h-20 mc-sprite mx-auto animate-bounce">
+          <h3 class="pixel-font text-sm sm:text-base text-yellow-300" id="negCompleteTitle">SHIELD LEVEL COMPLETE!</h3>
+          <p class="text-sm text-stone-200 font-semibold" id="negCompleteDesc">Score: 8 / 8!</p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="setNegLevel(gameState.negLevel)" class="mc-btn px-4 py-2 text-xs bg-stone-700 text-white">🔄 REPLAY</button>
+            <button onclick="advanceNegLevel()" id="negNextLvlBtn" class="mc-btn mc-btn-am px-5 py-2 text-xs text-white">NEXT SHIELD ➔</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION 5: GAME 4 — PORTAL QUESTIONS (3 LEVELS)       -->
+    <!-- ===================================================== -->
+    <section id="tab-questions" class="space-y-4 hidden">
+      <div class="mc-frame p-4 md:p-6 text-stone-900 border-4">
+
+        <div class="flex items-center justify-between border-b-2 border-stone-400 pb-3 mb-3 flex-wrap gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 bg-purple-900 flex items-center justify-center p-1 border-2 border-black">
+              <img src="Minecraft/Lantern-removebg-preview.png" alt="Portal Lantern" class="w-full h-full mc-sprite">
+            </div>
+            <div>
+              <h2 class="pixel-font text-sm sm:text-base text-purple-950">
+                GAME 4: PORTAL QUESTIONS (?)
+              </h2>
+              <p class="text-xs sm:text-sm text-stone-600 font-semibold">
+                Ask questions, give short answers, and build sentences in the Word-Order Bridge!
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="pixel-font text-[10px] sm:text-xs bg-emerald-900 text-emerald-200 px-3 py-1.5 border-2 border-black">
+              SCORE <span id="qScore">0</span>
+            </div>
+            <div class="pixel-font text-[10px] sm:text-xs bg-purple-900 text-white px-3 py-1.5 border-2 border-black">
+              GATE <span id="qStep">1</span> / <span id="qTotal">8</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level Selector Bar -->
+        <div class="flex flex-wrap items-center gap-2 mb-4 bg-stone-300 p-2 border-2 border-stone-500">
+          <span class="pixel-font text-[9px] text-stone-700 mr-1">PORTAL:</span>
+          <button onclick="setQLevel(1)" id="qLvlBtn-1" class="mc-btn mc-btn-am px-3 py-1.5 text-[10px]">LVL 1: Am / Is / Are?</button>
+          <button onclick="setQLevel(2)" id="qLvlBtn-2" class="mc-btn px-3 py-1.5 text-[10px]">LVL 2: Short Answers</button>
+          <button onclick="setQLevel(3)" id="qLvlBtn-3" class="mc-btn px-3 py-1.5 text-[10px]">LVL 3: Word-Order Bridge</button>
+        </div>
+
+        <div id="qStageBox" class="mc-frame-dark p-5 sm:p-6 text-center space-y-4">
+          <div class="flex flex-col items-center">
+            <img id="qSpriteImg" src="Minecraft/Villager-removebg-preview.png" alt="Portal Guard" class="w-24 h-24 mc-sprite mb-2 drop-shadow-xl">
+            <div class="pixel-font text-[10px] text-purple-300 mb-2" id="qLvlTitle">
+              LEVEL 1 — LANTERN QUESTIONS
+            </div>
+
+            <div class="bg-black/55 border-2 border-purple-400/70 p-4 max-w-2xl w-full flex flex-wrap items-center justify-center gap-2 text-lg sm:text-2xl font-black text-white">
+              <span id="qPromptText">___ you ready for the Nether?</span>
+              <button onclick="readQPrompt()" class="p-1.5 bg-stone-700 hover:bg-stone-600 text-sm border border-stone-500" title="Listen">🔊</button>
+            </div>
+            <div id="qHintBox" class="mt-2 text-xs sm:text-sm text-stone-200 font-semibold bg-stone-800 px-3 py-1.5 border border-stone-600">
+              💡 Підказка: З "you" питання починається з ARE!
+            </div>
+          </div>
+
+          <!-- Multiple Choice Options (Levels 1 & 2) -->
+          <div id="qMcContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto pt-2"></div>
+
+          <!-- Word-Order Scramble Bridge (Level 3) -->
+          <div id="qScrambleContainer" class="hidden max-w-2xl mx-auto space-y-3 pt-2">
+            <div class="pixel-font text-[9px] text-amber-300">TAP BLOCKS IN ORDER TO BUILD THE SENTENCE:</div>
+            <div id="qScrambleTarget" class="min-h-[60px] bg-black/60 border-2 border-dashed border-amber-400 p-3 flex flex-wrap items-center justify-center gap-2"></div>
+            <div id="qScrambleBank" class="flex flex-wrap items-center justify-center gap-2 bg-stone-900/80 border-2 border-stone-700 p-3"></div>
+            <div class="flex justify-center gap-3">
+              <button onclick="resetQScramble()" class="mc-btn px-4 py-2 text-xs bg-stone-700 text-white">🔄 CLEAR</button>
+              <button onclick="checkQScramble()" id="qScrambleCheckBtn" class="mc-btn mc-btn-am px-5 py-2 text-xs text-white">✔️ OPEN PORTAL</button>
+            </div>
+          </div>
+
+          <div id="qFeedback" class="hidden mt-3 p-3 font-bold pixel-font text-[10px] sm:text-xs border-2"></div>
+        </div>
+
+        <div id="qCompleteBox" class="hidden mc-frame-dark p-6 text-center space-y-4 border-4 border-purple-400">
+          <img src="Minecraft/Lantern-removebg-preview.png" alt="Portal Clear" class="w-20 h-20 mc-sprite mx-auto animate-bounce">
+          <h3 class="pixel-font text-sm sm:text-base text-yellow-300" id="qCompleteTitle">PORTAL LEVEL COMPLETE!</h3>
+          <p class="text-sm text-stone-200 font-semibold" id="qCompleteDesc">Score: 8 / 8!</p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="setQLevel(gameState.qLevel)" class="mc-btn px-4 py-2 text-xs bg-stone-700 text-white">🔄 REPLAY</button>
+            <button onclick="advanceQLevel()" id="qNextLvlBtn" class="mc-btn mc-btn-purple px-5 py-2 text-xs text-white">NEXT PORTAL ➔</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION 6: GAME 5 — CHEST SORTER (3 LEVELS)           -->
+    <!-- ===================================================== -->
+    <section id="tab-sorter" class="space-y-4 hidden">
+      <div class="mc-frame p-4 md:p-6 text-stone-900 border-4">
+
+        <div class="flex items-center justify-between border-b-2 border-stone-400 pb-3 mb-3 flex-wrap gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 bg-amber-900 flex items-center justify-center p-1 border-2 border-black">
+              <img src="Minecraft/chest-removebg-preview.png" alt="Chest" class="w-full h-full mc-sprite">
+            </div>
+            <div>
+              <h2 class="pixel-font text-sm sm:text-base text-amber-950">
+                GAME 5: CHEST SORTER &amp; TRANSFORMER
+              </h2>
+              <p class="text-xs sm:text-sm text-stone-600 font-semibold">
+                Sort heroes, items, and mobs into the right AM / IS / ARE chest!
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="pixel-font text-[10px] sm:text-xs bg-emerald-900 text-emerald-200 px-3 py-1.5 border-2 border-black">
+              SCORE <span id="sortScore">0</span>
+            </div>
+            <div class="pixel-font text-[10px] sm:text-xs bg-amber-900 text-white px-3 py-1.5 border-2 border-black">
+              ITEM <span id="sortStep">1</span> / <span id="sortTotal">10</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level Selector Bar -->
+        <div class="flex flex-wrap items-center gap-2 mb-4 bg-stone-300 p-2 border-2 border-stone-500">
+          <span class="pixel-font text-[9px] text-stone-700 mr-1">VAULT:</span>
+          <button onclick="setSortLevel(1)" id="sortLvlBtn-1" class="mc-btn mc-btn-am px-3 py-1.5 text-[10px]">LVL 1: Pronoun Chests</button>
+          <button onclick="setSortLevel(2)" id="sortLvlBtn-2" class="mc-btn px-3 py-1.5 text-[10px]">LVL 2: Hero Transformer</button>
+          <button onclick="setSortLevel(3)" id="sortLvlBtn-3" class="mc-btn px-3 py-1.5 text-[10px]">LVL 3: Redstone Master</button>
+        </div>
+
+        <div id="sortStageBox" class="mc-frame-dark p-5 sm:p-6 text-center space-y-5">
+          <div class="pixel-font text-[10px] text-amber-300" id="sortLvlTitle">
+            LEVEL 1 — SORT PRONOUNS INTO THE RIGHT CHEST
+          </div>
+
+          <!-- Item to Sort Card -->
+          <div class="max-w-md mx-auto bg-black/55 border-4 border-amber-400 p-4 flex flex-col items-center gap-2">
+            <img id="sortItemImg" src="Minecraft/Steve-removebg-preview.png" alt="Subject card" class="w-20 h-20 mc-sprite">
+            <div id="sortItemLabel" class="text-2xl sm:text-3xl font-black text-yellow-300">I</div>
+            <div id="sortItemUa" class="text-xs text-stone-300 font-semibold">💡 Я (тільки про себе)</div>
+          </div>
+
+          <!-- Target Chest / Transformer Buttons -->
+          <div id="sortButtonsContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto"></div>
+
+          <div id="sortFeedback" class="hidden mt-3 p-3 font-bold pixel-font text-[10px] sm:text-xs border-2"></div>
+        </div>
+
+        <div id="sortCompleteBox" class="hidden mc-frame-dark p-6 text-center space-y-4 border-4 border-amber-400">
+          <img src="Minecraft/chest-removebg-preview.png" alt="Chest Clear" class="w-20 h-20 mc-sprite mx-auto animate-bounce">
+          <h3 class="pixel-font text-sm sm:text-base text-yellow-300" id="sortCompleteTitle">VAULT LEVEL COMPLETE!</h3>
+          <p class="text-sm text-stone-200 font-semibold" id="sortCompleteDesc">Score: 10 / 10!</p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="setSortLevel(gameState.sortLevel)" class="mc-btn px-4 py-2 text-xs bg-stone-700 text-white">🔄 REPLAY</button>
+            <button onclick="advanceSortLevel()" id="sortNextLvlBtn" class="mc-btn mc-btn-am px-5 py-2 text-xs text-white">NEXT VAULT ➔</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION 7: TUTOR SANDBOX & DRAWING WHITEBOARD         -->
+    <!-- ===================================================== -->
+    <section id="tab-sandbox" class="space-y-4 hidden">
+      <div class="mc-frame p-4 md:p-6 text-stone-900 border-4">
+
+        <div class="flex items-center justify-between border-b-2 border-stone-400 pb-3 mb-4 flex-wrap gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 bg-indigo-800 flex items-center justify-center p-1 border-2 border-black">
+              <img src="Minecraft/enchanted_book.png" alt="Sandbox" class="w-full h-full mc-sprite">
+            </div>
+            <div>
+              <h2 class="pixel-font text-sm sm:text-base text-indigo-900">
+                TUTOR WHITEBOARD &amp; BUILDER
+              </h2>
+              <p class="text-xs sm:text-sm text-stone-600 font-semibold">
+                Build affirmative or negative sentences together or draw diagrams on the board!
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="toggleCanvasMode()" id="btnToggleCanvas" class="mc-btn px-3 py-1.5 text-xs bg-indigo-700 text-white">
+              ✏️ TOGGLE DRAW BOARD
+            </button>
+            <button onclick="clearSandboxSentence()" class="mc-btn px-3 py-1.5 text-xs bg-red-700 text-white">
+              🗑️ RESET
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Sentence Line -->
+        <div class="mc-frame-dark p-4 rounded-none mb-4">
+          <div class="pixel-font text-xs text-amber-400 mb-2">CUSTOM SENTENCE BUILDER:</div>
+          <div class="min-h-[64px] bg-black/60 border-2 border-stone-600 p-3 flex flex-wrap items-center gap-3 text-xl sm:text-2xl font-black text-white">
+            <span id="sbSubject" class="text-yellow-300 italic px-2 py-1 bg-stone-800 border border-stone-600">[Pick Subject]</span>
+            <span id="sbVerb" class="text-sky-300 italic px-2 py-1 bg-stone-800 border border-stone-600">[Pick to be]</span>
+            <span id="sbObject" class="text-emerald-300 italic px-2 py-1 bg-stone-800 border border-stone-600">[Pick Complement]</span>
+
+            <button onclick="speakSandboxSentence()" class="ml-auto mc-btn px-3 py-1 text-xs bg-stone-700 text-white" title="Listen">
+              🔊 READ
+            </button>
+            <button onclick="validateSandboxSentence()" class="mc-btn px-3 py-1 text-xs bg-emerald-700 text-white">
+              ✔️ CHECK
+            </button>
+          </div>
+          <div id="sbValidationMessage" class="text-xs pixel-font mt-2 text-stone-300">
+            Pick one block from each column below to build your sentence!
+          </div>
+        </div>
+
+        <!-- Block Pickers -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+
+          <!-- Column 1: Subjects -->
+          <div class="bg-yellow-50 border-2 border-yellow-600 p-3">
+            <div class="pixel-font text-xs text-yellow-900 font-bold mb-2">1. SUBJECT (WHO?):</div>
+            <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm font-bold">
+              <button onclick="setSbSubject('I')" class="p-2 bg-yellow-200 hover:bg-yellow-300 border border-yellow-700 text-stone-900 text-left flex items-center gap-1.5">
+                <img src="Minecraft/Steve-removebg-preview.png" class="w-5 h-5 mc-sprite" alt=""> I
+              </button>
+              <button onclick="setSbSubject('He')" class="p-2 bg-yellow-200 hover:bg-yellow-300 border border-yellow-700 text-stone-900 text-left flex items-center gap-1.5">
+                <img src="Minecraft/Villager-removebg-preview.png" class="w-5 h-5 mc-sprite" alt=""> He (Steve)
+              </button>
+              <button onclick="setSbSubject('She')" class="p-2 bg-yellow-200 hover:bg-yellow-300 border border-yellow-700 text-stone-900 text-left flex items-center gap-1.5">
+                <img src="Minecraft/Alex-removebg-preview.png" class="w-5 h-5 mc-sprite" alt=""> She (Alex)
+              </button>
+              <button onclick="setSbSubject('It')" class="p-2 bg-yellow-200 hover:bg-yellow-300 border border-yellow-700 text-stone-900 text-left flex items-center gap-1.5">
+                <img src="Minecraft/Wolf-removebg-preview.png" class="w-5 h-5 mc-sprite" alt=""> It (Wolf)
+              </button>
+              <button onclick="setSbSubject('We')" class="p-2 bg-yellow-200 hover:bg-yellow-300 border border-yellow-700 text-stone-900 text-left flex items-center gap-1.5">
+                <img src="Minecraft/Iron_Golem_with_flower-removebg-preview.png" class="w-5 h-5 mc-sprite" alt=""> We
+              </button>
+              <button onclick="setSbSubject('You')" class="p-2 bg-yellow-200 hover:bg-yellow-300 border border-yellow-700 text-stone-900 text-left flex items-center gap-1.5">
+                <img src="Minecraft/Parrot-removebg-preview.png" class="w-5 h-5 mc-sprite" alt=""> You
+              </button>
+              <button onclick="setSbSubject('They')" class="p-2 bg-yellow-200 hover:bg-yellow-300 border border-yellow-700 text-stone-900 text-left flex items-center gap-1.5">
+                <img src="Minecraft/Zombie-removebg-preview.png" class="w-5 h-5 mc-sprite" alt=""> They
+              </button>
+              <button onclick="setSbSubject('The diamond')" class="p-2 bg-yellow-200 hover:bg-yellow-300 border border-yellow-700 text-stone-900 text-left flex items-center gap-1.5">
+                <img src="Minecraft/Diamond-removebg-preview.png" class="w-5 h-5 mc-sprite" alt=""> The diamond
+              </button>
+              <button onclick="setSbSubject('The creepers')" class="p-2 bg-yellow-200 hover:bg-yellow-300 border border-yellow-700 text-stone-900 text-left flex items-center gap-1.5">
+                <img src="Minecraft/Creeper-removebg-preview.png" class="w-5 h-5 mc-sprite" alt=""> The creepers
+              </button>
+              <button onclick="setSbSubject('Alex and I')" class="p-2 bg-yellow-200 hover:bg-yellow-300 border border-yellow-700 text-stone-900 text-left flex items-center gap-1.5">
+                <img src="Minecraft/Alex-removebg-preview.png" class="w-5 h-5 mc-sprite" alt=""> Alex and I
+              </button>
+            </div>
+          </div>
+
+          <!-- Column 2: Verb to be -->
+          <div class="bg-sky-50 border-2 border-sky-600 p-3">
+            <div class="pixel-font text-xs text-sky-900 font-bold mb-2">2. VERB (TO BE):</div>
+            <div class="grid grid-cols-2 gap-2 text-sm font-bold">
+              <button onclick="setSbVerb('am')" class="p-2.5 mc-btn mc-btn-am text-xs text-center">AM (+)</button>
+              <button onclick="setSbVerb('am not')" class="p-2.5 mc-btn mc-btn-neg text-xs text-center">AM NOT (-)</button>
+              <button onclick="setSbVerb('is')" class="p-2.5 mc-btn mc-btn-is text-xs text-center">IS (+)</button>
+              <button onclick="setSbVerb(&quot;isn't&quot;)" class="p-2.5 mc-btn mc-btn-neg text-xs text-center">ISN'T (-)</button>
+              <button onclick="setSbVerb('are')" class="p-2.5 mc-btn mc-btn-are text-xs text-center">ARE (+)</button>
+              <button onclick="setSbVerb(&quot;aren't&quot;)" class="p-2.5 mc-btn mc-btn-neg text-xs text-center">AREN'T (-)</button>
+            </div>
+          </div>
+
+          <!-- Column 3: Complement Objects -->
+          <div class="bg-emerald-50 border-2 border-emerald-600 p-3">
+            <div class="pixel-font text-xs text-emerald-900 font-bold mb-2">3. COMPLEMENT:</div>
+            <div class="grid grid-cols-2 gap-2 text-sm font-bold">
+              <button onclick="setSbObject('happy')" class="p-2 bg-emerald-200 hover:bg-emerald-300 border border-emerald-700 text-stone-900 text-left">😊 happy</button>
+              <button onclick="setSbObject('strong')" class="p-2 bg-emerald-200 hover:bg-emerald-300 border border-emerald-700 text-stone-900 text-left">💪 strong</button>
+              <button onclick="setSbObject('green')" class="p-2 bg-emerald-200 hover:bg-emerald-300 border border-emerald-700 text-stone-900 text-left">🟩 green</button>
+              <button onclick="setSbObject('friends')" class="p-2 bg-emerald-200 hover:bg-emerald-300 border border-emerald-700 text-stone-900 text-left">🤝 friends</button>
+              <button onclick="setSbObject('a miner')" class="p-2 bg-emerald-200 hover:bg-emerald-300 border border-emerald-700 text-stone-900 text-left">⛏️ a miner</button>
+              <button onclick="setSbObject('fast')" class="p-2 bg-emerald-200 hover:bg-emerald-300 border border-emerald-700 text-stone-900 text-left">⚡ fast</button>
+              <button onclick="setSbObject('scary')" class="p-2 bg-emerald-200 hover:bg-emerald-300 border border-emerald-700 text-stone-900 text-left">😱 scary</button>
+              <button onclick="setSbObject('shiny')" class="p-2 bg-emerald-200 hover:bg-emerald-300 border border-emerald-700 text-stone-900 text-left">✨ shiny</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Whiteboard Drawing Canvas Section -->
+        <div id="whiteboardContainer" class="hidden mt-4 pt-4 border-t-2 border-stone-400">
+          <div class="flex items-center justify-between mb-2 flex-wrap gap-2">
+            <span class="pixel-font text-xs text-stone-800">TUTOR DRAWING WHITEBOARD:</span>
+            <div class="flex items-center gap-2">
+              <button onclick="setDrawColor('#ff0055')" class="w-6 h-6 rounded-full bg-red-500 border border-black"></button>
+              <button onclick="setDrawColor('#00cc44')" class="w-6 h-6 rounded-full bg-green-500 border border-black"></button>
+              <button onclick="setDrawColor('#0099ff')" class="w-6 h-6 rounded-full bg-blue-500 border border-black"></button>
+              <button onclick="setDrawColor('#ffff00')" class="w-6 h-6 rounded-full bg-yellow-300 border border-black"></button>
+              <button onclick="setDrawColor('#ffffff')" class="w-6 h-6 rounded-full bg-white border border-black"></button>
+              <button onclick="clearCanvas()" class="mc-btn px-2 py-1 text-[10px] bg-stone-700 text-white ml-2">CLEAR</button>
+            </div>
+          </div>
+          <div class="border-4 border-stone-700 bg-stone-900 rounded">
+            <canvas id="scribbleCanvas" class="w-full h-64 bg-stone-900 block cursor-crosshair touch-none"></canvas>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="h-28 w-full pointer-events-none" aria-hidden="true"></div>
+  </main>
+
+  <!-- COLLAPSIBLE MINECRAFT HOTBAR -->
+  <div id="hotbarDrawer" class="fixed bottom-0 left-0 right-0 z-40 flex flex-col items-center pointer-events-none drop-shadow-2xl">
+
+    <!-- Drawer Toggle Header -->
+    <div class="pointer-events-auto flex items-center gap-1.5 mb-[-2px] z-50">
+      <button id="hotbarToggleBtn" onclick="toggleHotbar()" class="mc-btn px-3 py-1 text-[9px] sm:text-[10px] bg-[#313233] hover:bg-[#45474a] text-yellow-300 border-b-0 shadow-lg flex items-center gap-1.5 transition-all">
+        <span id="hotbarToggleIcon">▼</span>
+        <span id="hotbarToggleText">HIDE HOTBAR</span>
+      </button>
+
+      <button onclick="openEnderChestModal()" class="mc-btn px-2.5 py-1 text-[9px] sm:text-[10px] bg-purple-900 hover:bg-purple-800 text-purple-200 border-b-0 shadow-lg flex items-center gap-1.5">
+        <img src="Minecraft/Ender_Chest-removebg-preview.png" alt="Ender Chest" class="w-4 h-4 mc-sprite">
+        <span>ENDER CHEST</span>
+      </button>
+    </div>
+
+    <!-- 8 Hotbar Inventory Slots + Ender Chest Shortcut -->
+    <div class="pointer-events-auto w-full bg-[#171515]/95 border-t-4 border-[#373737] py-2 px-2 flex justify-center items-center backdrop-blur-md">
+      <div class="flex items-center gap-1 sm:gap-2 max-w-full overflow-x-auto py-1">
+        <div id="hotbarSlots" class="flex gap-1 sm:gap-2 flex-shrink-0">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Ender Chest Quick Slot Button -->
+        <button id="enderHotbarSlotBtn" onclick="openEnderChestModal()" class="mc-slot w-11 h-11 sm:w-12 sm:h-12 bg-purple-950 border-2 border-purple-500 flex items-center justify-center p-1.5 ml-1 flex-shrink-0 cursor-pointer" title="Open Ender Chest">
+          <img src="Minecraft/Ender_Chest-removebg-preview.png" alt="Ender Chest" class="w-full h-full mc-sprite">
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPANION PET WIDGET -->
+  <div id="petCompanionWidget" class="fixed bottom-28 right-3 sm:right-6 z-30 transition-all duration-300 flex flex-col items-end select-none">
+
+    <div id="petSpeechBubble" class="hidden mb-1 px-3 py-1.5 bg-white border-2 border-black text-stone-900 pixel-font text-[10px] rounded shadow-md pointer-events-none">
+      Ready to explore!
+    </div>
+
+    <div class="flex items-center gap-1">
+      <div id="petCard" onclick="petCompanionInteract()" class="bg-black/75 hover:bg-black/90 cursor-pointer p-2 border-2 border-stone-600 rounded-lg flex items-center gap-2 shadow-lg backdrop-blur-sm transition-all">
+
+        <!-- Pet Avatar & Collar Badge -->
+        <div class="relative">
+          <img id="petAvatarImg" src="Minecraft/Wolf-removebg-preview.png" alt="Companion" class="w-10 h-10 mc-sprite pet-active">
+          <span id="petCollarBadge" class="hidden absolute -bottom-1 -right-1 text-xs bg-red-600 border-2 border-yellow-300 rounded-full w-4 h-4 flex items-center justify-center collar-glow" title="Enchanted Collar Equipped!">
+            🔴
+          </span>
+        </div>
+
+        <div id="petDetails" class="text-left hidden sm:block">
+          <div class="pixel-font text-[9px] text-yellow-400 flex items-center gap-1">
+            <span id="petNameDisplay">Buddy</span>
+          </div>
+          <div class="text-[10px] text-stone-300 font-bold" id="petStatusDisplay">
+            Loyal Wolf
+          </div>
+        </div>
+      </div>
+
+      <button onclick="togglePetWidget(event)" id="btnPetMinimize" class="w-6 h-6 bg-stone-800 hover:bg-stone-700 border border-stone-500 text-stone-300 text-[10px] flex items-center justify-center rounded" title="Minimize / Expand Companion">
+        -
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: THE ENDER CHEST REWARDS -->
+  <div id="enderChestModal" class="fixed inset-0 bg-black/85 z-50 flex items-center justify-center p-3 hidden backdrop-blur-sm">
+    <div class="mc-frame-ender max-w-xl w-full p-4 sm:p-6 text-purple-100 border-4 relative max-h-[92vh] overflow-y-auto">
+
+      <div class="flex items-center justify-between border-b-2 border-purple-500 pb-2 mb-3">
+        <div class="flex items-center gap-2">
+          <img src="Minecraft/Ender_Chest-removebg-preview.png" alt="Ender Chest" class="w-8 h-8 mc-sprite">
+          <h3 class="pixel-font text-xs sm:text-sm text-purple-200 font-bold">
+            THE ENDER CHEST
+          </h3>
+        </div>
+        <button onclick="closeEnderChestModal()" class="text-2xl font-bold px-2 py-0.5 hover:bg-purple-900 border border-transparent hover:border-purple-400">
+          ✕
+        </button>
+      </div>
+
+      <!-- STATE A: LOCKED OVERVIEW -->
+      <div id="enderLockedView" class="space-y-4">
+        <div class="text-center py-4 bg-purple-950/70 border-2 border-purple-700 p-4">
+          <img src="Minecraft/Ender_Chest-removebg-preview.png" alt="Sealed Chest" class="w-16 h-16 mc-sprite mx-auto mb-2">
+          <div class="pixel-font text-sm text-yellow-300 mb-1">CHEST IS SEALED!</div>
+          <p class="text-xs text-purple-200 max-w-md mx-auto">
+            Collect all <span class="font-bold text-white">8 achievements</span> across the Recipe Book, 5 games, and Teacher Star to open the Ender Chest!
+          </p>
+          <div class="mt-3 flex items-center justify-center gap-2">
+            <span class="pixel-font text-xs text-purple-300">PROGRESS:</span>
+            <span id="enderProgressBadge" class="pixel-font text-xs bg-purple-800 px-2 py-1 text-yellow-300 border border-purple-400">0 / 8 ITEMS</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="pixel-font text-[10px] text-purple-300 mb-2">ACHIEVEMENT TRACKER:</div>
+          <div id="enderItemChecklist" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+        <div class="flex justify-end items-center pt-2">
+          <button onclick="closeEnderChestModal()" class="mc-btn px-5 py-2 text-xs bg-stone-700 hover:bg-stone-600 text-white">
+            KEEP PRACTICING ➔
+          </button>
+        </div>
+      </div>
+
+      <!-- STATE B: UNLOCKED TREASURE CHAMBER -->
+      <div id="enderUnlockedView" class="hidden space-y-4">
+        <div class="text-center bg-purple-950/90 border-2 border-purple-400 p-3">
+          <div class="pixel-font text-xs sm:text-base text-yellow-300 font-bold mb-1">
+            ✨ ENDER CHEST UNLOCKED! ✨
+          </div>
+          <p class="text-xs text-purple-200 font-semibold">
+            You completed every quest! Here is your grand graduation reward:
+          </p>
+        </div>
+
+        <!-- 3 REWARDS DISPLAY -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+
+          <!-- REWARD 1: RARE DIAMOND -->
+          <div class="bg-sky-950/50 border-2 border-sky-400 p-3 flex flex-col items-center">
+            <img src="Minecraft/Diamond-removebg-preview.png" alt="Diamond" class="w-14 h-14 mc-sprite mb-2 animate-bounce">
+            <div class="pixel-font text-[11px] text-sky-300 font-bold mb-1">1 RARE DIAMOND</div>
+            <p class="text-[11px] text-stone-200 font-medium">
+              A sparkling diamond added directly to your hotbar vault!
+            </p>
+            <div class="mt-2 text-xs font-bold text-sky-300 bg-sky-900/80 px-2 py-0.5 border border-sky-500">
+              UNLOCKED
+            </div>
+          </div>
+
+          <!-- REWARD 2: ENCHANTED PET COLLAR -->
+          <div class="bg-red-950/50 border-2 border-red-400 p-3 flex flex-col items-center">
+            <div class="text-5xl mb-2 collar-glow p-1 rounded-full">🔴</div>
+            <div class="pixel-font text-[11px] text-red-300 font-bold mb-1">ENCHANTED COLLAR</div>
+            <p class="text-[11px] text-stone-200 font-medium" id="collarAwardText">
+              Equipped to your companion! Gives protection and shining aura.
+            </p>
+            <div class="mt-2 text-xs font-bold text-red-300 bg-red-900/80 px-2 py-0.5 border border-red-500">
+              EQUIPPED
+            </div>
+          </div>
+
+          <!-- REWARD 3: CERTIFICATE OF COMPLETION -->
+          <div class="bg-amber-950/50 border-2 border-amber-400 p-3 flex flex-col items-center">
+            <img src="Minecraft/enchanted_book.png" alt="Certificate" class="w-14 h-14 mc-sprite mb-2">
+            <div class="pixel-font text-[11px] text-amber-300 font-bold mb-1">CERTIFICATE</div>
+            <p class="text-[11px] text-stone-200 font-medium">
+              Official parchment proof that you mastered am, is, and are!
+            </p>
+            <button onclick="openCertificateModal()" class="mt-2 mc-btn px-2 py-1 text-[9px] bg-amber-600 hover:bg-amber-500 text-white w-full">
+              VIEW &amp; PRINT
+            </button>
+          </div>
+
+        </div>
+
+        <div class="flex justify-between items-center pt-2">
+          <button onclick="openCertificateModal()" class="mc-btn px-4 py-2 text-xs bg-amber-600 hover:bg-amber-500 text-white">
+            📜 VIEW CERTIFICATE
+          </button>
+          <button onclick="closeEnderChestModal()" class="mc-btn px-4 py-2 text-xs bg-stone-700 text-white">
+            CLOSE CHEST
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL 3: OFFICIAL CERTIFICATE OF COMPLETION -->
+  <div id="certificateModal" class="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-2 sm:p-4 hidden backdrop-blur-md overflow-y-auto">
+    <div class="max-w-2xl w-full my-auto">
+
+      <!-- Action Bar -->
+      <div class="flex justify-between items-center mb-2 no-print">
+        <span class="pixel-font text-xs text-yellow-300">MINECRAFT ENGLISH CERTIFICATE</span>
+        <div class="flex gap-2">
+          <button onclick="window.print()" class="mc-btn px-3 py-1.5 text-xs bg-emerald-600 text-white">
+            🖨️ PRINT / SAVE PDF
+          </button>
+          <button onclick="closeCertificateModal()" class="mc-btn px-3 py-1.5 text-xs bg-stone-700 text-white">
+            ✕ CLOSE
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Certificate Parchment -->
+      <div id="printArea" class="mc-parchment p-6 sm:p-8 text-center border-8 border-[#6b4423] relative shadow-2xl">
+
+        <!-- Corner Decorations -->
+        <img src="Minecraft/Diamond_Sword-removebg-preview.png" alt="" class="w-8 h-8 mc-sprite absolute top-2 left-2 select-none">
+        <img src="Minecraft/Shield-removebg-preview.png" alt="" class="w-8 h-8 mc-sprite absolute top-2 right-2 select-none">
+        <img src="Minecraft/diamond_pickaxe-removebg-preview.png" alt="" class="w-8 h-8 mc-sprite absolute bottom-2 left-2 select-none">
+        <img src="Minecraft/Diamond-removebg-preview.png" alt="" class="w-8 h-8 mc-sprite absolute bottom-2 right-2 select-none">
+
+        <div class="pixel-font text-xs sm:text-sm text-[#8c501f] tracking-widest uppercase mb-1">
+          MINECRAFT ENGLISH ACADEMY
+        </div>
+
+        <h2 class="pixel-font text-base sm:text-2xl text-[#3d2008] font-black my-2">
+          CERTIFICATE OF COMPLETION
+        </h2>
+
+        <p class="text-xs sm:text-sm font-semibold text-[#5c3a1e] italic mb-4">
+          This certifies that the brave adventurer
+        </p>
+
+        <!-- Editable Student Name Field -->
+        <div class="inline-block border-b-4 border-[#3d2008] px-6 py-1 mb-3">
+          <input type="text" id="certStudentName" value="Steve the Champion" class="bg-transparent text-center font-black text-xl sm:text-3xl text-[#1f0f04] focus:outline-none w-72 sm:w-96" title="Click to edit your name!">
+        </div>
+        <div class="text-[10px] text-stone-600 no-print mb-3">(Click the name above to edit your name!)</div>
+
+        <p class="text-xs sm:text-sm font-semibold text-[#3d2008] max-w-lg mx-auto leading-relaxed mb-6">
+          has successfully conquered all challenges and demonstrated true mastery of the sacred verb <strong>TO BE (AM / IS / ARE / NOT / ?)</strong>!
+        </p>
+
+        <!-- Signatures & Golden Seal -->
+        <div class="grid grid-cols-3 items-center pt-4 border-t-2 border-[#b0885c]">
+
+          <!-- Tutor Signature -->
+          <div class="text-center">
+            <div class="font-serif italic text-base sm:text-lg text-[#3d2008]">English Tutor</div>
+            <div class="h-0.5 bg-[#8c501f] w-24 mx-auto my-1"></div>
+            <div class="pixel-font text-[8px] text-[#6b4423]">HEAD TUTOR</div>
+          </div>
+
+          <!-- Golden Wax Seal -->
+          <div class="flex flex-col items-center justify-center">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-tr from-amber-600 to-yellow-400 rounded-full border-4 border-amber-800 flex items-center justify-center shadow-lg transform rotate-6 p-2">
+              <img src="Minecraft/Diamond-removebg-preview.png" alt="Diamond Seal" class="w-10 h-10 mc-sprite">
+            </div>
+            <div class="pixel-font text-[7px] text-[#8c501f] mt-1 font-bold">VERIFIED MASTER</div>
+          </div>
+
+          <!-- Pet Signature -->
+          <div class="text-center">
+            <div id="certPetSignature" class="text-base sm:text-lg font-bold text-[#3d2008] flex items-center justify-center gap-1">
+              <span>🐾</span> <span id="certPetName">Buddy</span>
+            </div>
+            <div class="h-0.5 bg-[#8c501f] w-24 mx-auto my-1"></div>
+            <div class="pixel-font text-[8px] text-[#6b4423]">LOYAL COMPANION</div>
+          </div>
+
+        </div>
+
+        <div class="mt-4 text-[9px] text-[#6b4423] font-bold">
+          ISSUED ON: <span id="certDateDisplay">November 2026</span>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+     * RETRO WEB AUDIO API SYNTHESIZER
+     * ========================================================= */
+    class RetroAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      initContext() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioContext();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playXpDing() {
+        if (!this.enabled) return;
+        this.initContext();
+        const now = this.ctx.currentTime;
+        const notes = [659.25, 880, 1174.66, 1760];
+        notes.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.04);
+          gain.gain.setValueAtTime(0.15, now + idx * 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.04 + 0.15);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.04);
+          osc.stop(now + idx * 0.04 + 0.16);
+        });
+      }
+
+      playAdvancementFanfare() {
+        if (!this.enabled) return;
+        this.initContext();
+        const now = this.ctx.currentTime;
+        const melody = [
+          { f: 523.25, d: 0.12 },
+          { f: 659.25, d: 0.12 },
+          { f: 783.99, d: 0.14 },
+          { f: 1046.50, d: 0.22 },
+          { f: 783.99, d: 0.12 },
+          { f: 1046.50, d: 0.45 }
+        ];
+        let offset = 0;
+        melody.forEach(item => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(item.f, now + offset);
+          gain.gain.setValueAtTime(0.18, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + item.d);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + item.d + 0.05);
+          offset += item.d * 0.95;
+        });
+      }
+
+      playEnderPortal() {
+        if (!this.enabled) return;
+        this.initContext();
+        const now = this.ctx.currentTime;
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(130, now);
+        osc1.frequency.linearRampToValueAtTime(340, now + 0.35);
+        osc1.frequency.exponentialRampToValueAtTime(65, now + 0.85);
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(260, now);
+        osc2.frequency.linearRampToValueAtTime(680, now + 0.4);
+        osc2.frequency.exponentialRampToValueAtTime(120, now + 0.85);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.85);
+        osc1.connect(gain);
+        osc2.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + 0.87);
+        osc2.stop(now + 0.87);
+      }
+
+      playCatMeow() {
+        if (!this.enabled) return;
+        this.initContext();
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(450, now);
+        osc.frequency.linearRampToValueAtTime(780, now + 0.16);
+        osc.frequency.exponentialRampToValueAtTime(520, now + 0.38);
+        gain.gain.setValueAtTime(0.01, now);
+        gain.gain.linearRampToValueAtTime(0.2, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.005, now + 0.4);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.42);
+      }
+
+      playDogBark() {
+        if (!this.enabled) return;
+        this.initContext();
+        const now = this.ctx.currentTime;
+        [0, 0.13].forEach(offset => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(430, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(170, now + offset + 0.09);
+          gain.gain.setValueAtTime(0.22, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + offset + 0.09);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.1);
+        });
+      }
+
+      playParrotChirp() {
+        if (!this.enabled) return;
+        this.initContext();
+        const now = this.ctx.currentTime;
+        [0, 0.06, 0.13].forEach((offset, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          const freq = idx % 2 === 0 ? 1900 : 2400;
+          osc.frequency.setValueAtTime(freq, now + offset);
+          osc.frequency.linearRampToValueAtTime(freq + 320, now + offset + 0.04);
+          gain.gain.setValueAtTime(0.18, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + offset + 0.045);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.05);
+        });
+      }
+
+      playPop() {
+        if (!this.enabled) return;
+        this.initContext();
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.07);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.07);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.08);
+      }
+
+      playSwordHit() {
+        if (!this.enabled) return;
+        this.initContext();
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(200, now);
+        osc.frequency.linearRampToValueAtTime(50, now + 0.12);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.13);
+      }
+
+      playHurt() {
+        if (!this.enabled) return;
+        this.initContext();
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(120, now);
+        osc.frequency.linearRampToValueAtTime(55, now + 0.15);
+        gain.gain.setValueAtTime(0.25, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.16);
+      }
+    }
+
+    const soundEngine = new RetroAudioEngine();
+
+    /* =========================================================
+     * TEXT TO SPEECH (Web Speech API)
+     * ========================================================= */
+    function speakText(text, rate = 0.85) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = rate;
+      utterance.pitch = 1.05;
+      const voices = window.speechSynthesis.getVoices();
+      const friendlyVoice = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Natural') || v.name.includes('Samantha') || v.name.includes('Google')));
+      if (friendlyVoice) utterance.voice = friendlyVoice;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function playSentence(textToSpeak) {
+      soundEngine.playPop();
+      speakText(textToSpeak);
+    }
+
+    function playSentenceWithAchievement(textToSpeak) {
+      playSentence(textToSpeak);
+      triggerAdvancement('recipe_reader');
+    }
+
+    function speakRecipeIntro() {
+      speakText('Welcome to Minecraft English! Let us learn am, is, and are!');
+      triggerAdvancement('recipe_reader');
+    }
+
+    /* =========================================================
+     * 8 ACHIEVEMENTS & MINECRAFT IMAGE ASSETS
+     * ========================================================= */
+    const lootInventory = [
+      {
+        id: "wood_pick",
+        name: "Diamond Pickaxe",
+        icon: "⛏️",
+        img: "Minecraft/diamond_pickaxe-removebg-preview.png",
+        unlocked: false,
+        desc: "First Craft: Created your first sentence in Crafting Bench!"
+      },
+      {
+        id: "recipe_reader",
+        name: "Recipe Book",
+        icon: "📖",
+        img: "Minecraft/bookshelf-removebg-preview.png",
+        unlocked: false,
+        desc: "Recipe Reader: Clicked and listened to a grammar recipe!"
+      },
+      {
+        id: "golden_apple",
+        name: "Enchanted Apple",
+        icon: "🍏",
+        img: "Minecraft/Enchanted_golden_apple-removebg-preview.png",
+        unlocked: false,
+        desc: "Golden Streak: Reached a 3 in a row correct streak!"
+      },
+      {
+        id: "iron_sword",
+        name: "Diamond Sword",
+        icon: "🗡️",
+        img: "Minecraft/Diamond_Sword-removebg-preview.png",
+        unlocked: false,
+        desc: "Monster Hunter: Struck a mob in Survival Mob Battle!"
+      },
+      {
+        id: "shield_defender",
+        name: "Shield of Truth",
+        icon: "🛡️",
+        img: "Minecraft/Shield-removebg-preview.png",
+        unlocked: false,
+        desc: "Shield Defender: Blocked an attack in Negative Shield!"
+      },
+      {
+        id: "portal_lantern",
+        name: "Portal Lantern",
+        icon: "🏮",
+        img: "Minecraft/Lantern-removebg-preview.png",
+        unlocked: false,
+        desc: "Portal Master: Answered a question in Portal Questions!"
+      },
+      {
+        id: "chest_sorter",
+        name: "Treasure Chest",
+        icon: "🧰",
+        img: "Minecraft/chest-removebg-preview.png",
+        unlocked: false,
+        desc: "Vault Sorter: Sorted a block in Chest Sorter or Sandbox!"
+      },
+      {
+        id: "netherite_crown",
+        name: "Nether Star",
+        icon: "⭐",
+        img: "Minecraft/nether_star.png",
+        unlocked: false,
+        desc: "Star Student: Earned the Teacher's Bonus Star or reached Level 3!"
+      }
+    ];
+
+    const petProfiles = {
+      cat: {
+        id: "cat",
+        defaultName: "Whiskers",
+        icon: "🐱",
+        img: "Minecraft/Cat-removebg-preview.png",
+        desc: "Cute Cat",
+        greeting: "Meow! Ready to explore English!",
+        sound: () => soundEngine.playCatMeow(),
+        cheers: ["Purr! Great job!", "Meow! Perfect!", "Purr! You are so smart!"]
+      },
+      dog: {
+        id: "dog",
+        defaultName: "Buddy",
+        icon: "🐶",
+        img: "Minecraft/Wolf-removebg-preview.png",
+        desc: "Loyal Wolf",
+        greeting: "Woof! Ready to protect your English knowledge!",
+        sound: () => soundEngine.playDogBark(),
+        cheers: ["Woof! Awesome!", "Bark! Super hit!", "Woof! Proud of you!"]
+      },
+      parrot: {
+        id: "parrot",
+        defaultName: "Pip",
+        icon: "🦜",
+        img: "Minecraft/Parrot-removebg-preview.png",
+        desc: "Bright Parrot",
+        greeting: "Squawk! Ready to repeat every English word!",
+        sound: () => soundEngine.playParrotChirp(),
+        cheers: ["Squawk! Brilliant!", "Chirp! Look at that!", "Squawk! 100 percent!"]
+      }
+    };
+
+    const gameState = {
+      xp: 20,
+      level: 1,
+      hearts: 5,
+      soundEnabled: true,
+      correctStreak: 0,
+      selectedPetType: 'dog',
+      selectedPetName: 'Buddy',
+      enderChestUnlocked: false,
+      hasCollar: false,
+      hasDiamond: false,
+      activeTab: 'recipe',
+
+      // Game 1: Crafting Bench
+      craftLevel: 1,
+      craftIdx: 0,
+      craftFirstTry: 0,
+      craftMistake: false,
+
+      // Game 2: Mob Battle
+      battleLevel: 1,
+      battleIdx: 0,
+      battleFirstTry: 0,
+      battleMistake: false,
+
+      // Game 3: Negative Shield
+      negLevel: 1,
+      negIdx: 0,
+      negFirstTry: 0,
+      negMistake: false,
+
+      // Game 4: Portal Questions
+      qLevel: 1,
+      qIdx: 0,
+      qFirstTry: 0,
+      qMistake: false,
+      qResolved: false,
+      qScramblePlaced: [],
+      qScrambleBank: [],
+
+      // Game 5: Chest Sorter
+      sortLevel: 1,
+      sortIdx: 0,
+      sortFirstTry: 0,
+      sortMistake: false
+    };
+
+    function explainToBeErrorUA(subject, expected, chosen) {
+      const s = String(subject || "").trim();
+      const exp = String(expected || "").toLowerCase();
+      const ch = String(chosen || "").toLowerCase();
+
+      if (exp === "he is" || exp === "she is" || exp === "it is" || exp === "we are" || exp === "they are" || exp === "i am") {
+        if (exp === "he is") return `«${s}» — це хлопець/чоловік (1 особа), тому замінюємо на «He is» (а не «${chosen}»)!`;
+        if (exp === "she is") return `«${s}» — це дівчина (1 особа), тому замінюємо на «She is» (а не «${chosen}»)!`;
+        if (exp === "it is") return `«${s}» — це 1 тварина або предмет, тому беремо «It is» (а не «${chosen}»)!`;
+        if (exp === "we are") return `«${s}» — це «ми» (хтось + I), тому беремо «We are» (а не «${chosen}»)!`;
+        if (exp === "they are") return `«${s}» — це багато предметів/істот («вони»), тому беремо «They are» (а не «${chosen}»)!`;
+        return `Для «${s}» беремо «I am»!`;
+      }
+
+      if (exp === "am" || exp === "am not") {
+        return `Помилка! Для «I» (Я) у теперішньому часі завжди вживаємо «${expected.toUpperCase()}», а не «${chosen.toUpperCase()}»!`;
+      }
+      if (exp === "is" || exp === "isn't") {
+        if (ch.includes("am")) {
+          return `«AM» буває ТІЛЬКИ для «I» (Я). Для «${s}» (1 герой або предмет) потрібне «${expected.toUpperCase()}»!`;
+        }
+        return `Для 1 героя чи 1 предмета («${s}» = He/She/It) вживаємо «${expected.toUpperCase()}», а «${chosen.toUpperCase()}» — для множини!`;
+      }
+      if (exp === "are" || exp === "aren't") {
+        if (ch.includes("am")) {
+          return `«AM» буває ТІЛЬКИ для «I». Для «${s}» (ми / ти / вони / 2+ герої) потрібне «${expected.toUpperCase()}»!`;
+        }
+        return `«${s}» — це множина або «You / We / They», тому беремо «${expected.toUpperCase()}», а не «${chosen.toUpperCase()}»!`;
+      }
+      return `Тут правильна відповідь «${expected}». Зверни увагу на підмет (хто виконує дію)!`;
+    }
+
+    function shuffleArr(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /* =========================================================
+     * STARTER PET SELECTION
+     * ========================================================= */
+    let tempSelectedPet = 'dog';
+
+    function selectStarterPet(type) {
+      tempSelectedPet = type;
+      ['cat', 'dog', 'parrot'].forEach(t => {
+        const card = document.getElementById(`card-pet-${t}`);
+        if (t === type) {
+          card.classList.add('border-amber-500', 'bg-amber-50');
+          card.classList.remove('border-stone-300', 'bg-white');
+        } else {
+          card.classList.remove('border-amber-500', 'bg-amber-50');
+          card.classList.add('border-stone-300', 'bg-white');
+        }
+      });
+
+      const nameInput = document.getElementById('starterPetNameInput');
+      if (nameInput.value === '' || nameInput.value === 'Whiskers' || nameInput.value === 'Buddy' || nameInput.value === 'Pip') {
+        nameInput.value = petProfiles[type].defaultName;
+      }
+      previewPetSound();
+    }
+
+    function previewPetSound() {
+      petProfiles[tempSelectedPet].sound();
+    }
+
+    function confirmStarterPet() {
+      const nameInput = document.getElementById('starterPetNameInput');
+      const petName = nameInput.value.trim() || petProfiles[tempSelectedPet].defaultName;
+
+      gameState.selectedPetType = tempSelectedPet;
+      gameState.selectedPetName = petName;
+      soundEngine.playAdvancementFanfare();
+
+      const profile = petProfiles[tempSelectedPet];
+      const petImg = document.getElementById('petAvatarImg');
+      petImg.src = profile.img;
+      petImg.alt = profile.desc;
+      document.getElementById('petNameDisplay').innerText = petName;
+      document.getElementById('petStatusDisplay').innerText = profile.desc;
+      document.getElementById('certPetName').innerText = petName;
+
+      document.getElementById('starterPetModal').classList.add('hidden');
+      speakText(`Welcome! ${petName} is excited to learn English with you!`);
+      petCheer('Let us craft TO BE!');
+      createParticleBurst('✨', 12);
+    }
+
+    function petCompanionInteract() {
+      const pet = petProfiles[gameState.selectedPetType];
+      pet.sound();
+      createParticleBurst('❤️', 6, window.innerWidth - 70, window.innerHeight - 130);
+      const randomCheer = pet.cheers[Math.floor(Math.random() * pet.cheers.length)];
+      petCheer(randomCheer);
+    }
+
+    function petCheer(message) {
+      const bubble = document.getElementById('petSpeechBubble');
+      if (!bubble) return;
+      bubble.innerText = message;
+      bubble.classList.remove('hidden');
+      setTimeout(() => bubble.classList.add('hidden'), 2600);
+    }
+
+    function onPetCheerTrigger() {
+      const pet = petProfiles[gameState.selectedPetType];
+      pet.sound();
+      const randomCheer = pet.cheers[Math.floor(Math.random() * pet.cheers.length)];
+      petCheer(randomCheer);
+    }
+
+    let isPetMinimized = false;
+    function togglePetWidget(e) {
+      if (e) e.stopPropagation();
+      soundEngine.playPop();
+      isPetMinimized = !isPetMinimized;
+      const petDetails = document.getElementById('petDetails');
+      const btn = document.getElementById('btnPetMinimize');
+      if (isPetMinimized) {
+        if (petDetails) petDetails.classList.add('!hidden');
+        btn.innerText = '+';
+        btn.title = 'Expand Companion';
+      } else {
+        if (petDetails) petDetails.classList.remove('!hidden');
+        btn.innerText = '-';
+        btn.title = 'Minimize Companion';
+      }
+    }
+
+    /* =========================================================
+     * ADVANCEMENT & ENDER CHEST SYSTEM
+     * ========================================================= */
+    function renderLootIconHtml(item, sizeCls = "w-8 h-8") {
+      return `<img src="${item.img}" alt="${item.name}" class="${sizeCls} mc-sprite" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"><span class="hidden text-xl">${item.icon}</span>`;
+    }
+
+    function triggerAdvancement(lootId) {
+      const item = lootInventory.find(i => i.id === lootId);
+      if (!item || item.unlocked) return;
+
+      item.unlocked = true;
+      soundEngine.playAdvancementFanfare();
+
+      const toast = document.getElementById('advancementToast');
+      document.getElementById('advIconBox').innerHTML = renderLootIconHtml(item, "w-9 h-9");
+      document.getElementById('advTitle').innerText = item.name;
+      document.getElementById('advDesc').innerText = item.desc;
+
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3800);
+
+      renderHotbar();
+      checkEnderChestUnlock();
+      createParticleBurst('✨', 10);
+    }
+
+    function checkEnderChestUnlock() {
+      const unlockedCount = lootInventory.filter(i => i.unlocked).length;
+      document.getElementById('enderHeaderCount').innerText = `${unlockedCount}/8`;
+
+      if (unlockedCount === 8 && !gameState.enderChestUnlocked) {
+        gameState.enderChestUnlocked = true;
+        gameState.hasCollar = true;
+        gameState.hasDiamond = true;
+        soundEngine.playEnderPortal();
+
+        document.getElementById('petCollarBadge').classList.remove('hidden');
+        document.getElementById('petStatusDisplay').innerText = "Enchanted Companion";
+        document.getElementById('collarAwardText').innerText = `Equipped to ${gameState.selectedPetName}! Gives a shiny enchanted aura.`;
+
+        const headerBtn = document.getElementById('btnEnderChestHeader');
+        headerBtn.classList.add('ender-glow', 'bg-purple-700');
+        headerBtn.classList.remove('bg-purple-900');
+
+        const hotbarBtn = document.getElementById('enderHotbarSlotBtn');
+        if (hotbarBtn) hotbarBtn.classList.add('ender-glow');
+
+        const toast = document.getElementById('advancementToast');
+        document.getElementById('advIconBox').innerHTML = `<img src="Minecraft/Ender_Chest-removebg-preview.png" alt="Ender Chest" class="w-9 h-9 mc-sprite">`;
+        document.getElementById('advTitle').innerText = "Ender Chest Unlocked!";
+        document.getElementById('advDesc').innerText = "Diamond, Enchanted Collar, and Certificate inside!";
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 4400);
+
+        createParticleBurst('🔮', 20);
+        setTimeout(() => openEnderChestModal(), 1200);
+      }
+    }
+
+    function renderHotbar() {
+      const container = document.getElementById('hotbarSlots');
+      if (!container) return;
+      container.innerHTML = lootInventory.map((item, idx) => {
+        const isUnlocked = item.unlocked;
+        return `
+          <div onclick="clickHotbarItem(${idx})"
+               title="${item.name}: ${isUnlocked ? item.desc : 'Locked Trophy'}"
+               class="mc-slot w-11 h-11 sm:w-12 sm:h-12 flex flex-col items-center justify-center p-1.5 cursor-pointer transition-transform hover:scale-105 active:scale-95 ${isUnlocked ? 'bg-stone-700' : 'bg-stone-800/80 opacity-45'}">
+            ${isUnlocked ? renderLootIconHtml(item, "w-7 h-7 sm:w-8 sm:h-8") : '<span class="text-lg">🔒</span>'}
+            <span class="absolute bottom-0 right-1 pixel-font text-[8px] text-yellow-300 font-bold">${idx + 1}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function clickHotbarItem(index) {
+      soundEngine.playPop();
+      const item = lootInventory[index];
+      if (item.unlocked) speakText(item.name);
+    }
+
+    function openEnderChestModal() {
+      soundEngine.playEnderPortal();
+      createParticleBurst('🔮', 8);
+      const unlockedCount = lootInventory.filter(i => i.unlocked).length;
+      const isAllUnlocked = unlockedCount === 8 || gameState.enderChestUnlocked;
+
+      const lockedView = document.getElementById('enderLockedView');
+      const unlockedView = document.getElementById('enderUnlockedView');
+
+      if (isAllUnlocked) {
+        lockedView.classList.add('hidden');
+        unlockedView.classList.remove('hidden');
+      } else {
+        lockedView.classList.remove('hidden');
+        unlockedView.classList.add('hidden');
+        renderEnderChecklist();
+      }
+      document.getElementById('enderChestModal').classList.remove('hidden');
+    }
+
+    function closeEnderChestModal() {
+      soundEngine.playPop();
+      document.getElementById('enderChestModal').classList.add('hidden');
+    }
+
+    function renderEnderChecklist() {
+      const container = document.getElementById('enderItemChecklist');
+      if (!container) return;
+      const unlockedCount = lootInventory.filter(i => i.unlocked).length;
+      document.getElementById('enderProgressBadge').innerText = `${unlockedCount} / 8 ITEMS`;
+
+      container.innerHTML = lootInventory.map(item => `
+        <div class="p-2 border ${item.unlocked ? 'border-yellow-400 bg-purple-900/60' : 'border-purple-800 bg-purple-950/40 opacity-55'} text-center flex flex-col items-center">
+          ${item.unlocked ? renderLootIconHtml(item, "w-8 h-8") : '<span class="text-2xl">🔒</span>'}
+          <span class="pixel-font text-[7px] text-purple-200 mt-1 truncate max-w-full">${item.name}</span>
+        </div>
+      `).join('');
+    }
+
+    function openCertificateModal() {
+      soundEngine.playAdvancementFanfare();
+      document.getElementById('enderChestModal').classList.add('hidden');
+      document.getElementById('certPetName').innerText = gameState.selectedPetName;
+      const now = new Date();
+      const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      document.getElementById('certDateDisplay').innerText = `${monthNames[now.getMonth()]} ${now.getFullYear()}`;
+      document.getElementById('certificateModal').classList.remove('hidden');
+      createParticleBurst('⭐', 15);
+    }
+
+    function closeCertificateModal() {
+      soundEngine.playPop();
+      document.getElementById('certificateModal').classList.add('hidden');
+    }
+
+    /* =========================================================
+     * TEACHER CONTROLS & HUD METRICS
+     * ========================================================= */
+    function giveTeacherBonus(e) {
+      soundEngine.playXpDing();
+      addXP(30);
+      triggerAdvancement('netherite_crown');
+      const rect = e.currentTarget.getBoundingClientRect();
+      createParticleBurst('⭐', 8, rect.left + rect.width / 2, rect.top);
+      speakText("Wonderful pronunciation! Teacher star awarded!");
+      onPetCheerTrigger();
+    }
+
+    function addXP(amount) {
+      gameState.xp += amount;
+      while (gameState.xp >= 100) {
+        gameState.xp -= 100;
+        gameState.level += 1;
+        soundEngine.playAdvancementFanfare();
+        if (gameState.level >= 3) {
+          triggerAdvancement('netherite_crown');
+        }
+      }
+      soundEngine.playXpDing();
+      renderHUD();
+      createParticleBurst('✨', 5);
+    }
+
+    function loseHeart() {
+      if (gameState.hearts > 1) {
+        gameState.hearts -= 1;
+      } else {
+        gameState.hearts = 5;
+      }
+      gameState.correctStreak = 0;
+      soundEngine.playHurt();
+      renderHUD();
+    }
+
+    function recordSuccessStreak(xpAmount) {
+      gameState.correctStreak += 1;
+      if (gameState.correctStreak >= 3) {
+        triggerAdvancement('golden_apple');
+      }
+      addXP(xpAmount);
+      onPetCheerTrigger();
+    }
+
+    function renderHUD() {
+      const heartsContainer = document.getElementById('heartsContainer');
+      let heartsHtml = '';
+      for (let i = 0; i < 5; i++) {
+        heartsHtml += i < gameState.hearts
+          ? `<span class="text-xl">❤️</span>`
+          : `<span class="text-xl opacity-30 grayscale">🖤</span>`;
+      }
+      heartsContainer.innerHTML = heartsHtml;
+      document.getElementById('xpProgress').style.width = `${Math.min(100, gameState.xp)}%`;
+      document.getElementById('levelBadge').innerText = `LVL ${gameState.level}`;
+    }
+
+    function createParticleBurst(emoji, count = 6, originX = window.innerWidth / 2, originY = window.innerHeight / 3) {
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.innerText = emoji;
+        p.className = 'float-particle text-2xl';
+        p.style.left = `${originX + (Math.random() * 80 - 40)}px`;
+        p.style.top = `${originY + (Math.random() * 40 - 20)}px`;
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 900);
+      }
+    }
+
+    /* =========================================================
+     * GAME 1: CRAFTING BENCH (3 LEVELS x 10 RECIPES)
+     * ========================================================= */
+    const craftingLevels = {
+      1: {
+        title: "LEVEL 1 — OVERWORLD VILLAGE (PRONOUNS)",
+        questions: [
+          { part1: "I", part2: "Steve the miner.", answer: "am", img: "Minecraft/Steve-removebg-preview.png", ua: "Я Стів шахтар.", hint: "I завжди вживається з AM!" },
+          { part1: "She", part2: "Alex with a bow.", answer: "is", img: "Minecraft/Alex-removebg-preview.png", ua: "Вона Алекс з луком.", hint: "Одна героїня (She) -> IS!" },
+          { part1: "It", part2: "a loyal pet wolf.", answer: "is", img: "Minecraft/Wolf-removebg-preview.png", ua: "Це вірний домашній вовк.", hint: "Одна тварина (It) -> IS!" },
+          { part1: "They", part2: "scary green creepers.", answer: "are", img: "Minecraft/Creeper-removebg-preview.png", ua: "Вони страшні зелені кріпери.", hint: "Багато мобів (They) -> ARE!" },
+          { part1: "He", part2: "a friendly villager.", answer: "is", img: "Minecraft/Villager-removebg-preview.png", ua: "Він доброзичливий селянин.", hint: "Один герой (He) -> IS!" },
+          { part1: "We", part2: "brave friends.", answer: "are", img: "Minecraft/Iron_Golem_with_flower-removebg-preview.png", ua: "Ми хоробрі друзі.", hint: "Команда (We) -> ARE!" },
+          { part1: "You", part2: "a fantastic builder!", answer: "are", img: "Minecraft/diamond_pickaxe-removebg-preview.png", ua: "Ти фантастичний будівельник!", hint: "Після You завжди ARE!" },
+          { part1: "It", part2: "a cute yellow bee.", answer: "is", img: "Minecraft/Bee-removebg-preview.png", ua: "Це мила жовта бджілка.", hint: "Одна бджілка (It) -> IS!" },
+          { part1: "I", part2: "happy in my safe house.", answer: "am", img: "Minecraft/Cat-removebg-preview.png", ua: "Я щасливий у своєму безпечному будинку.", hint: "З I завжди беремо AM!" },
+          { part1: "They", part2: "sleeping red foxes.", answer: "are", img: "Minecraft/Fox_sleeping-removebg-preview.png", ua: "Вони сплячі руді лисиці.", hint: "Багато лисиць (They) -> ARE!" }
+        ]
+      },
+      2: {
+        title: "LEVEL 2 — DEEP CAVES & FARM (SINGULAR vs PLURAL)",
+        questions: [
+          { part1: "The diamond sword", part2: "very sharp.", answer: "is", img: "Minecraft/Diamond_Sword-removebg-preview.png", ua: "Діамантовий меч дуже гострий.", hint: "Один меч (It) -> IS!" },
+          { part1: "Two creepers", part2: "behind the tree.", answer: "are", img: "Minecraft/Creeper-removebg-preview.png", ua: "Два кріпери за деревом.", hint: "Два кріпери (They) -> ARE!" },
+          { part1: "My pet axolotl", part2: "pink and cute.", answer: "is", img: "Minecraft/axolotl-removebg-preview.png", ua: "Мій аксолотль рожевий та милий.", hint: "Один аксолотль -> IS!" },
+          { part1: "The cows", part2: "in the green field.", answer: "are", img: "Minecraft/Minecraft_Cow-removebg-preview.png", ua: "Корови на зеленому полі.", hint: "Корови (множина) -> ARE!" },
+          { part1: "The iron golem", part2: "huge and strong.", answer: "is", img: "Minecraft/Iron_Golem_with_flower-removebg-preview.png", ua: "Залізний голем величезний і сильний.", hint: "Один голем -> IS!" },
+          { part1: "Golden apples", part2: "super tasty.", answer: "are", img: "Minecraft/golden_apple.png", ua: "Золоті яблука дуже смачні.", hint: "Яблука (множина) -> ARE!" },
+          { part1: "The ender pearl", part2: "blue and magical.", answer: "is", img: "Minecraft/ender_pearl-removebg-preview.png", ua: "Перлина краю синя і магічна.", hint: "Одна перлина -> IS!" },
+          { part1: "Two fluffy sheep", part2: "white and wooly.", answer: "are", img: "Minecraft/Sheep-removebg-preview.png", ua: "Дві пухнасті вівці білі та кучеряві.", hint: "Дві вівці (Two sheep = they) -> ARE!" },
+          { part1: "A hot blaze", part2: "in the Nether.", answer: "is", img: "Minecraft/blaze-removebg-preview.png", ua: "Гарячий іфрит у Незері.", hint: "Один моб (A blaze) -> IS!" },
+          { part1: "The wooden chests", part2: "full of diamonds.", answer: "are", img: "Minecraft/chest-removebg-preview.png", ua: "Дерев'яні скрині повні алмазів.", hint: "Скрині (chests — множина) -> ARE!" }
+        ]
+      },
+      3: {
+        title: "LEVEL 3 — THE END DIMENSION (TRICKY SUBJECTS)",
+        questions: [
+          { part1: "Steve and I", part2: "ready for the End!", answer: "are", img: "Minecraft/Steve-removebg-preview.png", ua: "Ми зі Стівом готові до Краю!", hint: "Steve and I = We (ми) -> ARE!" },
+          { part1: "Alex and Steve", part2: "great explorers.", answer: "are", img: "Minecraft/Alex-removebg-preview.png", ua: "Алекс і Стів чудові дослідники.", hint: "Двоє героїв (They) -> ARE!" },
+          { part1: "You and your wolf", part2: "a super team!", answer: "are", img: "Minecraft/Puppy-removebg-preview.png", ua: "Ти і твій вовк — суперкоманда!", hint: "Двоє (You/We) -> ARE!" },
+          { part1: "The Warden", part2: "very scary in the dark.", answer: "is", img: "Minecraft/Warden-removebg-preview.png", ua: "Варден дуже страшний у темряві.", hint: "Один бос (He/It) -> IS!" },
+          { part1: "This pumpkin pie", part2: "fresh and sweet.", answer: "is", img: "Minecraft/pumpkin_pie.png", ua: "Цей гарбузовий пиріг свіжий і солодкий.", hint: "Один пиріг (This pie) -> IS!" },
+          { part1: "The skeletons", part2: "ready with bows.", answer: "are", img: "Minecraft/Skeleton-removebg-preview.png", ua: "Скелети готові з луками.", hint: "Скелети (множина) -> ARE!" },
+          { part1: "My enchanted pickaxe", part2: "super fast!", answer: "is", img: "Minecraft/diamond_pickaxe-removebg-preview.png", ua: "Моя зачарована кирка супершвидка!", hint: "Одна кирка -> IS!" },
+          { part1: "I", part2: "not afraid of the dark!", answer: "am", img: "Minecraft/Lantern-removebg-preview.png", ua: "Я не боюся темряви!", hint: "З I завжди беремо AM!" },
+          { part1: "The baby fox", part2: "fast asleep.", answer: "is", img: "Minecraft/Fox-removebg-preview.png", ua: "Маленьке лисеня міцно спить.", hint: "Одне лисеня -> IS!" },
+          { part1: "The dragon egg", part2: "on the pedestal.", answer: "is", img: "Minecraft/dragon_egg.png", ua: "Яйце дракона на п'єдесталі.", hint: "Одне яйце -> IS!" }
+        ]
+      }
+    };
+
+    function setCraftLevel(lvl) {
+      soundEngine.playPop();
+      gameState.craftLevel = lvl;
+      gameState.craftIdx = 0;
+      gameState.craftFirstTry = 0;
+
+      [1, 2, 3].forEach(n => {
+        const b = document.getElementById(`craftLvlBtn-${n}`);
+        b.className = n === lvl
+          ? "mc-btn mc-btn-am px-3 py-1.5 text-[10px]"
+          : "mc-btn px-3 py-1.5 text-[10px]";
+      });
+
+      document.getElementById('craftCompleteBox').classList.add('hidden');
+      document.getElementById('craftStageBox').classList.remove('hidden');
+
+      const total = craftingLevels[lvl].questions.length;
+      window.__ESL_TRACKER__?.startRound({
+        gameId: `crafting_lvl_${lvl}`,
+        gameName: `Crafting Bench (Lvl ${lvl})`,
+        totalQuestions: total
+      });
+
+      loadCraftQuestion(0);
+    }
+
+    function loadCraftQuestion(index) {
+      const lvlData = craftingLevels[gameState.craftLevel];
+      gameState.craftIdx = index;
+      gameState.craftMistake = false;
+      const q = lvlData.questions[index];
+
+      document.getElementById('craftHintHeader').innerText = lvlData.title;
+      document.getElementById('craftStep').innerText = index + 1;
+      document.getElementById('craftTotal').innerText = lvlData.questions.length;
+      document.getElementById('craftScore').innerText = gameState.craftFirstTry;
+      document.getElementById('craftMobImg').src = q.img;
+      document.getElementById('sentencePart1').innerText = q.part1;
+      document.getElementById('sentencePart2').innerText = q.part2;
+      document.getElementById('uaHintText').innerText = `Підказка: ${q.ua}`;
+
+      const dropTarget = document.getElementById('craftDropTarget');
+      dropTarget.innerHTML = `<span class="text-stone-400 text-sm pixel-font">?</span>`;
+      dropTarget.className = "mc-slot mc-slot-target min-w-[88px] sm:min-w-[115px] h-12 sm:h-14 flex items-center justify-center text-xl sm:text-2xl font-black text-white px-2";
+      document.getElementById('craftFeedback').classList.add('hidden');
+    }
+
+    function checkCraftAnswer(choice) {
+      soundEngine.playPop();
+      const lvlData = craftingLevels[gameState.craftLevel];
+      const q = lvlData.questions[gameState.craftIdx];
+      const dropTarget = document.getElementById('craftDropTarget');
+      const fb = document.getElementById('craftFeedback');
+      const isCorrect = choice.toLowerCase() === q.answer.toLowerCase();
+
+      dropTarget.innerText = choice.toUpperCase();
+
+      window.__ESL_TRACKER__?.recordAttempt({
+        gameId: `crafting_lvl_${gameState.craftLevel}`,
+        gameName: `Crafting Bench (Lvl ${gameState.craftLevel})`,
+        totalQuestions: lvlData.questions.length,
+        questionKey: `${gameState.craftLevel}:${gameState.craftIdx}`,
+        question: `${q.part1} ___ ${q.part2}`,
+        studentAnswer: choice,
+        correctAnswer: q.answer,
+        isCorrect: isCorrect,
+        explanation: isCorrect ? "" : explainToBeErrorUA(q.part1, q.answer, choice)
+      });
+
+      if (isCorrect) {
+        if (!gameState.craftMistake) gameState.craftFirstTry += 1;
+        document.getElementById('craftScore').innerText = gameState.craftFirstTry;
+        dropTarget.className = "mc-slot bg-emerald-700 border-emerald-400 min-w-[88px] sm:min-w-[115px] h-12 sm:h-14 flex items-center justify-center text-xl sm:text-2xl font-black text-white px-2";
+        fb.className = "mt-4 p-3 font-bold text-center pixel-font text-[10px] sm:text-xs bg-emerald-900/90 text-emerald-200 border-2 border-emerald-500 block";
+        fb.innerHTML = `✅ PERFECT CRAFT: "${q.part1} ${choice.toUpperCase()} ${q.part2}"`;
+
+        triggerAdvancement('wood_pick');
+        recordSuccessStreak(20);
+        speakText(`${q.part1} ${choice} ${q.part2}`);
+
+        setTimeout(() => {
+          if (gameState.craftIdx < lvlData.questions.length - 1) {
+            loadCraftQuestion(gameState.craftIdx + 1);
+          } else {
+            finishCraftLevel();
+          }
+        }, 1700);
+      } else {
+        gameState.craftMistake = true;
+        dropTarget.className = "mc-slot bg-red-800 border-red-500 min-w-[88px] sm:min-w-[115px] h-12 sm:h-14 flex items-center justify-center text-xl sm:text-2xl font-black text-white px-2";
+        fb.className = "mt-4 p-3 font-bold text-center pixel-font text-[10px] sm:text-xs bg-red-900/90 text-red-200 border-2 border-red-500 block";
+        fb.innerHTML = `❌ ${explainToBeErrorUA(q.part1, q.answer, choice)}`;
+        loseHeart();
+      }
+    }
+
+    function finishCraftLevel() {
+      const total = craftingLevels[gameState.craftLevel].questions.length;
+      window.__ESL_TRACKER__?.endRound({
+        gameId: `crafting_lvl_${gameState.craftLevel}`,
+        gameName: `Crafting Bench (Lvl ${gameState.craftLevel})`,
+        scoreFirstTry: gameState.craftFirstTry,
+        totalQuestions: total
+      });
+
+      soundEngine.playAdvancementFanfare();
+      document.getElementById('craftStageBox').classList.add('hidden');
+      document.getElementById('craftCompleteBox').classList.remove('hidden');
+      document.getElementById('craftCompleteTitle').innerText = `LEVEL ${gameState.craftLevel} COMPLETE!`;
+      document.getElementById('craftCompleteDesc').innerText = `First-try accuracy: ${gameState.craftFirstTry} / ${total}!`;
+      document.getElementById('craftNextLvlBtn').classList.toggle('hidden', gameState.craftLevel >= 3);
+    }
+
+    function advanceCraftLevel() {
+      if (gameState.craftLevel < 3) setCraftLevel(gameState.craftLevel + 1);
+    }
+
+    function readCurrentCraftSentence() {
+      const q = craftingLevels[gameState.craftLevel].questions[gameState.craftIdx];
+      speakText(`${q.part1} ${q.answer} ${q.part2}`);
+    }
+
+    function nextCraftSentence() {
+      const len = craftingLevels[gameState.craftLevel].questions.length;
+      loadCraftQuestion((gameState.craftIdx + 1) % len);
+    }
+
+    function prevCraftSentence() {
+      if (gameState.craftIdx > 0) loadCraftQuestion(gameState.craftIdx - 1);
+    }
+
+    function randomCraftSentence() {
+      const len = craftingLevels[gameState.craftLevel].questions.length;
+      loadCraftQuestion(Math.floor(Math.random() * len));
+    }
+
+    /* =========================================================
+     * GAME 2: SURVIVAL MOB BATTLE (3 ARENAS x 6 MOBS)
+     * ========================================================= */
+    const battleLevels = {
+      1: [
+        { name: "ZOMBIE", img: "Minecraft/Zombie-removebg-preview.png", dialogue: '"Braaaains! They ___ slow!"', sentence: "They ___ slow zombies.", subject: "They", answer: "are", hint: '"They" (вони) -> ARE!' },
+        { name: "CREEPER", img: "Minecraft/Creeper-removebg-preview.png", dialogue: '"Ssssss! The creeper ___ dangerous!"', sentence: "The creeper ___ dangerous.", subject: "The creeper", answer: "is", hint: 'Один кріпер (It) -> IS!' },
+        { name: "SKELETON", img: "Minecraft/Skeleton-removebg-preview.png", dialogue: '"Clatter! I ___ an archer!"', sentence: "I ___ an archer.", subject: "I", answer: "am", hint: '"I" (я) -> AM!' },
+        { name: "SPIDER", img: "Minecraft/Spider-removebg-preview.png", dialogue: '"Hiss! Spiders ___ fast!"', sentence: "Spiders ___ fast climbers.", subject: "Spiders", answer: "are", hint: 'Павуки (множина) -> ARE!' },
+        { name: "SLIME", img: "Minecraft/Slime-removebg-preview.png", dialogue: '"Boing! It ___ bouncy and green!"', sentence: "It ___ bouncy and green.", subject: "It", answer: "is", hint: '"It" (один слайм) -> IS!' },
+        { name: "ZOMBIE VILLAGER", img: "Minecraft/Zombie_Villager-removebg-preview.png", dialogue: '"Grrr! We ___ in the village!"', sentence: "We ___ in the village.", subject: "We", answer: "are", hint: '"We" (ми) -> ARE!' }
+      ],
+      2: [
+        { name: "BLAZE", img: "Minecraft/blaze-removebg-preview.png", dialogue: '"Whoosh! The blaze ___ hot!"', sentence: "The blaze ___ very hot.", subject: "The blaze", answer: "is", hint: 'Один іфрит -> IS!' },
+        { name: "WITHER SKELETON", img: "Minecraft/Wither_Skeleton-removebg-preview.png", dialogue: '"Clang! Wither skeletons ___ tall!"', sentence: "Wither skeletons ___ tall and dark.", subject: "Wither skeletons", answer: "are", hint: 'Скелети (множина) -> ARE!' },
+        { name: "CHICKEN JOCKEY", img: "Minecraft/Chicken_Jockey-removebg-preview.png", dialogue: '"Bawk! You ___ brave!"', sentence: "You ___ very brave!", subject: "You", answer: "are", hint: '"You" завжди бере ARE!' },
+        { name: "SPIDER JOCKEY", img: "Minecraft/Skeletom_riding_spider-removebg-preview.png", dialogue: '"Careful! She ___ with a bow!"', sentence: "She ___ a great fighter.", subject: "She", answer: "is", hint: '"She" (одна) -> IS!' },
+        { name: "COPPER GOLEM", img: "Minecraft/Coppe_golem-removebg-preview.png", dialogue: '"Beep! I ___ small and orange!"', sentence: "I ___ a copper golem.", subject: "I", answer: "am", hint: '"I" завжди бере AM!' },
+        { name: "IRON GOLEM", img: "Minecraft/Iron_Golem_with_flower-removebg-preview.png", dialogue: '"Thud! My friend and I ___ strong!"', sentence: "My friend and I ___ strong!", subject: "My friend and I", answer: "are", hint: 'Мій друг і я = We -> ARE!' }
+      ],
+      3: [
+        { name: "ENDERMAN", img: "Minecraft/Enderman-removebg-preview.png", dialogue: '"Vwoop! He ___ tall and purple!"', sentence: "He ___ tall and purple.", subject: "He", answer: "is", hint: '"He" -> IS!' },
+        { name: "WARDEN", img: "Minecraft/Warden-removebg-preview.png", dialogue: '"BOOM! The Deep Dark ___ quiet!"', sentence: "The Deep Dark ___ very quiet.", subject: "The Deep Dark", answer: "is", hint: 'Одна локація -> IS!' },
+        { name: "WITHER BOSS", img: "Minecraft/Wither_Boss-removebg-preview.png", dialogue: '"BOOM! Three Wither heads ___ flying!"', sentence: "Three Wither heads ___ flying!", subject: "Three Wither heads", answer: "are", hint: 'Три голови (множина) -> ARE!' },
+        { name: "ENDER DRAGON", img: "Minecraft/EnderDragon-removebg-preview.png", dialogue: '"ROAR! Steve and Alex ___ champions!"', sentence: "Steve and Alex ___ true champions!", subject: "Steve and Alex", answer: "are", hint: 'Стів і Алекс (вони = They) -> ARE!' },
+        { name: "ENDER CHEST GUARD", img: "Minecraft/Ender_Chest-removebg-preview.png", dialogue: '"Glow! I ___ ready for the treasure!"', sentence: "I ___ ready for the treasure!", subject: "I", answer: "am", hint: '"I" -> AM!' },
+        { name: "DRAGON EGG", img: "Minecraft/dragon_egg.png", dialogue: '"Final Strike! The egg ___ yours!"', sentence: "The dragon egg ___ yours!", subject: "The dragon egg", answer: "is", hint: 'Одне яйце (It) -> IS!' }
+      ]
+    };
+
+    function setBattleLevel(lvl) {
+      soundEngine.playPop();
+      gameState.battleLevel = lvl;
+      gameState.battleIdx = 0;
+      gameState.battleFirstTry = 0;
+
+      [1, 2, 3].forEach(n => {
+        const b = document.getElementById(`battleLvlBtn-${n}`);
+        b.className = n === lvl
+          ? "mc-btn mc-btn-am px-3 py-1.5 text-[10px]"
+          : "mc-btn px-3 py-1.5 text-[10px]";
+      });
+
+      document.getElementById('battleCompleteBox').classList.add('hidden');
+      document.getElementById('battleStageBox').classList.remove('hidden');
+
+      window.__ESL_TRACKER__?.startRound({
+        gameId: `mob_battle_lvl_${lvl}`,
+        gameName: `Mob Battle (Lvl ${lvl})`,
+        totalQuestions: battleLevels[lvl].length
+      });
+
+      loadMobBattle(0);
+    }
+
+    function loadMobBattle(index) {
+      const mobs = battleLevels[gameState.battleLevel];
+      gameState.battleIdx = index;
+      gameState.battleMistake = false;
+      const mob = mobs[index];
+
+      document.getElementById('mobWaveNum').innerText = index + 1;
+      document.getElementById('battleScore').innerText = gameState.battleFirstTry;
+      document.getElementById('mobName').innerText = mob.name;
+      document.getElementById('mobSpriteImg').src = mob.img;
+      document.getElementById('mobDialogue').innerText = mob.dialogue;
+      document.getElementById('battleSentence').innerText = mob.sentence;
+      document.getElementById('battleHint').innerText = `💡 Підказка: ${mob.hint}`;
+      updateMobHpBar(100);
+      document.getElementById('battleFeedback').classList.add('hidden');
+    }
+
+    function updateMobHpBar(percent) {
+      document.getElementById('mobHpText').innerText = `HP: ${percent}/100`;
+      document.getElementById('mobHpBar').style.width = `${percent}%`;
+    }
+
+    function battleAttack(chosenVerb) {
+      const mobs = battleLevels[gameState.battleLevel];
+      const mob = mobs[gameState.battleIdx];
+      const mobImg = document.getElementById('mobSpriteImg');
+      const fb = document.getElementById('battleFeedback');
+      const isCorrect = chosenVerb.toLowerCase() === mob.answer.toLowerCase();
+
+      window.__ESL_TRACKER__?.recordAttempt({
+        gameId: `mob_battle_lvl_${gameState.battleLevel}`,
+        gameName: `Mob Battle (Lvl ${gameState.battleLevel})`,
+        totalQuestions: mobs.length,
+        questionKey: `${gameState.battleLevel}:${gameState.battleIdx}`,
+        question: mob.sentence,
+        studentAnswer: chosenVerb,
+        correctAnswer: mob.answer,
+        isCorrect: isCorrect,
+        explanation: isCorrect ? "" : explainToBeErrorUA(mob.subject, mob.answer, chosenVerb)
+      });
+
+      if (isCorrect) {
+        if (!gameState.battleMistake) gameState.battleFirstTry += 1;
+        document.getElementById('battleScore').innerText = gameState.battleFirstTry;
+        soundEngine.playSwordHit();
+        mobImg.classList.add('mob-shake');
+        setTimeout(() => mobImg.classList.remove('mob-shake'), 400);
+
+        updateMobHpBar(0);
+        triggerAdvancement('iron_sword');
+        recordSuccessStreak(25);
+
+        fb.className = "mt-4 p-3 font-bold pixel-font text-[10px] sm:text-xs text-white bg-emerald-800 border-2 border-emerald-400 block";
+        fb.innerHTML = `⚔️ CRITICAL STRIKE! "${mob.sentence.replace('___', chosenVerb.toUpperCase())}"`;
+        speakText(mob.sentence.replace('___', chosenVerb));
+
+        setTimeout(() => {
+          if (gameState.battleIdx < mobs.length - 1) {
+            loadMobBattle(gameState.battleIdx + 1);
+          } else {
+            finishBattleLevel();
+          }
+        }, 1700);
+      } else {
+        gameState.battleMistake = true;
+        fb.className = "mt-4 p-3 font-bold pixel-font text-[10px] sm:text-xs text-white bg-red-800 border-2 border-red-400 block";
+        fb.innerHTML = `💥 MISS! ${explainToBeErrorUA(mob.subject, mob.answer, chosenVerb)}`;
+        loseHeart();
+      }
+    }
+
+    function finishBattleLevel() {
+      const total = battleLevels[gameState.battleLevel].length;
+      window.__ESL_TRACKER__?.endRound({
+        gameId: `mob_battle_lvl_${gameState.battleLevel}`,
+        gameName: `Mob Battle (Lvl ${gameState.battleLevel})`,
+        scoreFirstTry: gameState.battleFirstTry,
+        totalQuestions: total
+      });
+
+      soundEngine.playAdvancementFanfare();
+      document.getElementById('battleStageBox').classList.add('hidden');
+      document.getElementById('battleCompleteBox').classList.remove('hidden');
+      document.getElementById('battleCompleteTitle').innerText = `ARENA ${gameState.battleLevel} CLEARED!`;
+      document.getElementById('battleCompleteDesc').innerText = `First-try hits: ${gameState.battleFirstTry} / ${total}!`;
+      document.getElementById('battleNextLvlBtn').classList.toggle('hidden', gameState.battleLevel >= 3);
+    }
+
+    function advanceBattleLevel() {
+      if (gameState.battleLevel < 3) setBattleLevel(gameState.battleLevel + 1);
+    }
+
+    function readBattleSentence() {
+      const mob = battleLevels[gameState.battleLevel][gameState.battleIdx];
+      speakText(mob.sentence.replace('___', mob.answer));
+    }
+
+    /* =========================================================
+     * GAME 3: NEGATIVE SHIELD (3 LEVELS x 8 QUESTIONS)
+     * ========================================================= */
+    const negLevels = {
+      1: {
+        title: "LEVEL 1 — WOODEN SHIELD (PRONOUNS)",
+        questions: [
+          { subject: "I", sentence: "I ___ a zombie!", answer: "am not", img: "Minecraft/Zombie-removebg-preview.png", ua: "Я НЕ зомбі!" },
+          { subject: "He", sentence: "He ___ scared of spiders.", answer: "isn't", img: "Minecraft/Steve-removebg-preview.png", ua: "Він НЕ боїться павуків." },
+          { subject: "They", sentence: "They ___ friendly pets.", answer: "aren't", img: "Minecraft/Creeper-removebg-preview.png", ua: "Вони НЕ дружні улюбленці." },
+          { subject: "It", sentence: "It ___ a cat. It is a wolf!", answer: "isn't", img: "Minecraft/Wolf-removebg-preview.png", ua: "Це НЕ кіт. Це вовк!" },
+          { subject: "We", sentence: "We ___ late for the quest.", answer: "aren't", img: "Minecraft/Alex-removebg-preview.png", ua: "Ми НЕ запізнилися на квест." },
+          { subject: "She", sentence: "She ___ angry at the bees.", answer: "isn't", img: "Minecraft/Bee-removebg-preview.png", ua: "Вона НЕ сердита на бджіл." },
+          { subject: "You", sentence: "You ___ alone! Buddy is here.", answer: "aren't", img: "Minecraft/Puppy-removebg-preview.png", ua: "Ти НЕ один! Бадді поруч." },
+          { subject: "I", sentence: "I ___ sleepy right now.", answer: "am not", img: "Minecraft/Lantern-removebg-preview.png", ua: "Я зараз НЕ сонний." }
+        ]
+      },
+      2: {
+        title: "LEVEL 2 — IRON SHIELD (MINECRAFT NOUNS)",
+        questions: [
+          { subject: "The creeper", sentence: "The creeper ___ safe to hug!", answer: "isn't", img: "Minecraft/Creeper-removebg-preview.png", ua: "Кріпер НЕ безпечний для обіймів!" },
+          { subject: "Diamonds", sentence: "Diamonds ___ easy to find.", answer: "aren't", img: "Minecraft/Diamond-removebg-preview.png", ua: "Діаманти НЕ легко знайти." },
+          { subject: "Alex", sentence: "Alex ___ a monster.", answer: "isn't", img: "Minecraft/Alex-removebg-preview.png", ua: "Алекс НЕ монстр." },
+          { subject: "I", sentence: "I ___ hungry. I ate a cake!", answer: "am not", img: "Minecraft/Minecraft_game_cake-removebg-preview.png", ua: "Я НЕ голодний. Я з'їв торт!" },
+          { subject: "The cows", sentence: "The cows ___ in the cave.", answer: "aren't", img: "Minecraft/Minecraft_Cow-removebg-preview.png", ua: "Корови НЕ в печері." },
+          { subject: "The Nether", sentence: "The Nether ___ cold and snowy.", answer: "isn't", img: "Minecraft/blaze-removebg-preview.png", ua: "Незер НЕ холодний і сніжний." },
+          { subject: "Two pigs", sentence: "Two pigs ___ flying in the sky.", answer: "aren't", img: "Minecraft/Minecraft_Pig-removebg-preview.png", ua: "Дві свинки НЕ літають у небі." },
+          { subject: "My shield", sentence: "My shield ___ broken!", answer: "isn't", img: "Minecraft/Shield-removebg-preview.png", ua: "Мій щит НЕ зламаний!" }
+        ]
+      },
+      3: {
+        title: "LEVEL 3 — DIAMOND SHIELD (CONTRASTS)",
+        questions: [
+          { subject: "It", sentence: "The pig is pink. It ___ green!", answer: "isn't", img: "Minecraft/Minecraft_Pig-removebg-preview.png", ua: "Свинка рожева. Вона НЕ зелена!" },
+          { subject: "We", sentence: "We are builders. We ___ monsters!", answer: "aren't", img: "Minecraft/Steve-removebg-preview.png", ua: "Ми будівельники. Ми НЕ монстри!" },
+          { subject: "I", sentence: "I am brave. I ___ afraid!", answer: "am not", img: "Minecraft/Diamond_Sword-removebg-preview.png", ua: "Я хоробрий. Я НЕ боюся!" },
+          { subject: "Steve and I", sentence: "Steve and I ___ tired yet.", answer: "aren't", img: "Minecraft/Villager-removebg-preview.png", ua: "Ми зі Стівом ще НЕ втомилися." },
+          { subject: "The Ender Dragon", sentence: "The Ender Dragon ___ tiny!", answer: "isn't", img: "Minecraft/EnderDragon-removebg-preview.png", ua: "Дракон Краю НЕ крихітний!" },
+          { subject: "The slimes", sentence: "The slimes ___ made of stone.", answer: "aren't", img: "Minecraft/Slime-removebg-preview.png", ua: "Слайми НЕ зроблені з каменю." },
+          { subject: "This kitty", sentence: "This kitty ___ loud. It purrs!", answer: "isn't", img: "Minecraft/Kitty-removebg-preview.png", ua: "Це кошеня НЕ гучне. Воно муркоче!" },
+          { subject: "You and Alex", sentence: "You and Alex ___ lost in the forest.", answer: "aren't", img: "Minecraft/Parrot-removebg-preview.png", ua: "Ти й Алекс НЕ загубилися в лісі." }
+        ]
+      }
+    };
+
+    function setNegLevel(lvl) {
+      soundEngine.playPop();
+      gameState.negLevel = lvl;
+      gameState.negIdx = 0;
+      gameState.negFirstTry = 0;
+
+      [1, 2, 3].forEach(n => {
+        const b = document.getElementById(`negLvlBtn-${n}`);
+        b.className = n === lvl
+          ? "mc-btn mc-btn-am px-3 py-1.5 text-[10px]"
+          : "mc-btn px-3 py-1.5 text-[10px]";
+      });
+
+      document.getElementById('negCompleteBox').classList.add('hidden');
+      document.getElementById('negStageBox').classList.remove('hidden');
+
+      window.__ESL_TRACKER__?.startRound({
+        gameId: `negative_shield_lvl_${lvl}`,
+        gameName: `Negative Shield (Lvl ${lvl})`,
+        totalQuestions: negLevels[lvl].questions.length
+      });
+
+      loadNegQuestion(0);
+    }
+
+    function loadNegQuestion(index) {
+      const lvlData = negLevels[gameState.negLevel];
+      gameState.negIdx = index;
+      gameState.negMistake = false;
+      const q = lvlData.questions[index];
+
+      document.getElementById('negLvlTitle').innerText = lvlData.title;
+      document.getElementById('negStep').innerText = index + 1;
+      document.getElementById('negTotal').innerText = lvlData.questions.length;
+      document.getElementById('negScore').innerText = gameState.negFirstTry;
+      document.getElementById('negMobImg').src = q.img;
+      document.getElementById('negSentenceText').innerText = q.sentence;
+      document.getElementById('negHintBox').innerText = `💡 Підказка: ${q.ua}`;
+      document.getElementById('negFeedback').classList.add('hidden');
+    }
+
+    function checkNegAnswer(choice) {
+      soundEngine.playPop();
+      const lvlData = negLevels[gameState.negLevel];
+      const q = lvlData.questions[gameState.negIdx];
+      const fb = document.getElementById('negFeedback');
+      const isCorrect = choice.toLowerCase() === q.answer.toLowerCase();
+
+      window.__ESL_TRACKER__?.recordAttempt({
+        gameId: `negative_shield_lvl_${gameState.negLevel}`,
+        gameName: `Negative Shield (Lvl ${gameState.negLevel})`,
+        totalQuestions: lvlData.questions.length,
+        questionKey: `${gameState.negLevel}:${gameState.negIdx}`,
+        question: q.sentence,
+        studentAnswer: choice,
+        correctAnswer: q.answer,
+        isCorrect: isCorrect,
+        explanation: isCorrect ? "" : explainToBeErrorUA(q.subject, q.answer, choice)
+      });
+
+      if (isCorrect) {
+        if (!gameState.negMistake) gameState.negFirstTry += 1;
+        document.getElementById('negScore').innerText = gameState.negFirstTry;
+        const completed = q.sentence.replace('___', choice);
+        fb.className = "mt-3 p-3 font-bold pixel-font text-[10px] sm:text-xs bg-emerald-900/90 text-emerald-200 border-2 border-emerald-400 block";
+        fb.innerText = `🛡️ BLOCKED! "${completed}"`;
+
+        triggerAdvancement('shield_defender');
+        recordSuccessStreak(20);
+        speakText(completed);
+
+        setTimeout(() => {
+          if (gameState.negIdx < lvlData.questions.length - 1) {
+            loadNegQuestion(gameState.negIdx + 1);
+          } else {
+            finishNegLevel();
+          }
+        }, 1700);
+      } else {
+        gameState.negMistake = true;
+        fb.className = "mt-3 p-3 font-bold pixel-font text-[10px] sm:text-xs bg-red-900/90 text-red-200 border-2 border-red-400 block";
+        fb.innerText = `❌ ${explainToBeErrorUA(q.subject, q.answer, choice)}`;
+        loseHeart();
+      }
+    }
+
+    function finishNegLevel() {
+      const total = negLevels[gameState.negLevel].questions.length;
+      window.__ESL_TRACKER__?.endRound({
+        gameId: `negative_shield_lvl_${gameState.negLevel}`,
+        gameName: `Negative Shield (Lvl ${gameState.negLevel})`,
+        scoreFirstTry: gameState.negFirstTry,
+        totalQuestions: total
+      });
+
+      soundEngine.playAdvancementFanfare();
+      document.getElementById('negStageBox').classList.add('hidden');
+      document.getElementById('negCompleteBox').classList.remove('hidden');
+      document.getElementById('negCompleteTitle').innerText = `SHIELD LVL ${gameState.negLevel} COMPLETE!`;
+      document.getElementById('negCompleteDesc').innerText = `First-try blocks: ${gameState.negFirstTry} / ${total}!`;
+      document.getElementById('negNextLvlBtn').classList.toggle('hidden', gameState.negLevel >= 3);
+    }
+
+    function advanceNegLevel() {
+      if (gameState.negLevel < 3) setNegLevel(gameState.negLevel + 1);
+    }
+
+    function readNegSentence() {
+      const q = negLevels[gameState.negLevel].questions[gameState.negIdx];
+      speakText(q.sentence.replace('___', q.answer));
+    }
+
+    /* =========================================================
+     * GAME 4: PORTAL QUESTIONS (3 LEVELS x 8 QUESTIONS)
+     * ========================================================= */
+    const qLevels = {
+      1: {
+        type: 'mc',
+        title: "LEVEL 1 — LANTERN QUESTIONS (AM / IS / ARE ...?)",
+        questions: [
+          { subject: "you", prompt: "___ you ready for the Nether?", options: ["Am", "Is", "Are"], answer: "Are", img: "Minecraft/Steve-removebg-preview.png", ua: "Ти готовий до Незера?" },
+          { subject: "Steve", prompt: "___ Steve in the cave?", options: ["Am", "Is", "Are"], answer: "Is", img: "Minecraft/Lantern-removebg-preview.png", ua: "Стів у печері?" },
+          { subject: "I", prompt: "___ I on the winning team?", options: ["Am", "Is", "Are"], answer: "Am", img: "Minecraft/Alex-removebg-preview.png", ua: "Я у команді переможців?" },
+          { subject: "the bees", prompt: "___ the bees busy today?", options: ["Am", "Is", "Are"], answer: "Are", img: "Minecraft/Bee-removebg-preview.png", ua: "Бджілки сьогодні зайняті?" },
+          { subject: "it", prompt: "___ it a real diamond?", options: ["Am", "Is", "Are"], answer: "Is", img: "Minecraft/Diamond-removebg-preview.png", ua: "Це справжній алмаз?" },
+          { subject: "we", prompt: "___ we safe in the village?", options: ["Am", "Is", "Are"], answer: "Are", img: "Minecraft/Villager-removebg-preview.png", ua: "Ми в безпеці у селі?" },
+          { subject: "the horse", prompt: "___ the horse very fast?", options: ["Am", "Is", "Are"], answer: "Is", img: "Minecraft/Minecraft_Horse-removebg-preview.png", ua: "Кінь дуже швидкий?" },
+          { subject: "two foxes", prompt: "___ two foxes sleeping?", options: ["Am", "Is", "Are"], answer: "Are", img: "Minecraft/Fox_sleeping-removebg-preview.png", ua: "Дві лисички сплять?" }
+        ]
+      },
+      2: {
+        type: 'mc',
+        title: "LEVEL 2 — VILLAGER SHORT ANSWERS",
+        questions: [
+          { subject: "you", prompt: "Are you a brave miner? (Yes)", options: ["Yes, I am!", "Yes, I is!", "Yes, you am!"], answer: "Yes, I am!", img: "Minecraft/Steve-removebg-preview.png", ua: "Ти хоробрий шахтар? — Так, я є!" },
+          { subject: "the creeper", prompt: "Is the creeper friendly? (No)", options: ["No, it isn't!", "No, it aren't!", "No, it am not!"], answer: "No, it isn't!", img: "Minecraft/Creeper-removebg-preview.png", ua: "Кріпер дружній? — Ні!" },
+          { subject: "they", prompt: "Are they wolves? (Yes)", options: ["Yes, they are!", "Yes, they is!", "Yes, it are!"], answer: "Yes, they are!", img: "Minecraft/Wolf-removebg-preview.png", ua: "Вони вовки? — Так!" },
+          { subject: "Alex", prompt: "Is Alex an archer? (Yes)", options: ["Yes, she is!", "Yes, she are!", "Yes, he am!"], answer: "Yes, she is!", img: "Minecraft/Alex-removebg-preview.png", ua: "Алекс лучниця? — Так!" },
+          { subject: "the zombies", prompt: "Are the zombies smart? (No)", options: ["No, they aren't!", "No, they isn't!", "No, we am not!"], answer: "No, they aren't!", img: "Minecraft/Zombie-removebg-preview.png", ua: "Зомбі розумні? — Ні!" },
+          { subject: "Steve", prompt: "Is Steve sleepy? (No)", options: ["No, he isn't!", "No, he aren't!", "No, I isn't!"], answer: "No, he isn't!", img: "Minecraft/Steve-removebg-preview.png", ua: "Стів сонний? — Ні!" },
+          { subject: "we", prompt: "Are we a super team? (Yes)", options: ["Yes, we are!", "Yes, we is!", "Yes, we am!"], answer: "Yes, we are!", img: "Minecraft/Iron_Golem_with_flower-removebg-preview.png", ua: "Ми суперкоманда? — Так!" },
+          { subject: "the cake", prompt: "Is the cake ready? (Yes)", options: ["Yes, it is!", "Yes, it are!", "Yes, they is!"], answer: "Yes, it is!", img: "Minecraft/Minecraft_game_cake-removebg-preview.png", ua: "Торт готовий? — Так!" }
+        ]
+      },
+      3: {
+        type: 'scramble',
+        title: "LEVEL 3 — PORTAL WORD-ORDER BRIDGE",
+        questions: [
+          { prompt: "Побудуй питання: Чи Алекс хоробра лучниця?", words: ["Is", "Alex", "a", "brave", "archer", "?"], answer: "Is Alex a brave archer ?", img: "Minecraft/Alex-removebg-preview.png", ua: "У питанні IS ставимо на 1-ше місце!" },
+          { prompt: "Побудуй заперечення: Ми не сонні.", words: ["We", "are", "not", "sleepy", "."], answer: "We are not sleepy .", img: "Minecraft/Lantern-removebg-preview.png", ua: "Після WE ставимо ARE NOT." },
+          { prompt: "Побудуй речення: Алмази у скрині.", words: ["The", "diamonds", "are", "in", "the", "chest", "."], answer: "The diamonds are in the chest .", img: "Minecraft/Diamond-removebg-preview.png", ua: "Diamonds (множина) -> ARE." },
+          { prompt: "Побудуй питання: Ви готові до бою?", words: ["Are", "you", "ready", "for", "battle", "?"], answer: "Are you ready for battle ?", img: "Minecraft/Diamond_Sword-removebg-preview.png", ua: "У питанні ARE перед YOU!" },
+          { prompt: "Побудуй речення: Я щасливий шахтар.", words: ["I", "am", "a", "happy", "miner", "."], answer: "I am a happy miner .", img: "Minecraft/Steve-removebg-preview.png", ua: "I -> AM." },
+          { prompt: "Побудуй питання: Вовк вірний?", words: ["Is", "the", "wolf", "loyal", "?"], answer: "Is the wolf loyal ?", img: "Minecraft/Wolf-removebg-preview.png", ua: "Один вовк -> IS на початку!" },
+          { prompt: "Побудуй заперечення: Кріпер не милий.", words: ["The", "creeper", "is", "not", "cute", "."], answer: "The creeper is not cute .", img: "Minecraft/Creeper-removebg-preview.png", ua: "Один кріпер -> IS NOT." },
+          { prompt: "Побудуй питання: Я сильний герой?", words: ["Am", "I", "a", "strong", "hero", "?"], answer: "Am I a strong hero ?", img: "Minecraft/Shield-removebg-preview.png", ua: "Питання про себе -> AM I ...?" }
+        ]
+      }
+    };
+
+    function setQLevel(lvl) {
+      soundEngine.playPop();
+      gameState.qLevel = lvl;
+      gameState.qIdx = 0;
+      gameState.qFirstTry = 0;
+
+      [1, 2, 3].forEach(n => {
+        const b = document.getElementById(`qLvlBtn-${n}`);
+        b.className = n === lvl
+          ? "mc-btn mc-btn-am px-3 py-1.5 text-[10px]"
+          : "mc-btn px-3 py-1.5 text-[10px]";
+      });
+
+      document.getElementById('qCompleteBox').classList.add('hidden');
+      document.getElementById('qStageBox').classList.remove('hidden');
+
+      window.__ESL_TRACKER__?.startRound({
+        gameId: `portal_questions_lvl_${lvl}`,
+        gameName: `Portal Questions (Lvl ${lvl})`,
+        totalQuestions: qLevels[lvl].questions.length
+      });
+
+      loadQQuestion(0);
+    }
+
+    function loadQQuestion(index) {
+      const lvlData = qLevels[gameState.qLevel];
+      gameState.qIdx = index;
+      gameState.qMistake = false;
+      gameState.qResolved = false;
+      const q = lvlData.questions[index];
+
+      document.getElementById('qLvlTitle').innerText = lvlData.title;
+      document.getElementById('qStep').innerText = index + 1;
+      document.getElementById('qTotal').innerText = lvlData.questions.length;
+      document.getElementById('qScore').innerText = gameState.qFirstTry;
+      document.getElementById('qSpriteImg').src = q.img;
+      document.getElementById('qPromptText').innerText = q.prompt;
+      document.getElementById('qHintBox').innerText = `💡 Підказка: ${q.ua}`;
+      document.getElementById('qFeedback').classList.add('hidden');
+
+      const mcEl = document.getElementById('qMcContainer');
+      const scEl = document.getElementById('qScrambleContainer');
+
+      if (lvlData.type === 'scramble') {
+        mcEl.classList.add('hidden');
+        scEl.classList.remove('hidden');
+        gameState.qScramblePlaced = [];
+        gameState.qScrambleBank = shuffleArr(q.words.map((w, idx) => ({ id: idx, text: w })));
+        renderQScramble();
+      } else {
+        scEl.classList.add('hidden');
+        mcEl.classList.remove('hidden');
+        mcEl.innerHTML = '';
+        q.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = "mc-btn mc-btn-purple py-3 px-4 text-xs sm:text-sm font-bold";
+          btn.innerText = opt;
+          btn.onclick = () => checkQMcAnswer(opt, btn);
+          mcEl.appendChild(btn);
+        });
+      }
+    }
+
+    function checkQMcAnswer(choice, btnEl) {
+      if (gameState.qResolved) return;
+      const lvlData = qLevels[gameState.qLevel];
+      const q = lvlData.questions[gameState.qIdx];
+      const fb = document.getElementById('qFeedback');
+      const isCorrect = choice === q.answer;
+
+      window.__ESL_TRACKER__?.recordAttempt({
+        gameId: `portal_questions_lvl_${gameState.qLevel}`,
+        gameName: `Portal Questions (Lvl ${gameState.qLevel})`,
+        totalQuestions: lvlData.questions.length,
+        questionKey: `${gameState.qLevel}:${gameState.qIdx}`,
+        question: q.prompt,
+        studentAnswer: choice,
+        correctAnswer: q.answer,
+        isCorrect: isCorrect,
+        explanation: isCorrect ? "" : explainToBeErrorUA(q.subject, q.answer, choice)
+      });
+
+      if (isCorrect) {
+        gameState.qResolved = true;
+        if (!gameState.qMistake) gameState.qFirstTry += 1;
+        document.getElementById('qScore').innerText = gameState.qFirstTry;
+        btnEl.classList.remove('mc-btn-purple');
+        btnEl.classList.add('mc-btn-am');
+
+        const spoken = gameState.qLevel === 1 ? q.prompt.replace('___', choice) : `${q.prompt.split('(')[0]} ${choice}`;
+        fb.className = "mt-3 p-3 font-bold pixel-font text-[10px] sm:text-xs bg-emerald-900/90 text-emerald-200 border-2 border-emerald-400 block";
+        fb.innerText = `🏮 PORTAL OPENED! "${spoken}"`;
+
+        triggerAdvancement('portal_lantern');
+        recordSuccessStreak(20);
+        speakText(spoken);
+
+        setTimeout(() => {
+          if (gameState.qIdx < lvlData.questions.length - 1) {
+            loadQQuestion(gameState.qIdx + 1);
+          } else {
+            finishQLevel();
+          }
+        }, 1700);
+      } else {
+        gameState.qMistake = true;
+        btnEl.classList.add('opacity-45', 'pointer-events-none');
+        fb.className = "mt-3 p-3 font-bold pixel-font text-[10px] sm:text-xs bg-red-900/90 text-red-200 border-2 border-red-400 block";
+        fb.innerText = `❌ Не зовсім так! Підказка: ${q.ua}`;
+        loseHeart();
+      }
+    }
+
+    function renderQScramble() {
+      const targetEl = document.getElementById('qScrambleTarget');
+      const bankEl = document.getElementById('qScrambleBank');
+
+      targetEl.innerHTML = '';
+      if (gameState.qScramblePlaced.length === 0) {
+        targetEl.innerHTML = `<span class="text-xs text-stone-400 italic">Tap word blocks below in order...</span>`;
+      } else {
+        gameState.qScramblePlaced.forEach((wObj, idx) => {
+          const b = document.createElement('button');
+          b.className = "mc-btn mc-btn-are px-3 py-1.5 text-xs sm:text-sm";
+          b.innerText = wObj.text;
+          b.onclick = () => {
+            if (gameState.qResolved) return;
+            soundEngine.playPop();
+            gameState.qScramblePlaced.splice(idx, 1);
+            gameState.qScrambleBank.push(wObj);
+            renderQScramble();
+          };
+          targetEl.appendChild(b);
+        });
+      }
+
+      bankEl.innerHTML = '';
+      gameState.qScrambleBank.forEach((wObj, idx) => {
+        const b = document.createElement('button');
+        b.className = "mc-btn px-3 py-1.5 text-xs sm:text-sm";
+        b.innerText = wObj.text;
+        b.onclick = () => {
+          if (gameState.qResolved) return;
+          soundEngine.playPop();
+          gameState.qScrambleBank.splice(idx, 1);
+          gameState.qScramblePlaced.push(wObj);
+          renderQScramble();
+        };
+        bankEl.appendChild(b);
+      });
+    }
+
+    function resetQScramble() {
+      if (gameState.qResolved) return;
+      soundEngine.playPop();
+      const q = qLevels[3].questions[gameState.qIdx];
+      gameState.qScramblePlaced = [];
+      gameState.qScrambleBank = shuffleArr(q.words.map((w, idx) => ({ id: idx, text: w })));
+      renderQScramble();
+      document.getElementById('qFeedback').classList.add('hidden');
+    }
+
+    function checkQScramble() {
+      if (gameState.qResolved) return;
+      const lvlData = qLevels[3];
+      const q = lvlData.questions[gameState.qIdx];
+      const attempt = gameState.qScramblePlaced.map(w => w.text).join(' ');
+      const isCorrect = attempt === q.answer;
+      const fb = document.getElementById('qFeedback');
+
+      window.__ESL_TRACKER__?.recordAttempt({
+        gameId: `portal_questions_lvl_3`,
+        gameName: `Portal Questions (Lvl 3)`,
+        totalQuestions: lvlData.questions.length,
+        questionKey: `3:${gameState.qIdx}`,
+        question: q.prompt,
+        studentAnswer: attempt,
+        correctAnswer: q.answer,
+        isCorrect: isCorrect,
+        explanation: isCorrect ? "" : `Неправильний порядок слів! ${q.ua}`
+      });
+
+      if (isCorrect) {
+        gameState.qResolved = true;
+        if (!gameState.qMistake) gameState.qFirstTry += 1;
+        document.getElementById('qScore').innerText = gameState.qFirstTry;
+        const cleanSpoken = q.answer.replace(' .', '.').replace(' ?', '?');
+        fb.className = "mt-3 p-3 font-bold pixel-font text-[10px] sm:text-xs bg-emerald-900/90 text-emerald-200 border-2 border-emerald-400 block";
+        fb.innerText = `🏮 PERFECT ORDER! "${cleanSpoken}"`;
+
+        triggerAdvancement('portal_lantern');
+        recordSuccessStreak(25);
+        speakText(cleanSpoken);
+
+        setTimeout(() => {
+          if (gameState.qIdx < lvlData.questions.length - 1) {
+            loadQQuestion(gameState.qIdx + 1);
+          } else {
+            finishQLevel();
+          }
+        }, 1800);
+      } else {
+        gameState.qMistake = true;
+        fb.className = "mt-3 p-3 font-bold pixel-font text-[10px] sm:text-xs bg-red-900/90 text-red-200 border-2 border-red-400 block";
+        fb.innerText = `❌ Перевір порядок слів! Підказка: ${q.ua}`;
+        loseHeart();
+      }
+    }
+
+    function finishQLevel() {
+      const total = qLevels[gameState.qLevel].questions.length;
+      window.__ESL_TRACKER__?.endRound({
+        gameId: `portal_questions_lvl_${gameState.qLevel}`,
+        gameName: `Portal Questions (Lvl ${gameState.qLevel})`,
+        scoreFirstTry: gameState.qFirstTry,
+        totalQuestions: total
+      });
+
+      soundEngine.playAdvancementFanfare();
+      document.getElementById('qStageBox').classList.add('hidden');
+      document.getElementById('qCompleteBox').classList.remove('hidden');
+      document.getElementById('qCompleteTitle').innerText = `PORTAL LVL ${gameState.qLevel} COMPLETE!`;
+      document.getElementById('qCompleteDesc').innerText = `First-try gates opened: ${gameState.qFirstTry} / ${total}!`;
+      document.getElementById('qNextLvlBtn').classList.toggle('hidden', gameState.qLevel >= 3);
+    }
+
+    function advanceQLevel() {
+      if (gameState.qLevel < 3) setQLevel(gameState.qLevel + 1);
+    }
+
+    function readQPrompt() {
+      const lvlData = qLevels[gameState.qLevel];
+      const q = lvlData.questions[gameState.qIdx];
+      if (lvlData.type === 'scramble') {
+        speakText(q.answer.replace(' .', '.').replace(' ?', '?'));
+      } else if (gameState.qLevel === 1) {
+        speakText(q.prompt.replace('___', q.answer));
+      } else {
+        speakText(q.prompt.split('(')[0]);
+      }
+    }
+
+    /* =========================================================
+     * GAME 5: CHEST SORTER & HERO TRANSFORMER (3 LEVELS x 10)
+     * ========================================================= */
+    const sortLevels = {
+      1: {
+        title: "LEVEL 1 — SORT PRONOUNS INTO THE RIGHT CHEST",
+        mode: "am_is_are",
+        items: [
+          { label: "I", img: "Minecraft/Steve-removebg-preview.png", ua: "Я", answer: "AM" },
+          { label: "She", img: "Minecraft/Alex-removebg-preview.png", ua: "Вона", answer: "IS" },
+          { label: "We", img: "Minecraft/Iron_Golem_with_flower-removebg-preview.png", ua: "Ми", answer: "ARE" },
+          { label: "It", img: "Minecraft/Wolf-removebg-preview.png", ua: "Воно (1 тварина/предмет)", answer: "IS" },
+          { label: "They", img: "Minecraft/Zombie-removebg-preview.png", ua: "Вони", answer: "ARE" },
+          { label: "He", img: "Minecraft/Villager-removebg-preview.png", ua: "Він", answer: "IS" },
+          { label: "You", img: "Minecraft/Parrot-removebg-preview.png", ua: "Ти / Ви", answer: "ARE" },
+          { label: "I", img: "Minecraft/diamond_pickaxe-removebg-preview.png", ua: "Я (завжди про себе)", answer: "AM" },
+          { label: "They", img: "Minecraft/Bee-removebg-preview.png", ua: "Вони (багато)", answer: "ARE" },
+          { label: "It", img: "Minecraft/Diamond-removebg-preview.png", ua: "Воно (1 алмаз)", answer: "IS" }
+        ]
+      },
+      2: {
+        title: "LEVEL 2 — HERO & MOB TRANSFORMER (REPLACE WITH PRONOUN + TO BE)",
+        mode: "pronoun_transform",
+        items: [
+          { label: "Alex", img: "Minecraft/Alex-removebg-preview.png", ua: "Алекс (дівчина)", answer: "She is" },
+          { label: "Steve", img: "Minecraft/Steve-removebg-preview.png", ua: "Стів (хлопець)", answer: "He is" },
+          { label: "One Diamond", img: "Minecraft/Diamond-removebg-preview.png", ua: "Один алмаз", answer: "It is" },
+          { label: "Three Zombies", img: "Minecraft/Zombie-removebg-preview.png", ua: "Три зомбі", answer: "They are" },
+          { label: "Steve and I", img: "Minecraft/Iron_Golem_with_flower-removebg-preview.png", ua: "Стів і я", answer: "We are" },
+          { label: "The Axolotl", img: "Minecraft/axolotl-removebg-preview.png", ua: "Аксолотль (1 тваринка)", answer: "It is" },
+          { label: "Two Horses", img: "Minecraft/Minecraft_Horse-removebg-preview.png", ua: "Два коні", answer: "They are" },
+          { label: "A Villager", img: "Minecraft/Villager-removebg-preview.png", ua: "Один селянин (він)", answer: "He is" },
+          { label: "My Cat and I", img: "Minecraft/Cat-removebg-preview.png", ua: "Мій кіт і я", answer: "We are" },
+          { label: "Four Bees", img: "Minecraft/Bee-removebg-preview.png", ua: "Чотири бджілки", answer: "They are" }
+        ]
+      },
+      3: {
+        title: "LEVEL 3 — REDSTONE MASTER SORT (MIXED & TRICKY)",
+        mode: "am_is_are",
+        items: [
+          { label: "My friend and I", img: "Minecraft/Steve-removebg-preview.png", ua: "Мій друг і я (= We)", answer: "ARE" },
+          { label: "The Ender Dragon", img: "Minecraft/EnderDragon-removebg-preview.png", ua: "Один дракон Краю (= It)", answer: "IS" },
+          { label: "All the villagers", img: "Minecraft/Villager-removebg-preview.png", ua: "Усі селяни (= They)", answer: "ARE" },
+          { label: "You and Alex", img: "Minecraft/Alex-removebg-preview.png", ua: "Ти й Алекс (= You)", answer: "ARE" },
+          { label: "I", img: "Minecraft/nether_star.png", ua: "Я", answer: "AM" },
+          { label: "A golden apple", img: "Minecraft/golden_apple.png", ua: "Одне золоте яблуко (= It)", answer: "IS" },
+          { label: "My two puppies", img: "Minecraft/Puppy-removebg-preview.png", ua: "Мої два цуценяти (= They)", answer: "ARE" },
+          { label: "The Warden", img: "Minecraft/Warden-removebg-preview.png", ua: "Один бос Варден (= He/It)", answer: "IS" },
+          { label: "The redstone lamp", img: "Minecraft/Lantern-removebg-preview.png", ua: "Одна лампа (= It)", answer: "IS" },
+          { label: "Steve, Alex, and I", img: "Minecraft/chest-removebg-preview.png", ua: "Стів, Алекс і я (= We)", answer: "ARE" }
+        ]
+      }
+    };
+
+    function setSortLevel(lvl) {
+      soundEngine.playPop();
+      gameState.sortLevel = lvl;
+      gameState.sortIdx = 0;
+      gameState.sortFirstTry = 0;
+
+      [1, 2, 3].forEach(n => {
+        const b = document.getElementById(`sortLvlBtn-${n}`);
+        b.className = n === lvl
+          ? "mc-btn mc-btn-am px-3 py-1.5 text-[10px]"
+          : "mc-btn px-3 py-1.5 text-[10px]";
+      });
+
+      document.getElementById('sortCompleteBox').classList.add('hidden');
+      document.getElementById('sortStageBox').classList.remove('hidden');
+
+      window.__ESL_TRACKER__?.startRound({
+        gameId: `chest_sorter_lvl_${lvl}`,
+        gameName: `Chest Sorter (Lvl ${lvl})`,
+        totalQuestions: sortLevels[lvl].items.length
+      });
+
+      loadSortItem(0);
+    }
+
+    function loadSortItem(index) {
+      const lvlData = sortLevels[gameState.sortLevel];
+      gameState.sortIdx = index;
+      gameState.sortMistake = false;
+      const item = lvlData.items[index];
+
+      document.getElementById('sortLvlTitle').innerText = lvlData.title;
+      document.getElementById('sortStep').innerText = index + 1;
+      document.getElementById('sortTotal').innerText = lvlData.items.length;
+      document.getElementById('sortScore').innerText = gameState.sortFirstTry;
+      document.getElementById('sortItemImg').src = item.img;
+      document.getElementById('sortItemLabel').innerText = item.label;
+      document.getElementById('sortItemUa').innerText = `💡 ${item.ua}`;
+      document.getElementById('sortFeedback').classList.add('hidden');
+
+      const btnWrap = document.getElementById('sortButtonsContainer');
+      if (lvlData.mode === 'am_is_are') {
+        btnWrap.className = "grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto";
+        btnWrap.innerHTML = `
+          <button onclick="checkSortAnswer('AM')" class="mc-btn mc-btn-am py-3.5 px-4 text-sm flex items-center justify-center gap-2">
+            <img src="Minecraft/chest-removebg-preview.png" class="w-6 h-6 mc-sprite" alt=""> AM CHEST
+          </button>
+          <button onclick="checkSortAnswer('IS')" class="mc-btn mc-btn-is py-3.5 px-4 text-sm flex items-center justify-center gap-2">
+            <img src="Minecraft/chest-removebg-preview.png" class="w-6 h-6 mc-sprite" alt=""> IS CHEST
+          </button>
+          <button onclick="checkSortAnswer('ARE')" class="mc-btn mc-btn-are py-3.5 px-4 text-sm flex items-center justify-center gap-2">
+            <img src="Minecraft/chest-removebg-preview.png" class="w-6 h-6 mc-sprite" alt=""> ARE CHEST
+          </button>
+        `;
+      } else {
+        btnWrap.className = "grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-2xl mx-auto";
+        const choices = [
+          { val: "He is", cls: "mc-btn-is" },
+          { val: "She is", cls: "mc-btn-is" },
+          { val: "It is", cls: "mc-btn-is" },
+          { val: "We are", cls: "mc-btn-are" },
+          { val: "They are", cls: "mc-btn-are" },
+          { val: "I am", cls: "mc-btn-am" }
+        ];
+        btnWrap.innerHTML = choices.map(c => `
+          <button onclick="checkSortAnswer('${c.val}')" class="mc-btn ${c.cls} py-3 px-3 text-xs sm:text-sm">
+            📦 ${c.val}
+          </button>
+        `).join('');
+      }
+    }
+
+    function checkSortAnswer(choice) {
+      soundEngine.playPop();
+      const lvlData = sortLevels[gameState.sortLevel];
+      const item = lvlData.items[gameState.sortIdx];
+      const fb = document.getElementById('sortFeedback');
+      const isCorrect = choice.toLowerCase() === item.answer.toLowerCase();
+
+      window.__ESL_TRACKER__?.recordAttempt({
+        gameId: `chest_sorter_lvl_${gameState.sortLevel}`,
+        gameName: `Chest Sorter (Lvl ${gameState.sortLevel})`,
+        totalQuestions: lvlData.items.length,
+        questionKey: `${gameState.sortLevel}:${gameState.sortIdx}`,
+        question: `Sort: ${item.label}`,
+        studentAnswer: choice,
+        correctAnswer: item.answer,
+        isCorrect: isCorrect,
+        explanation: isCorrect ? "" : explainToBeErrorUA(item.label, item.answer, choice)
+      });
+
+      if (isCorrect) {
+        if (!gameState.sortMistake) gameState.sortFirstTry += 1;
+        document.getElementById('sortScore').innerText = gameState.sortFirstTry;
+        fb.className = "mt-3 p-3 font-bold pixel-font text-[10px] sm:text-xs bg-emerald-900/90 text-emerald-200 border-2 border-emerald-400 block";
+        fb.innerText = `🧰 SORTED! "${item.label}" ➔ ${choice}!`;
+
+        triggerAdvancement('chest_sorter');
+        recordSuccessStreak(20);
+        speakText(lvlData.mode === 'am_is_are' ? `${item.label} ${choice}` : `${item.label}. ${choice}`);
+
+        setTimeout(() => {
+          if (gameState.sortIdx < lvlData.items.length - 1) {
+            loadSortItem(gameState.sortIdx + 1);
+          } else {
+            finishSortLevel();
+          }
+        }, 1550);
+      } else {
+        gameState.sortMistake = true;
+        fb.className = "mt-3 p-3 font-bold pixel-font text-[10px] sm:text-xs bg-red-900/90 text-red-200 border-2 border-red-400 block";
+        fb.innerText = `❌ ${explainToBeErrorUA(item.label, item.answer, choice)}`;
+        loseHeart();
+      }
+    }
+
+    function finishSortLevel() {
+      const total = sortLevels[gameState.sortLevel].items.length;
+      window.__ESL_TRACKER__?.endRound({
+        gameId: `chest_sorter_lvl_${gameState.sortLevel}`,
+        gameName: `Chest Sorter (Lvl ${gameState.sortLevel})`,
+        scoreFirstTry: gameState.sortFirstTry,
+        totalQuestions: total
+      });
+
+      soundEngine.playAdvancementFanfare();
+      document.getElementById('sortStageBox').classList.add('hidden');
+      document.getElementById('sortCompleteBox').classList.remove('hidden');
+      document.getElementById('sortCompleteTitle').innerText = `VAULT LVL ${gameState.sortLevel} COMPLETE!`;
+      document.getElementById('sortCompleteDesc').innerText = `First-try sorts: ${gameState.sortFirstTry} / ${total}!`;
+      document.getElementById('sortNextLvlBtn').classList.toggle('hidden', gameState.sortLevel >= 3);
+    }
+
+    function advanceSortLevel() {
+      if (gameState.sortLevel < 3) setSortLevel(gameState.sortLevel + 1);
+    }
+
+    /* =========================================================
+     * SECTION 7: TUTOR SANDBOX & DRAWING WHITEBOARD
+     * ========================================================= */
+    let sbData = { subject: '', verb: '', object: '' };
+
+    function setSbSubject(text) {
+      soundEngine.playPop();
+      sbData.subject = text;
+      document.getElementById('sbSubject').innerText = text;
+      document.getElementById('sbSubject').classList.remove('italic');
+      speakText(text);
+    }
+
+    function setSbVerb(verb) {
+      soundEngine.playPop();
+      sbData.verb = verb;
+      document.getElementById('sbVerb').innerText = verb.toUpperCase();
+      document.getElementById('sbVerb').classList.remove('italic');
+      speakText(verb);
+    }
+
+    function setSbObject(obj) {
+      soundEngine.playPop();
+      sbData.object = obj;
+      document.getElementById('sbObject').innerText = obj;
+      document.getElementById('sbObject').classList.remove('italic');
+      speakText(obj);
+    }
+
+    function clearSandboxSentence() {
+      sbData = { subject: '', verb: '', object: '' };
+      document.getElementById('sbSubject').innerText = '[Pick Subject]';
+      document.getElementById('sbSubject').classList.add('italic');
+      document.getElementById('sbVerb').innerText = '[Pick to be]';
+      document.getElementById('sbVerb').classList.add('italic');
+      document.getElementById('sbObject').innerText = '[Pick Complement]';
+      document.getElementById('sbObject').classList.add('italic');
+      document.getElementById('sbValidationMessage').innerText = 'Pick one block from each column below to build your sentence!';
+      document.getElementById('sbValidationMessage').className = 'text-xs pixel-font mt-2 text-stone-300';
+    }
+
+    function validateSandboxSentence() {
+      if (!sbData.subject || !sbData.verb || !sbData.object) {
+        document.getElementById('sbValidationMessage').innerText = '⚠️ Please pick all 3 parts: Subject, Verb, and Complement!';
+        document.getElementById('sbValidationMessage').className = 'text-xs pixel-font mt-2 text-amber-400';
+        return;
+      }
+
+      const s = sbData.subject.toLowerCase();
+      const v = sbData.verb.toLowerCase();
+      let isCorrect = false;
+
+      if (s === 'i' && (v === 'am' || v === 'am not')) isCorrect = true;
+      else if ((s === 'he' || s === 'she' || s === 'it' || s === 'the diamond') && (v === 'is' || v === "isn't")) isCorrect = true;
+      else if ((s === 'we' || s === 'you' || s === 'they' || s === 'the creepers' || s === 'alex and i') && (v === 'are' || v === "aren't")) isCorrect = true;
+
+      const fullStr = `${sbData.subject} ${sbData.verb} ${sbData.object}.`;
+
+      if (isCorrect) {
+        soundEngine.playXpDing();
+        document.getElementById('sbValidationMessage').innerText = `🎉 EXCELLENT GRAMMAR: "${fullStr}"`;
+        document.getElementById('sbValidationMessage').className = 'text-xs pixel-font mt-2 text-emerald-400';
+        speakText(fullStr);
+        addXP(20);
+        triggerAdvancement('chest_sorter');
+        onPetCheerTrigger();
+      } else {
+        soundEngine.playHurt();
+        document.getElementById('sbValidationMessage').innerText = `❌ Oops! "${sbData.subject}" does not go with "${sbData.verb.toUpperCase()}". Check the Recipe Book!`;
+        document.getElementById('sbValidationMessage').className = 'text-xs pixel-font mt-2 text-red-400';
+      }
+    }
+
+    function speakSandboxSentence() {
+      if (sbData.subject && sbData.verb && sbData.object) {
+        speakText(`${sbData.subject} ${sbData.verb} ${sbData.object}`);
+      } else {
+        speakText("Please pick all three words first!");
+      }
+    }
+
+    /* WHITEBOARD DRAWING CANVAS */
+    let canvas, ctx;
+    let isDrawing = false;
+    let drawColor = '#00cc44';
+
+    function initCanvas() {
+      canvas = document.getElementById('scribbleCanvas');
+      if (!canvas) return;
+      ctx = canvas.getContext('2d');
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = 260;
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = drawColor;
+
+      if (!canvas.dataset.bound) {
+        canvas.dataset.bound = '1';
+        canvas.addEventListener('mousedown', (e) => {
+          isDrawing = true;
+          ctx.beginPath();
+          ctx.moveTo(e.offsetX, e.offsetY);
+        });
+        canvas.addEventListener('mousemove', (e) => {
+          if (!isDrawing) return;
+          ctx.lineTo(e.offsetX, e.offsetY);
+          ctx.stroke();
+        });
+        canvas.addEventListener('mouseup', () => isDrawing = false);
+        canvas.addEventListener('mouseleave', () => isDrawing = false);
+        canvas.addEventListener('touchstart', (e) => {
+          const touch = e.touches[0];
+          const rect = canvas.getBoundingClientRect();
+          isDrawing = true;
+          ctx.beginPath();
+          ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+          e.preventDefault();
+        });
+        canvas.addEventListener('touchmove', (e) => {
+          if (!isDrawing) return;
+          const touch = e.touches[0];
+          const rect = canvas.getBoundingClientRect();
+          ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
+          ctx.stroke();
+          e.preventDefault();
+        });
+        canvas.addEventListener('touchend', () => isDrawing = false);
+      }
+    }
+
+    function setDrawColor(color) {
+      drawColor = color;
+      if (ctx) ctx.strokeStyle = color;
+    }
+
+    function clearCanvas() {
+      if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function toggleCanvasMode() {
+      const wb = document.getElementById('whiteboardContainer');
+      const isHidden = wb.classList.contains('hidden');
+      if (isHidden) {
+        wb.classList.remove('hidden');
+        setTimeout(initCanvas, 50);
+      } else {
+        wb.classList.add('hidden');
+      }
+    }
+
+    let isHotbarMinimized = false;
+    function toggleHotbar() {
+      soundEngine.playPop();
+      const drawer = document.getElementById('hotbarDrawer');
+      const toggleText = document.getElementById('hotbarToggleText');
+      const toggleIcon = document.getElementById('hotbarToggleIcon');
+      const petWidget = document.getElementById('petCompanionWidget');
+
+      isHotbarMinimized = !isHotbarMinimized;
+      if (isHotbarMinimized) {
+        drawer.classList.add('minimized');
+        toggleText.innerText = 'SHOW HOTBAR ▲';
+        toggleIcon.innerText = '▲';
+        if (petWidget) petWidget.style.bottom = '46px';
+      } else {
+        drawer.classList.remove('minimized');
+        toggleText.innerText = 'HIDE HOTBAR';
+        toggleIcon.innerText = '▼';
+        if (petWidget) petWidget.style.bottom = '112px';
+      }
+    }
+
+    /* =========================================================
+     * TAB NAVIGATION & INITIALIZATION
+     * ========================================================= */
+    const TAB_IDS = ['recipe', 'crafting', 'battle', 'negative', 'questions', 'sorter', 'sandbox'];
+
+    function switchTab(tabId) {
+      soundEngine.playPop();
+      gameState.activeTab = tabId;
+
+      TAB_IDS.forEach(id => {
+        document.getElementById(`tab-${id}`).classList.add('hidden');
+        const btn = document.getElementById(`tabBtn-${id}`);
+        btn.classList.remove('bg-[#5b8731]', 'text-white');
+        btn.classList.add('bg-[#737373]', 'text-stone-200');
+      });
+
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tabBtn-${tabId}`);
+      activeBtn.classList.remove('bg-[#737373]', 'text-stone-200');
+      activeBtn.classList.add('bg-[#5b8731]', 'text-white');
+
+      if (tabId === 'crafting') setCraftLevel(gameState.craftLevel);
+      else if (tabId === 'battle') setBattleLevel(gameState.battleLevel);
+      else if (tabId === 'negative') setNegLevel(gameState.negLevel);
+      else if (tabId === 'questions') setQLevel(gameState.qLevel);
+      else if (tabId === 'sorter') setSortLevel(gameState.sortLevel);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHUD();
+      renderHotbar();
+      selectStarterPet('dog');
+
+      document.getElementById('btnAudioToggle').addEventListener('click', () => {
+        gameState.soundEnabled = !gameState.soundEnabled;
+        soundEngine.enabled = gameState.soundEnabled;
+        document.getElementById('btnAudioToggle').innerHTML = gameState.soundEnabled
+          ? `<span>🔊</span>`
+          : `<span>🔇</span>`;
+      });
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      const wb = document.getElementById('whiteboardContainer');
+      if (wb && !wb.classList.contains('hidden') && canvas) initCanvas();
+    });
+  </script>
+  <script src="session-sync.js"></script>
+</body>
+</html>

@@ -24,6 +24,7 @@
     "past-continuous-fnaf.html": { title: "FNAF Night 4: Past Continuous", grammar: "Past Continuous • B1" },
     "future-simple-fnaf.html": { title: "FNAF Night 5: Future Simple", grammar: "Future Simple • A2" },
     "future-continuous-fnaf.html": { title: "FNAF Night 6: Future Continuous", grammar: "Future Continuous • A2–B1" },
+    "minecraft_english_to_be_adventure.html": { title: "Minecraft: Verb To Be (AM / IS / ARE)", grammar: "Verb To Be (am/is/are) • A0–A1" },
     "minecraft_present_simple_quest.html": { title: "Minecraft: Present Simple", grammar: "Present Simple • A1" },
     "minecraft_present_continuous_quest.html": { title: "Minecraft: Present Continuous", grammar: "Present Continuous • A1" },
     "minecraft_present_simple_vs_continuous_quest.html": { title: "Minecraft: Present Simple vs Continuous", grammar: "Present Simple vs Continuous • A0–A1" },
@@ -33,7 +34,8 @@
     "petshop_consultant_hub.html": { title: "Happy PetShop Consultant", grammar: "Pets Vocabulary & Phonics • A0" },
     "zookeeper_adventure.html": { title: "Zookeeper Adventure", grammar: "Wild Animals & Numbers 1–6 • A0" },
     "sunny_farm_rescue.html": { title: "Sunny Farm Rescue", grammar: "Farm Animals Vocabulary & Phonics • A0" },
-    "mr_marcels_art_studio.html": { title: "Mr. Marcel's Art Studio", grammar: "Colors & Listening • A0" }
+    "mr_marcels_art_studio.html": { title: "Mr. Marcel's Art Studio", grammar: "Colors & Listening • A0" },
+    "the_world_inside_out_interactive_board.html": { title: "The World Inside Out: Countries", grammar: "World Countries & Facts • A0–A1" }
   };
 
   var IGNORED_DEFAULT_NAMES = {
@@ -52,7 +54,9 @@
     "patron": true,
     "consultant": true,
     "farm helper": true,
-    "student name": true
+    "student name": true,
+    "steve the champion": true,
+    "super explorer": true
   };
 
   function pad2(n) {
@@ -632,6 +636,7 @@
         "#final-name-input",
         "#cert-name",
         "#cert-student-name",
+        "#certStudentName",
         "#view-certificate input[type='text']",
         "#prize-view input[type='text']",
         "#certificate-view input[type='text']",

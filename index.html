@@ -185,7 +185,7 @@
                     <!-- Tabs injected by JS; see THEME_CATEGORIES below to add future themes -->
                 </div>
                 <div class="text-xs text-slate-400 shrink-0">
-                    Showing <span id="visible-count" class="text-white font-semibold">16</span> of <span id="total-count" class="text-slate-300">16</span> lessons
+                    Showing <span id="visible-count" class="text-white font-semibold">18</span> of <span id="total-count" class="text-slate-300">18</span> lessons
                 </div>
             </div>
         </section>
@@ -386,6 +386,7 @@
             { id: 'pets', label: 'Pets & Animals', icon: 'fa-paw', type: 'theme' },
             { id: 'minecraft', label: 'Minecraft', icon: 'fa-cubes', type: 'theme' },
             { id: 'art', label: 'Art & Colors', icon: 'fa-palette', type: 'theme' },
+            { id: 'world', label: 'World & Travel', icon: 'fa-earth-americas', type: 'theme' },
             { id: 'korean', label: 'Korean Dictionary', icon: 'fa-language', type: 'theme' },
             { id: 'simple', label: 'Simple Tenses', icon: 'fa-bolt', type: 'aspect' },
             { id: 'continuous', label: 'Continuous Tenses', icon: 'fa-wave-square', type: 'aspect' },
@@ -407,8 +408,8 @@
         const TIME_PERIOD_META = {
             vocabulary: {
                 id: 'vocabulary',
-                heading: 'Starter Vocabulary Hubs — Pets, Zoo Animals & Art Colors (A0)',
-                sublabel: 'Pets, Wild Animals & Art Studio Colors (A0)',
+                heading: 'Starter Vocabulary Hubs — Pets, Animals, Colors & World Countries (A0–A1)',
+                sublabel: 'Pets, Wild Animals, Art Colors & Countries (A0–A1)',
                 dotClass: 'bg-sky-400 shadow-[0_0_8px_#38bdf8]',
                 borderClass: 'border-sky-500/30',
                 badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/35',
@@ -541,8 +542,51 @@
                 imageUrl: 'https://i.postimg.cc/jSqjQ6pV/Gemini-Generated-Image-9are429are429are-removebg-preview.png',
                 paletteKey: 'art',
             },
+            {
+                id: 'the-world-inside-out',
+                href: 'the_world_inside_out_interactive_board.html',
+                theme: 'world',
+                themeLabel: 'The World Inside Out • Expedition',
+                timePeriod: 'vocabulary',
+                timePeriodLabel: 'COUNTRIES & TRAVEL',
+                aspect: 'vocabulary',
+                aspectLabel: 'Countries • Beginners & Advanced',
+                nightBadge: '16 Countries',
+                tenseName: 'The World Inside Out: Countries',
+                subtitle: 'World Map, Country Names (A0) & Facts (A1–A2)',
+                level: 'Starter–Beginner (A0–A1)',
+                formula: '16 Countries • Audio • Spelling • Facts',
+                description: 'Travel around the world with Dmytro Komarov and Cameraman Sasha! Beginners learn country names through listening, flag pairs, and spelling, while advanced explorers pack the backpack and solve quizzes!',
+                modules: ['Interactive World Map', '16 Country Cards', 'Flag & Listen (A0)', 'Country Name Pairs (A0)', 'Spell Country Name (A0)', 'Pack Backpack', 'True or False', 'Secret Facts'],
+                icon: 'fa-earth-americas',
+                characterName: 'Dmytro Komarov',
+                emoji: '🧭',
+                imageUrl: '',
+                paletteKey: 'world_inside_out',
+            },
 
             // --- PRESENT GROUP (Emerald, Cyan & Overworld Green) ---
+            {
+                id: 'minecraft-to-be-adventure',
+                href: 'minecraft_english_to_be_adventure.html',
+                theme: 'minecraft',
+                themeLabel: 'Minecraft • To Be Quest',
+                timePeriod: 'present',
+                timePeriodLabel: 'PRESENT TIME',
+                aspect: 'simple',
+                aspectLabel: 'Verb To Be (5 Games • 15 Lvls)',
+                nightBadge: 'To Be Craft',
+                tenseName: 'Minecraft: Verb To Be (AM / IS / ARE)',
+                subtitle: 'Starter Companion, 5 Multi-Level Games & Ender Chest',
+                level: 'Starter–Beginner (A0–A1)',
+                formula: 'I am | He/She/It is | We/You/They are',
+                description: 'Pick a Minecraft pet (Cat, Wolf, or Parrot) and master AM, IS, ARE, negatives, and questions across 5 games (15 levels total), collect 8 Minecraft trophies, and unlock the Ender Chest!',
+                modules: ['Recipe Book', 'Crafting Bench (3 Lvls)', 'Mob Battle (3 Lvls)', 'Negative Shield (3 Lvls)', 'Portal Questions (3 Lvls)', 'Chest Sorter (3 Lvls)', 'Tutor Sandbox'],
+                icon: 'fa-paw',
+                characterName: 'Loyal Wolf & Companion',
+                imageUrl: 'Minecraft/Wolf-removebg-preview.png',
+                paletteKey: 'minecraft_to_be',
+            },
             {
                 id: 'present-simple-fnaf',
                 href: 'present-simple-fnaf.html',
@@ -835,6 +879,26 @@
                 btnBg: 'bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-zinc-950',
                 glowBg: 'from-rose-500/14 via-amber-500/5 to-transparent',
                 iconColor: 'text-rose-400',
+            },
+            world_inside_out: {
+                cardBorder: 'border-emerald-500/35 hover:border-amber-400/80 hover:shadow-[0_0_28px_rgba(46,196,182,0.25)]',
+                topStrip: 'bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400',
+                periodPill: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
+                nightPill: 'bg-amber-400/15 text-amber-300 border-amber-400/40',
+                formulaText: 'text-emerald-300',
+                btnBg: 'bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400 hover:from-emerald-400 hover:via-teal-300 hover:to-amber-300 text-zinc-950',
+                glowBg: 'from-emerald-500/15 via-amber-400/6 to-transparent',
+                iconColor: 'text-emerald-400',
+            },
+            minecraft_to_be: {
+                cardBorder: 'border-emerald-500/35 hover:border-yellow-400/75 hover:shadow-[0_0_28px_rgba(16,185,129,0.25)]',
+                topStrip: 'bg-gradient-to-r from-emerald-500 via-sky-400 to-amber-400',
+                periodPill: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
+                nightPill: 'bg-sky-500/15 text-sky-300 border-sky-500/40',
+                formulaText: 'text-yellow-300',
+                btnBg: 'bg-gradient-to-r from-emerald-500 via-sky-500 to-amber-500 hover:from-emerald-400 hover:via-sky-400 hover:to-amber-400 text-zinc-950',
+                glowBg: 'from-emerald-500/14 via-sky-500/6 to-transparent',
+                iconColor: 'text-emerald-400',
             },
             minecraft: {
                 cardBorder: 'border-lime-500/30 hover:border-emerald-400/75 hover:shadow-[0_0_28px_rgba(132,204,22,0.22)]',
