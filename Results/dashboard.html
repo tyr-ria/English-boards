@@ -160,6 +160,7 @@
             onchange="updateGeneratedLink()"
             class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-sky-400"
           >
+            <option value="minecraft_english_to_be_adventure">Minecraft: Verb To Be (AM / IS / ARE)</option>
             <option value="minecraft_present_simple_quest">Minecraft: Present Simple</option>
             <option value="minecraft_present_continuous_quest">Minecraft: Present Continuous</option>
             <option value="minecraft_present_simple_vs_continuous_quest">Minecraft: Present Simple vs Continuous</option>
@@ -176,6 +177,7 @@
             <option value="zookeeper_adventure">Zookeeper Adventure</option>
             <option value="sunny_farm_rescue">Sunny Farm Rescue (A0)</option>
             <option value="mr_marcels_art_studio">Mr. Marcel's Art Studio</option>
+            <option value="the_world_inside_out_interactive_board">The World Inside Out: Countries</option>
           </select>
         </div>
         <div class="lg:col-span-2">
@@ -267,7 +269,7 @@
             onclick="toggleMatrixAllLessons()"
             class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-slate-800 border-slate-700 text-slate-300 hover:text-white"
           >
-            Показати всі 16 уроків
+            Показати всі 18 уроків
           </button>
         </div>
       </div>
@@ -675,6 +677,7 @@
     }
 
     const LESSONS_LIST = [
+      { base: "minecraft_english_to_be_adventure", title: "Minecraft: Verb To Be (AM / IS / ARE)", shortTitle: "MC: To Be", grammar: "Verb To Be • A0–A1" },
       { base: "minecraft_present_simple_quest", title: "Minecraft: Present Simple", shortTitle: "MC: Pres. Simple", grammar: "Present Simple • A1" },
       { base: "minecraft_present_continuous_quest", title: "Minecraft: Present Continuous", shortTitle: "MC: Pres. Cont.", grammar: "Present Continuous • A1" },
       { base: "minecraft_present_simple_vs_continuous_quest", title: "Minecraft: Present Simple vs Continuous", shortTitle: "MC: PS vs PC", grammar: "Present Simple vs Continuous • A0–A1" },
@@ -690,7 +693,8 @@
       { base: "petshop_consultant_hub", title: "Happy PetShop Consultant", shortTitle: "PetShop (A0)", grammar: "Pets & Phonics • A0" },
       { base: "zookeeper_adventure", title: "Zookeeper Adventure", shortTitle: "Zookeeper (A0)", grammar: "Wild Animals • A0" },
       { base: "sunny_farm_rescue", title: "Sunny Farm Rescue", shortTitle: "Sunny Farm (A0)", grammar: "Farm Animals • A0" },
-      { base: "mr_marcels_art_studio", title: "Mr. Marcel's Art Studio", shortTitle: "Art Studio (A0)", grammar: "Colors & Listening • A0" }
+      { base: "mr_marcels_art_studio", title: "Mr. Marcel's Art Studio", shortTitle: "Art Studio (A0)", grammar: "Colors & Listening • A0" },
+      { base: "the_world_inside_out_interactive_board", title: "The World Inside Out: Countries", shortTitle: "World Countries", grammar: "Countries • A0–A1" }
     ];
 
     const LESSON_BY_TITLE = new Map(LESSONS_LIST.map((l) => [l.title, l]));
@@ -1078,6 +1082,22 @@
           title: "Зайве закінчення -s (I / You / We / They / множина)",
           tip: "Учень ставить -s всюди або плутає «I» та множину («Bees»). Нагадайте: для I / You / We / They дієслово «голе» (без -s).",
           badgeClass: "border-pink-500/40 bg-pink-500/10 text-pink-300"
+        };
+      }
+      if (/verb to be|to be/i.test(lesson) && /\b(am|is|are|am not|isn't|aren't)\b/.test(allLow)) {
+        return {
+          id: "verb_to_be",
+          title: "Дієслово To Be (am / is / are / isn't / aren't)",
+          tip: "Закріпіть просте правило: I → am (am not), 1 герой/предмет (he/she/it) → is (isn't), багато/ти/ми (we/you/they) → are (aren't).",
+          badgeClass: "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+        };
+      }
+      if (/world inside out|countries/i.test(lesson) || /англійською —|прапор|назву країни/i.test(expLow)) {
+        return {
+          id: "countries_vocab",
+          title: "Назви країн та факти про світ (Countries A0–A1)",
+          tip: "Потренуйте вимову та написання країн у іграх для новачків (Flag & Listen, Country Pairs) та звертайте увагу на артикль у «the UK» і «the USA».",
+          badgeClass: "border-teal-500/40 bg-teal-500/10 text-teal-300"
         };
       }
       if (/\b(am|is|are|isn't|aren't)\b/.test(allLow) && (/present continuous/i.test(lesson) || /\w+ing\b/.test(corrLow) || /am \/ is \/ are/.test(expLow))) {
