@@ -35,7 +35,8 @@
     "zookeeper_adventure.html": { title: "Zookeeper Adventure", grammar: "Wild Animals & Numbers 1–6 • A0" },
     "sunny_farm_rescue.html": { title: "Sunny Farm Rescue", grammar: "Farm Animals Vocabulary & Phonics • A0" },
     "mr_marcels_art_studio.html": { title: "Mr. Marcel's Art Studio", grammar: "Colors & Listening • A0" },
-    "the_world_inside_out_interactive_board.html": { title: "The World Inside Out: Countries", grammar: "World Countries & Facts • A0–A1" }
+    "the_world_inside_out_interactive_board.html": { title: "The World Inside Out: Countries", grammar: "World Countries & Facts • A0–A1" },
+    "jobs_articles_a_an.html": { title: "Jobopolis: Jobs & Articles (A / An)", grammar: "Jobs & Articles a/an • Starter A0" }
   };
 
   var IGNORED_DEFAULT_NAMES = {
@@ -56,7 +57,8 @@
     "farm helper": true,
     "student name": true,
     "steve the champion": true,
-    "super explorer": true
+    "super explorer": true,
+    "junior cadet": true
   };
 
   function pad2(n) {
