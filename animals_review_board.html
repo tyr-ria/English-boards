@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Review Safari - English A0 Vocabulary Review</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif']
+                    },
+                    colors: {
+                        zoo: {
+                            cream: '#FFFDF5',
+                            warmCream: '#FEF9E7',
+                            sun: '#FACC15',
+                            teal: '#0D9488',
+                            tealMid: '#0F766E',
+                            tealDark: '#115E59',
+                            pet: '#0EA5E9',
+                            petDark: '#0369A1',
+                            farm: '#DC2626',
+                            farmDark: '#991B1B',
+                            wild: '#16A34A',
+                            wildDark: '#15803D',
+                            wood: '#78350F'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFDF5;
+            background-image:
+                radial-gradient(#CCFBF1 12%, transparent 13%),
+                radial-gradient(#FEF3C7 12%, transparent 13%);
+            background-size: 48px 48px;
+            background-position: 0 0, 24px 24px;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.82); opacity: 0; }
+            65% { transform: scale(1.06); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop { animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px); }
+            40% { transform: translateX(7px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+        .animate-shake { animation: shake 0.42s ease-in-out; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+
+        .btn-3d {
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+        }
+        .btn-3d:active { transform: translateY(3px); }
+
+        .animal-img { object-fit: contain; width: 100%; height: 100%; }
+
+        /* Memory cards */
+        .mem-card { perspective: 700px; }
+        .mem-inner {
+            position: relative; width: 100%; height: 100%;
+            transition: transform 0.45s; transform-style: preserve-3d;
+        }
+        .mem-card.flipped .mem-inner, .mem-card.matched .mem-inner { transform: rotateY(180deg); }
+        .mem-face {
+            position: absolute; inset: 0; backface-visibility: hidden;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 1rem; overflow: hidden;
+        }
+        .mem-back { transform: rotateY(180deg); }
+
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="font-body text-gray-800 min-h-screen flex flex-col">
+
+    <!-- ================= START OVERLAY (Unlocks audio & speech) ================= -->
+    <div id="start-overlay" class="fixed inset-0 bg-zoo-tealDark/90 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-zoo-cream rounded-3xl p-6 sm:p-8 max-w-lg w-full text-center shadow-2xl animate-pop border-8 border-zoo-sun relative overflow-hidden">
+            <div class="flex justify-center items-end gap-2 mb-4">
+                <img src="Animals/dog.png" alt="Dog" class="w-24 h-24 object-contain animate-float">
+                <img src="Animals/Cow.png" alt="Cow" class="w-24 h-24 object-contain animate-float" style="animation-delay:.4s">
+                <img src="Animals/lion.png" alt="Lion" class="w-24 h-24 object-contain animate-float" style="animation-delay:.8s">
+            </div>
+            <span class="inline-block bg-zoo-teal/15 text-zoo-tealDark border border-zoo-teal/40 font-extrabold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                English A0 &bull; Review
+            </span>
+            <h1 class="font-heading text-3xl sm:text-4xl font-bold text-zoo-tealDark mb-3">
+                Animal Review Safari
+            </h1>
+            <p class="text-base sm:text-lg font-bold text-zoo-wood bg-zoo-warmCream p-4 rounded-2xl border-2 border-zoo-sun/60 mb-6 leading-relaxed">
+                Pets, farm animals and wild animals are all here! Listen, spell, sort and match to win 5 badges.
+            </p>
+            <button onclick="startApp()" class="btn-3d w-full bg-zoo-teal hover:bg-zoo-tealMid text-white font-heading font-bold text-2xl py-4 px-6 rounded-2xl shadow-lg border-b-4 border-zoo-tealDark flex items-center justify-center gap-3 cursor-pointer">
+                <span>START SAFARI!</span>
+                <span>🦁</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= MAIN APP ================= -->
+    <div id="app-content" class="hidden flex-col min-h-screen">
+
+        <header class="sticky top-0 bg-zoo-teal text-white shadow-lg z-40 border-b-4 border-zoo-sun">
+            <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="bg-zoo-cream text-zoo-teal w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shadow-inner border-2 border-zoo-sun shrink-0">🐾</div>
+                    <div>
+                        <h1 class="font-heading text-xl md:text-2xl font-bold tracking-wide leading-tight">Animal Review Safari</h1>
+                        <p class="text-[11px] md:text-xs text-teal-100 font-extrabold uppercase tracking-wider">English A0 &bull; Pets, Farm &amp; Wild</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="index.html" class="bg-black/20 hover:bg-black/30 text-white font-bold px-3 py-1.5 rounded-xl border border-white/25 text-xs sm:text-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-house"></i><span class="hidden sm:inline">Hub</span>
+                    </a>
+                    <div class="bg-zoo-cream text-zoo-wood font-heading font-bold px-3 py-1.5 rounded-xl border-2 border-zoo-sun flex items-center gap-1.5 text-sm sm:text-base">
+                        <i class="fa-solid fa-star text-zoo-sun"></i>
+                        <span id="star-count">0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-4 py-5 space-y-5">
+
+            <!-- Game pills / badges -->
+            <nav id="game-pills" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></nav>
+
+            <!-- Category legend -->
+            <div class="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-extrabold">
+                <span class="px-3 py-1 rounded-full bg-sky-100 text-zoo-petDark border border-sky-300">🏠 Pets · 14 words</span>
+                <span class="px-3 py-1 rounded-full bg-red-100 text-zoo-farmDark border border-red-300">🚜 Farm · 9 words</span>
+                <span class="px-3 py-1 rounded-full bg-green-100 text-zoo-wildDark border border-green-300">🌍 Wild · 15 words</span>
+            </div>
+
+            <!-- Game panel -->
+            <section id="game-panel" class="bg-zoo-cream rounded-3xl p-4 sm:p-7 shadow-xl border-4 border-zoo-teal min-h-[420px]"></section>
+
+            <!-- Finale -->
+            <section id="finale" class="hidden bg-zoo-cream rounded-3xl p-6 shadow-xl border-4 border-zoo-sun text-center space-y-3 animate-pop">
+                <div class="text-5xl">🏆</div>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-zoo-tealDark">Safari Champion!</h2>
+                <p class="font-bold text-zoo-wood">You collected all 5 badges. Pets, farm and wild animals — you know them all!</p>
+                <div class="flex justify-center gap-2 text-4xl">🐶 🐮 🦁 🐧 🐷</div>
+            </section>
+        </main>
+
+        <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 hidden z-50 px-5 py-3 rounded-2xl font-heading font-bold text-white shadow-xl"></div>
+    </div>
+
+    <script>
+        // ===================== DATA: vocabulary of the 3 animal boards =====================
+        // cat: pets (Happy PetShop) | farm (Sunny Farm Rescue) | wild (Zookeeper Adventure)
+        const ANIMALS = [
+            // Pets
+            { id: 'dog', name: 'Dog', cat: 'pets', img: 'Animals/dog.png' },
+            { id: 'cat', name: 'Cat', cat: 'pets', img: 'Animals/cat.png' },
+            { id: 'bird', name: 'Bird', cat: 'pets', img: 'Animals/bird.png' },
+            { id: 'rabbit', name: 'Rabbit', cat: 'pets', img: 'Animals/rabbit.png' },
+            { id: 'turtle', name: 'Turtle', cat: 'pets', img: 'Animals/turtle.png' },
+            { id: 'mouse', name: 'Mouse', cat: 'pets', img: 'Animals/mouse.png' },
+            { id: 'fish', name: 'Fish', cat: 'pets', img: 'Animals/fish.png' },
+            { id: 'hamster', name: 'Hamster', cat: 'pets', img: 'Animals/hamster.png' },
+            { id: 'snake', name: 'Snake', cat: 'pets', img: 'Animals/snake.png' },
+            { id: 'lizard', name: 'Lizard', cat: 'pets', img: 'Animals/lizard.png' },
+            { id: 'frog', name: 'Frog', cat: 'pets', img: 'Animals/frog.png' },
+            { id: 'spider', name: 'Spider', cat: 'pets', img: 'Animals/spider.png' },
+            { id: 'crab', name: 'Crab', cat: 'pets', img: 'Animals/crab.png' },
+            { id: 'snail', name: 'Snail', cat: 'pets', img: 'Animals/snail.png' },
+            // Farm
+            { id: 'cow', name: 'Cow', cat: 'farm', img: 'Animals/Cow.png', sound: 'Animals/cow-mooing.mp3' },
+            { id: 'pig', name: 'Pig', cat: 'farm', img: 'Animals/Pig.png', sound: 'Animals/pig-oink.mp3' },
+            { id: 'sheep', name: 'Sheep', cat: 'farm', img: 'Animals/Sheep.png', sound: 'Animals/sheep.mp3' },
+            { id: 'horse', name: 'Horse', cat: 'farm', img: 'Animals/Horse.png', sound: 'Animals/horse-neigh.mp3' },
+            { id: 'goat', name: 'Goat', cat: 'farm', img: 'Animals/Goat.png', sound: 'Animals/goat.mp3' },
+            { id: 'chicken', name: 'Chicken', cat: 'farm', img: 'Animals/Chicken.png', sound: 'Animals/chicken.mp3' },
+            { id: 'rooster', name: 'Rooster', cat: 'farm', img: 'Animals/Rooster.png', sound: 'Animals/rooster-crowing.mp3' },
+            { id: 'duck', name: 'Duck', cat: 'farm', img: 'Animals/Duck.png', sound: 'Animals/duck-quack.mp3' },
+            { id: 'goose', name: 'Goose', cat: 'farm', img: 'Animals/Goose.png', sound: 'Animals/goose-honking.mp3' },
+            // Wild
+            { id: 'lion', name: 'Lion', cat: 'wild', img: 'Animals/lion.png' },
+            { id: 'elephant', name: 'Elephant', cat: 'wild', img: 'Animals/elephant.png' },
+            { id: 'monkey', name: 'Monkey', cat: 'wild', img: 'Animals/monkey.png' },
+            { id: 'zebra', name: 'Zebra', cat: 'wild', img: 'Animals/zebra.png' },
+            { id: 'hippo', name: 'Hippo', cat: 'wild', img: 'Animals/hippo.png' },
+            { id: 'tiger', name: 'Tiger', cat: 'wild', img: 'Animals/tiger.png' },
+            { id: 'giraffe', name: 'Giraffe', cat: 'wild', img: 'Animals/giraffe.png' },
+            { id: 'penguin', name: 'Penguin', cat: 'wild', img: 'Animals/penguin.png' },
+            { id: 'bear', name: 'Bear', cat: 'wild', img: 'Animals/bear.png' },
+            { id: 'crocodile', name: 'Crocodile', cat: 'wild', img: 'Animals/crocodile.png' },
+            { id: 'panda', name: 'Panda', cat: 'wild', img: 'Animals/panda.png' },
+            { id: 'kangaroo', name: 'Kangaroo', cat: 'wild', img: 'Animals/kangaroo.png' },
+            { id: 'koala', name: 'Koala', cat: 'wild', img: 'Animals/koala.png' },
+            { id: 'camel', name: 'Camel', cat: 'wild', img: 'Animals/camel.png' },
+            { id: 'gorilla', name: 'Gorilla', cat: 'wild', img: 'Animals/gorilla.png' }
+        ];
+
+        const CATS = {
+            pets: { label: 'Pets', emoji: '🏠', btn: 'bg-zoo-pet hover:bg-sky-400 border-zoo-petDark', badge: 'bg-sky-100 text-zoo-petDark border-sky-300' },
+            farm: { label: 'Farm', emoji: '🚜', btn: 'bg-zoo-farm hover:bg-red-500 border-zoo-farmDark', badge: 'bg-red-100 text-zoo-farmDark border-red-300' },
+            wild: { label: 'Wild', emoji: '🌍', btn: 'bg-zoo-wild hover:bg-green-500 border-zoo-wildDark', badge: 'bg-green-100 text-zoo-wildDark border-green-300' }
+        };
+
+        const GAMES = {
+            listen_pick: { name: 'Listen & Pick', icon: '👂', color: 'sky', total: 8 },
+            word_choice: { name: 'Choose the Word', icon: '🔤', color: 'amber', total: 8 },
+            spell_it:    { name: 'Spell It', icon: '✏️', color: 'rose', total: 6 },
+            sort_home:   { name: 'Where Do I Live?', icon: '🏡', color: 'green', total: 10 },
+            memory:      { name: 'Memory Match', icon: '🧠', color: 'violet', total: 6 }
+        };
+
+        // ===================== STATE =====================
+        const state = {
+            stars: 0,
+            active: 'listen_pick',
+            done: new Set(),
+            locked: false,
+            queue: [],
+            idx: 0,
+            target: null,
+            spell: null,
+            mem: null,
+            audio: null
+        };
+
+        // ===================== HELPERS =====================
+        const $ = (id) => document.getElementById(id);
+        const shuffle = (arr) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+        const pick = (n, exclude = []) => shuffle(ANIMALS.filter(a => !exclude.includes(a.id))).slice(0, n);
+        const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+        const tracker = () => window.__ESL_TRACKER__;
+
+        let audioCtx = null;
+        function playTone(kind) {
+            try {
+                if (!audioCtx) { const C = window.AudioContext || window.webkitAudioContext; if (C) audioCtx = new C(); }
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const seq = kind === 'ok' ? [[523, 0], [659, .1], [784, .2]] : kind === 'bad' ? [[220, 0], [170, .12]] : [[600, 0]];
+                seq.forEach(([f, t]) => {
+                    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                    o.type = kind === 'bad' ? 'sawtooth' : 'sine';
+                    o.frequency.value = f; o.connect(g); g.connect(audioCtx.destination);
+                    const s = audioCtx.currentTime + t;
+                    g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(0.18, s + 0.02);
+                    g.gain.exponentialRampToValueAtTime(0.0001, s + 0.2);
+                    o.start(s); o.stop(s + 0.22);
+                });
+            } catch (_) {}
+        }
+
+        function speak(text, rate = 0.85) {
+            if (!('speechSynthesis' in window) || !text) return;
+            try {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'en-US'; u.rate = rate; u.pitch = 1.1;
+                window.speechSynthesis.speak(u);
+            } catch (_) {}
+        }
+
+        function showToast(msg, kind = 'ok') {
+            const t = $('toast');
+            t.textContent = msg;
+            t.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl font-heading font-bold text-white shadow-xl animate-pop ' + (kind === 'ok' ? 'bg-zoo-wild' : 'bg-zoo-farm');
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => t.classList.add('hidden'), 1800);
+        }
+
+        function addStar(n = 1) { state.stars += n; $('star-count').textContent = state.stars; }
+
+        function track(gameId, question, key, student, correct, isCorrect) {
+            tracker()?.recordAttempt({
+                gameId, gameName: GAMES[gameId].name, totalQuestions: GAMES[gameId].total,
+                questionKey: key, question, studentAnswer: student, correctAnswer: correct,
+                isCorrect, explanation: isCorrect ? '' : ('Correct answer: ' + correct)
+            });
+        }
+        function endTrack(gameId) {
+            tracker()?.endRound({ gameId, gameName: GAMES[gameId].name, totalQuestions: GAMES[gameId].total });
+        }
+
+        function feedback(html, ok) {
+            const fb = $('feedback');
+            if (!fb) return;
+            fb.innerHTML = html;
+            fb.className = 'min-h-[2rem] font-heading font-bold text-lg text-center animate-pop ' + (ok ? 'text-zoo-wildDark' : 'text-zoo-farmDark');
+        }
+
+        function shake(el) { el.classList.remove('animate-shake'); void el.offsetWidth; el.classList.add('animate-shake'); }
+
+        // ===================== NAVIGATION =====================
+        function startApp() {
+            $('start-overlay').classList.add('hidden');
+            $('app-content').classList.remove('hidden');
+            $('app-content').classList.add('flex');
+            playTone('pop');
+            speak("Welcome to the Animal Review Safari!");
+            renderPills();
+            selectGame('listen_pick');
+        }
+
+        function renderPills() {
+            $('game-pills').innerHTML = Object.entries(GAMES).map(([id, g]) => {
+                const active = state.active === id;
+                const done = state.done.has(id);
+                return `<button onclick="selectGame('${id}')" class="btn-3d rounded-2xl p-2.5 border-2 font-heading font-bold text-sm flex items-center justify-between gap-2 cursor-pointer ${active ? 'bg-zoo-teal text-white border-zoo-tealDark shadow-md' : 'bg-zoo-cream text-zoo-wood border-zoo-sun/70 hover:bg-zoo-warmCream'}">
+                    <span class="flex items-center gap-1.5 text-left leading-tight"><span class="text-lg">${g.icon}</span>${g.name}</span>
+                    <span>${done ? '🏅' : ''}</span></button>`;
+            }).join('');
+        }
+
+        function selectGame(id) {
+            state.active = id;
+            state.locked = false;
+            window.speechSynthesis?.cancel();
+            renderPills();
+            const total = GAMES[id].total;
+            if (id === 'memory') {
+                initMemory();
+            } else if (id === 'sort_home') {
+                // balanced: 3-4 per category
+                const per = { pets: 3, farm: 3, wild: 4 };
+                state.queue = shuffle(Object.keys(per).flatMap(c => shuffle(ANIMALS.filter(a => a.cat === c)).slice(0, per[c])));
+                state.idx = 0; nextQuestion();
+            } else {
+                state.queue = pick(total);
+                state.idx = 0; nextQuestion();
+            }
+        }
+
+        function panelHeader(title, hint) {
+            const g = GAMES[state.active];
+            const prog = state.active === 'memory' ? '' : `<span class="font-heading font-bold text-zoo-tealDark">${Math.min(state.idx + 1, g.total)} / ${g.total}</span>`;
+            return `<div class="flex items-start justify-between gap-3 mb-4">
+                <div><h2 class="font-heading text-2xl font-bold text-zoo-tealDark">${g.icon} ${title}</h2>
+                <p class="text-sm font-bold text-zoo-wood/80">${hint}</p></div>${prog}</div>`;
+        }
+
+        function nextQuestion() {
+            state.locked = false;
+            if (state.idx >= state.queue.length) return roundComplete();
+            state.target = state.queue[state.idx];
+            ({ listen_pick: renderListen, word_choice: renderWordChoice, spell_it: renderSpell, sort_home: renderSort })[state.active]();
+        }
+
+        function advance() { state.idx++; nextQuestion(); }
+
+        function roundComplete() {
+            const id = state.active;
+            endTrack(id);
+            state.done.add(id);
+            renderPills();
+            addStar(3);
+            playTone('ok');
+            confetti({ particleCount: 90, spread: 70, origin: { y: 0.7 } });
+            const allDone = state.done.size === Object.keys(GAMES).length;
+            const nextId = Object.keys(GAMES).find(g => !state.done.has(g));
+            $('game-panel').innerHTML = `<div class="text-center space-y-4 py-6 animate-pop">
+                <div class="text-6xl">🏅</div>
+                <h2 class="font-heading text-3xl font-bold text-zoo-tealDark">Badge earned!</h2>
+                <p class="font-bold text-zoo-wood">${GAMES[id].icon} ${GAMES[id].name} — complete! +3 ⭐</p>
+                <div class="flex flex-wrap justify-center gap-3 pt-2">
+                    <button onclick="selectGame('${id}')" class="btn-3d bg-zoo-cream border-2 border-zoo-teal text-zoo-tealDark font-heading font-bold px-5 py-3 rounded-2xl cursor-pointer">Play again 🔁</button>
+                    ${nextId && !allDone ? `<button onclick="selectGame('${nextId}')" class="btn-3d bg-zoo-teal text-white font-heading font-bold px-5 py-3 rounded-2xl border-b-4 border-zoo-tealDark cursor-pointer">Next game ▶</button>` : ''}
+                </div></div>`;
+            if (allDone) {
+                $('finale').classList.remove('hidden');
+                speak('Congratulations! You are a Safari Champion!');
+                $('finale').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // ===================== GAME 1: LISTEN & PICK (word -> picture) =====================
+        function renderListen() {
+            const t = state.target;
+            const opts = shuffle([t, ...pick(3, [t.id])]);
+            $('game-panel').innerHTML = panelHeader('Listen & Pick', 'Listen to the word and click the right picture.') + `
+                <div class="flex justify-center mb-4">
+                    <button onclick="speak('Find the ${t.name}!')" class="btn-3d bg-zoo-sun hover:bg-yellow-300 text-zoo-wood font-heading font-bold text-xl px-6 py-3 rounded-2xl border-b-4 border-yellow-600 flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-volume-high"></i> Listen again</button>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    ${opts.map(o => `<button data-id="${o.id}" onclick="answerListen('${o.id}', this)" class="btn-3d aspect-square bg-white rounded-2xl border-4 border-zoo-sun/70 hover:border-zoo-teal p-2 cursor-pointer"><img src="${o.img}" alt="" class="animal-img"></button>`).join('')}
+                </div><div id="feedback" class="mt-4 min-h-[2rem]"></div>`;
+            setTimeout(() => speak(`Find the ${t.name}!`), 250);
+        }
+
+        function answerListen(id, el) {
+            if (state.locked) return;
+            const t = state.target, ok = id === t.id;
+            track('listen_pick', 'Find the ' + t.name, state.idx + ':' + t.id, ANIMALS.find(a => a.id === id).name, t.name, ok);
+            if (ok) {
+                state.locked = true; playTone('ok'); addStar(1);
+                el.classList.add('border-zoo-wild', 'bg-green-50', 'animate-pop');
+                feedback(`Yes! It is a ${t.name}! 🌟`, true);
+                speak(`Yes! ${t.name}!`);
+                setTimeout(advance, 1300);
+            } else {
+                playTone('bad'); shake(el);
+                el.classList.add('border-zoo-farm', 'opacity-50');
+                feedback('Try again! 👂', false);
+            }
+        }
+
+        // ===================== GAME 2: CHOOSE THE WORD (picture -> word) =====================
+        function renderWordChoice() {
+            const t = state.target;
+            const opts = shuffle([t, ...pick(3, [t.id])]);
+            $('game-panel').innerHTML = panelHeader('Choose the Word', 'Look at the picture and choose the correct word.') + `
+                <div class="flex justify-center mb-4">
+                    <div class="w-44 h-44 sm:w-52 sm:h-52 bg-white rounded-3xl border-4 border-zoo-sun/70 p-3 shadow-inner animate-pop"><img src="${t.img}" alt="" class="animal-img"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 max-w-xl mx-auto">
+                    ${opts.map(o => `<button onclick="answerWord('${o.id}', this)" class="btn-3d bg-zoo-cream hover:bg-zoo-warmCream border-2 border-zoo-sun rounded-2xl py-3 font-heading font-bold text-xl text-zoo-wood border-b-4 cursor-pointer">${o.name}</button>`).join('')}
+                </div><div id="feedback" class="mt-4 min-h-[2rem]"></div>`;
+        }
+
+        function answerWord(id, el) {
+            if (state.locked) return;
+            const t = state.target, ok = id === t.id;
+            track('word_choice', 'What is this animal?', state.idx + ':' + t.id, ANIMALS.find(a => a.id === id).name, t.name, ok);
+            if (ok) {
+                state.locked = true; playTone('ok'); addStar(1);
+                el.classList.add('bg-green-200', 'border-zoo-wild', 'animate-pop');
+                feedback(`Yes! It is a ${t.name}! 🌟`, true);
+                speak(`It is a ${t.name}.`);
+                setTimeout(advance, 1300);
+            } else {
+                playTone('bad'); shake(el);
+                el.classList.add('bg-red-100', 'border-zoo-farm', 'opacity-60');
+                feedback('Not this one. Try again!', false);
+            }
+        }
+
+        // ===================== GAME 3: SPELL IT =====================
+        function renderSpell() {
+            const t = state.target;
+            const letters = t.name.toUpperCase().split('');
+            state.spell = { pos: 0, letters, used: new Set() };
+            const tiles = shuffle(letters.map((l, i) => ({ l, i })));
+            $('game-panel').innerHTML = panelHeader('Spell It', 'Look at the picture and tap the letters in the right order.') + `
+                <div class="flex justify-center mb-4">
+                    <div class="w-40 h-40 sm:w-48 sm:h-48 bg-white rounded-3xl border-4 border-zoo-sun/70 p-3 shadow-inner animate-pop"><img src="${t.img}" alt="" class="animal-img"></div>
+                </div>
+                <div id="spell-slots" class="flex flex-wrap justify-center gap-2 mb-5">
+                    ${letters.map((_, i) => `<div id="slot-${i}" class="w-11 h-12 sm:w-12 sm:h-14 rounded-xl border-b-4 border-zoo-wood bg-zoo-warmCream flex items-center justify-center font-heading font-bold text-2xl text-zoo-tealDark"></div>`).join('')}
+                </div>
+                <div class="flex flex-wrap justify-center gap-2">
+                    ${tiles.map(x => `<button id="tile-${x.i}" onclick="pressTile(${x.i})" class="btn-3d w-12 h-14 rounded-xl bg-zoo-sun hover:bg-yellow-300 border-b-4 border-yellow-600 font-heading font-bold text-2xl text-zoo-wood cursor-pointer">${x.l}</button>`).join('')}
+                </div><div id="feedback" class="mt-4 min-h-[2rem]"></div>`;
+        }
+
+        function pressTile(i) {
+            if (state.locked) return;
+            const s = state.spell, t = state.target;
+            const letter = s.letters[i];
+            const expected = s.letters[s.pos];
+            const btn = $('tile-' + i);
+            const ok = letter === expected;
+            track('spell_it', 'Spell: ' + t.name, state.idx + ':' + t.id + ':' + s.pos, letter, expected, ok);
+            if (!ok) { playTone('bad'); shake(btn); feedback('Oops! Look at the next letter.', false); return; }
+            playTone('pop');
+            $('slot-' + s.pos).textContent = letter;
+            $('slot-' + s.pos).classList.add('bg-green-100', 'animate-pop');
+            btn.classList.add('opacity-30', 'pointer-events-none');
+            s.pos++;
+            if (s.pos === s.letters.length) {
+                state.locked = true; playTone('ok'); addStar(1);
+                feedback(`${t.name}! Great spelling! 🌟`, true);
+                speak(t.name);
+                setTimeout(advance, 1500);
+            }
+        }
+
+        // ===================== GAME 4: WHERE DO I LIVE? (sort) =====================
+        function renderSort() {
+            const t = state.target;
+            $('game-panel').innerHTML = panelHeader('Where Do I Live?', 'Is it a pet, a farm animal or a wild animal?') + `
+                <div class="flex justify-center items-center gap-3 mb-5">
+                    <div class="w-40 h-40 sm:w-48 sm:h-48 bg-white rounded-3xl border-4 border-zoo-sun/70 p-3 shadow-inner animate-pop"><img src="${t.img}" alt="" class="animal-img"></div>
+                    <div class="font-heading font-bold text-3xl text-zoo-tealDark">${t.name}
+                        <button onclick="speak('${t.name}')" class="block mt-1 text-base text-zoo-teal cursor-pointer"><i class="fa-solid fa-volume-high"></i> Listen</button></div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-2xl mx-auto">
+                    ${Object.entries(CATS).map(([k, c]) => `<button onclick="answerSort('${k}', this)" class="btn-3d ${c.btn} text-white rounded-2xl border-b-4 py-4 font-heading font-bold text-base sm:text-xl flex flex-col items-center gap-1 cursor-pointer"><span class="text-3xl">${c.emoji}</span>${c.label}</button>`).join('')}
+                </div><div id="feedback" class="mt-4 min-h-[2rem]"></div>`;
+        }
+
+        function answerSort(cat, el) {
+            if (state.locked) return;
+            const t = state.target, ok = cat === t.cat;
+            track('sort_home', 'Where does the ' + t.name + ' live?', state.idx + ':' + t.id, CATS[cat].label, CATS[t.cat].label, ok);
+            if (ok) {
+                state.locked = true; playTone('ok'); addStar(1);
+                el.classList.add('ring-4', 'ring-zoo-sun', 'animate-pop');
+                feedback(`Yes! The ${t.name} is a ${CATS[t.cat].label.toLowerCase()} animal ${CATS[t.cat].emoji}`, true);
+                speak(`The ${t.name}.`);
+                setTimeout(advance, 1500);
+            } else {
+                playTone('bad'); shake(el); el.classList.add('opacity-40');
+                feedback('Hmm, think again!', false);
+            }
+        }
+
+        // ===================== GAME 5: MEMORY MATCH =====================
+        function initMemory() {
+            // 2 pets + 2 farm + 2 wild
+            const byCat = c => shuffle(ANIMALS.filter(a => a.cat === c)).slice(0, 2);
+            const pairs = [...byCat('pets'), ...byCat('farm'), ...byCat('wild')];
+            const cards = shuffle(pairs.flatMap(a => [{ a, kind: 'img' }, { a, kind: 'word' }]));
+            state.mem = { cards, open: [], matched: 0, tries: 0, busy: false };
+            state.queue = []; state.idx = 0;
+            renderMemory();
+        }
+
+        function renderMemory() {
+            const m = state.mem;
+            $('game-panel').innerHTML = panelHeader('Memory Match', 'Find each picture and its word.') + `
+                <div class="flex justify-between font-heading font-bold text-zoo-tealDark mb-3 text-sm sm:text-base">
+                    <span>Pairs: <span id="mem-pairs">${m.matched}</span> / 6</span><span>Tries: <span id="mem-tries">${m.tries}</span></span></div>
+                <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-3 max-w-2xl mx-auto">
+                    ${m.cards.map((c, i) => `<div id="mem-${i}" onclick="flipCard(${i})" class="mem-card aspect-square cursor-pointer">
+                        <div class="mem-inner">
+                            <div class="mem-face bg-zoo-teal border-4 border-zoo-tealDark text-4xl text-white font-heading">🐾</div>
+                            <div class="mem-face mem-back bg-white border-4 border-zoo-sun p-1.5">
+                                ${c.kind === 'img' ? `<img src="${c.a.img}" alt="" class="animal-img">` : `<span class="font-heading font-bold text-lg sm:text-2xl text-zoo-tealDark">${c.a.name}</span>`}
+                            </div></div></div>`).join('')}
+                </div><div id="feedback" class="mt-4 min-h-[2rem]"></div>`;
+        }
+
+        async function flipCard(i) {
+            const m = state.mem, el = $('mem-' + i);
+            if (m.busy || m.open.includes(i) || el.classList.contains('matched')) return;
+            el.classList.add('flipped');
+            playTone('pop');
+            if (m.cards[i].kind === 'word') speak(m.cards[i].a.name);
+            m.open.push(i);
+            if (m.open.length < 2) return;
+            m.busy = true; m.tries++;
+            $('mem-tries').textContent = m.tries;
+            const [a, b] = m.open.map(k => m.cards[k]);
+            const ok = a.a.id === b.a.id && a.kind !== b.kind;
+            track('memory', 'Match picture and word', 'try' + m.tries, a.a.name + ' + ' + b.a.name, a.a.name, ok);
+            await sleep(900);
+            if (ok) {
+                m.open.forEach(k => { $('mem-' + k).classList.add('matched'); $('mem-' + k).classList.remove('flipped'); });
+                m.matched++; $('mem-pairs').textContent = m.matched;
+                playTone('ok'); addStar(1); feedback(`${a.a.name}! 🌟`, true);
+                speak(a.a.name);
+            } else {
+                m.open.forEach(k => $('mem-' + k).classList.remove('flipped'));
+                playTone('bad'); feedback('Not a pair. Try again!', false);
+            }
+            m.open = []; m.busy = false;
+            if (m.matched === 6) { await sleep(700); roundComplete(); }
+        }
+    </script>
+    <script src="session-sync.js"></script>
+</body>
+</html>

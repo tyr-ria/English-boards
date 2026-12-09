@@ -176,6 +176,7 @@
             <option value="petshop_consultant_hub">Happy PetShop Consultant</option>
             <option value="zookeeper_adventure">Zookeeper Adventure</option>
             <option value="sunny_farm_rescue">Sunny Farm Rescue (A0)</option>
+            <option value="animals_review_board">Animal Review Safari (A0)</option>
             <option value="mr_marcels_art_studio">Mr. Marcel's Art Studio</option>
             <option value="the_world_inside_out_interactive_board">The World Inside Out: Countries</option>
           </select>
@@ -693,6 +694,7 @@
       { base: "petshop_consultant_hub", title: "Happy PetShop Consultant", shortTitle: "PetShop (A0)", grammar: "Pets & Phonics • A0" },
       { base: "zookeeper_adventure", title: "Zookeeper Adventure", shortTitle: "Zookeeper (A0)", grammar: "Wild Animals • A0" },
       { base: "sunny_farm_rescue", title: "Sunny Farm Rescue", shortTitle: "Sunny Farm (A0)", grammar: "Farm Animals • A0" },
+      { base: "animals_review_board", title: "Animal Review Safari", shortTitle: "Animals Review (A0)", grammar: "Animals Review • A0" },
       { base: "mr_marcels_art_studio", title: "Mr. Marcel's Art Studio", shortTitle: "Art Studio (A0)", grammar: "Colors & Listening • A0" },
       { base: "the_world_inside_out_interactive_board", title: "The World Inside Out: Countries", shortTitle: "World Countries", grammar: "Countries • A0–A1" }
     ];
@@ -1148,7 +1150,7 @@
           badgeClass: "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
         };
       }
-      if (/petshop|zookeeper|sunny farm|art studio/i.test(lesson) || /\b(a0)\b/.test(allLow) || /target|letter|find the|bring /i.test(qLow + " " + expLow)) {
+      if (/petshop|zookeeper|sunny farm|animal review|art studio/i.test(lesson) || /\b(a0)\b/.test(allLow) || /target|letter|find the|bring /i.test(qLow + " " + expLow)) {
         return {
           id: "vocab_phonics",
           title: "Лексика, аудіювання та перші літери (Starter A0)",
