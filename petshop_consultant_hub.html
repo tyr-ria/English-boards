@@ -114,34 +114,302 @@
             white-space: normal;
         }
 
+        /* Pet Illustration Sizing Helpers */
+        .pet-art {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transform: scale(1.22);
+            pointer-events: none;
+            user-select: none;
+        }
+        .pet-art-tight {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transform: scale(0.84);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* Illustrated Certificate Frame & Safe Zone (2336x1752 => 4:3) */
+        .petshop-cert-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            container-type: inline-size;
+            background-color: #fcf8ec;
+        }
+        .petshop-cert-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+            pointer-events: none;
+            user-select: none;
+        }
+        .petshop-cert-safe-zone {
+            position: absolute;
+            top: 15%;
+            bottom: 19%;
+            left: 26%;
+            right: 26%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+            z-index: 10;
+            box-sizing: border-box;
+        }
+        .petshop-cert-title {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            color: #1e293b;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 3.7cqw;
+            line-height: 1.05;
+            margin: 0;
+        }
+        .petshop-cert-subtitle {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            color: #0ea5e9;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 1.2cqw;
+            line-height: 1.2;
+            margin: 0.4cqw 0 0 0;
+        }
+        .petshop-cert-assistant {
+            display: inline-flex;
+            align-items: center;
+            gap: 1.4cqw;
+            padding: 0.8cqw 1.8cqw;
+            border-radius: 1.6cqw;
+            background: rgba(255, 255, 255, 0.86);
+            border: 0.22cqw solid #bae6fd;
+            box-shadow: 0 0.25cqw 0.6cqw rgba(14, 165, 233, 0.14);
+        }
+        .petshop-cert-avatar {
+            position: relative;
+            width: 7.4cqw;
+            height: 7.4cqw;
+            border-radius: 9999px;
+            background: #e0f2fe;
+            border: 0.28cqw solid #0369a1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        /* Unified Proportional Pet Avatar Stage & Accessory Layers */
+        .pet-avatar-stage {
+            container-type: inline-size;
+        }
+        .pet-acc-layer {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            line-height: 1;
+            user-select: none;
+            z-index: 20;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .pet-acc-shadow {
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.22));
+        }
+        #wardrobe-stage {
+            touch-action: none;
+            user-select: none;
+        }
+        .wardrobe-acc-item {
+            pointer-events: auto;
+            cursor: grab;
+            padding: 2px;
+            border-radius: 10px;
+            border: 2px dashed transparent;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        .wardrobe-acc-item:hover {
+            border-color: rgba(14, 165, 233, 0.5);
+        }
+        .wardrobe-acc-item.is-selected {
+            border-color: #0ea5e9;
+            background-color: rgba(224, 242, 254, 0.35);
+            z-index: 30;
+        }
+        .wardrobe-acc-item:active {
+            cursor: grabbing;
+        }
+        .wardrobe-acc-resize {
+            display: none;
+            position: absolute;
+            right: -9px;
+            bottom: -9px;
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            background: #0ea5e9;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+            font-size: 10px;
+            align-items: center;
+            justify-content: center;
+            cursor: nwse-resize;
+            z-index: 35;
+        }
+        .wardrobe-acc-item.is-selected .wardrobe-acc-resize {
+            display: flex;
+        }
+        .petshop-cert-assistant-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.35cqw;
+            text-align: left;
+        }
+        .petshop-cert-level-pill {
+            background: #0ea5e9;
+            color: #ffffff;
+            border: 0.15cqw solid #0369a1;
+            border-radius: 9999px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 0.95cqw;
+            padding: 0.2cqw 0.85cqw;
+            line-height: 1.2;
+        }
+        .petshop-cert-assistant-label {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            color: #0369a1;
+            font-size: 1.35cqw;
+            line-height: 1.15;
+        }
+        .petshop-cert-lead {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 1.15cqw;
+            line-height: 1.2;
+            margin: 0 0 0.45cqw 0;
+        }
+        .petshop-cert-name {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            color: #0369a1;
+            font-size: 3.3cqw;
+            line-height: 1.12;
+            border-bottom: 0.3cqw solid #f59e0b;
+            padding: 0 2.5cqw 0.45cqw;
+            min-width: 24cqw;
+            max-width: 45cqw;
+            margin: 0 auto;
+            overflow-wrap: anywhere;
+        }
+        .petshop-cert-desc {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            color: #475569;
+            font-size: 1.28cqw;
+            line-height: 1.38;
+            max-width: 44cqw;
+            margin: 0 auto;
+        }
+        .petshop-cert-footer {
+            width: 100%;
+            max-width: 44cqw;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 3cqw;
+            box-sizing: border-box;
+        }
+        .petshop-cert-sig {
+            flex: 1;
+            text-align: center;
+        }
+        .petshop-cert-sig-val {
+            border-bottom: 0.18cqw solid #1e293b;
+            padding-bottom: 0.35cqw;
+            margin-bottom: 0.35cqw;
+            font-weight: 800;
+            color: #334155;
+            font-size: 1.35cqw;
+            line-height: 1.2;
+        }
+        .petshop-cert-sig-label {
+            font-weight: 800;
+            font-size: 0.9cqw;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #64748b;
+            line-height: 1.2;
+        }
+
         /* Print Styles for Certificate */
         @media print {
+            @page {
+                size: landscape;
+                margin: 0;
+            }
+            html, body {
+                background: #FFFFFF !important;
+                background-image: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
             body * {
                 visibility: hidden !important;
             }
-            #printable-certificate, #printable-certificate * {
+            #sec-prize, #prize-unlocked-view {
+                transform: none !important;
+                animation: none !important;
+            }
+            main {
+                max-width: none !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            #certificate-print-wrapper,
+            #certificate-print-wrapper * {
                 visibility: visible !important;
             }
-            #printable-certificate {
-                position: fixed;
-                left: 0;
-                top: 0;
-                width: 100vw;
-                height: 100vh;
-                margin: 0;
-                padding: 20px;
-                background: white !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-                border: 15px solid #0ea5e9 !important;
-                border-radius: 0 !important;
-                box-shadow: none !important;
+            #certificate-print-wrapper {
                 display: flex !important;
-                flex-direction: column !important;
-                justify-content: center !important;
-                align-items: center !important;
+                align-items: center;
+                justify-content: center;
+                position: fixed;
+                inset: 0;
+                width: 100vw !important;
+                height: 100vh !important;
+                margin: 0 !important;
+                padding: 6mm !important;
+                box-sizing: border-box;
+                background: #FFFFFF !important;
                 z-index: 9999;
             }
+            #certificate-print-wrapper #printable-certificate {
+                width: min(100%, calc((100vh - 12mm) * 4 / 3)) !important;
+                max-height: 100% !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+            }
+            #pet-tracker-widget,
+            #pet-tracker-minimized,
+            header,
             .no-print {
                 display: none !important;
             }
@@ -171,15 +439,23 @@
 
     <!-- Starter Modal (Choose Consultant Pet) -->
     <div id="starter-modal" class="fixed inset-0 bg-slate-900/90 backdrop-blur-md z-[100] flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl w-full max-w-3xl p-6 md:p-8 shadow-2xl border-4 border-brand-accent text-center animate-pop max-h-[95vh] overflow-y-auto">
-            <h2 class="text-3xl font-black text-slate-800 font-fredoka mb-2">Welcome, Pet Consultant!</h2>
-            <p class="text-slate-500 font-bold mb-6">Choose your virtual assistant. They will level up as you earn stars!</p>
+        <div class="bg-white rounded-3xl w-full max-w-3xl p-5 sm:p-7 shadow-2xl border-4 border-brand-accent text-center animate-pop max-h-[95vh] overflow-y-auto">
+            <div class="relative h-32 sm:h-40 rounded-2xl overflow-hidden border-2 border-brand-light mb-4 shadow-md">
+                <img src="Animals/petshop_background.jpeg" alt="Happy PetShop Interior" class="w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/25 to-transparent flex flex-col items-center justify-end p-4 text-center">
+                    <span class="inline-block bg-brand-accent text-white text-[11px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full mb-1 shadow">
+                        Happy PetShop &bull; Starter A0
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white font-fredoka drop-shadow">Welcome, Pet Consultant!</h2>
+                </div>
+            </div>
+            <p class="text-slate-500 font-bold mb-4 text-sm sm:text-base">Choose your virtual assistant. They will level up as you earn stars!</p>
             
-            <div class="grid grid-cols-3 sm:grid-cols-5 gap-3 mb-6" id="starter-pets-grid">
+            <div class="grid grid-cols-3 sm:grid-cols-5 gap-3 mb-5" id="starter-pets-grid">
                 <!-- Generated by JS -->
             </div>
             
-            <div class="bg-slate-50 p-4 rounded-xl border-2 border-slate-200 mb-6">
+            <div class="bg-slate-50 p-4 rounded-xl border-2 border-slate-200 mb-5">
                 <label class="block text-sm font-bold text-slate-500 mb-2 uppercase tracking-wide">Name your assistant:</label>
                 <input type="text" id="starter-name-input" value="Patron" maxlength="12" class="w-full text-center text-xl font-bold text-brand-dark p-3 rounded-xl border-2 border-brand focus:outline-none focus:border-brand-accent transition-colors">
             </div>
@@ -245,14 +521,14 @@
             <i class="fa-solid fa-grip-lines text-slate-300 hover:text-slate-500 cursor-grab"></i>
             <button onclick="toggleTracker()" class="text-slate-400 hover:text-slate-600 font-black text-lg leading-none">&times;</button>
         </div>
-        <div class="relative w-20 h-20 bg-brand-light rounded-full flex items-center justify-center text-4xl border-2 border-brand-dark mb-2 shadow-inner">
-            <span id="tracker-pet-emoji" class="z-10">🐶</span>
+        <div class="relative w-20 h-20 bg-brand-light rounded-full flex items-center justify-center border-2 border-brand-dark mb-2 shadow-inner pet-avatar-stage">
+            <div id="tracker-pet-avatar" class="w-full h-full rounded-full overflow-hidden p-[5%] flex items-center justify-center z-10"></div>
             <!-- Accessory Layers -->
-            <span id="acc-glasses" class="absolute text-2xl z-20 top-2 hidden pointer-events-none">🕶️</span>
-            <span id="acc-bowtie" class="absolute text-2xl z-20 -bottom-2 hidden pointer-events-none">🎀</span>
-            <span id="acc-scarf" class="absolute text-3xl z-20 -bottom-3 hidden pointer-events-none">🧣</span>
-            <span id="acc-crown" class="absolute text-3xl z-20 -top-5 hidden drop-shadow-md pointer-events-none">👑</span>
-            <span id="acc-star" class="absolute text-xl z-20 top-1 right-0 hidden drop-shadow-md pointer-events-none">⭐</span>
+            <span id="acc-glasses" class="pet-acc-layer hidden">🕶️</span>
+            <span id="acc-bowtie" class="pet-acc-layer hidden">🎀</span>
+            <span id="acc-scarf" class="pet-acc-layer hidden">🧣</span>
+            <span id="acc-crown" class="pet-acc-layer pet-acc-shadow hidden">👑</span>
+            <span id="acc-star" class="pet-acc-layer pet-acc-shadow hidden">⭐</span>
         </div>
         <div class="text-center w-full">
             <h4 id="tracker-pet-name" class="font-black text-brand-dark text-sm truncate uppercase tracking-wider">Buddy</h4>
@@ -271,32 +547,71 @@
     </aside>
 
     <aside id="pet-tracker-minimized" class="fixed bottom-4 right-4 z-50 hidden">
-        <button onclick="toggleTracker()" class="btn-3d w-14 h-14 bg-brand rounded-full border-4 border-white shadow-2xl flex items-center justify-center text-2xl animate-bounce-slow hover:bg-brand-dark transition-colors">
-            <span id="minimized-pet-emoji">🐶</span>
+        <button onclick="toggleTracker()" class="btn-3d w-14 h-14 bg-white rounded-full border-4 border-brand shadow-2xl flex items-center justify-center p-1 animate-bounce-slow hover:bg-brand-light transition-colors overflow-hidden">
+            <div id="minimized-pet-avatar" class="w-full h-full flex items-center justify-center"></div>
         </button>
     </aside>
 
     <!-- Wardrobe Modal -->
     <div id="wardrobe-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[110] hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl w-full max-w-sm shadow-2xl border-4 border-brand-accent text-center animate-pop p-6 max-h-[90vh] overflow-y-auto">
-            <div class="flex justify-between items-center mb-4">
+        <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl border-4 border-brand-accent text-center animate-pop p-5 sm:p-6 max-h-[92vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-2">
                 <h3 class="text-2xl font-black text-slate-800 font-fredoka"><i class="fa-solid fa-shirt text-brand"></i> Wardrobe</h3>
                 <button onclick="closeWardrobe()" class="w-8 h-8 bg-slate-200 hover:bg-slate-300 rounded-full text-slate-600 font-black">&times;</button>
             </div>
             
-            <div class="relative w-24 h-24 mx-auto bg-brand-light rounded-full flex items-center justify-center text-5xl border-4 border-brand-dark mb-6 shadow-inner">
-                <span id="wardrobe-pet-emoji" class="z-10">🐶</span>
-                <span id="w-acc-glasses" class="absolute text-3xl z-20 top-2 hidden">🕶️</span>
-                <span id="w-acc-bowtie" class="absolute text-3xl z-20 -bottom-2 hidden">🎀</span>
-                <span id="w-acc-scarf" class="absolute text-4xl z-20 -bottom-3 hidden">🧣</span>
-                <span id="w-acc-crown" class="absolute text-4xl z-20 -top-5 hidden drop-shadow-md">👑</span>
-                <span id="w-acc-star" class="absolute text-2xl z-20 top-1 right-0 hidden drop-shadow-md">⭐</span>
+            <div id="wardrobe-stage" class="relative w-44 h-44 sm:w-48 sm:h-48 mx-auto my-3 bg-brand-light rounded-full flex items-center justify-center border-4 border-brand-dark shadow-inner pet-avatar-stage">
+                <div id="wardrobe-pet-avatar" class="w-full h-full rounded-full overflow-hidden p-[5%] flex items-center justify-center z-10 pointer-events-none"></div>
+                <div id="w-acc-glasses" data-acc="glasses" class="pet-acc-layer wardrobe-acc-item hidden">
+                    <span class="wardrobe-acc-glyph">🕶️</span>
+                    <span class="wardrobe-acc-resize" data-resize="glasses" title="Drag to resize"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+                </div>
+                <div id="w-acc-bowtie" data-acc="bowtie" class="pet-acc-layer wardrobe-acc-item hidden">
+                    <span class="wardrobe-acc-glyph">🎀</span>
+                    <span class="wardrobe-acc-resize" data-resize="bowtie" title="Drag to resize"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+                </div>
+                <div id="w-acc-scarf" data-acc="scarf" class="pet-acc-layer wardrobe-acc-item hidden">
+                    <span class="wardrobe-acc-glyph">🧣</span>
+                    <span class="wardrobe-acc-resize" data-resize="scarf" title="Drag to resize"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+                </div>
+                <div id="w-acc-crown" data-acc="crown" class="pet-acc-layer pet-acc-shadow wardrobe-acc-item hidden">
+                    <span class="wardrobe-acc-glyph">👑</span>
+                    <span class="wardrobe-acc-resize" data-resize="crown" title="Drag to resize"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+                </div>
+                <div id="w-acc-star" data-acc="star" class="pet-acc-layer pet-acc-shadow wardrobe-acc-item hidden">
+                    <span class="wardrobe-acc-glyph">⭐</span>
+                    <span class="wardrobe-acc-resize" data-resize="star" title="Drag to resize"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+                </div>
+            </div>
+
+            <!-- Accessory Fit & Size Controls Card -->
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 mb-4 text-left">
+                <p id="wardrobe-fit-empty" class="text-xs font-bold text-sky-700 text-center">
+                    Equip an unlocked item below, then drag it on your pet &amp; adjust its size!
+                </p>
+                <div id="wardrobe-fit-controls" class="hidden space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div id="wardrobe-equipped-pills" class="flex flex-wrap gap-1.5 flex-1"></div>
+                        <button type="button" onclick="resetActiveAccessory()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-[11px] font-black text-slate-600 shrink-0" title="Reset selected item position &amp; size">
+                            ↺ Reset
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="nudgeActiveAccessoryScale(-0.1)" class="w-8 h-8 rounded-lg bg-white hover:bg-brand-light border-2 border-brand text-brand-dark font-black text-sm flex items-center justify-center shrink-0" aria-label="Decrease accessory size">➖</button>
+                        <input id="acc-scale-slider" type="range" min="0.4" max="2.5" step="0.05" value="1" oninput="setActiveAccessoryScale(this.value)" class="flex-1 accent-sky-500 cursor-pointer">
+                        <button type="button" onclick="nudgeActiveAccessoryScale(0.1)" class="w-8 h-8 rounded-lg bg-white hover:bg-brand-light border-2 border-brand text-brand-dark font-black text-sm flex items-center justify-center shrink-0" aria-label="Increase accessory size">➕</button>
+                        <span id="acc-scale-label" class="w-11 text-right text-xs font-black text-brand-dark">100%</span>
+                    </div>
+                    <p class="text-[11px] font-bold text-sky-600 text-center">
+                        Tip: Drag item on pet to move &bull; Drag corner dot or use slider to resize
+                    </p>
+                </div>
             </div>
 
             <div class="space-y-3 text-left">
                 <!-- Glasses -->
                 <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border-2 border-slate-200">
-                    <div class="flex items-center gap-2">
+                    <div onclick="selectWardrobeAccessory('glasses')" class="flex items-center gap-2 flex-1 cursor-pointer">
                         <span class="text-2xl">🕶️</span>
                         <div>
                             <div class="font-bold text-slate-700">Cool Glasses</div>
@@ -307,7 +622,7 @@
                 </div>
                 <!-- Bowtie -->
                 <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border-2 border-slate-200">
-                    <div class="flex items-center gap-2">
+                    <div onclick="selectWardrobeAccessory('bowtie')" class="flex items-center gap-2 flex-1 cursor-pointer">
                         <span class="text-2xl">🎀</span>
                         <div>
                             <div class="font-bold text-slate-700">Cute Bowtie</div>
@@ -318,7 +633,7 @@
                 </div>
                 <!-- Crown -->
                 <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border-2 border-slate-200">
-                    <div class="flex items-center gap-2">
+                    <div onclick="selectWardrobeAccessory('crown')" class="flex items-center gap-2 flex-1 cursor-pointer">
                         <span class="text-2xl">👑</span>
                         <div>
                             <div class="font-bold text-slate-700">Royal Crown</div>
@@ -329,7 +644,7 @@
                 </div>
                 <!-- Scarf -->
                 <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border-2 border-slate-200">
-                    <div class="flex items-center gap-2">
+                    <div onclick="selectWardrobeAccessory('scarf')" class="flex items-center gap-2 flex-1 cursor-pointer">
                         <span class="text-2xl">🧣</span>
                         <div>
                             <div class="font-bold text-slate-700">Warm Scarf</div>
@@ -340,7 +655,7 @@
                 </div>
                 <!-- Star -->
                 <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border-2 border-slate-200">
-                    <div class="flex items-center gap-2">
+                    <div onclick="selectWardrobeAccessory('star')" class="flex items-center gap-2 flex-1 cursor-pointer">
                         <span class="text-2xl">⭐</span>
                         <div>
                             <div class="font-bold text-slate-700">Hero Star</div>
@@ -360,13 +675,20 @@
         <!-- SECTION 1: PET ROSTER (LEARNING HUB)       -->
         <!-- ========================================== -->
         <section id="sec-hub" class="space-y-6 animate-pop">
-            <div class="bg-white border-4 border-slate-200 rounded-3xl p-5 sm:p-8 shadow-sm flex flex-col md:flex-row items-center gap-4">
-                <div class="w-16 h-16 bg-brand-light rounded-full flex items-center justify-center text-3xl shrink-0 border-4 border-brand animate-pulse-glow">
-                    📋
-                </div>
-                <div>
-                    <h2 class="text-2xl sm:text-3xl font-black text-slate-800 font-fredoka">Store Inventory</h2>
-                    <p class="text-slate-500 font-bold mt-1 text-sm sm:text-base">Review the pets currently available in the shop. Click a pet to hear its English name.</p>
+            <div class="bg-white border-4 border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+                <div class="relative h-40 sm:h-52 w-full overflow-hidden border-b-4 border-brand-light">
+                    <img src="Animals/petshop_background.jpeg" alt="Happy PetShop" class="w-full h-full object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-slate-900/20 to-transparent flex items-end p-5 sm:p-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 sm:w-16 sm:h-16 bg-brand-light rounded-2xl flex items-center justify-center text-3xl shrink-0 border-4 border-brand shadow-lg animate-pulse-glow">
+                                📋
+                            </div>
+                            <div class="text-white">
+                                <h2 class="text-2xl sm:text-3xl font-black font-fredoka drop-shadow">Store Inventory</h2>
+                                <p class="text-slate-100 font-bold mt-0.5 text-sm sm:text-base drop-shadow">Review the pets currently available in the shop. Click a pet to hear its English name.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -469,7 +791,7 @@
                 <p class="text-sm font-bold text-sky-600 mb-4">Identify the missing first letter for the pet's label.</p>
                 
                 <div class="flex flex-col items-center bg-white p-6 rounded-2xl border-2 border-sky-100 shadow-sm max-w-xl mx-auto">
-                    <div id="letter-pet-emoji" class="text-7xl mb-4 animate-bounce-slow drop-shadow-md">🐶</div>
+                    <div id="letter-pet-emoji" class="w-32 h-32 sm:w-36 sm:h-36 mb-4 animate-bounce-slow flex items-center justify-center overflow-hidden"></div>
                     <div id="letter-pet-word" class="text-3xl font-black text-slate-800 font-fredoka mb-8 tracking-[0.2em] border-b-4 border-dashed border-sky-200 pb-2">_ O G</div>
                     
                     <div class="flex gap-4 justify-center w-full" id="letter-options">
@@ -568,50 +890,51 @@
                 </div>
 
                 <!-- Visual Certificate Preview (Also used for actual printing) -->
-                <div id="printable-certificate" class="bg-white text-center flex-col items-center justify-center relative p-12 border-[12px] border-double border-brand-accent rounded-3xl shadow-2xl max-w-4xl mx-auto min-h-[600px] flex">
-                    <div class="absolute top-6 left-6 text-5xl opacity-30">🐾</div>
-                    <div class="absolute top-6 right-6 text-5xl opacity-30">🐾</div>
-                    <div class="absolute bottom-6 left-6 text-5xl opacity-30">🐾</div>
-                    <div class="absolute bottom-6 right-6 text-5xl opacity-30">🐾</div>
-                    
-                    <div class="relative w-28 h-28 bg-brand-light rounded-full text-white flex items-center justify-center text-6xl shadow-lg mb-4 border-4 border-brand-dark">
-                        <span id="cert-pet-emoji" class="z-10">🐶</span>
-                        <span id="cert-acc-glasses" class="absolute text-4xl z-20 top-2 hidden">🕶️</span>
-                        <span id="cert-acc-bowtie" class="absolute text-4xl z-20 -bottom-2 hidden">🎀</span>
-                        <span id="cert-acc-scarf" class="absolute text-5xl z-20 -bottom-4 hidden">🧣</span>
-                        <span id="cert-acc-crown" class="absolute text-5xl z-20 -top-6 hidden drop-shadow-md">👑</span>
-                        <span id="cert-acc-star" class="absolute text-3xl z-20 top-2 -right-1 hidden drop-shadow-md">⭐</span>
-                    </div>
-                    
-                    <div class="bg-brand text-white text-xs font-black uppercase px-3 py-1 rounded-full mb-6 shadow-sm border border-brand-dark">
-                        <span id="cert-pet-level">Level 1</span> Assistant: <span id="cert-pet-name">Buddy</span>
-                    </div>
+                <div id="certificate-print-wrapper" class="w-full">
+                    <div id="printable-certificate" class="petshop-cert-frame max-w-4xl mx-auto rounded-3xl shadow-2xl border-4 border-amber-300">
+                        <img src="Certificates/petshop.jpeg" alt="Happy PetShop Certificate Background" class="petshop-cert-bg">
+                        <div class="petshop-cert-safe-zone">
+                            <div class="w-full">
+                                <h1 class="petshop-cert-title">Certificate</h1>
+                                <h2 class="petshop-cert-subtitle">Of Excellent Consultancy &bull; Happy PetShop</h2>
+                            </div>
 
-                    <h1 class="text-5xl font-black text-slate-800 font-fredoka mb-2 tracking-widest uppercase">CERTIFICATE</h1>
-                    <h2 class="text-xl font-bold text-brand uppercase tracking-widest mb-10">Of Excellent Consultancy</h2>
-                    
-                    <p class="text-base font-bold text-slate-500 mb-4 uppercase tracking-wider">This officially certifies that</p>
-                    
-                    <div id="cert-name-display" class="text-4xl font-black text-brand-dark font-fredoka mb-10 border-b-4 border-brand-accent pb-2 px-16 inline-block min-w-[300px]">
-                        Consultant
-                    </div>
-                    
-                    <p class="text-lg font-bold text-slate-600 max-w-2xl mx-auto leading-relaxed mb-12">
-                        Has successfully completed all training modules at the Happy PetShop. They have demonstrated outstanding ability in identifying pets, serving customers in English, and managing feeding missions!
-                    </p>
-                    
-                    <div class="flex justify-between w-full max-w-2xl mt-8 px-8 items-end">
-                        <div class="text-center">
-                            <div class="w-40 border-b-2 border-slate-800 mb-2 font-bold text-slate-700 pb-1" id="cert-date">Date</div>
-                            <p class="font-bold text-[10px] uppercase tracking-widest text-slate-400">Date Issued</p>
-                        </div>
-                        <div class="w-20 h-20 bg-brand-accent rounded-full border-4 border-amber-300 flex items-center justify-center text-3xl shadow-inner transform rotate-12 relative">
-                            <span class="absolute text-[8px] font-black uppercase text-amber-900 tracking-tighter top-2">Official</span>
-                            ⭐
-                        </div>
-                        <div class="text-center">
-                            <div class="w-40 border-b-2 border-slate-800 mb-2 font-bold text-slate-700 pb-1 font-fredoka text-lg">PetShop Manager</div>
-                            <p class="font-bold text-[10px] uppercase tracking-widest text-slate-400">Authorized Signature</p>
+                            <div class="petshop-cert-assistant">
+                                <div class="petshop-cert-avatar pet-avatar-stage">
+                                    <div id="cert-pet-avatar" class="w-full h-full rounded-full overflow-hidden p-[5%] flex items-center justify-center z-10"></div>
+                                    <span id="cert-acc-glasses" class="pet-acc-layer hidden">🕶️</span>
+                                    <span id="cert-acc-bowtie" class="pet-acc-layer hidden">🎀</span>
+                                    <span id="cert-acc-scarf" class="pet-acc-layer hidden">🧣</span>
+                                    <span id="cert-acc-crown" class="pet-acc-layer pet-acc-shadow hidden">👑</span>
+                                    <span id="cert-acc-star" class="pet-acc-layer pet-acc-shadow hidden">⭐</span>
+                                </div>
+                                <div class="petshop-cert-assistant-info">
+                                    <span id="cert-pet-level" class="petshop-cert-level-pill">Level 1</span>
+                                    <span class="petshop-cert-assistant-label">Assistant: <strong id="cert-pet-name">Patron</strong></span>
+                                </div>
+                            </div>
+
+                            <div class="w-full flex flex-col items-center">
+                                <p class="petshop-cert-lead">This officially certifies that</p>
+                                <div id="cert-name-display" class="petshop-cert-name">
+                                    Consultant
+                                </div>
+                            </div>
+
+                            <p class="petshop-cert-desc">
+                                Has successfully completed all training modules at the Happy PetShop, demonstrating outstanding skill in identifying pets, serving customers in English, and managing feeding missions!
+                            </p>
+
+                            <div class="petshop-cert-footer">
+                                <div class="petshop-cert-sig">
+                                    <div id="cert-date" class="petshop-cert-sig-val">Date</div>
+                                    <div class="petshop-cert-sig-label">Date Issued</div>
+                                </div>
+                                <div class="petshop-cert-sig">
+                                    <div class="petshop-cert-sig-val font-fredoka">PetShop Manager</div>
+                                    <div class="petshop-cert-sig-label">Authorized Signature</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -624,40 +947,22 @@
     <script>
         // --- 1. DATA & STATE ---
         const petData = [
-            { id: 'dog', word: 'Dog', icon: '🐶', foodId: 'bone', letter: 'D' },
-            { id: 'cat', word: 'Cat', icon: '🐱', foodId: 'fish', letter: 'C' },
-            { id: 'bird', word: 'Bird', icon: '🦜', foodId: 'seeds', letter: 'B' },
-            { id: 'rabbit', word: 'Rabbit', icon: '🐰', foodId: 'carrot', letter: 'R' },
-            { id: 'turtle', word: 'Turtle', icon: '🐢', foodId: 'leaf', letter: 'T' },
-            { id: 'mouse', word: 'Mouse', icon: '🐭', foodId: 'cheese', letter: 'M' },
-            { id: 'fish', word: 'Fish', icon: '🐠', foodId: 'flakes', letter: 'F' },
-            { id: 'hamster', word: 'Hamster', icon: '🐹', foodId: 'seeds', letter: 'H' },
-            { id: 'snake', word: 'Snake', icon: '🐍', foodId: 'mouse_toy', letter: 'S' },
-            { id: 'lizard', word: 'Lizard', icon: '🦎', foodId: 'bugs', letter: 'L' },
-            { id: 'frog', word: 'Frog', icon: '🐸', foodId: 'bugs', letter: 'F' },
-            { id: 'duck', word: 'Duck', icon: '🦆', foodId: 'seeds', letter: 'D' },
-            { id: 'pig', word: 'Pig', icon: '🐷', foodId: 'apple', letter: 'P' },
-            { id: 'crab', word: 'Crab', icon: '🦀', foodId: 'fish', letter: 'C' },
-            { id: 'snail', word: 'Snail', icon: '🐌', foodId: 'leaf', letter: 'S' }
+            { id: 'dog', word: 'Dog', img: 'Animals/dog.png', foodId: 'bone', letter: 'D', defaultName: 'Patron' },
+            { id: 'cat', word: 'Cat', img: 'Animals/cat.png', foodId: 'fish', letter: 'C', defaultName: 'Murchyk' },
+            { id: 'bird', word: 'Bird', img: 'Animals/bird.png', foodId: 'seeds', letter: 'B', defaultName: 'Kesha' },
+            { id: 'rabbit', word: 'Rabbit', img: 'Animals/rabbit.png', foodId: 'carrot', letter: 'R', defaultName: 'Kiki' },
+            { id: 'turtle', word: 'Turtle', img: 'Animals/turtle.png', foodId: 'leaf', letter: 'T', defaultName: 'Max' },
+            { id: 'mouse', word: 'Mouse', img: 'Animals/mouse.png', foodId: 'cheese', letter: 'M', defaultName: 'Pip' },
+            { id: 'fish', word: 'Fish', img: 'Animals/fish.png', foodId: 'flakes', letter: 'F', defaultName: 'Dori' },
+            { id: 'hamster', word: 'Hamster', img: 'Animals/hamster.png', foodId: 'seeds', letter: 'H', defaultName: 'Cheese' },
+            { id: 'snake', word: 'Snake', img: 'Animals/snake.png', foodId: 'mouse_toy', letter: 'S', defaultName: 'Sssasha' },
+            { id: 'lizard', word: 'Lizard', img: 'Animals/lizard.png', foodId: 'bugs', letter: 'L', defaultName: 'Rick' },
+            { id: 'frog', word: 'Frog', img: 'Animals/frog.png', foodId: 'bugs', letter: 'F', defaultName: 'Kvak' },
+            { id: 'spider', word: 'Spider', img: 'Animals/spider.png', foodId: 'bugs', letter: 'S', defaultName: 'Spidey' },
+            { id: 'pig', word: 'Pig', img: 'Animals/pig_pet.png', foodId: 'apple', letter: 'P', defaultName: 'Peppa' },
+            { id: 'crab', word: 'Crab', img: 'Animals/crab.png', foodId: 'fish', letter: 'C', defaultName: 'Sebastian' },
+            { id: 'snail', word: 'Snail', img: 'Animals/snail.png', foodId: 'leaf', letter: 'S', defaultName: 'Gary', tightCrop: true }
         ];
-
-        const defaultPetNames = {
-            '🐶': 'Patron',
-            '🐱': 'Murchyk',
-            '🦜': 'Kesha',
-            '🐰': 'Kiki',
-            '🐢': 'Max',
-            '🐭': 'Pip',
-            '🐠': 'Dori',
-            '🐹': 'Cheese',
-            '🐍': 'Sssasha',
-            '🦎': 'Rick',
-            '🐸': 'Kvak',
-            '🦆': 'Donald',
-            '🐷': 'Peppa',
-            '🦀': 'Sebastian',
-            '🐌': 'Gary'
-        };
 
         const foodData = {
             'bone': { icon: '🦴', name: 'Bone' },
@@ -672,14 +977,31 @@
             'apple': { icon: '🍎', name: 'Apple' }
         };
 
-        const starterPets = ['🐶', '🐱', '🐰', '🦜']; // We will dynamically replace this usage
+        const ACCESSORY_META = {
+            glasses: { icon: '🕶️', label: 'Glasses', baseCqw: 34, defaultX: 50, defaultY: 38, defaultScale: 1.0 },
+            bowtie:  { icon: '🎀', label: 'Bowtie',  baseCqw: 30, defaultX: 50, defaultY: 84, defaultScale: 1.0 },
+            crown:   { icon: '👑', label: 'Crown',   baseCqw: 36, defaultX: 50, defaultY: 10, defaultScale: 1.0 },
+            scarf:   { icon: '🧣', label: 'Scarf',   baseCqw: 38, defaultX: 50, defaultY: 88, defaultScale: 1.0 },
+            star:    { icon: '⭐', label: 'Star',    baseCqw: 26, defaultX: 84, defaultY: 20, defaultScale: 1.0 }
+        };
+
+        function createDefaultAccessoryTransforms() {
+            const out = {};
+            Object.keys(ACCESSORY_META).forEach(type => {
+                const m = ACCESSORY_META[type];
+                out[type] = { x: m.defaultX, y: m.defaultY, scale: m.defaultScale };
+            });
+            return out;
+        }
 
         let state = {
             consultantName: 'Patron',
-            consultantIcon: '🐶',
+            consultantPetId: 'dog',
             stars: 0,
             level: 1,
             equipped: { glasses: false, bowtie: false, crown: false, scarf: false, star: false },
+            activeAccessory: null,
+            accessoryTransforms: createDefaultAccessoryTransforms(),
             badges: { game1: false, game2: false, game3: false, game4: false },
             listenScore: 0,
             feedScore: 0,
@@ -687,6 +1009,15 @@
             selectedFood: null,
             feedMission: null
         };
+
+        function getConsultantPet() {
+            return petData.find(p => p.id === state.consultantPetId) || petData[0];
+        }
+
+        function renderPetImg(pet, extraClasses = '') {
+            const artClass = pet.tightCrop ? 'pet-art-tight' : 'pet-art';
+            return `<img src="${pet.img}" alt="${pet.word}" class="${artClass} drop-shadow-sm ${extraClasses}" loading="eager">`;
+        }
 
         // --- 2. AUDIO SYNTHESIS & SPEECH ---
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -807,15 +1138,118 @@
             document.getElementById('wardrobe-modal').classList.remove('flex');
         }
 
+        function clampAccScale(v) {
+            return Math.round(Math.max(0.4, Math.min(2.5, Number(v) || 1)) * 100) / 100;
+        }
+
+        function clampAccX(v) {
+            return Math.max(-15, Math.min(115, v));
+        }
+
+        function clampAccY(v) {
+            return Math.max(-20, Math.min(115, v));
+        }
+
+        function ensureValidActiveAccessory() {
+            if (state.activeAccessory && state.equipped[state.activeAccessory]) return;
+            const firstEquipped = Object.keys(ACCESSORY_META).find(t => state.equipped[t]) || null;
+            state.activeAccessory = firstEquipped;
+        }
+
         function toggleAccessory(type) {
             playPop();
             state.equipped[type] = !state.equipped[type];
+            if (state.equipped[type]) {
+                state.activeAccessory = type;
+            } else if (state.activeAccessory === type) {
+                state.activeAccessory = null;
+            }
+            ensureValidActiveAccessory();
             updateWardrobeUI();
+        }
+
+        function selectWardrobeAccessory(type) {
+            if (!state.equipped[type]) return;
+            state.activeAccessory = type;
             applyAccessories();
+            syncWardrobeControlsUI();
+        }
+
+        function setActiveAccessoryScale(val) {
+            if (!state.activeAccessory || !state.equipped[state.activeAccessory]) return;
+            state.accessoryTransforms[state.activeAccessory].scale = clampAccScale(val);
+            applyAccessories();
+            syncActiveAccessoryScaleDisplay();
+        }
+
+        function nudgeActiveAccessoryScale(delta) {
+            if (!state.activeAccessory || !state.equipped[state.activeAccessory]) return;
+            playPop();
+            const current = state.accessoryTransforms[state.activeAccessory].scale;
+            state.accessoryTransforms[state.activeAccessory].scale = clampAccScale(current + delta);
+            applyAccessories();
+            syncActiveAccessoryScaleDisplay();
+        }
+
+        function resetActiveAccessory() {
+            if (!state.activeAccessory || !state.equipped[state.activeAccessory]) return;
+            playPop();
+            const meta = ACCESSORY_META[state.activeAccessory];
+            state.accessoryTransforms[state.activeAccessory] = {
+                x: meta.defaultX,
+                y: meta.defaultY,
+                scale: meta.defaultScale
+            };
+            applyAccessories();
+            syncActiveAccessoryScaleDisplay();
+        }
+
+        function syncActiveAccessoryScaleDisplay() {
+            const slider = document.getElementById('acc-scale-slider');
+            const label = document.getElementById('acc-scale-label');
+            if (!state.activeAccessory || !state.equipped[state.activeAccessory]) return;
+            const scale = state.accessoryTransforms[state.activeAccessory].scale;
+            slider.value = scale;
+            label.innerText = `${Math.round(scale * 100)}%`;
+        }
+
+        function syncWardrobeControlsUI() {
+            ensureValidActiveAccessory();
+            const equippedTypes = Object.keys(ACCESSORY_META).filter(t => state.equipped[t]);
+            const emptyHint = document.getElementById('wardrobe-fit-empty');
+            const controlsWrap = document.getElementById('wardrobe-fit-controls');
+            const pillsWrap = document.getElementById('wardrobe-equipped-pills');
+
+            if (equippedTypes.length === 0) {
+                emptyHint.classList.remove('hidden');
+                controlsWrap.classList.add('hidden');
+                pillsWrap.innerHTML = '';
+                return;
+            }
+
+            emptyHint.classList.add('hidden');
+            controlsWrap.classList.remove('hidden');
+            pillsWrap.innerHTML = '';
+
+            equippedTypes.forEach(type => {
+                const meta = ACCESSORY_META[type];
+                const isSelected = state.activeAccessory === type;
+                const pill = document.createElement('button');
+                pill.type = 'button';
+                pill.className = `px-2.5 py-1 rounded-lg text-xs font-bold border-2 transition-colors flex items-center gap-1 ${isSelected ? 'bg-brand text-white border-brand-dark shadow-sm' : 'bg-white text-slate-600 border-slate-300 hover:border-brand'}`;
+                pill.innerHTML = `<span>${meta.icon}</span><span>${meta.label}</span>`;
+                pill.onclick = () => {
+                    playPop();
+                    selectWardrobeAccessory(type);
+                };
+                pillsWrap.appendChild(pill);
+            });
+
+            syncActiveAccessoryScaleDisplay();
         }
 
         function updateWardrobeUI() {
-            document.getElementById('wardrobe-pet-emoji').innerText = state.consultantIcon;
+            document.getElementById('wardrobe-pet-avatar').innerHTML = renderPetImg(getConsultantPet());
             
             const setupButton = (id, accType, reqLevel) => {
                 const btn = document.getElementById(id);
@@ -841,27 +1275,108 @@
             setupButton('btn-equip-scarf', 'scarf', 5);
             setupButton('btn-equip-star', 'star', 6);
 
-            // Update Wardrobe Pet Preview
-            document.getElementById('w-acc-glasses').classList.toggle('hidden', !state.equipped.glasses);
-            document.getElementById('w-acc-bowtie').classList.toggle('hidden', !state.equipped.bowtie);
-            document.getElementById('w-acc-crown').classList.toggle('hidden', !state.equipped.crown);
-            document.getElementById('w-acc-scarf').classList.toggle('hidden', !state.equipped.scarf);
-            document.getElementById('w-acc-star').classList.toggle('hidden', !state.equipped.star);
+            applyAccessories();
+            syncWardrobeControlsUI();
         }
 
         function applyAccessories() {
-            // Tracker
-            document.getElementById('acc-glasses').classList.toggle('hidden', !state.equipped.glasses);
-            document.getElementById('acc-bowtie').classList.toggle('hidden', !state.equipped.bowtie);
-            document.getElementById('acc-crown').classList.toggle('hidden', !state.equipped.crown);
-            document.getElementById('acc-scarf').classList.toggle('hidden', !state.equipped.scarf);
-            document.getElementById('acc-star').classList.toggle('hidden', !state.equipped.star);
-            // Cert
-            document.getElementById('cert-acc-glasses').classList.toggle('hidden', !state.equipped.glasses);
-            document.getElementById('cert-acc-bowtie').classList.toggle('hidden', !state.equipped.bowtie);
-            document.getElementById('cert-acc-crown').classList.toggle('hidden', !state.equipped.crown);
-            document.getElementById('cert-acc-scarf').classList.toggle('hidden', !state.equipped.scarf);
-            document.getElementById('cert-acc-star').classList.toggle('hidden', !state.equipped.star);
+            Object.keys(ACCESSORY_META).forEach(type => {
+                const isEquipped = !!state.equipped[type];
+                const t = state.accessoryTransforms[type];
+                const fontSizeCss = `calc(${ACCESSORY_META[type].baseCqw}cqw * ${t.scale})`;
+
+                [`w-acc-${type}`, `acc-${type}`, `cert-acc-${type}`].forEach(elId => {
+                    const el = document.getElementById(elId);
+                    if (!el) return;
+                    el.classList.toggle('hidden', !isEquipped);
+                    el.style.left = `${t.x}%`;
+                    el.style.top = `${t.y}%`;
+                    el.style.fontSize = fontSizeCss;
+                    if (elId.startsWith('w-acc-')) {
+                        el.classList.toggle('is-selected', isEquipped && state.activeAccessory === type);
+                    }
+                });
+            });
+        }
+
+        function initWardrobeInteractions() {
+            const stageEl = document.getElementById('wardrobe-stage');
+            if (!stageEl) return;
+
+            Object.keys(ACCESSORY_META).forEach(type => {
+                const accEl = document.getElementById(`w-acc-${type}`);
+                if (!accEl) return;
+
+                accEl.addEventListener('pointerdown', (e) => {
+                    if (!state.equipped[type]) return;
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    selectWardrobeAccessory(type);
+
+                    const isResize = Boolean(e.target.closest('[data-resize]'));
+                    const startX = e.clientX;
+                    const startY = e.clientY;
+                    const origTransform = { ...state.accessoryTransforms[type] };
+                    const stageW = stageEl.clientWidth || 180;
+                    const stageH = stageEl.clientHeight || 180;
+
+                    let centerX = 0;
+                    let centerY = 0;
+                    let startDist = 1;
+                    if (isResize) {
+                        const rect = accEl.getBoundingClientRect();
+                        centerX = rect.left + rect.width / 2;
+                        centerY = rect.top + rect.height / 2;
+                        startDist = Math.max(12, Math.hypot(startX - centerX, startY - centerY));
+                    }
+
+                    try {
+                        accEl.setPointerCapture(e.pointerId);
+                    } catch (_) {}
+
+                    const onMove = (moveEvent) => {
+                        moveEvent.preventDefault();
+                        if (isResize) {
+                            const currDist = Math.hypot(moveEvent.clientX - centerX, moveEvent.clientY - centerY);
+                            state.accessoryTransforms[type].scale = clampAccScale(origTransform.scale * (currDist / startDist));
+                            applyAccessories();
+                            syncActiveAccessoryScaleDisplay();
+                        } else {
+                            const dx = ((moveEvent.clientX - startX) / stageW) * 100;
+                            const dy = ((moveEvent.clientY - startY) / stageH) * 100;
+                            state.accessoryTransforms[type].x = clampAccX(origTransform.x + dx);
+                            state.accessoryTransforms[type].y = clampAccY(origTransform.y + dy);
+                            applyAccessories();
+                        }
+                    };
+
+                    const onEnd = () => {
+                        window.removeEventListener('pointermove', onMove);
+                        window.removeEventListener('pointerup', onEnd);
+                        window.removeEventListener('pointercancel', onEnd);
+                        try {
+                            if (accEl.hasPointerCapture(e.pointerId)) {
+                                accEl.releasePointerCapture(e.pointerId);
+                            }
+                        } catch (_) {}
+                    };
+
+                    window.addEventListener('pointermove', onMove, { passive: false });
+                    window.addEventListener('pointerup', onEnd);
+                    window.addEventListener('pointercancel', onEnd);
+                });
+
+                accEl.addEventListener('wheel', (e) => {
+                    if (!state.equipped[type]) return;
+                    e.preventDefault();
+                    selectWardrobeAccessory(type);
+                    const delta = e.deltaY < 0 ? 0.08 : -0.08;
+                    state.accessoryTransforms[type].scale = clampAccScale(state.accessoryTransforms[type].scale + delta);
+                    applyAccessories();
+                    syncActiveAccessoryScaleDisplay();
+                }, { passive: false });
+            });
         }
 
         function checkLevelUp() {
@@ -939,8 +1454,11 @@
             
             petData.forEach((pet, index) => {
                 const btn = document.createElement('button');
-                btn.className = `text-4xl bg-slate-50 border-4 border-slate-200 rounded-2xl p-3 hover:bg-brand-light hover:border-brand transition-all starter-pet-btn ${index === 0 ? 'border-brand bg-brand-light' : ''}`;
-                btn.innerText = pet.icon;
+                btn.className = `bg-slate-50 border-4 border-slate-200 rounded-2xl p-2.5 sm:p-3 hover:bg-brand-light hover:border-brand transition-all starter-pet-btn flex flex-col items-center justify-center gap-1 ${index === 0 ? 'border-brand bg-brand-light' : ''}`;
+                btn.innerHTML = `
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center overflow-hidden">${renderPetImg(pet)}</div>
+                    <span class="text-xs font-black text-slate-600 font-fredoka">${pet.word}</span>
+                `;
                 btn.onclick = () => {
                     playPop();
                     document.querySelectorAll('.starter-pet-btn').forEach(b => {
@@ -949,22 +1467,23 @@
                     });
                     btn.classList.remove('border-slate-200', 'bg-slate-50');
                     btn.classList.add('border-brand', 'bg-brand-light');
-                    state.consultantIcon = pet.icon;
-                    document.getElementById('starter-name-input').value = defaultPetNames[pet.icon] || 'Buddy';
+                    state.consultantPetId = pet.id;
+                    document.getElementById('starter-name-input').value = pet.defaultName || 'Buddy';
                 };
                 grid.appendChild(btn);
             });
             // Init default
-            state.consultantIcon = petData[0].icon;
-            document.getElementById('starter-name-input').value = defaultPetNames[petData[0].icon] || 'Buddy';
+            state.consultantPetId = petData[0].id;
+            document.getElementById('starter-name-input').value = petData[0].defaultName || 'Buddy';
         }
 
         function confirmStarterPet() {
             const nameInput = document.getElementById('starter-name-input').value.trim() || 'Buddy';
             state.consultantName = nameInput;
+            const petHtml = renderPetImg(getConsultantPet());
             
-            document.getElementById('tracker-pet-emoji').innerText = state.consultantIcon;
-            document.getElementById('minimized-pet-emoji').innerText = state.consultantIcon;
+            document.getElementById('tracker-pet-avatar').innerHTML = petHtml;
+            document.getElementById('minimized-pet-avatar').innerHTML = petHtml;
             document.getElementById('tracker-pet-name').innerText = nameInput;
             document.getElementById('final-name-input').value = `Consultant ${nameInput}`;
             updateCertName();
@@ -983,7 +1502,7 @@
         }
 
         function updateCertPetInfo() {
-            document.getElementById('cert-pet-emoji').innerText = state.consultantIcon;
+            document.getElementById('cert-pet-avatar').innerHTML = renderPetImg(getConsultantPet());
             document.getElementById('cert-pet-name').innerText = state.consultantName;
             document.getElementById('cert-pet-level').innerText = `Level ${state.level}`;
         }
@@ -1002,7 +1521,7 @@
                     setTimeout(() => card.classList.remove('border-brand', 'bg-brand-light/50'), 400);
                 };
                 card.innerHTML = `
-                    <div class="text-5xl mb-3 group-hover:scale-110 transition-transform drop-shadow-sm">${pet.icon}</div>
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 mb-2 flex items-center justify-center overflow-hidden">${renderPetImg(pet, 'group-hover:scale-110 transition-transform duration-200')}</div>
                     <div class="font-black text-lg text-slate-700 font-fredoka tracking-wide">${pet.word}</div>
                 `;
                 grid.appendChild(card);
@@ -1036,8 +1555,8 @@
                         <div class="flip-card-front bg-indigo-100 border-4 border-indigo-200 rounded-xl flex items-center justify-center hover:bg-indigo-200 transition-colors">
                             <span class="text-2xl text-indigo-400 font-black">?</span>
                         </div>
-                        <div class="flip-card-back bg-white border-4 border-indigo-400 rounded-xl flex items-center justify-center shadow-md">
-                            <span class="text-4xl drop-shadow-sm">${pet.icon}</span>
+                        <div class="flip-card-back bg-white border-4 border-indigo-400 rounded-xl flex items-center justify-center shadow-md p-1.5 sm:p-2 overflow-hidden">
+                            ${renderPetImg(pet)}
                         </div>
                     </div>
                 `;
@@ -1126,8 +1645,8 @@
             
             options.forEach(pet => {
                 const btn = document.createElement('button');
-                btn.className = "btn-3d w-20 h-24 bg-white border-4 border-slate-200 rounded-2xl flex flex-col items-center justify-center text-4xl hover:border-rose-400 hover:bg-rose-50 transition-colors shadow-sm";
-                btn.innerHTML = pet.icon;
+                btn.className = "btn-3d w-24 h-24 sm:w-28 sm:h-28 p-2 bg-white border-4 border-slate-200 rounded-2xl flex flex-col items-center justify-center overflow-hidden hover:border-rose-400 hover:bg-rose-50 transition-colors shadow-sm";
+                btn.innerHTML = renderPetImg(pet);
                 btn.onclick = () => checkListenAnswer(pet.id);
                 container.appendChild(btn);
             });
@@ -1242,8 +1761,8 @@
             petsContainer.innerHTML = '';
             optionsPets.forEach(p => {
                 const btn = document.createElement('button');
-                btn.className = `btn-3d flex flex-col items-center justify-center w-20 h-24 bg-white rounded-2xl border-4 border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 transition-colors shadow-sm`;
-                btn.innerHTML = `<span class="text-4xl mb-1 drop-shadow-sm">${p.icon}</span><span class="text-xs font-bold text-slate-500">${p.word}</span>`;
+                btn.className = `btn-3d flex flex-col items-center justify-center w-24 h-28 sm:w-28 sm:h-32 p-2 bg-white rounded-2xl border-4 border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 transition-colors shadow-sm`;
+                btn.innerHTML = `<div class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center overflow-hidden">${renderPetImg(p)}</div><span class="text-xs sm:text-sm font-bold text-slate-600 mt-1">${p.word}</span>`;
                 btn.onclick = () => checkFeedAction(p.id);
                 petsContainer.appendChild(btn);
             });
@@ -1330,7 +1849,7 @@
         function nextLetterRound() {
             letterTarget = letterQueue[state.letterScore];
 
-            document.getElementById('letter-pet-emoji').innerText = letterTarget.icon;
+            document.getElementById('letter-pet-emoji').innerHTML = renderPetImg(letterTarget);
             
             let restOfWord = letterTarget.word.substring(1).toUpperCase();
             document.getElementById('letter-pet-word').innerText = "_ " + restOfWord.split('').join(' ');
@@ -1508,6 +2027,7 @@
             startListenGame();
             startFeedGame();
             startLetterGame();
+            initWardrobeInteractions();
             makeDraggable(document.getElementById('pet-tracker-widget'));
         };
 
