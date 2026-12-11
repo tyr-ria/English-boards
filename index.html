@@ -389,6 +389,7 @@
             { id: 'world', label: 'World & Travel', icon: 'fa-earth-americas', type: 'theme' },
             { id: 'jobs', label: 'City & Jobs', icon: 'fa-city', type: 'theme' },
             { id: 'korean', label: 'Korean Dictionary', icon: 'fa-language', type: 'theme' },
+            { id: 'fun', label: 'Fun & Extras', icon: 'fa-wand-magic-sparkles', type: 'theme' },
             { id: 'simple', label: 'Simple Tenses', icon: 'fa-bolt', type: 'aspect' },
             { id: 'continuous', label: 'Continuous Tenses', icon: 'fa-wave-square', type: 'aspect' },
             { id: 'present', label: 'Present', icon: 'fa-circle-dot', type: 'timePeriod' },
@@ -446,6 +447,14 @@
                 dotClass: 'bg-sky-400 shadow-[0_0_8px_#38bdf8]',
                 borderClass: 'border-sky-500/30',
                 badgeClass: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/35',
+            },
+            fun: {
+                id: 'fun',
+                heading: 'Fun & Extras',
+                sublabel: 'Quick games for curious minds',
+                dotClass: 'bg-lime-400 shadow-[0_0_8px_#a3e635]',
+                borderClass: 'border-lime-500/30',
+                badgeClass: 'bg-lime-500/15 text-lime-300 border-lime-500/35',
             },
         };
 
@@ -891,6 +900,29 @@
                 imageUrl: '',
                 paletteKey: 'korean',
             },
+            // --- FUN & EXTRAS ---
+            {
+                id: 'animal-guesser-junior',
+                href: 'animal_guesser_simple.html',
+                theme: 'fun',
+                themeLabel: 'Fun & Extras',
+                timePeriod: 'fun',
+                timePeriodLabel: 'FUN & EXTRAS',
+                aspect: 'vocabulary',
+                aspectLabel: 'Vocabulary & Reading',
+                nightBadge: '15 Rounds',
+                tenseName: 'Animal Guesser Junior',
+                subtitle: 'Guess the animal from simple clues',
+                level: 'Starter (A0-A1)',
+                formula: 'Class • Diet • Habitat • Region • Size',
+                description: 'Read five easy clues and guess the animal. Simple names like duck, lion and frog, simple words like plants, meat, farm and big. 15 rounds.',
+                modules: ['Class', 'Diet', 'Habitat', 'Region', 'Size'],
+                icon: 'fa-magnifying-glass',
+                characterName: 'Animal Guesser',
+                emoji: '🦆',
+                imageUrl: '',
+                paletteKey: 'fun',
+            },
         ];
 
         // Unified Card Palettes matching each time-period pair
@@ -1034,6 +1066,16 @@
                 btnBg: 'bg-gradient-to-r from-violet-500 to-sky-500 hover:from-violet-400 hover:to-sky-400 text-white',
                 glowBg: 'from-violet-500/14 via-indigo-500/5 to-transparent',
                 iconColor: 'text-violet-400',
+            },
+            fun: {
+                cardBorder: 'border-lime-500/30 hover:border-emerald-400/75 hover:shadow-[0_0_28px_rgba(163,230,53,0.22)]',
+                topStrip: 'bg-gradient-to-r from-lime-400 via-emerald-400 to-teal-400',
+                periodPill: 'bg-lime-500/15 text-lime-300 border-lime-500/40',
+                nightPill: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
+                formulaText: 'text-lime-300',
+                btnBg: 'bg-gradient-to-r from-lime-400 to-emerald-500 hover:from-lime-300 hover:to-emerald-400 text-zinc-950',
+                glowBg: 'from-lime-500/14 via-emerald-500/5 to-transparent',
+                iconColor: 'text-lime-400',
             },
             korean: {
                 cardBorder: 'border-sky-500/30 hover:border-indigo-400/75 hover:shadow-[0_0_28px_rgba(56,189,248,0.22)]',
@@ -1245,7 +1287,7 @@
             const shouldGroupByPeriod = distinctPeriods.length > 1 && filtered.length > 3;
 
             if (shouldGroupByPeriod) {
-                const orderedPeriods = ['vocabulary', 'present', 'past', 'future', 'korean'].filter((p) => distinctPeriods.includes(p));
+                const orderedPeriods = ['vocabulary', 'present', 'past', 'future', 'korean', 'fun'].filter((p) => distinctPeriods.includes(p));
                 container.innerHTML = orderedPeriods.map((periodKey) => {
                     const meta = TIME_PERIOD_META[periodKey];
                     const periodLessons = filtered.filter((l) => l.timePeriod === periodKey);
