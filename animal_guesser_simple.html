@@ -10,165 +10,209 @@
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body { font-family: 'Nunito', sans-serif; background: linear-gradient(160deg, #fffbeb 0%, #ecfdf5 100%); }
+        body { font-family: 'Nunito', sans-serif; background: #faf6ee; color: #3f362c; }
         .font-heading { font-family: 'Fredoka', sans-serif; }
-        .clue { animation: pop .35s ease both; }
-        @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
-        .shake { animation: shake .35s; }
-        @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+        .grid-row { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1.2fr 1.2fr 0.9fr; gap: 6px; margin-bottom: 6px; }
+        .cell { border-radius: 12px; color: #fff; font-weight: 800; font-size: 12px; line-height: 1.2; min-height: 58px;
+                display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px 4px; word-break: break-word;
+                animation: flip .45s ease both; }
+        .cell.name { font-family: 'Fredoka', sans-serif; font-size: 15px; }
+        .g { background: #4e9a51; } .y { background: #dfae32; color: #4a3a0c; } .r { background: #c4574d; }
+        @keyframes flip { from { opacity: 0; transform: rotateX(80deg); } to { opacity: 1; transform: none; } }
+        .head { text-align: center; font-size: 11px; font-weight: 800; letter-spacing: .05em; color: #7a6a5a; text-transform: uppercase; }
+        .head i { display: block; font-size: 20px; margin-bottom: 2px; }
+        @media (min-width: 640px) { .cell { font-size: 14px; min-height: 64px; } .cell.name { font-size: 18px; } }
     </style>
 </head>
-<body class="min-h-screen text-slate-800">
-<div class="max-w-2xl mx-auto px-4 py-6">
+<body class="min-h-screen">
+<div class="max-w-2xl mx-auto px-3 py-5">
 
-    <header class="flex items-center justify-between mb-5">
+    <header class="flex items-center justify-between mb-4">
         <a href="index.html" class="text-sm font-bold text-teal-700 hover:text-teal-900"><i class="fa-solid fa-arrow-left"></i> Back to hub</a>
-        <div class="font-heading text-lg text-amber-600"><i class="fa-solid fa-star"></i> <span id="score">0</span></div>
+        <div class="font-heading text-lg text-amber-600"><i class="fa-solid fa-star"></i> <span id="score">0</span> / 15</div>
     </header>
 
-    <!-- Start screen -->
-    <section id="start" class="bg-white rounded-3xl shadow-lg border-2 border-amber-200 p-6 sm:p-8 text-center">
+    <!-- Start -->
+    <section id="start" class="bg-white rounded-3xl shadow-md border-2 border-amber-200 p-6 sm:p-8 text-center">
         <div class="text-6xl mb-2">🔍🐾</div>
         <h1 class="font-heading text-4xl font-bold text-teal-700">Animal Guesser Junior</h1>
-        <p class="mt-3 text-slate-600">Read the clues and guess the animal. 15 rounds. Every animal has a simple name, like "duck".</p>
-        <div class="mt-5 grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs font-bold text-slate-600">
-            <div class="rounded-xl bg-sky-50 border border-sky-200 py-2">Class</div>
-            <div class="rounded-xl bg-rose-50 border border-rose-200 py-2">Diet</div>
-            <div class="rounded-xl bg-emerald-50 border border-emerald-200 py-2">Habitat</div>
-            <div class="rounded-xl bg-violet-50 border border-violet-200 py-2">Region</div>
-            <div class="rounded-xl bg-amber-50 border border-amber-200 py-2 col-span-2 sm:col-span-1">Size</div>
+        <p class="mt-3 text-slate-600">A secret animal is hiding. Type any animal and compare its clues with the secret one. 15 rounds.</p>
+        <div class="mt-5 flex flex-wrap justify-center gap-3 text-sm font-bold">
+            <span class="flex items-center gap-2"><span class="w-5 h-5 rounded g inline-block"></span> same</span>
+            <span class="flex items-center gap-2"><span class="w-5 h-5 rounded y inline-block"></span> a bit the same</span>
+            <span class="flex items-center gap-2"><span class="w-5 h-5 rounded r inline-block"></span> different</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-arrow-up"></i><i class="fa-solid fa-arrow-down"></i> secret animal is bigger or smaller</span>
         </div>
         <button id="startBtn" class="mt-6 px-8 py-3 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-heading text-xl shadow-md transition">Start game</button>
     </section>
 
-    <!-- Game screen -->
+    <!-- Game -->
     <section id="game" class="hidden">
         <div class="flex items-center justify-between text-sm font-bold text-slate-500 mb-2">
             <span>Round <span id="round">1</span> / 15</span>
-            <span id="streak"></span>
+            <span>Tries: <span id="tries">0</span> / 8</span>
         </div>
         <div class="h-2 rounded-full bg-slate-200 overflow-hidden mb-4"><div id="bar" class="h-full bg-teal-500 transition-all" style="width:0%"></div></div>
 
-        <div class="bg-white rounded-3xl shadow-lg border-2 border-amber-200 p-5 sm:p-6">
-            <h2 class="font-heading text-2xl text-teal-700 mb-3">Who am I?</h2>
-            <div id="clues" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        <form id="form" class="flex gap-2 mb-1" autocomplete="off">
+            <input id="guess" list="animals" placeholder="Type an animal, for example: duck"
+                   class="flex-1 min-w-0 rounded-xl border-2 border-amber-200 bg-white px-4 py-3 font-heading text-lg focus:outline-none focus:border-teal-500">
+            <datalist id="animals"></datalist>
+            <button class="px-5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-heading text-lg shadow">Guess</button>
+        </form>
+        <p id="msg" class="h-6 text-sm font-bold text-rose-600 mb-2"></p>
 
-            <div id="reveal" class="hidden text-center my-4">
-                <img id="revealImg" src="" alt="" class="h-32 mx-auto object-contain">
-            </div>
-
-            <div id="options" class="grid grid-cols-2 gap-3 mt-5"></div>
-            <p id="feedback" class="mt-4 text-center font-heading text-xl h-7"></p>
-            <div class="text-center mt-2">
-                <button id="nextBtn" class="hidden px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-heading text-lg shadow">Next <i class="fa-solid fa-arrow-right"></i></button>
-            </div>
+        <div class="grid-row mb-2">
+            <div class="head">Guess</div>
+            <div class="head"><i class="fa-solid fa-paw"></i>Class</div>
+            <div class="head"><i class="fa-solid fa-utensils"></i>Diet</div>
+            <div class="head"><i class="fa-solid fa-tree"></i>Habitat</div>
+            <div class="head"><i class="fa-solid fa-globe"></i>Region</div>
+            <div class="head"><i class="fa-solid fa-ruler-vertical"></i>Size</div>
         </div>
+        <div id="rows"></div>
+
+        <div id="result" class="hidden text-center mt-4 bg-white rounded-2xl border-2 border-amber-200 p-4">
+            <img id="resultImg" src="" alt="" class="h-28 mx-auto object-contain mb-1">
+            <p id="resultText" class="font-heading text-xl"></p>
+            <button id="nextBtn" class="mt-3 px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-heading text-lg shadow">Next <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="text-center mt-4"><button id="giveUp" class="text-sm font-bold text-slate-500 hover:text-slate-800 underline">I give up, show the animal</button></div>
     </section>
 
-    <!-- End screen -->
-    <section id="end" class="hidden bg-white rounded-3xl shadow-lg border-2 border-amber-200 p-6 sm:p-8 text-center">
+    <!-- End -->
+    <section id="end" class="hidden bg-white rounded-3xl shadow-md border-2 border-amber-200 p-6 sm:p-8 text-center">
         <div id="endEmoji" class="text-6xl mb-2">🏆</div>
         <h2 class="font-heading text-3xl text-teal-700">Game over!</h2>
-        <p class="mt-2 text-lg">You guessed <b id="finalScore">0</b> of 15 animals.</p>
+        <p class="mt-2 text-lg">You found <b id="finalScore">0</b> of 15 animals.</p>
         <p id="endMsg" class="mt-1 text-slate-600"></p>
         <button id="againBtn" class="mt-6 px-8 py-3 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-heading text-xl shadow-md transition">Play again</button>
     </section>
 </div>
 
 <script>
-/* Simple Animal Guesser: 15 animals, 5 clues each (Class, Diet, Habitat, Region, Size) */
+/* Animals: name, image, class, diet, habitats, regions, size (1 Tiny ... 5 Huge) */
+const ALL = ['Europe', 'Asia', 'Africa', 'North America', 'South America', 'Australia'];
+const P = 'plants', M = 'meat';
+const SIZES = ['', 'Tiny', 'Small', 'Medium', 'Big', 'Huge'];
+const A = (name, img, cls, diet, habitat, region, size) => ({ name, img, cls, diet, habitat, region, size });
 const ANIMALS = [
-    { name: 'duck',      img: 'Animals/Duck.png',      cls: 'Bird',      diet: 'plants and bugs', habitat: 'pond, farm',       region: 'Everywhere',     size: 'Small' },
-    { name: 'cow',       img: 'Animals/Cow.png',       cls: 'Mammal',    diet: 'plants',          habitat: 'farm',             region: 'Everywhere',     size: 'Big' },
-    { name: 'penguin',   img: 'Animals/penguin.png',   cls: 'Bird',      diet: 'meat',            habitat: 'ice, ocean',       region: 'Antarctica',     size: 'Medium' },
-    { name: 'frog',      img: 'Animals/frog.png',      cls: 'Amphibian', diet: 'meat',            habitat: 'pond, forest',     region: 'Everywhere',     size: 'Tiny' },
-    { name: 'snake',     img: 'Animals/snake.png',     cls: 'Reptile',   diet: 'meat',            habitat: 'desert, forest',   region: 'Everywhere',     size: 'Medium' },
-    { name: 'elephant',  img: 'Animals/elephant.png',  cls: 'Mammal',    diet: 'plants',          habitat: 'savanna',          region: 'Africa, Asia',   size: 'Huge' },
-    { name: 'lion',      img: 'Animals/lion.png',      cls: 'Mammal',    diet: 'meat',            habitat: 'savanna',          region: 'Africa',         size: 'Big' },
-    { name: 'kangaroo',  img: 'Animals/kangaroo.png',  cls: 'Mammal',    diet: 'plants',          habitat: 'grassland',        region: 'Australia',      size: 'Big' },
-    { name: 'giraffe',   img: 'Animals/giraffe.png',   cls: 'Mammal',    diet: 'plants',          habitat: 'savanna',          region: 'Africa',         size: 'Huge' },
-    { name: 'fish',      img: 'Animals/fish.png',      cls: 'Fish',      diet: 'plants and meat', habitat: 'ocean, river',     region: 'Everywhere',     size: 'Small' },
-    { name: 'panda',     img: 'Animals/panda.png',     cls: 'Mammal',    diet: 'plants',          habitat: 'forest, mountains', region: 'Asia',          size: 'Big' },
-    { name: 'rabbit',    img: 'Animals/rabbit.png',    cls: 'Mammal',    diet: 'plants',          habitat: 'forest, farm',     region: 'Europe',         size: 'Small' },
-    { name: 'crocodile', img: 'Animals/crocodile.png', cls: 'Reptile',   diet: 'meat',            habitat: 'river',            region: 'Africa',         size: 'Big' },
-    { name: 'cat',       img: 'Animals/cat.png',       cls: 'Mammal',    diet: 'meat',            habitat: 'home, city',       region: 'Everywhere',     size: 'Small' },
-    { name: 'turtle',    img: 'Animals/turtle.png',    cls: 'Reptile',   diet: 'plants and meat', habitat: 'ocean, pond',      region: 'Everywhere',     size: 'Medium' },
+    A('duck',      'Animals/Duck.png',      'Bird',      [P, M], ['pond', 'farm'],              ALL, 2),
+    A('chicken',   'Animals/Chicken.png',   'Bird',      [P, M], ['farm'],                      ALL, 2),
+    A('goose',     'Animals/Goose.png',     'Bird',      [P],    ['pond', 'farm'],              ['Europe', 'Asia', 'North America'], 3),
+    A('bird',      'Animals/bird.png',      'Bird',      [P, M], ['city', 'forest', 'farm'],    ALL, 1),
+    A('penguin',   'Animals/penguin.png',   'Bird',      [M],    ['ice', 'ocean'],              ['Antarctica'], 3),
+    A('cow',       'Animals/Cow.png',       'Mammal',    [P],    ['farm'],                      ALL, 4),
+    A('pig',       'Animals/Pig.png',       'Mammal',    [P, M], ['farm'],                      ALL, 3),
+    A('sheep',     'Animals/Sheep.png',     'Mammal',    [P],    ['farm', 'mountains'],         ALL, 3),
+    A('goat',      'Animals/Goat.png',      'Mammal',    [P],    ['farm', 'mountains'],         ALL, 3),
+    A('horse',     'Animals/Horse.png',     'Mammal',    [P],    ['farm', 'grassland'],         ALL, 4),
+    A('dog',       'Animals/dog.png',       'Mammal',    [P, M], ['home', 'city', 'farm'],      ALL, 3),
+    A('cat',       'Animals/cat.png',       'Mammal',    [M],    ['home', 'city'],              ALL, 2),
+    A('hamster',   'Animals/hamster.png',   'Mammal',    [P],    ['home'],                      ALL, 1),
+    A('mouse',     'Animals/mouse.png',     'Mammal',    [P, M], ['home', 'city', 'farm'],      ALL, 1),
+    A('rabbit',    'Animals/rabbit.png',    'Mammal',    [P],    ['farm', 'forest', 'grassland'], ['Europe', 'Asia', 'North America'], 2),
+    A('bear',      'Animals/bear.png',      'Mammal',    [P, M], ['forest', 'mountains'],       ['Europe', 'Asia', 'North America'], 4),
+    A('panda',     'Animals/panda.png',     'Mammal',    [P],    ['forest', 'mountains'],       ['Asia'], 4),
+    A('koala',     'Animals/koala.png',     'Mammal',    [P],    ['forest'],                    ['Australia'], 2),
+    A('kangaroo',  'Animals/kangaroo.png',  'Mammal',    [P],    ['grassland', 'desert'],       ['Australia'], 4),
+    A('monkey',    'Animals/monkey.png',    'Mammal',    [P, M], ['jungle', 'forest'],          ['Africa', 'Asia', 'South America'], 2),
+    A('gorilla',   'Animals/gorilla.png',   'Mammal',    [P],    ['jungle'],                    ['Africa'], 4),
+    A('lion',      'Animals/lion.png',      'Mammal',    [M],    ['savanna'],                   ['Africa'], 4),
+    A('tiger',     'Animals/tiger.png',     'Mammal',    [M],    ['jungle', 'forest'],          ['Asia'], 4),
+    A('elephant',  'Animals/elephant.png',  'Mammal',    [P],    ['savanna', 'jungle'],         ['Africa', 'Asia'], 5),
+    A('giraffe',   'Animals/giraffe.png',   'Mammal',    [P],    ['savanna'],                   ['Africa'], 5),
+    A('zebra',     'Animals/zebra.png',     'Mammal',    [P],    ['savanna', 'grassland'],      ['Africa'], 4),
+    A('hippo',     'Animals/hippo.png',     'Mammal',    [P],    ['river'],                     ['Africa'], 5),
+    A('camel',     'Animals/camel.png',     'Mammal',    [P],    ['desert'],                    ['Africa', 'Asia'], 4),
+    A('frog',      'Animals/frog.png',      'Amphibian', [M],    ['pond', 'forest', 'jungle'],  ALL, 1),
+    A('snake',     'Animals/snake.png',     'Reptile',   [M],    ['desert', 'forest', 'jungle'], ALL, 3),
+    A('lizard',    'Animals/lizard.png',    'Reptile',   [M],    ['desert', 'forest'],          ALL, 2),
+    A('crocodile', 'Animals/crocodile.png', 'Reptile',   [M],    ['river'],                     ['Africa', 'Asia', 'Australia', 'North America', 'South America'], 4),
+    A('turtle',    'Animals/turtle.png',    'Reptile',   [P, M], ['ocean', 'pond'],             ALL, 3),
+    A('fish',      'Animals/fish.png',      'Fish',      [P, M], ['ocean', 'river'],            ALL, 2),
 ];
-
-const CLUE_STYLES = [
-    ['Class',   'fa-paw',        'bg-sky-50 border-sky-200 text-sky-800'],
-    ['Diet',    'fa-utensils',   'bg-rose-50 border-rose-200 text-rose-800'],
-    ['Habitat', 'fa-tree',       'bg-emerald-50 border-emerald-200 text-emerald-800'],
-    ['Region',  'fa-earth-africa','bg-violet-50 border-violet-200 text-violet-800'],
-    ['Size',    'fa-ruler',      'bg-amber-50 border-amber-200 text-amber-800'],
-];
-const KEYS = ['cls', 'diet', 'habitat', 'region', 'size'];
+const MAX_TRIES = 8;
 
 const $ = (id) => document.getElementById(id);
-let order, idx, score, streak, locked;
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const showList = (arr) => arr.length >= 6 ? 'Everywhere' : arr.map((x, i) => i ? x : cap(x)).join(', ');
+const showDiet = (d) => d.length === 2 ? 'Plants and meat' : cap(d[0]);
+const compare = (a, b) => {
+    const common = a.filter(x => b.includes(x)).length;
+    return common === 0 ? 'r' : (common === a.length && common === b.length ? 'g' : 'y');
+};
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+let targets, idx, score, tries, tried, secret, done;
+
+$('animals').innerHTML = ANIMALS.map(a => a.name).sort().map(n => `<option value="${n}">`).join('');
 
 function startGame() {
-    order = shuffle(ANIMALS); idx = 0; score = 0; streak = 0;
+    targets = shuffle(ANIMALS).slice(0, 15); idx = 0; score = 0;
     $('score').textContent = 0;
     $('start').classList.add('hidden'); $('end').classList.add('hidden'); $('game').classList.remove('hidden');
-    showRound();
+    startRound();
 }
 
-function showRound() {
-    const a = order[idx]; locked = false;
-    $('round').textContent = idx + 1;
+function startRound() {
+    secret = targets[idx]; tries = 0; tried = new Set(); done = false;
+    $('round').textContent = idx + 1; $('tries').textContent = 0;
     $('bar').style.width = (idx / 15 * 100) + '%';
-    $('streak').innerHTML = streak >= 2 ? `<i class="fa-solid fa-fire text-orange-500"></i> ${streak} in a row` : '';
-    $('feedback').textContent = ''; $('reveal').classList.add('hidden'); $('nextBtn').classList.add('hidden');
-
-    $('clues').innerHTML = KEYS.map((k, i) => {
-        const [label, icon, style] = CLUE_STYLES[i];
-        return `<div class="clue rounded-xl border-2 px-3 py-2 ${style}" style="animation-delay:${i * 90}ms">
-            <div class="text-[11px] font-extrabold uppercase tracking-wide opacity-70"><i class="fa-solid ${icon}"></i> ${label}</div>
-            <div class="font-heading text-lg leading-tight">${a[k]}</div></div>`;
-    }).join('');
-
-    // 3 wrong answers: prefer animals of the same class, but never one with identical clues
-    const others = shuffle(ANIMALS.filter(o => o !== a));
-    others.sort((x, y) => (y.cls === a.cls) - (x.cls === a.cls));
-    const wrong = shuffle(others.slice(0, 6)).slice(0, 3);
-    $('options').innerHTML = shuffle([a, ...wrong]).map(o =>
-        `<button data-name="${o.name}" class="opt py-3 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-teal-400 hover:bg-teal-50 font-heading text-xl capitalize transition">${o.name}</button>`
-    ).join('');
-    document.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(b));
+    $('rows').innerHTML = ''; $('msg').textContent = ''; $('result').classList.add('hidden');
+    $('guess').value = ''; $('guess').disabled = false; $('giveUp').classList.remove('hidden');
+    $('guess').focus();
 }
 
-function answer(btn) {
-    if (locked) return; locked = true;
-    const a = order[idx], ok = btn.dataset.name === a.name;
-    document.querySelectorAll('.opt').forEach(b => {
-        b.disabled = true;
-        if (b.dataset.name === a.name) b.className = 'opt py-3 rounded-2xl border-2 border-emerald-500 bg-emerald-100 font-heading text-xl capitalize';
-    });
-    if (ok) { score++; streak++; $('score').textContent = score; $('feedback').innerHTML = `<span class="text-emerald-600">Yes! It is a ${a.name}!</span>`; }
-    else { streak = 0; btn.className = 'opt shake py-3 rounded-2xl border-2 border-rose-400 bg-rose-100 font-heading text-xl capitalize'; $('feedback').innerHTML = `<span class="text-rose-600">Not quite. It is a ${a.name}.</span>`; }
-    $('revealImg').src = a.img; $('revealImg').alt = a.name; $('reveal').classList.remove('hidden');
-    $('nextBtn').textContent = idx === 14 ? 'See results' : 'Next';
+function cell(cls, text, delay) { return `<div class="cell ${cls}" style="animation-delay:${delay}ms">${text}</div>`; }
+
+function submitGuess(e) {
+    e.preventDefault();
+    if (done) return;
+    const name = $('guess').value.trim().toLowerCase();
+    const g = ANIMALS.find(a => a.name === name);
+    if (!g) { $('msg').textContent = name ? `"${name}" is not in the list. Pick an animal from the hints.` : ''; return; }
+    if (tried.has(name)) { $('msg').textContent = `You already tried ${name}.`; return; }
+    tried.add(name); tries++; $('tries').textContent = tries; $('msg').textContent = ''; $('guess').value = '';
+
+    const win = g === secret;
+    const sizeCls = g.size === secret.size ? 'g' : 'r';
+    const arrow = g.size < secret.size ? ' ↑' : g.size > secret.size ? ' ↓' : '';
+    const row = document.createElement('div');
+    row.className = 'grid-row';
+    row.innerHTML =
+        cell(win ? 'g name' : 'r name', (win ? '🎉 ' : '') + cap(g.name), 0) +
+        cell(g.cls === secret.cls ? 'g' : 'r', g.cls, 100) +
+        cell(compare(g.diet, secret.diet), showDiet(g.diet), 200) +
+        cell(compare(g.habitat, secret.habitat), showList(g.habitat), 300) +
+        cell(compare(g.region, secret.region), showList(g.region), 400) +
+        cell(sizeCls, SIZES[g.size] + arrow, 500);
+    $('rows').prepend(row);
+
+    if (win) { score++; $('score').textContent = score; finishRound(true); }
+    else if (tries >= MAX_TRIES) finishRound(false);
+}
+
+function finishRound(won) {
+    done = true; $('guess').disabled = true; $('giveUp').classList.add('hidden');
+    $('resultImg').src = secret.img; $('resultImg').alt = secret.name;
+    $('resultText').textContent = won ? `Yes! It is a ${secret.name}! (${tries} ${tries === 1 ? 'try' : 'tries'})` : `The secret animal is a ${secret.name}.`;
     $('nextBtn').innerHTML = (idx === 14 ? 'See results' : 'Next') + ' <i class="fa-solid fa-arrow-right"></i>';
-    $('nextBtn').classList.remove('hidden');
+    $('result').classList.remove('hidden');
 }
 
-function next() {
-    if (idx === 14) return finish();
-    idx++; showRound();
-}
+function next() { if (idx === 14) return finish(); idx++; startRound(); }
 
 function finish() {
     $('game').classList.add('hidden'); $('end').classList.remove('hidden');
-    $('bar').style.width = '100%';
     $('finalScore').textContent = score;
-    const [emoji, msg] = score >= 13 ? ['🏆', 'Amazing! You know your animals.'] : score >= 9 ? ['🌟', 'Great job! Try again for a perfect score.'] : score >= 5 ? ['🐾', 'Good start. Read the clues again and play one more time.'] : ['🐣', 'Keep going. Every round teaches you a new word.'];
+    const [emoji, msg] = score >= 13 ? ['🏆', 'Amazing! You know your animals.'] : score >= 9 ? ['🌟', 'Great job! Try again for a perfect score.'] : score >= 5 ? ['🐾', 'Good start. Play one more time.'] : ['🐣', 'Keep going. Every round teaches you new words.'];
     $('endEmoji').textContent = emoji; $('endMsg').textContent = msg;
 }
 
+$('form').onsubmit = submitGuess;
 $('startBtn').onclick = startGame; $('againBtn').onclick = startGame; $('nextBtn').onclick = next;
+$('giveUp').onclick = () => { if (!done) finishRound(false); };
 </script>
 </body>
 </html>
