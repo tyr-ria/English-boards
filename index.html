@@ -1241,6 +1241,8 @@
                 container.dataset.arrowsBound = '1';
                 container.addEventListener('scroll', updateTabArrows, { passive: true });
                 window.addEventListener('resize', updateTabArrows);
+                // Portal starts hidden behind the lock screen, so re-measure when it becomes visible
+                if (window.ResizeObserver) new ResizeObserver(updateTabArrows).observe(container);
             }
             updateTabArrows();
         }
@@ -1452,6 +1454,7 @@
         function unlockPortal() {
             document.getElementById('teacher-lock-screen').classList.add('hidden');
             document.getElementById('portal-main').classList.remove('hidden');
+            updateTabArrows();
             document.getElementById('portal-footer').classList.remove('hidden');
             document.getElementById('teacher-pass-error').classList.add('hidden');
             document.getElementById('teacher-pass-input').value = '';
