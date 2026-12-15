@@ -37,7 +37,8 @@
     "animals_review_board.html": { title: "Animal Review Safari", grammar: "Animals Vocabulary Review (Pets, Farm, Wild) • A0" },
     "mr_marcels_art_studio.html": { title: "Mr. Marcel's Art Studio", grammar: "Colors & Listening • A0" },
     "the_world_inside_out_interactive_board.html": { title: "The World Inside Out: Countries", grammar: "World Countries & Facts • A0–A1" },
-    "jobs_articles_a_an.html": { title: "Jobopolis: Jobs & Articles (A / An)", grammar: "Jobs & Articles a/an • Starter A0" }
+    "jobs_articles_a_an.html": { title: "Jobopolis: Jobs & Articles (A / An)", grammar: "Jobs & Articles a/an • Starter A0" },
+    "feelings_feel_feels.html": { title: "BloxMood HQ: Feelings (Feel / Feels)", grammar: "Feelings & I/We/They feel, He/She feels • Beginner" }
   };
 
   var IGNORED_DEFAULT_NAMES = {
@@ -59,7 +60,10 @@
     "student name": true,
     "steve the champion": true,
     "super explorer": true,
-    "junior cadet": true
+    "junior cadet": true,
+    "mood operator": true,
+    "chief mood operator": true,
+    "blox operator": true
   };
 
   function pad2(n) {

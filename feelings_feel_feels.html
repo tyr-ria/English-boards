@@ -1,0 +1,3595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloxMood HQ: Feelings (Feel / Feels) — Beginner</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6.4.0 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-dark: #3730A3;
+            --secondary: #0EA5E9;
+            --secondary-dark: #0369A1;
+            --accent: #F59E0B;
+            --accent-dark: #B45309;
+            --background: #F4F6FF;
+            --surface: #FFFFFF;
+            --ink: #1E1B4B;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--background);
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(79, 70, 229, 0.12) 0%, transparent 36%),
+                radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.14) 0%, transparent 38%),
+                radial-gradient(circle at 50% 92%, rgba(245, 158, 11, 0.10) 0%, transparent 40%),
+                linear-gradient(to right, rgba(79, 70, 229, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(79, 70, 229, 0.045) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+            color: var(--ink);
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Tactile 3D Roblox Stud Buttons & Bricks */
+        .blox-btn {
+            min-height: 48px;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .blox-btn:active:not(:disabled) {
+            transform: translateY(3px);
+        }
+
+        .blox-stud-top {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.35) 22%, transparent 25%);
+            background-size: 16px 16px;
+        }
+
+        /* Inside-Out Glowing 3D Memory Orbs */
+        .mood-orb {
+            position: relative;
+            border-radius: 9999px;
+            box-shadow:
+                inset -6px -8px 14px rgba(15, 23, 42, 0.28),
+                inset 6px 6px 14px rgba(255, 255, 255, 0.65),
+                0 6px 18px var(--orb-glow, rgba(79, 70, 229, 0.35));
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .mood-orb::after {
+            content: '';
+            position: absolute;
+            top: 14%;
+            left: 18%;
+            width: 30%;
+            height: 22%;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.72);
+            transform: rotate(-28deg);
+            pointer-events: none;
+        }
+
+        /* Speaking Visual Equalizer */
+        @keyframes eqPulse {
+            0%, 100% { transform: scaleY(0.45); }
+            50% { transform: scaleY(1.15); }
+        }
+        .speaking-bar {
+            width: 3px;
+            height: 14px;
+            border-radius: 9999px;
+            background: currentColor;
+            animation: eqPulse 0.65s ease-in-out infinite;
+            transform-origin: bottom;
+        }
+        .speaking-bar:nth-child(2) { animation-delay: 0.15s; }
+        .speaking-bar:nth-child(3) { animation-delay: 0.30s; }
+
+        /* Micro-animations */
+        @keyframes popIn {
+            0% { transform: scale(0.84); opacity: 0; }
+            65% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop { animation: popIn 0.34s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+        @keyframes shakeErr {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+        .animate-shake { animation: shakeErr 0.42s ease-in-out; }
+
+        @keyframes orbLaunch {
+            0% { transform: translateY(18px) scale(0.6); opacity: 0; }
+            60% { transform: translateY(-6px) scale(1.12); opacity: 1; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .animate-orb-launch { animation: orbLaunch 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-float { animation: floatSlow 3.2s ease-in-out infinite; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* =========================================================
+         * CERTIFICATE FRAME & SAFE ZONE (Certificates/Feelings.jpeg 2336x1752 => 4:3)
+         * Safe Zone geometry:
+         *   y=29.5%..60% has full 54% clear width (x=23%..77%)
+         *   y=61%..87% (between Leo on left & Mia on right) has 38% clear width (x=31%..69%)
+         * ========================================================= */
+        .mood-cert-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            container-type: inline-size;
+            background-color: #FFFDF7;
+        }
+        .mood-cert-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+            pointer-events: none;
+            user-select: none;
+        }
+        .mood-cert-safe-zone {
+            position: absolute;
+            top: 30%;
+            bottom: 14%;
+            left: 23.5%;
+            right: 23.5%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+            z-index: 10;
+            padding: 0.4% 0.6%;
+            box-sizing: border-box;
+        }
+        .mood-cert-title {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-size: 2.9cqw;
+            line-height: 1.05;
+            color: var(--primary-dark);
+            margin: 0;
+        }
+        .mood-cert-subtitle {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-size: 1.1cqw;
+            line-height: 1.2;
+            color: var(--secondary-dark);
+            margin-top: 0.35%;
+        }
+        .mood-cert-lead {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            font-size: 1.08cqw;
+            color: #475569;
+            margin: 0 0 0.4% 0;
+        }
+        .mood-cert-name {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 3.2cqw;
+            line-height: 1.12;
+            color: var(--primary);
+            border-bottom: 0.3cqw dashed var(--accent);
+            padding: 0 3% 0.5%;
+            min-width: 56%;
+            max-width: 96%;
+            margin: 0 auto;
+            overflow-wrap: anywhere;
+        }
+        /* Narrowed lower section fits cleanly between Leo (x<30%) & Mia (x>70%) */
+        .mood-cert-lower {
+            width: 68%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.0cqw;
+        }
+        .mood-cert-panel {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.88);
+            border: 0.22cqw solid rgba(79, 70, 229, 0.26);
+            border-radius: 1.4cqw;
+            padding: 1.05cqw 1.4cqw;
+            box-sizing: border-box;
+            box-shadow: 0 0.3cqw 0.9cqw rgba(30, 27, 75, 0.08);
+        }
+        .mood-cert-desc {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            color: #1E293B;
+            font-size: 1.18cqw;
+            line-height: 1.28;
+            margin: 0;
+        }
+        .mood-cert-orbs {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7cqw;
+            margin-top: 0.7cqw;
+        }
+        .mood-cert-orb-dot {
+            width: 2.35cqw;
+            height: 2.35cqw;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15cqw;
+            box-shadow: inset -0.2cqw -0.25cqw 0.4cqw rgba(0, 0, 0, 0.25), inset 0.2cqw 0.2cqw 0.35cqw rgba(255, 255, 255, 0.75);
+        }
+        .mood-cert-footer {
+            width: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 6%;
+            box-sizing: border-box;
+        }
+        .mood-cert-sig {
+            width: 45%;
+            border-top: 0.16cqw solid #334155;
+            padding-top: 0.45cqw;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.02cqw;
+            font-weight: 800;
+            color: #1E293B;
+            line-height: 1.2;
+        }
+
+        /* Pure-CSS Luxury Neon HQ Certificate Theme */
+        .mood-cert-css-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 18% 20%, rgba(14, 165, 233, 0.16) 0%, transparent 42%),
+                radial-gradient(circle at 82% 20%, rgba(245, 158, 11, 0.18) 0%, transparent 42%),
+                radial-gradient(circle at 50% 85%, rgba(79, 70, 229, 0.16) 0%, transparent 48%),
+                linear-gradient(135deg, #FFFDF7 0%, #EEF2FF 55%, #ECFEFF 100%);
+            border: 1.2cqw solid var(--primary);
+            box-sizing: border-box;
+        }
+        .mood-cert-css-inner {
+            position: absolute;
+            inset: 2.1cqw;
+            border: 0.35cqw dashed var(--accent);
+            border-radius: 1.8cqw;
+            pointer-events: none;
+        }
+        .mood-cert-css-corner-orb {
+            position: absolute;
+            width: 5.2cqw;
+            height: 5.2cqw;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.3cqw;
+            box-shadow: inset -0.4cqw -0.5cqw 0.9cqw rgba(15, 23, 42, 0.25), inset 0.4cqw 0.4cqw 0.9cqw rgba(255, 255, 255, 0.75);
+        }
+        .mood-cert-frame.is-css-theme .mood-cert-safe-zone {
+            top: 12%;
+            bottom: 11%;
+            left: 12%;
+            right: 12%;
+        }
+        .mood-cert-frame.is-css-theme .mood-cert-lower {
+            width: 82%;
+        }
+        .mood-cert-frame.is-css-theme .mood-cert-title {
+            font-size: 3.8cqw;
+        }
+        .mood-cert-frame.is-css-theme .mood-cert-name {
+            font-size: 4.1cqw;
+        }
+
+        /* Single-Page Print Layout: Hide everything except the Certificate */
+        @media print {
+            @page {
+                size: landscape;
+                margin: 0;
+            }
+            html, body {
+                background: #FFFFFF !important;
+                background-image: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body * {
+                visibility: hidden !important;
+            }
+            #certificate-print-wrapper,
+            #certificate-print-wrapper * {
+                visibility: visible !important;
+            }
+            main {
+                max-width: none !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            #view-finale {
+                display: block !important;
+            }
+            #certificate-print-wrapper {
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                position: fixed;
+                inset: 0;
+                width: 100vw !important;
+                height: 100vh !important;
+                max-width: none !important;
+                margin: 0 !important;
+                padding: 6mm !important;
+                box-sizing: border-box;
+                background: #FFFFFF !important;
+            }
+            #certificate-print-wrapper .mood-cert-frame {
+                width: min(100%, calc((100vh - 12mm) * 4 / 3)) !important;
+                max-height: 100% !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[var(--background)] min-h-screen flex flex-col selection:bg-[var(--primary)] selection:text-white">
+
+    <!-- =========================================================
+         CONFETTI CANVAS OVERLAY (Grand Finale Celebration)
+    ========================================================== -->
+    <canvas id="confetti-canvas" class="fixed inset-0 z-[70] pointer-events-none hidden"></canvas>
+
+    <!-- =========================================================
+         INTRO STORY MODAL (2-3 Sentence Immersion, Click-Only Audio)
+    ========================================================== -->
+    <div id="intro-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="bg-[var(--surface)] w-full max-w-2xl rounded-3xl border-4 border-[var(--primary)] shadow-2xl overflow-hidden animate-pop">
+            <div class="bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--primary)] px-6 py-5 text-white blox-stud-top">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold uppercase tracking-wider">
+                        <i class="fa-solid fa-cubes"></i>
+                        <span>BloxMood HQ</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--accent)] text-slate-950 text-xs font-extrabold uppercase tracking-wider">
+                        Beginner
+                    </span>
+                </div>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold leading-tight">
+                    🎛️ Штаб-квартира Настроїв: Рятуємо Сфери Емоцій!
+                </h2>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-5">
+                <p id="intro-story-text" class="text-base sm:text-lg font-bold text-slate-700 leading-relaxed bg-indigo-50/70 border-2 border-indigo-200 rounded-2xl p-4">
+                    <!-- Populated from GAME_DATA.story.introUa -->
+                </p>
+
+                <!-- Clear Visual Mission Checklist (External Support) -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+                    <div class="rounded-2xl bg-sky-50 border-2 border-sky-200 p-3.5 flex items-start gap-2.5">
+                        <span class="text-2xl leading-none">🔮</span>
+                        <div>
+                            <div class="font-heading font-bold text-sm text-[var(--secondary-dark)]">1. Хаб Емоцій</div>
+                            <p class="text-xs font-bold text-slate-600">Відкрий і прослухай 10 сфер</p>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-amber-50 border-2 border-amber-200 p-3.5 flex items-start gap-2.5">
+                        <span class="text-2xl leading-none">⚡</span>
+                        <div>
+                            <div class="font-heading font-bold text-sm text-[var(--accent-dark)]">2. Полігон (5 ігор)</div>
+                            <p class="text-xs font-bold text-slate-600">Тренуй feel / feels без підказок</p>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-indigo-50 border-2 border-indigo-200 p-3.5 flex items-start gap-2.5">
+                        <span class="text-2xl leading-none">🏆</span>
+                        <div>
+                            <div class="font-heading font-bold text-sm text-[var(--primary-dark)]">3. Гранд-Фінал</div>
+                            <p class="text-xs font-bold text-slate-600">Збери 6 бейджів ➔ сертифікат</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+                    <button
+                        type="button"
+                        onclick="playIntroAudio()"
+                        class="blox-btn px-5 py-3 rounded-2xl bg-[var(--secondary)] hover:bg-sky-400 text-white font-heading font-bold text-base shadow-[0_4px_0_var(--secondary-dark)] flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <i class="fa-solid fa-volume-high"></i>
+                        <span>Привітальне аудіо (EN)</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="closeIntroModal()"
+                        class="blox-btn px-6 py-3 rounded-2xl bg-[var(--accent)] hover:bg-amber-400 text-slate-950 font-heading font-bold text-lg shadow-[0_4px_0_var(--accent-dark)] flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <span>🚀 Почати зміну в HQ!</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         STICKY HQ TOP BAR & NAVIGATION
+    ========================================================== -->
+    <header class="sticky top-0 z-40 bg-[var(--primary)] text-white shadow-lg border-b-4 border-[var(--primary-dark)]">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Title + Question Header Prompt -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[var(--accent)] to-orange-500 border-2 border-white/60 shadow-md flex items-center justify-center text-2xl shrink-0">
+                    🎛️
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="font-heading text-lg sm:text-xl font-bold tracking-tight truncate">
+                            BloxMood HQ: Feelings
+                        </h1>
+                        <span class="px-2 py-0.5 rounded-full bg-white/20 text-[11px] font-extrabold uppercase tracking-wider">
+                            Beginner
+                        </span>
+                    </div>
+                    <p class="text-xs font-bold text-indigo-100 truncate">
+                        How do you feel? &bull; How does he/she feel?
+                    </p>
+                </div>
+            </div>
+
+            <!-- Live Speaking Indicator + Counters + Controls -->
+            <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+                <!-- Speech Indicator -->
+                <div
+                    id="speech-indicator"
+                    class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-xs shadow"
+                    aria-live="polite"
+                >
+                    <span class="inline-flex items-end gap-0.5 h-3.5">
+                        <span class="speaking-bar"></span>
+                        <span class="speaking-bar"></span>
+                        <span class="speaking-bar"></span>
+                    </span>
+                    <span>Speaking...</span>
+                </div>
+
+                <!-- Orbs Counter -->
+                <div class="px-3 py-1.5 rounded-xl bg-black/25 border border-white/25 flex items-center gap-1.5 text-sm font-extrabold" title="Зібрано Сфер Спогадів">
+                    <span>🔮</span>
+                    <span id="hud-orbs">0</span>
+                </div>
+
+                <!-- Badges Counter -->
+                <div class="px-3 py-1.5 rounded-xl bg-black/25 border border-white/25 flex items-center gap-1.5 text-sm font-extrabold" title="Зібрано Бейджів">
+                    <span>🏅</span>
+                    <span id="hud-badges">0</span><span>/6</span>
+                </div>
+
+                <!-- Story Reopen Button -->
+                <button
+                    type="button"
+                    onclick="openIntroModal()"
+                    class="min-h-[40px] px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition"
+                    title="Відкрити передісторію"
+                >
+                    <i class="fa-solid fa-book-open"></i>
+                    <span class="hidden sm:inline">Сюжет</span>
+                </button>
+
+                <!-- Mute Button -->
+                <button
+                    type="button"
+                    id="mute-btn"
+                    onclick="toggleMute()"
+                    class="min-h-[40px] px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition"
+                    title="Увімкнути або вимкнути звук"
+                >
+                    <i id="mute-icon" class="fa-solid fa-volume-high"></i>
+                </button>
+
+                <!-- Reset Button -->
+                <button
+                    type="button"
+                    onclick="confirmResetProgress()"
+                    class="min-h-[40px] px-3 py-1.5 rounded-xl bg-rose-500/80 hover:bg-rose-500 border border-rose-300/60 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition"
+                    title="Почати спочатку"
+                >
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 4 Main Navigation Tabs -->
+        <nav class="bg-[var(--primary-dark)]/90 border-t border-white/15">
+            <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" onclick="switchTab('hub')" id="nav-tab-hub" class="blox-btn rounded-xl px-3 py-2 font-heading font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+                    <span>🔮</span>
+                    <span>Сюжетний Хаб</span>
+                </button>
+                <button type="button" onclick="switchTab('arena')" id="nav-tab-arena" class="blox-btn rounded-xl px-3 py-2 font-heading font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+                    <span>🎮</span>
+                    <span>Полігон (5 Ігор)</span>
+                </button>
+                <button type="button" onclick="switchTab('badges')" id="nav-tab-badges" class="blox-btn rounded-xl px-3 py-2 font-heading font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+                    <span>🏅</span>
+                    <span>Досягнення</span>
+                </button>
+                <button type="button" onclick="switchTab('finale')" id="nav-tab-finale" class="blox-btn rounded-xl px-3 py-2 font-heading font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+                    <span>🏆</span>
+                    <span>Гранд-Фінал</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Badge Unlock Notification Banner -->
+    <div id="badge-toast" class="no-print hidden fixed bottom-5 right-4 left-4 sm:left-auto sm:w-96 z-50 bg-indigo-950 text-white border-4 border-[var(--accent)] rounded-3xl p-4 shadow-2xl animate-pop">
+        <div class="flex items-center gap-3">
+            <span id="badge-toast-icon" class="text-4xl shrink-0">🏅</span>
+            <div class="flex-1 min-w-0">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Новий бейдж розблоковано!</div>
+                <div id="badge-toast-title" class="font-heading text-lg font-bold truncate">Badge</div>
+                <div id="badge-toast-sub" class="text-xs font-bold text-indigo-100"></div>
+            </div>
+            <button type="button" onclick="dismissBadgeToast()" class="px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer">✕</button>
+        </div>
+        <div id="badge-toast-action" class="hidden mt-3">
+            <button type="button" onclick="dismissBadgeToast();switchTab('finale');" class="blox-btn w-full rounded-xl bg-[var(--accent)] hover:bg-amber-400 text-slate-950 font-heading font-bold text-sm cursor-pointer">
+                🏆 Відкрити Гранд-Фінал!
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MAIN CONTENT SHELL
+    ========================================================== -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-6">
+
+        <!-- =====================================================
+             TAB 1: STORY HUB & VOCABULARY + LIVE CONSOLE
+        ====================================================== -->
+        <section id="view-hub" class="view-section space-y-6">
+
+            <!-- Mission Checklist Banner + Header Question Prompts -->
+            <div class="bg-[var(--surface)] rounded-3xl p-5 sm:p-6 border-4 border-[var(--secondary)] shadow-lg space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-[var(--secondary-dark)] text-xs font-extrabold uppercase tracking-wider">
+                            <i class="fa-solid fa-tower-broadcast"></i>
+                            <span>Крок 1 &bull; Сюжетний Хаб</span>
+                        </div>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-[var(--ink)]">
+                            Активація 10 Сфер Емоцій
+                        </h2>
+                        <p id="hub-story-banner" class="text-sm sm:text-base font-bold text-slate-600 max-w-2xl">
+                            <!-- Filled from GAME_DATA.story.hubTipUa -->
+                        </p>
+                    </div>
+
+                    <!-- Checklist Counter Pill -->
+                    <div class="bg-sky-50 border-2 border-[var(--secondary)] rounded-2xl px-4 py-3 flex items-center gap-3 shrink-0">
+                        <div class="w-11 h-11 rounded-full bg-[var(--secondary)] text-white flex items-center justify-center font-heading text-xl font-bold shadow">
+                            <span id="hub-explored-count">0</span>
+                        </div>
+                        <div>
+                            <div class="text-xs font-extrabold uppercase text-[var(--secondary-dark)]">Чекліст Сфер</div>
+                            <div class="font-heading font-bold text-base text-[var(--ink)]"><span id="hub-explored-label">0 / 10</span> перевірено</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Header Question Chips (Only in Headers, Click-to-Listen) -->
+                <div class="pt-3 border-t border-slate-100">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+                        🎙️ Питання оператора на пульті (натисни, щоб почути):
+                    </div>
+                    <div id="header-questions-bar" class="flex flex-wrap gap-2">
+                        <!-- Populated from GAME_DATA.story.headerQuestions -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Grammar Console: I/You/We/They FEEL vs He/She FEELS -->
+            <div class="bg-[var(--surface)] rounded-3xl p-5 sm:p-6 border-4 border-[var(--accent)] shadow-lg space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-[var(--accent-dark)] text-xs font-extrabold uppercase tracking-wider mb-1">
+                            ⚡ Головний Пульт Граматики
+                        </span>
+                        <h3 class="font-heading text-xl sm:text-2xl font-bold text-[var(--ink)]">
+                            Секрет кубика <span class="text-[var(--secondary-dark)]">FEEL</span> vs <span class="text-[var(--accent-dark)]">FEELS</span>
+                        </h3>
+                    </div>
+                    <p class="text-xs sm:text-sm font-extrabold text-slate-500">
+                        Обери героя і сферу, щоб почути живе речення!
+                    </p>
+                </div>
+
+                <!-- Two Side-by-Side Rule Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="rounded-2xl bg-sky-50 border-2 border-[var(--secondary)] p-4 flex items-center gap-4">
+                        <div class="px-4 py-2.5 rounded-2xl bg-[var(--secondary)] text-white font-heading font-bold text-xl shadow-[0_4px_0_var(--secondary-dark)] shrink-0">
+                            feel
+                        </div>
+                        <div>
+                            <div class="font-heading font-bold text-base text-[var(--ink)]">
+                                I &bull; You &bull; We &bull; They
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-600">
+                                Без хвостика <strong>-s</strong>! Наприклад: <em>I feel happy. We feel hungry.</em>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-amber-50 border-2 border-[var(--accent)] p-4 flex items-center gap-4">
+                        <div class="px-4 py-2.5 rounded-2xl bg-[var(--accent)] text-slate-950 font-heading font-bold text-xl shadow-[0_4px_0_var(--accent-dark)] shrink-0">
+                            feel<span class="underline decoration-2">s</span>
+                        </div>
+                        <div>
+                            <div class="font-heading font-bold text-base text-[var(--ink)]">
+                                He (Лео) &bull; She (Міа)
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-600">
+                                Один герой ➔ додаємо супер-кубик <strong>-s</strong>! <em>He feels fine. She feels cold.</em>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Sentence Mixer Console -->
+                <div class="rounded-2xl bg-indigo-950 text-white p-4 sm:p-5 space-y-4 shadow-inner">
+                    <div class="flex flex-wrap gap-2 justify-center" id="console-pronoun-bar">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4 bg-white/10 border border-white/15 rounded-2xl p-4">
+                        <div class="flex items-center gap-4">
+                            <img id="console-avatar-img" src="Feelings/Happy.png" alt="Mood Character" class="w-20 h-20 rounded-2xl bg-white p-1 object-contain shadow-md shrink-0">
+                            <div>
+                                <div id="console-sentence-en" class="font-heading text-2xl sm:text-3xl font-bold tracking-wide text-amber-300">
+                                    I feel happy.
+                                </div>
+                                <div id="console-sentence-ua" class="text-sm font-bold text-indigo-100 mt-0.5">
+                                    Я почуваюся щасливим.
+                                </div>
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            onclick="speakConsoleSentence()"
+                            class="blox-btn px-5 py-3 rounded-2xl bg-[var(--secondary)] hover:bg-sky-400 text-white font-heading font-bold text-base shadow-[0_4px_0_var(--secondary-dark)] flex items-center gap-2 cursor-pointer shrink-0 w-full md:w-auto justify-center"
+                        >
+                            <i class="fa-solid fa-volume-high"></i>
+                            <span>Озвучити речення</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10 Feeling Orb Cards Grid -->
+            <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-heading text-xl sm:text-2xl font-bold text-[var(--ink)]">
+                        🔮 10 Сфер Емоцій (натисни кожну картку!)
+                    </h3>
+                    <button
+                        type="button"
+                        onclick="switchTab('arena')"
+                        class="blox-btn px-5 py-2.5 rounded-2xl bg-[var(--primary)] hover:bg-indigo-500 text-white font-heading font-bold text-sm shadow-[0_4px_0_var(--primary-dark)] flex items-center gap-2 cursor-pointer"
+                    >
+                        <span>Перейти до 5 міні-ігор</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div id="vocab-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <!-- Populated from GAME_DATA.vocabulary -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 2: TRAINING ARENA (5 MINI-GAMES)
+        ====================================================== -->
+        <section id="view-arena" class="view-section hidden space-y-6">
+
+            <!-- Arena Header & Mission Selector Menu -->
+            <div id="arena-menu" class="space-y-5">
+                <div class="bg-[var(--surface)] rounded-3xl p-5 sm:p-6 border-4 border-[var(--primary)] shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-[var(--primary-dark)] text-xs font-extrabold uppercase tracking-wider mb-1">
+                            🎮 Тренувальний Полігон
+                        </span>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-[var(--ink)]">
+                            Обери місію на Пульті Настроїв
+                        </h2>
+                        <p class="text-sm font-bold text-slate-600">
+                            У кожній грі випадають <strong>5 випадкових завдань</strong> з великого банку. Помилився? Почитай підказку про правило і спробуй ще раз!
+                        </p>
+                    </div>
+                    <div class="px-4 py-2 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-emerald-800 text-xs font-extrabold uppercase tracking-wider shrink-0 w-fit">
+                        Без таймерів &bull; Друга спроба
+                    </div>
+                </div>
+
+                <!-- 5 Game Cards -->
+                <div id="arena-games-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Populated from GAME_DATA.gamesMeta -->
+                </div>
+            </div>
+
+            <!-- Active Game Stage -->
+            <div id="arena-stage" class="hidden space-y-5">
+                <!-- Stage Top Bar -->
+                <div class="bg-[var(--surface)] rounded-3xl p-4 sm:p-5 border-4 border-[var(--primary)] shadow-lg space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <button
+                            type="button"
+                            onclick="exitGameStage()"
+                            class="blox-btn px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 text-slate-700 font-heading font-bold text-sm flex items-center gap-2 cursor-pointer"
+                        >
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Усі ігри</span>
+                        </button>
+
+                        <div class="flex items-center gap-2.5 text-center">
+                            <span id="stage-game-icon" class="text-2xl">🎮</span>
+                            <div>
+                                <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Місія Полігону</div>
+                                <h3 id="stage-game-title" class="font-heading text-lg sm:text-xl font-bold text-[var(--ink)]">Game</h3>
+                            </div>
+                        </div>
+
+                        <div class="px-4 py-2 rounded-2xl bg-indigo-50 border-2 border-[var(--primary)] font-heading font-bold text-sm sm:text-base text-[var(--primary-dark)]">
+                            Завдання <span id="stage-q-num">1</span> / <span id="stage-q-total">5</span>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                        <div id="stage-progress-bar" class="h-full bg-gradient-to-r from-[var(--secondary)] via-[var(--primary)] to-[var(--accent)] transition-all duration-300" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Game Mount -->
+                <div id="game-mount" class="bg-[var(--surface)] rounded-3xl p-5 sm:p-8 border-4 border-[var(--secondary)] shadow-xl min-h-[380px]">
+                    <!-- Active mini-game rendered here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 3: ACHIEVEMENTS (6 GRADUAL BADGES)
+        ====================================================== -->
+        <section id="view-badges" class="view-section hidden space-y-6">
+            <div class="bg-[var(--surface)] rounded-3xl p-6 sm:p-8 border-4 border-[var(--accent)] shadow-lg text-center space-y-6">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-[var(--accent-dark)] text-xs font-extrabold uppercase tracking-wider mb-1">
+                        🏅 Система Досягнень
+                    </span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-[var(--ink)]">
+                        Значки Головного Оператора
+                    </h2>
+                    <p class="text-sm sm:text-base font-bold text-slate-600 mt-1">
+                        Розблокуй усі <strong>6 бейджів</strong>, щоб відкрити Секретний Сейф Гранд-Фіналу та надрукувати сертифікат!
+                    </p>
+                </div>
+
+                <!-- Visual Checklist Bar -->
+                <div class="max-w-xl mx-auto bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 space-y-2">
+                    <div class="flex items-center justify-between text-sm font-extrabold text-[var(--accent-dark)]">
+                        <span>Прогрес Сейфу Гранд-Фіналу</span>
+                        <span id="badges-progress-text">0 / 6</span>
+                    </div>
+                    <div class="w-full h-4 bg-white rounded-full overflow-hidden border border-amber-300">
+                        <div id="badges-progress-bar" class="h-full bg-gradient-to-r from-[var(--accent)] to-emerald-500 transition-all duration-500" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <div id="badges-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-left">
+                    <!-- Populated from GAME_DATA.badges -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 4: GRAND FINALE (LOCKED UNTIL 6/6 BADGES -> CERTIFICATE + PRINT)
+        ====================================================== -->
+        <section id="view-finale" class="view-section hidden space-y-6">
+
+            <!-- Vault Locked State (< 6 Badges) -->
+            <div id="finale-locked-panel" class="no-print bg-[var(--surface)] rounded-3xl p-6 sm:p-10 border-4 border-[var(--primary)] shadow-xl text-center space-y-5">
+                <div class="w-24 h-24 mx-auto rounded-3xl bg-indigo-100 border-4 border-[var(--primary)] flex items-center justify-center text-5xl shadow-inner animate-float">
+                    🔒
+                </div>
+                <h2 class="font-heading text-3xl font-bold text-[var(--ink)]">
+                    Сейф Гранд-Фіналу ще зачинено!
+                </h2>
+                <p class="text-base font-bold text-slate-600 max-w-xl mx-auto">
+                    Щоб відкрити іменний Сертифікат Головного Оператора BloxMood HQ, спочатку збери всі <strong>6 бейджів</strong>. Ось що ще залишилось:
+                </p>
+
+                <div id="finale-lock-checklist" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-w-3xl mx-auto text-left">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Unlocked Grand Finale Panel (6/6 Badges) -->
+            <div id="finale-unlocked-panel" class="hidden space-y-6">
+
+                <!-- Controls (Hidden when printing) -->
+                <div class="no-print bg-[var(--surface)] rounded-3xl p-5 sm:p-6 border-4 border-[var(--accent)] shadow-lg space-y-5">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wider mb-1">
+                                🎉 Усі 6 бейджів зібрано!
+                            </span>
+                            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-[var(--ink)]">
+                                🏆 Твій Іменний Сертифікат BloxMood HQ!
+                            </h2>
+                            <p class="text-sm font-bold text-slate-600">
+                                Впиши своє ім'я, обери стиль оформлення і натисни <strong>Print / Save as PDF</strong>!
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button
+                                type="button"
+                                onclick="celebrateFinale()"
+                                class="blox-btn px-5 py-3 rounded-2xl bg-[var(--accent)] hover:bg-amber-400 text-slate-950 font-heading font-bold text-base shadow-[0_4px_0_var(--accent-dark)] flex items-center gap-2 cursor-pointer"
+                            >
+                                <span>🎉 Салют!</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                onclick="printCertificate()"
+                                class="blox-btn px-6 py-3 rounded-2xl bg-[var(--primary)] hover:bg-indigo-500 text-white font-heading font-bold text-base sm:text-lg shadow-[0_4px_0_var(--primary-dark)] flex items-center gap-2 cursor-pointer"
+                            >
+                                <i class="fa-solid fa-print"></i>
+                                <span>Print / Save as PDF</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="student-name" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
+                                Ім'я для сертифіката
+                            </label>
+                            <input
+                                id="student-name"
+                                type="text"
+                                maxlength="32"
+                                placeholder="Введи своє ім'я..."
+                                class="w-full min-h-[48px] px-4 py-3 rounded-2xl border-2 border-[var(--secondary)] bg-sky-50/40 font-heading font-bold text-lg text-[var(--ink)] focus:outline-none focus:border-[var(--primary)]"
+                            />
+                        </div>
+
+                        <div>
+                            <span class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
+                                Стиль сертифіката
+                            </span>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button
+                                    type="button"
+                                    id="cert-theme-btn-blox_party"
+                                    onclick="setCertTheme('blox_party')"
+                                    class="blox-btn px-3 py-2.5 rounded-2xl border-2 font-heading font-bold text-sm cursor-pointer flex items-center justify-center gap-2"
+                                >
+                                    <span>🎨 Ілюстрований</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    id="cert-theme-btn-neon_css"
+                                    onclick="setCertTheme('neon_css')"
+                                    class="blox-btn px-3 py-2.5 rounded-2xl border-2 font-heading font-bold text-sm cursor-pointer flex items-center justify-center gap-2"
+                                >
+                                    <span>✨ Неоновий CSS</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Printable Certificate Card -->
+                <div id="certificate-print-wrapper" class="max-w-4xl mx-auto">
+                    <div id="certificate-card" class="mood-cert-frame rounded-3xl shadow-2xl border-4 border-[var(--accent)]">
+                        <!-- Illustrated Background (Certificates/Feelings.jpeg) -->
+                        <img
+                            id="cert-bg-img"
+                            src="Certificates/Feelings.jpeg"
+                            alt="BloxMood Certificate Frame"
+                            class="mood-cert-bg"
+                            onerror="handleCertImgError()"
+                        >
+
+                        <!-- Pure-CSS Luxury Frame Layer (Shown when neon_css theme selected or image fallback) -->
+                        <div id="cert-css-layer" class="mood-cert-css-bg hidden">
+                            <div class="mood-cert-css-inner"></div>
+                            <div class="mood-cert-css-corner-orb" style="top:3.5cqw;left:3.5cqw;background:#FACC15;">😄</div>
+                            <div class="mood-cert-css-corner-orb" style="top:3.5cqw;right:3.5cqw;background:#38BDF8;">❄️</div>
+                            <div class="mood-cert-css-corner-orb" style="bottom:3.5cqw;left:3.5cqw;background:#FB923C;">🍕</div>
+                            <div class="mood-cert-css-corner-orb" style="bottom:3.5cqw;right:3.5cqw;background:#A855F7;">⚡</div>
+                        </div>
+
+                        <!-- Text & Orbs Safe Zone -->
+                        <div class="mood-cert-safe-zone">
+                            <div class="w-full">
+                                <h2 class="mood-cert-title">CERTIFICATE OF ACHIEVEMENT</h2>
+                                <div class="mood-cert-subtitle">BloxMood HQ &bull; Beginner Level</div>
+                            </div>
+
+                            <div class="w-full flex flex-col items-center">
+                                <p class="mood-cert-lead">This award is proudly presented to</p>
+                                <div id="cert-name-display" class="mood-cert-name">
+                                    Chief Mood Operator
+                                </div>
+                            </div>
+
+                            <!-- Narrowed Lower Block: fits cleanly between Leo and Mia on Feelings.jpeg -->
+                            <div class="mood-cert-lower">
+                                <div class="mood-cert-panel">
+                                    <p class="mood-cert-desc">
+                                        For mastering <strong>10 Feelings</strong> &amp; <strong>feel / feels</strong> across all 5 Core Memory Islands!
+                                    </p>
+                                    <div id="cert-orb-gems" class="mood-cert-orbs">
+                                        <!-- 6 glowing mini orbs rendered by JS -->
+                                    </div>
+                                </div>
+
+                                <div class="mood-cert-footer">
+                                    <div class="mood-cert-sig text-left">
+                                        Date: <span id="cert-date-display">—</span>
+                                    </div>
+                                    <div class="mood-cert-sig text-right">
+                                        BloxMood HQ Command
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         GAME DATA CONFIGURATION & APPLICATION ENGINE
+    ========================================================== -->
+    <script>
+        /* =========================================================
+         * 1. GAME_DATA CONFIGURATION OBJECT (DECOUPLED DATA LAYER)
+         * ========================================================= */
+        const GAME_DATA = {
+            storageKey: 'esl_bloxmood_feelings_v1',
+
+            story: {
+                title: 'BloxMood HQ: Пульт Емоцій',
+                introUa: 'Ласкаво просимо до BloxMood HQ — Головної Штаб-квартири Настроїв світу Роблокс! Через раптовий глітч на Головному Пульті всі 10 Сфер Емоцій героїв Лео та Мії переплуталися. Стань Головним Оператором: перевір сфери станів, налаштуй тумблери feel / feels і запусти всі 5 Островів Спогадів!',
+                hubTipUa: 'Клікни на кожну з 10 Сфер Емоцій, щоб почути вимову, побачити реакцію Лео чи Мії та поставити галочку ✅ у чеклісті!',
+                welcomeAudioEn: 'Welcome to BloxMood Headquarters! Let us power up all ten feeling orbs!',
+                headerQuestions: [
+                    { en: 'How do you feel?', ua: 'Як ти почуваєшся?' },
+                    { en: 'How does he feel?', ua: 'Як він почувається?' },
+                    { en: 'How does she feel?', ua: 'Як вона почувається?' },
+                    { en: 'How do they feel?', ua: 'Як вони почуваються?' }
+                ]
+            },
+
+            pronouns: [
+                {
+                    id: 'I',
+                    label: 'I',
+                    verb: 'feel',
+                    ua: 'Я',
+                    badge: '🪞 I (Я)',
+                    avatarText: 'Ти сам(а) у грі',
+                    ruleUa: 'Зі словом I (я) вживаємо feel без закінчення -s.'
+                },
+                {
+                    id: 'You',
+                    label: 'You',
+                    verb: 'feel',
+                    ua: 'Ти / Ви',
+                    badge: '🫵 You (Ти / Ви)',
+                    avatarText: 'Твій напарник у грі',
+                    ruleUa: 'Зі словом You (ти / ви) вживаємо feel без закінчення -s.'
+                },
+                {
+                    id: 'We',
+                    label: 'We',
+                    verb: 'feel',
+                    ua: 'Ми',
+                    badge: '🧑‍🤝‍🧑 We (Ми)',
+                    avatarText: 'Ти разом із друзями',
+                    ruleUa: 'Зі словом We (ми — я і друзі) вживаємо feel без закінчення -s.'
+                },
+                {
+                    id: 'They',
+                    label: 'They',
+                    verb: 'feel',
+                    ua: 'Вони',
+                    badge: '👦👧 They (Вони)',
+                    avatarText: 'Лео та Міа на сервері',
+                    ruleUa: 'Зі словом They (вони — декілька героїв) вживаємо feel без закінчення -s.'
+                },
+                {
+                    id: 'He',
+                    label: 'He',
+                    verb: 'feels',
+                    ua: 'Він',
+                    badge: '👦 He (Він — Лео)',
+                    avatarText: 'Хлопець Лео (один герой)',
+                    ruleUa: 'Зі словом He (він — один хлопець) додаємо супер-кубик -s: feels!'
+                },
+                {
+                    id: 'She',
+                    label: 'She',
+                    verb: 'feels',
+                    ua: 'Вона',
+                    badge: '👧 She (Вона — Міа)',
+                    avatarText: 'Дівчина Міа (одна героїня)',
+                    ruleUa: 'Зі словом She (вона — одна дівчина) додаємо супер-кубик -s: feels!'
+                }
+            ],
+
+            vocabulary: [
+                {
+                    id: 'happy',
+                    word: 'happy',
+                    uaWord: 'щасливий / радісний',
+                    character: 'Leo',
+                    pronoun: 'He',
+                    img: 'Feelings/Happy.png',
+                    emoji: '😄',
+                    orbColor: '#FACC15',
+                    orbGlow: 'rgba(250, 204, 21, 0.55)',
+                    visualTraitUa: 'На цьому малюнку Лео широко сміється з відкритим ротом (радісний)!',
+                    heroSentence: 'He feels happy.',
+                    selfSentence: 'I feel happy.',
+                    teamSentence: 'They feel happy.'
+                },
+                {
+                    id: 'sad',
+                    word: 'sad',
+                    uaWord: 'сумний',
+                    character: 'Leo',
+                    pronoun: 'He',
+                    img: 'Feelings/Sad.png',
+                    emoji: '😢',
+                    orbColor: '#3B82F6',
+                    orbGlow: 'rgba(59, 130, 246, 0.55)',
+                    visualTraitUa: 'На цьому малюнку в Лео опущені брови й засмучений ротик (сумний)!',
+                    heroSentence: 'He feels sad.',
+                    selfSentence: 'I feel sad.',
+                    teamSentence: 'We feel sad.'
+                },
+                {
+                    id: 'tired',
+                    word: 'tired',
+                    uaWord: 'втомлений / сонний',
+                    character: 'Leo',
+                    pronoun: 'He',
+                    img: 'Feelings/Tired.png',
+                    emoji: '😴',
+                    orbColor: '#8B5CF6',
+                    orbGlow: 'rgba(139, 92, 246, 0.55)',
+                    visualTraitUa: 'На цьому малюнку у Лео напівзаплющені сонні очі (він втомлений)!',
+                    heroSentence: 'He feels tired.',
+                    selfSentence: 'I feel tired.',
+                    teamSentence: 'They feel tired.'
+                },
+                {
+                    id: 'fine',
+                    word: 'fine',
+                    uaWord: 'чудово / ок',
+                    character: 'Leo',
+                    pronoun: 'He',
+                    img: 'Feelings/Fine.png',
+                    emoji: '👍',
+                    orbColor: '#10B981',
+                    orbGlow: 'rgba(16, 185, 129, 0.55)',
+                    visualTraitUa: 'На цьому малюнку Лео спокійно усміхається і показує палець вгору 👍 (усе ок)!',
+                    heroSentence: 'He feels fine.',
+                    selfSentence: 'I feel fine.',
+                    teamSentence: 'We feel fine.'
+                },
+                {
+                    id: 'angry',
+                    word: 'angry',
+                    uaWord: 'злий / сердитий',
+                    character: 'Leo',
+                    pronoun: 'He',
+                    img: 'Feelings/Angry.png',
+                    emoji: '😠',
+                    orbColor: '#EF4444',
+                    orbGlow: 'rgba(239, 68, 68, 0.55)',
+                    visualTraitUa: 'На цьому малюнку Лео сильно нахмурився (він сердитий)!',
+                    heroSentence: 'He feels angry.',
+                    selfSentence: 'I feel angry.',
+                    teamSentence: 'They feel angry.'
+                },
+                {
+                    id: 'hungry',
+                    word: 'hungry',
+                    uaWord: 'голодний',
+                    character: 'Mia',
+                    pronoun: 'She',
+                    img: 'Feelings/Hungry.png',
+                    emoji: '😋',
+                    orbColor: '#F97316',
+                    orbGlow: 'rgba(249, 115, 22, 0.55)',
+                    visualTraitUa: 'На цьому малюнку Міа облизується і тримається за живіт (вона голодна)!',
+                    heroSentence: 'She feels hungry.',
+                    selfSentence: 'I feel hungry.',
+                    teamSentence: 'We feel hungry.'
+                },
+                {
+                    id: 'good',
+                    word: 'good',
+                    uaWord: 'добре / гарно',
+                    character: 'Mia',
+                    pronoun: 'She',
+                    img: 'Feelings/Good.png',
+                    emoji: '😊',
+                    orbColor: '#22C55E',
+                    orbGlow: 'rgba(34, 197, 94, 0.55)',
+                    visualTraitUa: 'На цьому малюнку Міа лагідно усміхається з рум’янцем (почувається добре)!',
+                    heroSentence: 'She feels good.',
+                    selfSentence: 'I feel good.',
+                    teamSentence: 'They feel good.'
+                },
+                {
+                    id: 'bad',
+                    word: 'bad',
+                    uaWord: 'погано / зле',
+                    character: 'Mia',
+                    pronoun: 'She',
+                    img: 'Feelings/Bad.png',
+                    emoji: '😣',
+                    orbColor: '#64748B',
+                    orbGlow: 'rgba(100, 116, 139, 0.55)',
+                    visualTraitUa: 'На цьому малюнку в Мії втомлені очі з колами і сумний вираз (почувається погано)!',
+                    heroSentence: 'She feels bad.',
+                    selfSentence: 'I feel bad.',
+                    teamSentence: 'We feel bad.'
+                },
+                {
+                    id: 'cold',
+                    word: 'cold',
+                    uaWord: 'холодно / змерз',
+                    character: 'Mia',
+                    pronoun: 'She',
+                    img: 'Feelings/Cold.png',
+                    emoji: '🥶',
+                    orbColor: '#06B6D4',
+                    orbGlow: 'rgba(6, 182, 212, 0.55)',
+                    visualTraitUa: 'На цьому малюнку Міа тремтить, зціпила зуби і обійняла себе руками (їй холодно)!',
+                    heroSentence: 'She feels cold.',
+                    selfSentence: 'I feel cold.',
+                    teamSentence: 'They feel cold.'
+                },
+                {
+                    id: 'hot',
+                    word: 'hot',
+                    uaWord: 'спекотно / жарко',
+                    character: 'Mia',
+                    pronoun: 'She',
+                    img: 'Feelings/Hot.png',
+                    emoji: '🥵',
+                    orbColor: '#EC4899',
+                    orbGlow: 'rgba(236, 72, 153, 0.55)',
+                    visualTraitUa: 'На цьому малюнку на обличчі Мії крапельки поту і вона махає рукою (їй спекотно)!',
+                    heroSentence: 'She feels hot.',
+                    selfSentence: 'I feel hot.',
+                    teamSentence: 'We feel hot.'
+                }
+            ],
+
+            badges: [
+                {
+                    id: 'orb_explorer',
+                    name: 'Orb Explorer',
+                    icon: '🔮',
+                    descUa: 'Відкрий і прослухай усі 10 Сфер Емоцій у Сюжетному Хабі.',
+                    tab: 'hub',
+                    gameId: null
+                },
+                {
+                    id: 'sound_radar',
+                    name: 'Sound Radar',
+                    icon: '🎧',
+                    descUa: 'Пройди Аудіо-Радар Сфер (5/5 завдань).',
+                    tab: 'arena',
+                    gameId: 'orb_radar'
+                },
+                {
+                    id: 'code_breaker',
+                    name: 'Code Breaker',
+                    icon: '🔤',
+                    descUa: 'Пройди Декодер Слів-Кубиків (5/5 завдань).',
+                    tab: 'arena',
+                    gameId: 'blox_spell'
+                },
+                {
+                    id: 'switch_master',
+                    name: 'Switch Master',
+                    icon: '⚡',
+                    descUa: 'Пройди Тумблер Feel / Feels (5/5 завдань).',
+                    tab: 'arena',
+                    gameId: 'power_switch'
+                },
+                {
+                    id: 'blox_builder',
+                    name: 'Blox Builder',
+                    icon: '🧱',
+                    descUa: 'Пройди Конструктор Речень (5/5 завдань).',
+                    tab: 'arena',
+                    gameId: 'sentence_blocks'
+                },
+                {
+                    id: 'core_commander',
+                    name: 'Core Commander',
+                    icon: '🎛️',
+                    descUa: 'Запусти 5 Островів Свідомості на Головному Пульті!',
+                    tab: 'arena',
+                    gameId: 'core_memory_hq'
+                }
+            ],
+
+            gamesMeta: [
+                {
+                    id: 'orb_radar',
+                    name: '1. Аудіо-Радар Сфер',
+                    shortName: 'Аудіо-Радар',
+                    icon: '🎧',
+                    badgeId: 'sound_radar',
+                    accent: 'from-sky-500 to-cyan-500',
+                    border: 'border-sky-400',
+                    descUa: 'Послухай повідомлення з пульта та знайди правильну картку Лео чи Мії!'
+                },
+                {
+                    id: 'blox_spell',
+                    name: '2. Декодер Слів-Кубиків',
+                    shortName: 'Декодер Слів',
+                    icon: '🔤',
+                    badgeId: 'code_breaker',
+                    accent: 'from-amber-400 to-orange-500',
+                    border: 'border-amber-400',
+                    descUa: 'Встав загублений кубик з літерою, щоб полагодити назву емоції!'
+                },
+                {
+                    id: 'power_switch',
+                    name: '3. Тумблер Feel / Feels',
+                    shortName: 'Тумблер Feel/Feels',
+                    icon: '⚡',
+                    badgeId: 'switch_master',
+                    accent: 'from-indigo-500 to-violet-600',
+                    border: 'border-indigo-400',
+                    descUa: 'Обирай правильну форму дієслова для I, You, We, They, He, She!'
+                },
+                {
+                    id: 'sentence_blocks',
+                    name: '4. Конструктор Речень',
+                    shortName: 'Конструктор',
+                    icon: '🧱',
+                    badgeId: 'blox_builder',
+                    accent: 'from-emerald-500 to-teal-500',
+                    border: 'border-emerald-400',
+                    descUa: 'Склади ціле речення з 3D-блоків: Підмет + Дієслово + Емоція!'
+                },
+                {
+                    id: 'core_memory_hq',
+                    name: '5. Пульт Островів Свідомості',
+                    shortName: 'Острови Свідомості',
+                    icon: '🎛️',
+                    badgeId: 'core_commander',
+                    accent: 'from-fuchsia-500 via-purple-600 to-indigo-600',
+                    border: 'border-fuchsia-400',
+                    descUa: 'Тематичний фінал-полігон: обери перемикач і Сферу Спогаду для 5 Roblox-островів!'
+                }
+            ],
+
+            /* =====================================================
+             * POOLS FOR ALL 5 MINI-GAMES (EACH >= 20 COMPLETE ITEMS)
+             * ===================================================== */
+            games: {
+                /* --- GAME 1: 20 AUDIO LISTENING & SPOT ITEMS --- */
+                orbRadar: [
+                    { key: 'or_1', targetId: 'happy', audio: 'He feels happy.', promptLabel: 'Послухай голос пульта!', distractorIds: ['sad', 'angry', 'tired'], listenExplainUa: 'Зверни увагу на слово He (Лео) і веселе почуття радості!' },
+                    { key: 'or_2', targetId: 'sad', audio: 'He feels sad.', promptLabel: 'Послухай голос пульта!', distractorIds: ['happy', 'fine', 'hot'], listenExplainUa: 'Шукай Лео, який дуже засмутився.' },
+                    { key: 'or_3', targetId: 'tired', audio: 'He feels tired.', promptLabel: 'Послухай голос пульта!', distractorIds: ['angry', 'happy', 'hungry'], listenExplainUa: 'Послухай ще раз: хто хоче спати і ледве тримає очі відкритими?' },
+                    { key: 'or_4', targetId: 'fine', audio: 'He feels fine.', promptLabel: 'Послухай голос пульта!', distractorIds: ['angry', 'cold', 'hungry'], listenExplainUa: 'Послухай слово після feels ще раз — зверни увагу на спокійний жест Лео!' },
+                    { key: 'or_5', targetId: 'angry', audio: 'He feels angry.', promptLabel: 'Послухай голос пульта!', distractorIds: ['happy', 'fine', 'good'], listenExplainUa: 'Прислухайся до сердитої інтонації — хто нахмурився?' },
+                    { key: 'or_6', targetId: 'hungry', audio: 'She feels hungry.', promptLabel: 'Послухай голос пульта!', distractorIds: ['cold', 'hot', 'bad'], listenExplainUa: 'Звучить She (Міа) — кому дуже хочеться перекусити?' },
+                    { key: 'or_7', targetId: 'good', audio: 'She feels good.', promptLabel: 'Послухай голос пульта!', distractorIds: ['sad', 'bad', 'angry'], listenExplainUa: 'Почуй She (Міа) і тепле позитивне слово!' },
+                    { key: 'or_8', targetId: 'bad', audio: 'She feels bad.', promptLabel: 'Послухай голос пульта!', distractorIds: ['good', 'happy', 'fine'], listenExplainUa: 'Почуй She (Міа) — їй зараз зовсім недобре.' },
+                    { key: 'or_9', targetId: 'cold', audio: 'She feels cold.', promptLabel: 'Послухай голос пульта!', distractorIds: ['hot', 'hungry', 'tired'], listenExplainUa: 'Почуй She (Міа) — хто труситься від морозу?' },
+                    { key: 'or_10', targetId: 'hot', audio: 'She feels hot.', promptLabel: 'Послухай голос пульта!', distractorIds: ['cold', 'sad', 'good'], listenExplainUa: 'Почуй She (Міа) — кому страшенно спекотно?' },
+                    { key: 'or_11', targetId: 'happy', audio: 'Happy! I feel happy!', promptLabel: 'Настрій I (Я): послухай!', distractorIds: ['angry', 'cold', 'bad'], listenExplainUa: 'Послухай перше слово ще раз: хто тут сяє від радості?' },
+                    { key: 'or_12', targetId: 'sad', audio: 'Sad! We feel sad.', promptLabel: 'Настрій We (Ми): послухай!', distractorIds: ['good', 'fine', 'hot'], listenExplainUa: 'Коротке слово зі звуком [с] на початку: настрій суму.' },
+                    { key: 'or_13', targetId: 'tired', audio: 'Tired! They feel tired.', promptLabel: 'Настрій They (Вони): послухай!', distractorIds: ['happy', 'hot', 'cold'], listenExplainUa: 'Послухай перше слово ще раз — хто на картинках виглядає сонним і стомленим?' },
+                    { key: 'or_14', targetId: 'fine', audio: 'Fine! You feel fine.', promptLabel: 'Настрій You (Ти): послухай!', distractorIds: ['sad', 'bad', 'angry'], listenExplainUa: 'Коротке слово зі звуком [ф]: жест «усе чудово»!' },
+                    { key: 'or_15', targetId: 'angry', audio: 'Angry! I feel angry!', promptLabel: 'Настрій I (Я): послухай!', distractorIds: ['tired', 'good', 'cold'], listenExplainUa: 'Починається на голосний [е/а]: хто тут розгніваний?' },
+                    { key: 'or_16', targetId: 'hungry', audio: 'Hungry! We feel hungry.', promptLabel: 'Настрій We (Ми): послухай!', distractorIds: ['tired', 'sad', 'fine'], listenExplainUa: 'Послухай слово ще раз — хто облизується від думки про смачну їжу?' },
+                    { key: 'or_17', targetId: 'good', audio: 'Good! They feel good.', promptLabel: 'Настрій They (Вони): послухай!', distractorIds: ['bad', 'tired', 'cold'], listenExplainUa: 'Послухай приємне слово ще раз — шукай лагідну усмішку Мії!' },
+                    { key: 'or_18', targetId: 'bad', audio: 'Bad! I feel bad.', promptLabel: 'Настрій I (Я): послухай!', distractorIds: ['happy', 'fine', 'hungry'], listenExplainUa: 'Коротке слово на [б]: Міа почувається погано.' },
+                    { key: 'or_19', targetId: 'cold', audio: 'Cold! They feel cold.', promptLabel: 'Настрій They (Вони): послухай!', distractorIds: ['hot', 'angry', 'good'], listenExplainUa: 'Послухай слово ще раз — хто тремтить від морозу?' },
+                    { key: 'or_20', targetId: 'hot', audio: 'Hot! You feel hot.', promptLabel: 'Настрій You (Ти): послухай!', distractorIds: ['cold', 'tired', 'sad'], listenExplainUa: 'Коротке слово з теплим видихом [х] на початку — кому спекотно?' }
+                ],
+
+                /* --- GAME 2: 20 SPELLING & PHONICS ITEMS (2 per feeling) --- */
+                bloxSpell: [
+                    { key: 'bs_1', feelingId: 'happy', maskedWord: '_ A P P Y', correctChunk: 'H', options: ['H', 'S', 'F', 'B'], wrongExplainUa: 'Послухай початок слова: чується легкий теплий видих [х]!' },
+                    { key: 'bs_2', feelingId: 'happy', maskedWord: 'H A P P _', correctChunk: 'Y', options: ['Y', 'I', 'E', 'A'], wrongExplainUa: 'Наприкінці цього радісного слова звук [і] позначається літерою з хвостиком униз!' },
+                    { key: 'bs_3', feelingId: 'sad', maskedWord: '_ A D', correctChunk: 'S', options: ['S', 'B', 'H', 'C'], wrongExplainUa: 'Дивись на сумного Лео: слово починається зі свистячого звука [с]!' },
+                    { key: 'bs_4', feelingId: 'sad', maskedWord: 'S _ D', correctChunk: 'A', options: ['A', 'O', 'U', 'E'], wrongExplainUa: 'Посередині цього короткого слова стоїть голосна для широкого звука [е/а].' },
+                    { key: 'bs_5', feelingId: 'tired', maskedWord: 'T _ R E D', correctChunk: 'I', options: ['I', 'E', 'A', 'O'], wrongExplainUa: 'Після першої приголосної чується голосний звук [ай] — перевір інші голосні!' },
+                    { key: 'bs_6', feelingId: 'tired', maskedWord: '_ I R E D', correctChunk: 'T', options: ['T', 'F', 'G', 'C'], wrongExplainUa: 'Перший звук у цьому слові — твердий приголосний [т]!' },
+                    { key: 'bs_7', feelingId: 'fine', maskedWord: '_ I N E', correctChunk: 'F', options: ['F', 'H', 'B', 'S'], wrongExplainUa: 'Перший звук цього слова — глухий приголосний [ф]!' },
+                    { key: 'bs_8', feelingId: 'fine', maskedWord: 'F _ N E', correctChunk: 'I', options: ['I', 'A', 'O', 'U'], wrongExplainUa: 'Німа кінцева літера змушує голосну в середині читатися як [ай]!' },
+                    { key: 'bs_9', feelingId: 'angry', maskedWord: '_ N G R Y', correctChunk: 'A', options: ['A', 'E', 'O', 'U'], wrongExplainUa: 'Слово починається з широкого голосного звука [е/а]!' },
+                    { key: 'bs_10', feelingId: 'angry', maskedWord: 'A N G R _', correctChunk: 'Y', options: ['Y', 'A', 'O', 'U'], wrongExplainUa: 'Наприкінці подібних англійських слів-описів звук [і] передає кінцева літера з хвостиком!' },
+                    { key: 'bs_11', feelingId: 'hungry', maskedWord: '_ U N G R Y', correctChunk: 'H', options: ['H', 'G', 'C', 'B'], wrongExplainUa: 'На початку цього слова чується легкий теплий видих [х]!' },
+                    { key: 'bs_12', feelingId: 'hungry', maskedWord: 'H _ N G R Y', correctChunk: 'U', options: ['U', 'O', 'E', 'I'], wrongExplainUa: 'Після першої літери чується короткий голосний звук [а] — обери іншу голосну!' },
+                    { key: 'bs_13', feelingId: 'good', maskedWord: 'G _ _ D', correctChunk: 'OO', options: ['OO', 'EE', 'AA', 'AI'], wrongExplainUa: 'Усередині звучить короткий округлий [у], який пишуть двома однаковими круглими літерами!' },
+                    { key: 'bs_14', feelingId: 'good', maskedWord: '_ O O D', correctChunk: 'G', options: ['G', 'F', 'B', 'C'], wrongExplainUa: 'Послухай початок слова: там звучить дзвінкий приголосний [ґ]!' },
+                    { key: 'bs_15', feelingId: 'bad', maskedWord: '_ A D', correctChunk: 'B', options: ['B', 'S', 'H', 'T'], wrongExplainUa: 'Дивись на Мію («погано»): слово починається з дзвінкого гучного [б]!' },
+                    { key: 'bs_16', feelingId: 'bad', maskedWord: 'B _ D', correctChunk: 'A', options: ['A', 'O', 'I', 'U'], wrongExplainUa: 'Посередині звучить короткий широкий голосний [е/а]!' },
+                    { key: 'bs_17', feelingId: 'cold', maskedWord: '_ O L D', correctChunk: 'C', options: ['C', 'H', 'G', 'F'], wrongExplainUa: 'Звук [к] на початку цього зимового слова передає напівкругла приголосна!' },
+                    { key: 'bs_18', feelingId: 'cold', maskedWord: 'C _ L D', correctChunk: 'O', options: ['O', 'A', 'E', 'U'], wrongExplainUa: 'Послухай голосний у середині слова: звучить округлий [оу]!' },
+                    { key: 'bs_19', feelingId: 'hot', maskedWord: '_ O T', correctChunk: 'H', options: ['H', 'C', 'B', 'S'], wrongExplainUa: 'На початку слова чується легкий теплий видих [х]!' },
+                    { key: 'bs_20', feelingId: 'hot', maskedWord: 'H _ T', correctChunk: 'O', options: ['O', 'A', 'I', 'E'], wrongExplainUa: 'Посередині цього короткого слова звучить круглий короткий голосний [о]!' }
+                ],
+
+                /* --- GAME 3: 24 GRAMMAR SWITCH ITEMS (ALL 6 PRONOUNS x 4) --- */
+                powerSwitch: [
+                    { key: 'ps_1', pronoun: 'I', feelingId: 'happy', correctVerb: 'feel' },
+                    { key: 'ps_2', pronoun: 'I', feelingId: 'hungry', correctVerb: 'feel' },
+                    { key: 'ps_3', pronoun: 'I', feelingId: 'cold', correctVerb: 'feel' },
+                    { key: 'ps_4', pronoun: 'I', feelingId: 'tired', correctVerb: 'feel' },
+                    { key: 'ps_5', pronoun: 'You', feelingId: 'fine', correctVerb: 'feel' },
+                    { key: 'ps_6', pronoun: 'You', feelingId: 'good', correctVerb: 'feel' },
+                    { key: 'ps_7', pronoun: 'You', feelingId: 'hot', correctVerb: 'feel' },
+                    { key: 'ps_8', pronoun: 'You', feelingId: 'sad', correctVerb: 'feel' },
+                    { key: 'ps_9', pronoun: 'We', feelingId: 'happy', correctVerb: 'feel' },
+                    { key: 'ps_10', pronoun: 'We', feelingId: 'hungry', correctVerb: 'feel' },
+                    { key: 'ps_11', pronoun: 'We', feelingId: 'bad', correctVerb: 'feel' },
+                    { key: 'ps_12', pronoun: 'We', feelingId: 'good', correctVerb: 'feel' },
+                    { key: 'ps_13', pronoun: 'They', feelingId: 'angry', correctVerb: 'feel' },
+                    { key: 'ps_14', pronoun: 'They', feelingId: 'tired', correctVerb: 'feel' },
+                    { key: 'ps_15', pronoun: 'They', feelingId: 'cold', correctVerb: 'feel' },
+                    { key: 'ps_16', pronoun: 'They', feelingId: 'fine', correctVerb: 'feel' },
+                    { key: 'ps_17', pronoun: 'He', feelingId: 'happy', correctVerb: 'feels' },
+                    { key: 'ps_18', pronoun: 'He', feelingId: 'sad', correctVerb: 'feels' },
+                    { key: 'ps_19', pronoun: 'He', feelingId: 'angry', correctVerb: 'feels' },
+                    { key: 'ps_20', pronoun: 'He', feelingId: 'tired', correctVerb: 'feels' },
+                    { key: 'ps_21', pronoun: 'She', feelingId: 'hungry', correctVerb: 'feels' },
+                    { key: 'ps_22', pronoun: 'She', feelingId: 'good', correctVerb: 'feels' },
+                    { key: 'ps_23', pronoun: 'She', feelingId: 'bad', correctVerb: 'feels' },
+                    { key: 'ps_24', pronoun: 'She', feelingId: 'hot', correctVerb: 'feels' }
+                ],
+
+                /* --- GAME 4: 20 CLICK-TO-PLACE SENTENCE BUILDER ITEMS --- */
+                sentenceBlocks: [
+                    { key: 'sb_1', subjectPronoun: 'I', feelingId: 'happy', uaPrompt: 'Я почуваюся щасливим.', targetWords: ['I', 'feel', 'happy'], distractors: ['feels', 'sad'] },
+                    { key: 'sb_2', subjectPronoun: 'I', feelingId: 'hungry', uaPrompt: 'Я відчуваю голод (голодний).', targetWords: ['I', 'feel', 'hungry'], distractors: ['feels', 'cold'] },
+                    { key: 'sb_3', subjectPronoun: 'I', feelingId: 'cold', uaPrompt: 'Мені холодно (Я змерз).', targetWords: ['I', 'feel', 'cold'], distractors: ['feels', 'hot'] },
+                    { key: 'sb_4', subjectPronoun: 'You', feelingId: 'fine', uaPrompt: 'Ти почуваєшся чудово (ок).', targetWords: ['You', 'feel', 'fine'], distractors: ['feels', 'angry'] },
+                    { key: 'sb_5', subjectPronoun: 'You', feelingId: 'good', uaPrompt: 'Ти почуваєшся добре.', targetWords: ['You', 'feel', 'good'], distractors: ['feels', 'bad'] },
+                    { key: 'sb_6', subjectPronoun: 'You', feelingId: 'tired', uaPrompt: 'Ти виглядаєш втомленим (почуваєшся втомленим).', targetWords: ['You', 'feel', 'tired'], distractors: ['feels', 'happy'] },
+                    { key: 'sb_7', subjectPronoun: 'We', feelingId: 'happy', uaPrompt: 'Ми почуваємося щасливими.', targetWords: ['We', 'feel', 'happy'], distractors: ['feels', 'angry'] },
+                    { key: 'sb_8', subjectPronoun: 'We', feelingId: 'hungry', uaPrompt: 'Ми дуже голодні.', targetWords: ['We', 'feel', 'hungry'], distractors: ['feels', 'fine'] },
+                    { key: 'sb_9', subjectPronoun: 'We', feelingId: 'hot', uaPrompt: 'Нам спекотно (Ми відчуваємо спеку).', targetWords: ['We', 'feel', 'hot'], distractors: ['feels', 'cold'] },
+                    { key: 'sb_10', subjectPronoun: 'They', feelingId: 'sad', uaPrompt: 'Вони почуваються сумними.', targetWords: ['They', 'feel', 'sad'], distractors: ['feels', 'happy'] },
+                    { key: 'sb_11', subjectPronoun: 'They', feelingId: 'tired', uaPrompt: 'Вони почуваються втомленими.', targetWords: ['They', 'feel', 'tired'], distractors: ['feels', 'good'] },
+                    { key: 'sb_12', subjectPronoun: 'They', feelingId: 'bad', uaPrompt: 'Вони почуваються погано.', targetWords: ['They', 'feel', 'bad'], distractors: ['feels', 'fine'] },
+                    { key: 'sb_13', subjectPronoun: 'He', feelingId: 'happy', uaPrompt: 'Він (Лео) почувається щасливим.', targetWords: ['He', 'feels', 'happy'], distractors: ['feel', 'sad'] },
+                    { key: 'sb_14', subjectPronoun: 'He', feelingId: 'sad', uaPrompt: 'Він (Лео) почувається сумним.', targetWords: ['He', 'feels', 'sad'], distractors: ['feel', 'fine'] },
+                    { key: 'sb_15', subjectPronoun: 'He', feelingId: 'angry', uaPrompt: 'Він (Лео) сердитий.', targetWords: ['He', 'feels', 'angry'], distractors: ['feel', 'happy'] },
+                    { key: 'sb_16', subjectPronoun: 'He', feelingId: 'fine', uaPrompt: 'Він (Лео) почувається ок (чудово).', targetWords: ['He', 'feels', 'fine'], distractors: ['feel', 'bad'] },
+                    { key: 'sb_17', subjectPronoun: 'She', feelingId: 'cold', uaPrompt: 'Їй (Мії) зараз холодно.', targetWords: ['She', 'feels', 'cold'], distractors: ['feel', 'hot'] },
+                    { key: 'sb_18', subjectPronoun: 'She', feelingId: 'hot', uaPrompt: 'Їй (Мії) зараз спекотно.', targetWords: ['She', 'feels', 'hot'], distractors: ['feel', 'cold'] },
+                    { key: 'sb_19', subjectPronoun: 'She', feelingId: 'hungry', uaPrompt: 'Вона (Міа) голодна.', targetWords: ['She', 'feels', 'hungry'], distractors: ['feel', 'tired'] },
+                    { key: 'sb_20', subjectPronoun: 'She', feelingId: 'good', uaPrompt: 'Вона (Міа) почувається добре.', targetWords: ['She', 'feels', 'good'], distractors: ['feel', 'bad'] }
+                ],
+
+                /* --- GAME 5: 22 THEMATIC CORE MEMORY ISLANDS CONSOLE MISSIONS --- */
+                coreMemoryHq: [
+                    {
+                        key: 'cm_1',
+                        islandName: 'Frost Obby Island',
+                        islandIcon: '❄️',
+                        sceneEmojis: '❄️ ⛄ 🌬️',
+                        pronoun: 'She',
+                        correctVerb: 'feels',
+                        correctFeelingId: 'cold',
+                        distractorFeelingIds: ['hot', 'hungry', 'happy'],
+                        situationUa: 'Сервер Frost Obby: Міа біжить по крижаній трасі під сніговою завірюхою без куртки!',
+                        sceneClueUa: 'У снігову завірюху без куртки стає морозно — шукай відповідну сферу температури!'
+                    },
+                    {
+                        key: 'cm_2',
+                        islandName: 'Lava Peak Island',
+                        islandIcon: '🌋',
+                        sceneEmojis: '🌋 ☀️ 🔥',
+                        pronoun: 'She',
+                        correctVerb: 'feels',
+                        correctFeelingId: 'hot',
+                        distractorFeelingIds: ['cold', 'sad', 'tired'],
+                        situationUa: 'Сервер Volcano Obby: Міа стрибає над гарячою лавою під палючим сонцем!',
+                        sceneClueUa: 'Біля лави й сонця температура зашкалює — яка сфера відповідає спеці?'
+                    },
+                    {
+                        key: 'cm_3',
+                        islandName: 'Pizza Lobby Island',
+                        islandIcon: '🍕',
+                        sceneEmojis: '🍕 🍔 🧁',
+                        pronoun: 'They',
+                        correctVerb: 'feel',
+                        correctFeelingId: 'hungry',
+                        distractorFeelingIds: ['cold', 'angry', 'tired'],
+                        situationUa: 'Сервер Work at a Pizza Place: Лео і Міа цілий ранок не снідали й дивляться на гарячу піцу!',
+                        sceneClueUa: 'Коли герої довго не їли й дивляться на смаколики, вони хочуть їсти!'
+                    },
+                    {
+                        key: 'cm_4',
+                        islandName: 'Dream Camp Island',
+                        islandIcon: '🌙',
+                        sceneEmojis: '🌙 🛏️ 💤',
+                        pronoun: 'He',
+                        correctVerb: 'feels',
+                        correctFeelingId: 'tired',
+                        distractorFeelingIds: ['happy', 'hungry', 'fine'],
+                        situationUa: 'Сервер BedWars: Лео будував блок-фортецю до пізньої ночі й ледве тримає очі відкритими!',
+                        sceneClueUa: 'Пізно вночі без сну очі заплющуються самі — потрібна сфера втоми!'
+                    },
+                    {
+                        key: 'cm_5',
+                        islandName: 'Victory Stage Island',
+                        islandIcon: '🏆',
+                        sceneEmojis: '🏆 🎉 ⭐',
+                        pronoun: 'He',
+                        correctVerb: 'feels',
+                        correctFeelingId: 'happy',
+                        distractorFeelingIds: ['sad', 'bad', 'angry'],
+                        situationUa: 'Сервер Tower of Hell: Лео першим дійшов до вершини й виграв золотий кубок!',
+                        sceneClueUa: 'Золотий кубок і салют на фініші приносять величезну радість!'
+                    },
+                    {
+                        key: 'cm_6',
+                        islandName: 'Lava Peak Island',
+                        islandIcon: '🌋',
+                        sceneEmojis: '🧱 💥 💢',
+                        pronoun: 'He',
+                        correctVerb: 'feels',
+                        correctFeelingId: 'angry',
+                        distractorFeelingIds: ['good', 'fine', 'happy'],
+                        situationUa: 'Сервер BloxBuild: хтось спеціально розвалив найкрасивіший будинок Лео перед самим збереженням!',
+                        sceneClueUa: 'Коли твою постройку зламали перед носом, нахмурені брови показують злість!'
+                    },
+                    {
+                        key: 'cm_7',
+                        islandName: 'Dream Camp Island',
+                        islandIcon: '🌙',
+                        sceneEmojis: '🌧️ 🎈 💧',
+                        pronoun: 'He',
+                        correctVerb: 'feels',
+                        correctFeelingId: 'sad',
+                        distractorFeelingIds: ['happy', 'hot', 'fine'],
+                        situationUa: 'Сервер Adopt & Care: у Лео втік улюблений ігровий песик і почався дощ.',
+                        sceneClueUa: 'Коли губиш улюбленця під дощем, на душі стає дуже сумно.'
+                    },
+                    {
+                        key: 'cm_8',
+                        islandName: 'Pizza Lobby Island',
+                        islandIcon: '🍕',
+                        sceneEmojis: '🤒 🩹 🛋️',
+                        pronoun: 'She',
+                        correctVerb: 'feels',
+                        correctFeelingId: 'bad',
+                        distractorFeelingIds: ['good', 'happy', 'fine'],
+                        situationUa: 'Сервер BloxHospital: у Мії закрутилася голова, вона злягла на диван із темними колами під очима.',
+                        sceneClueUa: 'Коли крутиться голова і сил немає зовсім, людина почувається погано!'
+                    },
+                    {
+                        key: 'cm_9',
+                        islandName: 'Victory Stage Island',
+                        islandIcon: '🏆',
+                        sceneEmojis: '👍 🎮 ✅',
+                        pronoun: 'I',
+                        correctVerb: 'feel',
+                        correctFeelingId: 'fine',
+                        distractorFeelingIds: ['angry', 'bad', 'cold'],
+                        situationUa: 'Ти успішно пройшов легку розминку на тренувальному паркурі й показуєш 👍!',
+                        sceneClueUa: 'Жест 👍 означає, що все в повному порядку й ти в нормі!'
+                    },
+                    {
+                        key: 'cm_10',
+                        islandName: 'Victory Stage Island',
+                        islandIcon: '🏆',
+                        sceneEmojis: '🌈 ☀️ 😊',
+                        pronoun: 'We',
+                        correctVerb: 'feel',
+                        correctFeelingId: 'good',
+                        distractorFeelingIds: ['bad', 'angry', 'cold'],
+                        situationUa: 'Ти з командою вийшов на сонячну галявину після відпочинку — усі приємно усміхаються!',
+                        sceneClueUa: 'Після приємного відпочинку на сонечку команда почувається добре!'
+                    },
+                    {
+                        key: 'cm_11',
+                        islandName: 'Frost Obby Island',
+                        islandIcon: '❄️',
+                        sceneEmojis: '🧊 🎿 🌨️',
+                        pronoun: 'We',
+                        correctVerb: 'feel',
+                        correctFeelingId: 'cold',
+                        distractorFeelingIds: ['hot', 'good', 'hungry'],
+                        situationUa: 'Ти та Міа застрягли в крижаній печері без багаття, навколо бурульки!',
+                        sceneClueUa: 'У крижаній печері без вогню дуже морозно!'
+                    },
+                    {
+                        key: 'cm_12',
+                        islandName: 'Lava Peak Island',
+                        islandIcon: '🌋',
+                        sceneEmojis: '🏜️ ☀️ 💦',
+                        pronoun: 'They',
+                        correctVerb: 'feel',
+                        correctFeelingId: 'hot',
+                        distractorFeelingIds: ['cold', 'sad', 'bad'],
+                        situationUa: 'Лео та Міа біжать через пустельний сервер опівдні без води!',
+                        sceneClueUa: 'У пустелі під палючим сонцем завжди спекотно!'
+                    },
+                    {
+                        key: 'cm_13',
+                        islandName: 'Pizza Lobby Island',
+                        islandIcon: '🍕',
+                        sceneEmojis: '🍎 🥪 😋',
+                        pronoun: 'I',
+                        correctVerb: 'feel',
+                        correctFeelingId: 'hungry',
+                        distractorFeelingIds: ['cold', 'tired', 'angry'],
+                        situationUa: 'Ти вже три години граєш без обіду і мрієш про великий бутерброд!',
+                        sceneClueUa: 'Коли живіт бурчить і хочеться бутерброд, це відчуття голоду!'
+                    },
+                    {
+                        key: 'cm_14',
+                        islandName: 'Dream Camp Island',
+                        islandIcon: '🌙',
+                        sceneEmojis: '🥱 ⏰ 🛏️',
+                        pronoun: 'You',
+                        correctVerb: 'feel',
+                        correctFeelingId: 'tired',
+                        distractorFeelingIds: ['happy', 'hungry', 'hot'],
+                        situationUa: 'Твій напарник пробіг 10 складних рівнів поспіль і позіхає на кожному кроці!',
+                        sceneClueUa: 'Хто позіхає після 10 рівнів поспіль, тому час відпочити — він втомлений!'
+                    },
+                    {
+                        key: 'cm_15',
+                        islandName: 'Victory Stage Island',
+                        islandIcon: '🏆',
+                        sceneEmojis: '🎁 🥳 🌟',
+                        pronoun: 'They',
+                        correctVerb: 'feel',
+                        correctFeelingId: 'happy',
+                        distractorFeelingIds: ['angry', 'sad', 'bad'],
+                        situationUa: 'Лео і Міа відкрили рідкісну скриню зі скінами й танцюють від захвату!',
+                        sceneClueUa: 'Танці та сміх від подарунків — це чисте щастя!'
+                    },
+                    {
+                        key: 'cm_16',
+                        islandName: 'Lava Peak Island',
+                        islandIcon: '🌋',
+                        sceneEmojis: '🚫 🔌 😡',
+                        pronoun: 'I',
+                        correctVerb: 'feel',
+                        correctFeelingId: 'angry',
+                        distractorFeelingIds: ['fine', 'good', 'cold'],
+                        situationUa: 'Wi-Fi вимкнувся за 1 секунду до твого рекорду! Хтось зараз дуже злиться!',
+                        sceneClueUa: 'Коли інтернет зникає перед рекордом, накочує хвиля злості!'
+                    },
+                    {
+                        key: 'cm_17',
+                        islandName: 'Dream Camp Island',
+                        islandIcon: '🌙',
+                        sceneEmojis: '💔 ☔ 😔',
+                        pronoun: 'We',
+                        correctVerb: 'feel',
+                        correctFeelingId: 'sad',
+                        distractorFeelingIds: ['happy', 'hot', 'fine'],
+                        situationUa: 'Наш улюблений ігровий івент сьогодні завершився й сервер зачинився на тиждень.',
+                        sceneClueUa: 'Прощання з улюбленим івентом навіює сум.'
+                    },
+                    {
+                        key: 'cm_18',
+                        islandName: 'Pizza Lobby Island',
+                        islandIcon: '🍕',
+                        sceneEmojis: '💫 🤢 🛌',
+                        pronoun: 'You',
+                        correctVerb: 'feel',
+                        correctFeelingId: 'bad',
+                        distractorFeelingIds: ['good', 'happy', 'fine'],
+                        situationUa: 'Твій друг перекрутився на швидкісних американських гірках і тепер йому зовсім зле!',
+                        sceneClueUa: 'Коли нудить після каруселей, почуваєшся погано!'
+                    },
+                    {
+                        key: 'cm_19',
+                        islandName: 'Victory Stage Island',
+                        islandIcon: '🏆',
+                        sceneEmojis: '👌 🎵 😎',
+                        pronoun: 'He',
+                        correctVerb: 'feels',
+                        correctFeelingId: 'fine',
+                        distractorFeelingIds: ['angry', 'sad', 'hungry'],
+                        situationUa: 'Лео слухає спокійну музику в лобі й показує команді жест «усе супер, я в нормі!» 👍',
+                        sceneClueUa: 'Спокійний настрій і жест «усе ок» 👍 показують, що у героя все гаразд!'
+                    },
+                    {
+                        key: 'cm_20',
+                        islandName: 'Victory Stage Island',
+                        islandIcon: '🏆',
+                        sceneEmojis: '🌸 🌟 😊',
+                        pronoun: 'She',
+                        correctVerb: 'feels',
+                        correctFeelingId: 'good',
+                        distractorFeelingIds: ['bad', 'angry', 'cold'],
+                        situationUa: 'Міа виспалася, поснідала й із приємною усмішкою заходить на улюблений сервер!',
+                        sceneClueUa: 'Коли чудово відпочив і настрій гарний — почуваєшся добре!'
+                    },
+                    {
+                        key: 'cm_21',
+                        islandName: 'Frost Obby Island',
+                        islandIcon: '❄️',
+                        sceneEmojis: '🍦 ❄️ 🥶',
+                        pronoun: 'You',
+                        correctVerb: 'feel',
+                        correctFeelingId: 'cold',
+                        distractorFeelingIds: ['hot', 'angry', 'happy'],
+                        situationUa: 'Твій друг з’їв два величезні морозива на зимовій карті і тепер цокотить зубами!',
+                        sceneClueUa: 'Коли цокотять зуби на морозі — людині холодно!'
+                    },
+                    {
+                        key: 'cm_22',
+                        islandName: 'Pizza Lobby Island',
+                        islandIcon: '🍕',
+                        sceneEmojis: '🥨 🌮 🍽️',
+                        pronoun: 'We',
+                        correctVerb: 'feel',
+                        correctFeelingId: 'hungry',
+                        distractorFeelingIds: ['cold', 'tired', 'bad'],
+                        situationUa: 'Ми з друзями побігали на арені й біжимо до кафетерію шукати піцу та бургери!',
+                        sceneClueUa: 'Коли біжиш до кафетерію шукати піцу — ти голодний!'
+                    }
+                ]
+            }
+        };
+
+        /* =========================================================
+         * 2. STATE & PERSISTENCE (localStorage)
+         * ========================================================= */
+        const DEFAULT_STATE = {
+            exploredOrbs: [],
+            completedGames: [],
+            unlockedBadges: [],
+            orbsEarned: 0,
+            muted: false,
+            studentName: '',
+            certTheme: 'blox_party',
+            introSeen: false
+        };
+
+        let appState = loadState();
+        let activeTab = 'hub';
+        let activeConsolePronoun = 'I';
+        let activeConsoleFeeling = 'happy';
+        let activeRoundState = null;
+
+        function cloneObj(obj) {
+            return JSON.parse(JSON.stringify(obj));
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(GAME_DATA.storageKey);
+                if (!raw) return cloneObj(DEFAULT_STATE);
+                const parsed = JSON.parse(raw);
+                return {
+                    ...cloneObj(DEFAULT_STATE),
+                    ...parsed,
+                    exploredOrbs: Array.isArray(parsed.exploredOrbs) ? parsed.exploredOrbs : [],
+                    completedGames: Array.isArray(parsed.completedGames) ? parsed.completedGames : [],
+                    unlockedBadges: Array.isArray(parsed.unlockedBadges) ? parsed.unlockedBadges : []
+                };
+            } catch (_) {
+                return cloneObj(DEFAULT_STATE);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(GAME_DATA.storageKey, JSON.stringify(appState));
+            } catch (_) {}
+        }
+
+        function confirmResetProgress() {
+            if (!window.confirm('Почати пригоду в BloxMood HQ з чистого аркуша? Це скине зібрані сфери, бейджі та сертифікат.')) return;
+            appState = cloneObj(DEFAULT_STATE);
+            saveState();
+            const nameInput = document.getElementById('student-name');
+            if (nameInput) nameInput.value = '';
+            activeRoundState = null;
+            exitGameStage(true);
+            renderAll();
+            switchTab('hub');
+            openIntroModal();
+            playSfx('click');
+        }
+
+        /* =========================================================
+         * 3. AUDIO ENGINE (Web Audio API + Web Speech API en-US/en-GB)
+         * ========================================================= */
+        let audioCtx = null;
+        let speechTimer = null;
+
+        function ensureAudioCtx() {
+            try {
+                if (!audioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (Ctx) audioCtx = new Ctx();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            } catch (_) {}
+        }
+
+        function playTone(freq, duration, type, volume, delay) {
+            if (appState.muted) return;
+            ensureAudioCtx();
+            if (!audioCtx) return;
+            try {
+                const now = audioCtx.currentTime + (delay || 0);
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type || 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(volume || 0.13, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + duration + 0.02);
+            } catch (_) {}
+        }
+
+        function playSfx(kind) {
+            if (appState.muted) return;
+            if (kind === 'click') {
+                playTone(540, 0.07, 'triangle', 0.09, 0);
+            } else if (kind === 'orb') {
+                playTone(523.25, 0.12, 'sine', 0.11, 0);
+                playTone(659.25, 0.15, 'sine', 0.11, 0.07);
+            } else if (kind === 'correct') {
+                playTone(523.25, 0.12, 'triangle', 0.14, 0);
+                playTone(659.25, 0.12, 'triangle', 0.14, 0.09);
+                playTone(783.99, 0.22, 'triangle', 0.15, 0.18);
+            } else if (kind === 'wrong') {
+                playTone(230, 0.16, 'sawtooth', 0.10, 0);
+                playTone(185, 0.24, 'sawtooth', 0.10, 0.14);
+            } else if (kind === 'launch') {
+                playTone(440, 0.10, 'sine', 0.12, 0);
+                playTone(554.37, 0.12, 'sine', 0.12, 0.08);
+                playTone(659.25, 0.14, 'sine', 0.13, 0.16);
+                playTone(880, 0.26, 'triangle', 0.14, 0.24);
+            } else if (kind === 'fanfare') {
+                [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+                    playTone(f, 0.28, 'triangle', 0.14, idx * 0.11);
+                });
+            }
+        }
+
+        function setSpeakingIndicator(isOn) {
+            const el = document.getElementById('speech-indicator');
+            if (!el) return;
+            if (speechTimer) {
+                clearTimeout(speechTimer);
+                speechTimer = null;
+            }
+            if (isOn) {
+                el.classList.remove('hidden');
+                el.classList.add('inline-flex');
+                speechTimer = setTimeout(() => setSpeakingIndicator(false), 4500);
+            } else {
+                el.classList.add('hidden');
+                el.classList.remove('inline-flex');
+            }
+        }
+
+        function pickEnglishVoice() {
+            if (!window.speechSynthesis) return null;
+            const voices = window.speechSynthesis.getVoices() || [];
+            return (
+                voices.find((v) => v.lang === 'en-US' && /Google|Samantha|Jenny|Aria|Natural/i.test(v.name)) ||
+                voices.find((v) => v.lang === 'en-US') ||
+                voices.find((v) => v.lang === 'en-GB') ||
+                voices.find((v) => /^en-(US|GB)/i.test(v.lang)) ||
+                voices.find((v) => /^en/i.test(v.lang)) ||
+                null
+            );
+        }
+
+        function speak(text) {
+            if (appState.muted || !text || !window.speechSynthesis) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(String(text));
+                const voice = pickEnglishVoice();
+                if (voice) {
+                    utter.voice = voice;
+                    utter.lang = /^en-GB/i.test(voice.lang) ? 'en-GB' : 'en-US';
+                } else {
+                    utter.lang = 'en-US';
+                }
+                utter.rate = 0.88;
+                utter.pitch = 1.05;
+                utter.onstart = () => setSpeakingIndicator(true);
+                utter.onend = () => setSpeakingIndicator(false);
+                utter.onerror = () => setSpeakingIndicator(false);
+                setSpeakingIndicator(true);
+                window.speechSynthesis.speak(utter);
+            } catch (_) {
+                setSpeakingIndicator(false);
+            }
+        }
+
+        function toggleMute() {
+            appState.muted = !appState.muted;
+            saveState();
+            if (appState.muted && window.speechSynthesis) {
+                try { window.speechSynthesis.cancel(); } catch (_) {}
+                setSpeakingIndicator(false);
+            } else {
+                playSfx('click');
+            }
+            updateMuteUI();
+        }
+
+        function updateMuteUI() {
+            const icon = document.getElementById('mute-icon');
+            if (!icon) return;
+            icon.className = appState.muted
+                ? 'fa-solid fa-volume-xmark text-rose-300'
+                : 'fa-solid fa-volume-high';
+        }
+
+        /* =========================================================
+         * 4. NATIVE CANVAS CONFETTI ENGINE
+         * ========================================================= */
+        let confettiParticles = [];
+        let confettiAnimId = null;
+
+        function fireCanvasConfetti(count) {
+            const canvas = document.getElementById('confetti-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            canvas.classList.remove('hidden');
+
+            const palette = ['#4F46E5', '#0EA5E9', '#F59E0B', '#10B981', '#EC4899', '#FACC15'];
+            const total = count || 100;
+            for (let i = 0; i < total; i++) {
+                confettiParticles.push({
+                    x: Math.random() * canvas.width,
+                    y: -20 - Math.random() * (canvas.height * 0.35),
+                    w: 7 + Math.random() * 8,
+                    h: 5 + Math.random() * 6,
+                    vx: (Math.random() - 0.5) * 4.2,
+                    vy: 2.6 + Math.random() * 4.5,
+                    rot: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.22,
+                    color: palette[i % palette.length],
+                    life: 1
+                });
+            }
+
+            if (!confettiAnimId) {
+                const tick = () => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    confettiParticles = confettiParticles.filter((p) => p.y < canvas.height + 30 && p.life > 0.05);
+                    confettiParticles.forEach((p) => {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.04;
+                        p.rot += p.vRot;
+                        if (p.y > canvas.height * 0.8) p.life -= 0.025;
+                        ctx.save();
+                        ctx.globalAlpha = Math.max(0, p.life);
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rot);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                        ctx.restore();
+                    });
+                    if (confettiParticles.length > 0) {
+                        confettiAnimId = requestAnimationFrame(tick);
+                    } else {
+                        confettiAnimId = null;
+                        canvas.classList.add('hidden');
+                    }
+                };
+                confettiAnimId = requestAnimationFrame(tick);
+            }
+        }
+
+        /* =========================================================
+         * 5. HELPERS & REWARDS
+         * ========================================================= */
+        function shuffleArray(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function getFeelingById(id) {
+            return GAME_DATA.vocabulary.find((v) => v.id === id) || GAME_DATA.vocabulary[0];
+        }
+
+        function getPronounMeta(id) {
+            return GAME_DATA.pronouns.find((p) => p.id === id) || GAME_DATA.pronouns[0];
+        }
+
+        function getGameMeta(id) {
+            return GAME_DATA.gamesMeta.find((g) => g.id === id) || GAME_DATA.gamesMeta[0];
+        }
+
+        function addOrbs(amount) {
+            appState.orbsEarned = (appState.orbsEarned || 0) + amount;
+            saveState();
+            updateHud();
+        }
+
+        let badgeToastTimer = null;
+
+        function showBadgeToast(badgeObj, allUnlocked) {
+            const toast = document.getElementById('badge-toast');
+            if (!toast || !badgeObj) return;
+            document.getElementById('badge-toast-icon').textContent = badgeObj.icon;
+            document.getElementById('badge-toast-title').textContent = badgeObj.name;
+            document.getElementById('badge-toast-sub').textContent = allUnlocked
+                ? 'Усі 6/6 бейджів зібрано! Сейф Гранд-Фіналу відкрито!'
+                : `Зібрано ${appState.unlockedBadges.length} / ${GAME_DATA.badges.length} бейджів`;
+            const act = document.getElementById('badge-toast-action');
+            if (act) {
+                act.classList.toggle('hidden', !allUnlocked);
+            }
+            toast.classList.remove('hidden');
+            if (badgeToastTimer) clearTimeout(badgeToastTimer);
+            badgeToastTimer = setTimeout(() => dismissBadgeToast(), allUnlocked ? 9000 : 5000);
+        }
+
+        function dismissBadgeToast() {
+            const toast = document.getElementById('badge-toast');
+            if (toast) toast.classList.add('hidden');
+        }
+
+        function unlockBadge(badgeId) {
+            if (!badgeId) return;
+            const badgeObj = GAME_DATA.badges.find((b) => b.id === badgeId);
+            if (!badgeObj) return;
+            if (!appState.unlockedBadges.includes(badgeId)) {
+                appState.unlockedBadges.push(badgeId);
+                saveState();
+                updateHud();
+                renderBadges();
+                renderFinale();
+                const allUnlocked = appState.unlockedBadges.length === GAME_DATA.badges.length;
+                if (allUnlocked) {
+                    playSfx('fanfare');
+                    fireCanvasConfetti(120);
+                } else {
+                    playSfx('orb');
+                }
+                showBadgeToast(badgeObj, allUnlocked);
+            }
+        }
+
+        function updateHud() {
+            const orbsEl = document.getElementById('hud-orbs');
+            const badgesEl = document.getElementById('hud-badges');
+            if (orbsEl) orbsEl.textContent = appState.orbsEarned || 0;
+            if (badgesEl) badgesEl.textContent = appState.unlockedBadges.length;
+        }
+
+        function buildFeelingOrbHTML(feeling, sizePx) {
+            const s = sizePx || 44;
+            return `
+                <div class="mood-orb flex items-center justify-center shrink-0 select-none"
+                     style="width:${s}px;height:${s}px;background:radial-gradient(circle at 32% 28%, #FFFFFF 0%, ${feeling.orbColor} 42%, #1E1B4B 135%);--orb-glow:${feeling.orbGlow};">
+                    <span style="font-size:${Math.round(s * 0.48)}px;" class="drop-shadow">${feeling.emoji}</span>
+                </div>
+            `;
+        }
+
+        function buildGrammarRuleExplanation(pronounId, clickedVerb) {
+            const p = getPronounMeta(pronounId);
+            if (clickedVerb === 'feeling') {
+                return 'Форма з закінченням -ing (feeling) сама по собі після підмета не працює! Подумай: потрібне звичайне слово стану (з кубиком -s чи без нього?).';
+            }
+            if (p.verb === 'feels') {
+                return `Зверни увагу на підмет ${p.id} (${p.ua} — один герой)! У теперішньому часі після ${p.id} до дієслова обов'язково приєднується супер-кубик -s!`;
+            }
+            return `Підмет ${p.id} (${p.ua}) не дружить із закінченням -s! Обери чисту форму без хвостика -s.`;
+        }
+
+        /* =========================================================
+         * 6. INTRO MODAL & NAVIGATION
+         * ========================================================= */
+        function openIntroModal() {
+            playSfx('click');
+            document.getElementById('intro-modal')?.classList.remove('hidden');
+        }
+
+        function closeIntroModal() {
+            playSfx('orb');
+            appState.introSeen = true;
+            saveState();
+            document.getElementById('intro-modal')?.classList.add('hidden');
+        }
+
+        function playIntroAudio() {
+            playSfx('orb');
+            speak(GAME_DATA.story.welcomeAudioEn);
+        }
+
+        function switchTab(tabId) {
+            if (activeTab === 'arena' && tabId !== 'arena' && activeRoundState && !activeRoundState.completed) {
+                window.__ESL_TRACKER__?.flushIncompleteRound?.('Перервано (перехід на вкладку)');
+            }
+            activeTab = tabId;
+            playSfx('click');
+
+            document.querySelectorAll('.view-section').forEach((sec) => sec.classList.add('hidden'));
+            const targetSec = document.getElementById('view-' + tabId);
+            if (targetSec) targetSec.classList.remove('hidden');
+
+            ['hub', 'arena', 'badges', 'finale'].forEach((id) => {
+                const btn = document.getElementById('nav-tab-' + id);
+                if (!btn) return;
+                if (id === tabId) {
+                    btn.className = 'blox-btn rounded-xl px-3 py-2 font-heading font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer bg-[var(--accent)] text-slate-950 shadow-[0_3px_0_var(--accent-dark)]';
+                } else {
+                    btn.className = 'blox-btn rounded-xl px-3 py-2 font-heading font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer bg-white/10 hover:bg-white/20 text-white border border-white/20';
+                }
+            });
+
+            if (tabId === 'badges') renderBadges();
+            if (tabId === 'finale') {
+                renderFinale();
+                if (appState.unlockedBadges.length === GAME_DATA.badges.length) {
+                    fireCanvasConfetti(90);
+                }
+            }
+        }
+
+        /* =========================================================
+         * 7. TAB 1: STORY HUB & GRAMMAR CONSOLE
+         * ========================================================= */
+        function renderStoryHeaderQuestions() {
+            const box = document.getElementById('header-questions-bar');
+            if (!box) return;
+            box.innerHTML = GAME_DATA.story.headerQuestions.map((q) => `
+                <button
+                    type="button"
+                    onclick="speakHeaderQuestion('${q.en.replace(/'/g, "\\'")}')"
+                    class="blox-btn px-3.5 py-2 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-200 text-xs sm:text-sm font-extrabold text-[var(--primary-dark)] flex items-center gap-2 cursor-pointer"
+                >
+                    <i class="fa-solid fa-volume-high text-[var(--secondary)]"></i>
+                    <span>${q.en}</span>
+                    <span class="text-slate-500 font-bold">(${q.ua})</span>
+                </button>
+            `).join('');
+        }
+
+        function speakHeaderQuestion(text) {
+            playSfx('click');
+            speak(text);
+        }
+
+        function renderVocabCards() {
+            const grid = document.getElementById('vocab-cards-grid');
+            if (!grid) return;
+
+            grid.innerHTML = GAME_DATA.vocabulary.map((item) => {
+                const explored = appState.exploredOrbs.includes(item.id);
+                return `
+                    <div
+                        onclick="exploreFeelingCard('${item.id}')"
+                        role="button"
+                        tabindex="0"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();exploreFeelingCard('${item.id}');}"
+                        class="blox-btn relative rounded-3xl p-4 bg-[var(--surface)] border-4 ${explored ? 'border-emerald-400 bg-emerald-50/35' : 'border-indigo-200 hover:border-[var(--primary)]'} shadow-md hover:shadow-xl flex flex-col items-center text-center gap-2.5 cursor-pointer select-none"
+                    >
+                        <div class="w-full flex items-center justify-between">
+                            ${buildFeelingOrbHTML(item, 36)}
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${explored ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-500'}">
+                                ${explored ? '✅ Активна' : 'Натисни'}
+                            </span>
+                        </div>
+
+                        <div class="w-28 h-28 rounded-2xl bg-slate-50 border-2 border-slate-100 p-1.5 flex items-center justify-center overflow-hidden">
+                            <img src="${item.img}" alt="${item.word}" class="w-full h-full object-contain drop-shadow" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');">
+                            <span class="hidden text-5xl">${item.emoji}</span>
+                        </div>
+
+                        <div>
+                            <div class="font-heading text-2xl font-bold text-[var(--ink)] tracking-wide">
+                                ${item.word}
+                            </div>
+                            <div class="text-xs font-extrabold text-slate-500">
+                                ${item.uaWord}
+                            </div>
+                        </div>
+
+                        <div class="w-full rounded-xl bg-indigo-50/80 border border-indigo-100 px-2.5 py-2 text-xs font-extrabold text-[var(--primary-dark)]">
+                            ${item.heroSentence}
+                        </div>
+
+                        <div class="mt-auto inline-flex items-center gap-1.5 text-xs font-extrabold text-[var(--secondary-dark)]">
+                            <i class="fa-solid fa-volume-high"></i>
+                            <span>Слухати</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const count = appState.exploredOrbs.length;
+            const total = GAME_DATA.vocabulary.length;
+            const countEl = document.getElementById('hub-explored-count');
+            const labelEl = document.getElementById('hub-explored-label');
+            if (countEl) countEl.textContent = count;
+            if (labelEl) labelEl.textContent = `${count} / ${total}`;
+        }
+
+        function exploreFeelingCard(feelingId) {
+            const item = getFeelingById(feelingId);
+            activeConsolePronoun = item.pronoun;
+            activeConsoleFeeling = item.id;
+            renderGrammarConsole();
+
+            const isNew = !appState.exploredOrbs.includes(feelingId);
+            if (isNew) {
+                appState.exploredOrbs.push(feelingId);
+                saveState();
+                addOrbs(1);
+                playSfx('orb');
+            } else {
+                playSfx('click');
+            }
+
+            speak(`${item.word}. ${item.heroSentence}`);
+            renderVocabCards();
+
+            if (appState.exploredOrbs.length === GAME_DATA.vocabulary.length) {
+                unlockBadge('orb_explorer');
+            }
+        }
+
+        function renderGrammarConsole() {
+            const bar = document.getElementById('console-pronoun-bar');
+            if (!bar) return;
+
+            bar.innerHTML = GAME_DATA.pronouns.map((p) => {
+                const isSelected = p.id === activeConsolePronoun;
+                const isTeamS = p.verb === 'feels';
+                const baseCls = isSelected
+                    ? (isTeamS ? 'bg-[var(--accent)] text-slate-950 border-white shadow-[0_3px_0_var(--accent-dark)]' : 'bg-[var(--secondary)] text-white border-white shadow-[0_3px_0_var(--secondary-dark)]')
+                    : 'bg-white/10 hover:bg-white/20 text-indigo-100 border-white/20';
+                return `
+                    <button
+                        type="button"
+                        onclick="selectConsolePronoun('${p.id}')"
+                        class="blox-btn px-3.5 py-2 rounded-xl border-2 font-heading font-bold text-sm cursor-pointer ${baseCls}"
+                    >
+                        ${p.badge}
+                    </button>
+                `;
+            }).join('');
+
+            const pMeta = getPronounMeta(activeConsolePronoun);
+            const fMeta = getFeelingById(activeConsoleFeeling);
+            const imgEl = document.getElementById('console-avatar-img');
+            const enEl = document.getElementById('console-sentence-en');
+            const uaEl = document.getElementById('console-sentence-ua');
+
+            if (imgEl) {
+                imgEl.src = fMeta.img;
+                imgEl.alt = fMeta.word;
+            }
+            if (enEl) {
+                const verbHighlighted = pMeta.verb === 'feels'
+                    ? '<span class="text-amber-300 underline decoration-2">feels</span>'
+                    : '<span class="text-sky-300">feel</span>';
+                enEl.innerHTML = `${pMeta.id} ${verbHighlighted} ${fMeta.word}.`;
+            }
+            if (uaEl) {
+                uaEl.textContent = `${pMeta.ua}: ${fMeta.uaWord} — ${pMeta.ruleUa}`;
+            }
+        }
+
+        function selectConsolePronoun(pronounId) {
+            activeConsolePronoun = pronounId;
+            playSfx('click');
+            renderGrammarConsole();
+            speakConsoleSentence();
+        }
+
+        function speakConsoleSentence() {
+            const pMeta = getPronounMeta(activeConsolePronoun);
+            const fMeta = getFeelingById(activeConsoleFeeling);
+            speak(`${pMeta.id} ${pMeta.verb} ${fMeta.word}.`);
+        }
+
+        /* =========================================================
+         * 8. TAB 2: TRAINING ARENA & 5 MINI-GAMES
+         * ========================================================= */
+        function renderGamesMenu() {
+            const grid = document.getElementById('arena-games-grid');
+            if (!grid) return;
+
+            grid.innerHTML = GAME_DATA.gamesMeta.map((g, idx) => {
+                const done = appState.completedGames.includes(g.id);
+                const poolSize = getGamePool(g.id).length;
+                return `
+                    <div class="rounded-3xl bg-[var(--surface)] border-4 ${done ? 'border-emerald-400' : g.border} shadow-lg p-5 flex flex-col gap-3 ${idx === 4 ? 'md:col-span-2 lg:col-span-1' : ''}">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="w-12 h-12 rounded-2xl bg-gradient-to-br ${g.accent} text-white text-2xl flex items-center justify-center shadow">
+                                ${g.icon}
+                            </span>
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${done ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-100 text-slate-600'}">
+                                ${done ? '✅ Пройдено' : `5 із ${poolSize} питань`}
+                            </span>
+                        </div>
+
+                        <div>
+                            <h3 class="font-heading text-xl font-bold text-[var(--ink)]">${g.name}</h3>
+                            <p class="text-sm font-bold text-slate-600 mt-1">${g.descUa}</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            onclick="startGame('${g.id}')"
+                            class="mt-auto blox-btn w-full rounded-2xl bg-[var(--primary)] hover:bg-indigo-500 text-white font-heading font-bold text-base shadow-[0_4px_0_var(--primary-dark)] flex items-center justify-center gap-2 cursor-pointer"
+                        >
+                            <i class="fa-solid ${done ? 'fa-rotate-right' : 'fa-play'}"></i>
+                            <span>${done ? 'Зіграти ще раз' : 'Почати місію'}</span>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getGamePool(gameId) {
+            if (gameId === 'orb_radar') return GAME_DATA.games.orbRadar;
+            if (gameId === 'blox_spell') return GAME_DATA.games.bloxSpell;
+            if (gameId === 'power_switch') return GAME_DATA.games.powerSwitch;
+            if (gameId === 'sentence_blocks') return GAME_DATA.games.sentenceBlocks;
+            if (gameId === 'core_memory_hq') return GAME_DATA.games.coreMemoryHq;
+            return [];
+        }
+
+        function exitGameStage(silent) {
+            if (!silent && activeRoundState && !activeRoundState.completed) {
+                window.__ESL_TRACKER__?.flushIncompleteRound?.('Перервано (вихід у меню)');
+            }
+            activeRoundState = null;
+            document.getElementById('arena-stage')?.classList.add('hidden');
+            document.getElementById('arena-menu')?.classList.remove('hidden');
+            renderGamesMenu();
+            if (!silent) playSfx('click');
+        }
+
+        function pickRoundQuestions(gameId, pool) {
+            if (gameId === 'core_memory_hq') {
+                const byIsland = {};
+                pool.forEach((item) => {
+                    if (!byIsland[item.islandName]) byIsland[item.islandName] = [];
+                    byIsland[item.islandName].push(item);
+                });
+                const islandNames = shuffleArray(Object.keys(byIsland)).slice(0, 5);
+                return islandNames.map((name) => shuffleArray(byIsland[name])[0]);
+            }
+            return shuffleArray(pool).slice(0, 5);
+        }
+
+        function startGame(gameId) {
+            const meta = getGameMeta(gameId);
+            const pool = getGamePool(gameId);
+            const questions = pickRoundQuestions(gameId, pool);
+
+            activeRoundState = {
+                gameId: meta.id,
+                gameName: meta.name,
+                badgeId: meta.badgeId,
+                questions: questions,
+                total: questions.length,
+                index: 0,
+                scoreFirstTry: 0,
+                wrongOnCurrent: false,
+                solvedCurrent: false,
+                completed: false,
+                islandResults: []
+            };
+
+            window.__ESL_TRACKER__?.startRound({
+                gameId: meta.id,
+                gameName: meta.name,
+                totalQuestions: questions.length
+            });
+
+            document.getElementById('arena-menu')?.classList.add('hidden');
+            document.getElementById('arena-stage')?.classList.remove('hidden');
+            document.getElementById('stage-game-icon').textContent = meta.icon;
+            document.getElementById('stage-game-title').textContent = meta.name;
+            document.getElementById('stage-q-total').textContent = questions.length;
+
+            playSfx('click');
+            renderCurrentQuestion();
+        }
+
+        function updateStageProgress() {
+            const st = activeRoundState;
+            if (!st) return;
+            document.getElementById('stage-q-num').textContent = Math.min(st.index + 1, st.total);
+            const pct = Math.round((st.index / st.total) * 100);
+            const bar = document.getElementById('stage-progress-bar');
+            if (bar) bar.style.width = pct + '%';
+        }
+
+        function showFeedbackBox(isOk, messageUa) {
+            const box = document.getElementById('game-feedback-box');
+            if (!box) return;
+            box.classList.remove('hidden', 'animate-pop', 'animate-shake');
+            void box.offsetWidth;
+            if (isOk) {
+                box.className = 'rounded-2xl p-4 border-2 border-emerald-400 bg-emerald-50 text-emerald-900 font-bold text-sm sm:text-base flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-pop';
+                box.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">✅</span>
+                        <span>${messageUa}</span>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="advanceQuestion()"
+                        class="blox-btn px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-heading font-bold text-base shadow-[0_3px_0_#047857] shrink-0 cursor-pointer"
+                    >
+                        Далі <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                `;
+            } else {
+                box.className = 'rounded-2xl p-4 border-2 border-rose-400 bg-rose-50 text-rose-900 font-bold text-sm sm:text-base flex items-start gap-2.5 animate-shake';
+                box.innerHTML = `
+                    <span class="text-2xl shrink-0">🧐</span>
+                    <div>
+                        <div class="font-heading font-bold text-rose-800">Спробуй ще раз!</div>
+                        <p class="text-sm font-bold text-rose-900">${messageUa}</p>
+                    </div>
+                `;
+            }
+        }
+
+        function markSolvedAndLog(questionText, questionKey, studentAnswer, correctAnswer, successMessageUa) {
+            const st = activeRoundState;
+            if (!st || st.solvedCurrent) return;
+            st.solvedCurrent = true;
+
+            if (!st.wrongOnCurrent) {
+                st.scoreFirstTry += 1;
+            }
+            addOrbs(st.wrongOnCurrent ? 1 : 2);
+
+            window.__ESL_TRACKER__?.recordAttempt({
+                gameId: st.gameId,
+                gameName: st.gameName,
+                totalQuestions: st.total,
+                questionKey: questionKey,
+                question: questionText,
+                studentAnswer: studentAnswer,
+                correctAnswer: correctAnswer,
+                isCorrect: true
+            });
+
+            showFeedbackBox(true, successMessageUa);
+        }
+
+        function markWrongAndLog(questionText, questionKey, studentAnswer, correctAnswer, explanationUa) {
+            const st = activeRoundState;
+            if (!st || st.solvedCurrent) return;
+            st.wrongOnCurrent = true;
+            playSfx('wrong');
+
+            window.__ESL_TRACKER__?.recordAttempt({
+                gameId: st.gameId,
+                gameName: st.gameName,
+                totalQuestions: st.total,
+                questionKey: questionKey,
+                question: questionText,
+                studentAnswer: studentAnswer,
+                correctAnswer: correctAnswer,
+                explanation: explanationUa,
+                isCorrect: false
+            });
+
+            showFeedbackBox(false, explanationUa);
+        }
+
+        function advanceQuestion() {
+            const st = activeRoundState;
+            if (!st) return;
+            playSfx('click');
+            st.index += 1;
+            st.wrongOnCurrent = false;
+            st.solvedCurrent = false;
+            if (st.index >= st.total) {
+                finishGameRound();
+            } else {
+                renderCurrentQuestion();
+            }
+        }
+
+        function finishGameRound() {
+            const st = activeRoundState;
+            st.completed = true;
+            const bar = document.getElementById('stage-progress-bar');
+            if (bar) bar.style.width = '100%';
+
+            window.__ESL_TRACKER__?.endRound({
+                gameId: st.gameId,
+                gameName: st.gameName,
+                scoreFirstTry: st.scoreFirstTry,
+                totalQuestions: st.total
+            });
+
+            if (!appState.completedGames.includes(st.gameId)) {
+                appState.completedGames.push(st.gameId);
+                saveState();
+            }
+            unlockBadge(st.badgeId);
+
+            playSfx('fanfare');
+            fireCanvasConfetti(90);
+            speak('Mission complete! Awesome job!');
+
+            const badgeObj = GAME_DATA.badges.find((b) => b.id === st.badgeId);
+            const allDone = appState.unlockedBadges.length === GAME_DATA.badges.length;
+
+            const mount = document.getElementById('game-mount');
+            mount.innerHTML = `
+                <div class="text-center py-6 space-y-5 animate-pop">
+                    <div class="text-6xl">${badgeObj ? badgeObj.icon : '🏆'}</div>
+                    <h3 class="font-heading text-3xl font-bold text-[var(--ink)]">Місію виконано!</h3>
+                    <p class="text-base font-bold text-slate-600">
+                        Ти завершив раунд <strong>${st.gameName}</strong> і розблокував бейдж <strong>${badgeObj ? badgeObj.name : ''}</strong>!
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <div class="px-5 py-3 rounded-2xl bg-sky-50 border-2 border-[var(--secondary)]">
+                            <div class="text-xs font-extrabold uppercase text-[var(--secondary-dark)]">З 1-ї спроби</div>
+                            <div class="font-heading text-2xl font-bold text-[var(--ink)]">${st.scoreFirstTry} / ${st.total}</div>
+                        </div>
+                        <div class="px-5 py-3 rounded-2xl bg-amber-50 border-2 border-[var(--accent)]">
+                            <div class="text-xs font-extrabold uppercase text-[var(--accent-dark)]">Бейджів зібрано</div>
+                            <div class="font-heading text-2xl font-bold text-[var(--ink)]">${appState.unlockedBadges.length} / 6</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <button
+                            type="button"
+                            onclick="startGame('${st.gameId}')"
+                            class="blox-btn px-5 py-3 rounded-2xl bg-[var(--accent)] hover:bg-amber-400 text-slate-950 font-heading font-bold text-base shadow-[0_4px_0_var(--accent-dark)] cursor-pointer"
+                        >
+                            🔄 Play Again (нові 5 питань)
+                        </button>
+                        <button
+                            type="button"
+                            onclick="exitGameStage()"
+                            class="blox-btn px-5 py-3 rounded-2xl bg-[var(--secondary)] hover:bg-sky-400 text-white font-heading font-bold text-base shadow-[0_4px_0_var(--secondary-dark)] cursor-pointer"
+                        >
+                            🎮 Інші ігри
+                        </button>
+                        ${allDone ? `
+                            <button
+                                type="button"
+                                onclick="switchTab('finale')"
+                                class="blox-btn px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-heading font-bold text-base shadow-[0_4px_0_#047857] cursor-pointer"
+                            >
+                                🏆 Відкрити Гранд-Фінал!
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCurrentQuestion() {
+            updateStageProgress();
+            const st = activeRoundState;
+            if (!st) return;
+            if (st.gameId === 'orb_radar') renderOrbRadarQuestion();
+            else if (st.gameId === 'blox_spell') renderBloxSpellQuestion();
+            else if (st.gameId === 'power_switch') renderPowerSwitchQuestion();
+            else if (st.gameId === 'sentence_blocks') renderSentenceBlocksQuestion();
+            else if (st.gameId === 'core_memory_hq') renderCoreMemoryQuestion();
+        }
+
+        /* -----------------------------------------------------
+         * GAME 1: ORB RADAR (Listen & Spot)
+         * ----------------------------------------------------- */
+        function renderOrbRadarQuestion() {
+            const st = activeRoundState;
+            const q = st.questions[st.index];
+            const cardIds = shuffleArray([q.targetId, ...q.distractorIds]);
+            const cards = cardIds.map((id) => getFeelingById(id));
+
+            const mount = document.getElementById('game-mount');
+            mount.innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex flex-col items-center text-center gap-3">
+                        <span class="px-3 py-1 rounded-full bg-sky-100 text-[var(--secondary-dark)] text-xs font-extrabold uppercase tracking-wider">
+                            ${q.promptLabel}
+                        </span>
+                        <button
+                            type="button"
+                            onclick="playRadarAudio()"
+                            class="blox-btn w-24 h-24 rounded-full bg-[var(--secondary)] hover:bg-sky-400 text-white text-4xl shadow-[0_6px_0_var(--secondary-dark)] flex items-center justify-center cursor-pointer"
+                            aria-label="Listen to feeling prompt"
+                        >
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                        <p class="text-sm font-extrabold text-slate-600">
+                            Натисни синю кнопку 🔊, послухай і вибери правильну картинку!
+                        </p>
+                    </div>
+
+                    <div id="radar-options" class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                        ${cards.map((c) => `
+                            <button
+                                type="button"
+                                data-feeling-id="${c.id}"
+                                onclick="checkOrbRadar('${c.id}')"
+                                class="blox-btn rounded-3xl p-4 bg-white hover:bg-sky-50 border-4 border-indigo-200 hover:border-[var(--secondary)] shadow-md flex flex-col items-center gap-2.5 cursor-pointer"
+                            >
+                                <div class="w-full flex items-center justify-between">
+                                    ${buildFeelingOrbHTML(c, 30)}
+                                    <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${c.character}</span>
+                                </div>
+                                <div class="w-28 h-28 flex items-center justify-center">
+                                    <img src="${c.img}" alt="Feeling option" class="w-full h-full object-contain drop-shadow" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');">
+                                    <span class="hidden text-5xl">${c.emoji}</span>
+                                </div>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div id="game-feedback-box" class="hidden"></div>
+                </div>
+            `;
+        }
+
+        function playRadarAudio() {
+            const st = activeRoundState;
+            if (!st) return;
+            const q = st.questions[st.index];
+            speak(q.audio);
+        }
+
+        function checkOrbRadar(chosenId) {
+            const st = activeRoundState;
+            if (!st || st.solvedCurrent) return;
+            const q = st.questions[st.index];
+            const target = getFeelingById(q.targetId);
+            const chosen = getFeelingById(chosenId);
+
+            if (chosenId === q.targetId) {
+                playSfx('correct');
+                document.querySelectorAll('#radar-options button').forEach((btn) => {
+                    btn.disabled = true;
+                    if (btn.dataset.feelingId === chosenId) {
+                        btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                    } else {
+                        btn.classList.add('opacity-45');
+                    }
+                });
+                speak(q.audio);
+                markSolvedAndLog(
+                    `Listen: "${q.audio}"`,
+                    q.key,
+                    chosen.word,
+                    target.word,
+                    `Супер! Це <strong>${target.word}</strong> (${target.uaWord})!`
+                );
+            } else {
+                const btn = document.querySelector(`#radar-options button[data-feeling-id="${chosenId}"]`);
+                if (btn) {
+                    btn.classList.add('border-rose-400', 'bg-rose-50', 'opacity-50');
+                    btn.disabled = true;
+                }
+                const explain = `${chosen.visualTraitUa} ${q.listenExplainUa}`;
+                markWrongAndLog(
+                    `Listen: "${q.audio}"`,
+                    q.key,
+                    chosen.word,
+                    target.word,
+                    explain
+                );
+            }
+        }
+
+        /* -----------------------------------------------------
+         * GAME 2: BLOX SPELL (Missing Letters Fixer)
+         * ----------------------------------------------------- */
+        function renderBloxSpellQuestion() {
+            const st = activeRoundState;
+            const q = st.questions[st.index];
+            const feeling = getFeelingById(q.feelingId);
+            const opts = shuffleArray(q.options);
+
+            const mount = document.getElementById('game-mount');
+            mount.innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-6 max-w-2xl mx-auto">
+                        <div class="w-40 h-40 rounded-3xl bg-amber-50 border-4 border-[var(--accent)] p-2 flex items-center justify-center shadow-md shrink-0">
+                            <img src="${feeling.img}" alt="${feeling.word}" class="w-full h-full object-contain drop-shadow" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');">
+                            <span class="hidden text-6xl">${feeling.emoji}</span>
+                        </div>
+
+                        <div class="flex-1 w-full space-y-3 text-center md:text-left">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-[var(--accent-dark)] text-xs font-extrabold uppercase">
+                                ${feeling.emoji} Підказка значення: ${feeling.uaWord}
+                            </div>
+
+                            <div id="spell-word-board" class="rounded-2xl bg-indigo-950 text-white px-5 py-4 font-heading text-3xl sm:text-4xl font-bold tracking-[0.22em] text-center shadow-lg border-4 border-[var(--primary)]">
+                                ${q.maskedWord}
+                            </div>
+
+                            <div class="flex justify-center md:justify-start">
+                                <button
+                                    type="button"
+                                    onclick="playSpellAudio()"
+                                    class="blox-btn px-5 py-2.5 rounded-xl bg-[var(--secondary)] hover:bg-sky-400 text-white font-heading font-bold text-sm shadow-[0_3px_0_var(--secondary-dark)] flex items-center gap-2 cursor-pointer"
+                                >
+                                    <i class="fa-solid fa-volume-high"></i>
+                                    <span>Послухати слово</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center text-sm font-extrabold uppercase tracking-wider text-slate-600">
+                        Обери загублений кубик з літерою:
+                    </div>
+
+                    <div id="spell-options" class="flex flex-wrap justify-center gap-4">
+                        ${opts.map((ch) => `
+                            <button
+                                type="button"
+                                data-chunk="${ch}"
+                                onclick="checkBloxSpell('${ch}')"
+                                class="blox-btn min-w-[76px] px-6 py-4 rounded-2xl bg-[var(--accent)] hover:bg-amber-400 text-slate-950 font-heading text-2xl sm:text-3xl font-bold shadow-[0_5px_0_var(--accent-dark)] cursor-pointer"
+                            >
+                                ${ch}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div id="game-feedback-box" class="hidden"></div>
+                </div>
+            `;
+        }
+
+        function playSpellAudio() {
+            const st = activeRoundState;
+            if (!st) return;
+            const q = st.questions[st.index];
+            const feeling = getFeelingById(q.feelingId);
+            speak(feeling.word);
+        }
+
+        function checkBloxSpell(chosenChunk) {
+            const st = activeRoundState;
+            if (!st || st.solvedCurrent) return;
+            const q = st.questions[st.index];
+            const feeling = getFeelingById(q.feelingId);
+
+            if (chosenChunk === q.correctChunk) {
+                playSfx('correct');
+                const board = document.getElementById('spell-word-board');
+                if (board) {
+                    board.textContent = feeling.word.toUpperCase().split('').join(' ');
+                    board.classList.remove('bg-indigo-950', 'border-[var(--primary)]');
+                    board.classList.add('bg-emerald-600', 'border-emerald-400');
+                }
+                document.querySelectorAll('#spell-options button').forEach((b) => {
+                    b.disabled = true;
+                    if (b.dataset.chunk !== chosenChunk) b.classList.add('opacity-40');
+                });
+                speak(`${feeling.word}. ${feeling.heroSentence}`);
+                markSolvedAndLog(
+                    `Spell ${q.maskedWord} (${feeling.uaWord})`,
+                    q.key,
+                    chosenChunk,
+                    q.correctChunk,
+                    `Слово відремонтовано: <strong>${feeling.word}</strong> (${feeling.uaWord})!`
+                );
+            } else {
+                const btn = document.querySelector(`#spell-options button[data-chunk="${chosenChunk}"]`);
+                if (btn) {
+                    btn.disabled = true;
+                    btn.classList.remove('bg-[var(--accent)]', 'hover:bg-amber-400');
+                    btn.classList.add('bg-rose-200', 'text-rose-800', 'opacity-50');
+                }
+                markWrongAndLog(
+                    `Spell ${q.maskedWord} (${feeling.uaWord})`,
+                    q.key,
+                    chosenChunk,
+                    q.correctChunk,
+                    `Кубик «${chosenChunk}» дає інший звук! ${q.wrongExplainUa}`
+                );
+            }
+        }
+
+        /* -----------------------------------------------------
+         * GAME 3: POWER SWITCH (Feel vs Feels across Pronouns)
+         * ----------------------------------------------------- */
+        function renderPowerSwitchQuestion() {
+            const st = activeRoundState;
+            const q = st.questions[st.index];
+            const pMeta = getPronounMeta(q.pronoun);
+            const fMeta = getFeelingById(q.feelingId);
+            const verbChoices = shuffleArray(['feel', 'feels', 'feeling']);
+
+            const mount = document.getElementById('game-mount');
+            mount.innerHTML = `
+                <div class="space-y-6">
+                    <div class="max-w-2xl mx-auto rounded-3xl bg-indigo-50/75 border-4 border-indigo-200 p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
+                        <div class="w-32 h-32 rounded-3xl bg-white border-4 border-[var(--primary)] p-2 flex items-center justify-center shadow shrink-0">
+                            <img src="${fMeta.img}" alt="${fMeta.word}" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');">
+                            <span class="hidden text-5xl">${fMeta.emoji}</span>
+                        </div>
+
+                        <div class="flex-1 text-center sm:text-left space-y-2">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border-2 border-[var(--primary)] text-xs font-extrabold text-[var(--primary-dark)]">
+                                ${pMeta.badge} &bull; ${fMeta.emoji} ${fMeta.uaWord}
+                            </div>
+
+                            <div id="switch-sentence-display" class="font-heading text-3xl sm:text-4xl font-bold text-[var(--ink)]">
+                                ${q.pronoun} <span class="inline-block min-w-[96px] px-3 py-1 rounded-xl bg-white border-2 border-dashed border-[var(--accent)] text-[var(--accent-dark)]">___</span> ${fMeta.word}.
+                            </div>
+
+                            <p class="text-xs sm:text-sm font-bold text-slate-600">
+                                Хто у реченні: <strong>${pMeta.avatarText}</strong>. Потрібен кубик <strong>-s</strong> чи ні?
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="switch-options" class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto">
+                        ${verbChoices.map((verb) => `
+                            <button
+                                type="button"
+                                data-verb="${verb}"
+                                onclick="checkPowerSwitch('${verb}')"
+                                class="blox-btn py-4 px-6 rounded-2xl bg-[var(--primary)] hover:bg-indigo-500 text-white font-heading text-2xl font-bold shadow-[0_5px_0_var(--primary-dark)] cursor-pointer"
+                            >
+                                ${verb}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div id="game-feedback-box" class="hidden"></div>
+                </div>
+            `;
+        }
+
+        function checkPowerSwitch(chosenVerb) {
+            const st = activeRoundState;
+            if (!st || st.solvedCurrent) return;
+            const q = st.questions[st.index];
+            const fMeta = getFeelingById(q.feelingId);
+
+            if (chosenVerb === q.correctVerb) {
+                playSfx('correct');
+                const disp = document.getElementById('switch-sentence-display');
+                if (disp) {
+                    disp.innerHTML = `${q.pronoun} <span class="px-3 py-1 rounded-xl bg-emerald-500 text-white">${q.correctVerb}</span> ${fMeta.word}.`;
+                }
+                document.querySelectorAll('#switch-options button').forEach((b) => {
+                    b.disabled = true;
+                    if (b.dataset.verb !== chosenVerb) b.classList.add('opacity-40');
+                    else {
+                        b.classList.remove('bg-[var(--primary)]', 'shadow-[0_5px_0_var(--primary-dark)]');
+                        b.classList.add('bg-emerald-500', 'shadow-[0_5px_0_#047857]');
+                    }
+                });
+                const fullSentence = `${q.pronoun} ${q.correctVerb} ${fMeta.word}.`;
+                speak(fullSentence);
+                markSolvedAndLog(
+                    `${q.pronoun} ___ ${fMeta.word}.`,
+                    q.key,
+                    chosenVerb,
+                    q.correctVerb,
+                    `Точно! <strong>${fullSentence}</strong>`
+                );
+            } else {
+                const btn = document.querySelector(`#switch-options button[data-verb="${chosenVerb}"]`);
+                if (btn) {
+                    btn.disabled = true;
+                    btn.classList.remove('bg-[var(--primary)]', 'hover:bg-indigo-500');
+                    btn.classList.add('bg-rose-300', 'text-rose-900', 'opacity-60');
+                }
+                const explain = buildGrammarRuleExplanation(q.pronoun, chosenVerb);
+                markWrongAndLog(
+                    `${q.pronoun} ___ ${fMeta.word}.`,
+                    q.key,
+                    chosenVerb,
+                    q.correctVerb,
+                    explain
+                );
+            }
+        }
+
+        /* -----------------------------------------------------
+         * GAME 4: SENTENCE BLOCKS (Click-to-Select / Click-to-Place)
+         * ----------------------------------------------------- */
+        let builderState = null;
+
+        function renderSentenceBlocksQuestion() {
+            const st = activeRoundState;
+            const q = st.questions[st.index];
+            const fMeta = getFeelingById(q.feelingId);
+            const pMeta = getPronounMeta(q.subjectPronoun);
+
+            const allBricks = shuffleArray([...q.targetWords, ...q.distractors]).map((word, idx) => ({
+                id: 'brick_' + idx,
+                text: word
+            }));
+
+            builderState = {
+                pool: allBricks,
+                slots: [null, null, null]
+            };
+
+            const mount = document.getElementById('game-mount');
+            mount.innerHTML = `
+                <div class="space-y-6">
+                    <div class="max-w-2xl mx-auto rounded-3xl bg-emerald-50 border-4 border-emerald-300 p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
+                        <div class="w-28 h-28 rounded-2xl bg-white border-2 border-emerald-400 p-1.5 flex items-center justify-center shrink-0">
+                            <img src="${fMeta.img}" alt="${fMeta.word}" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');">
+                            <span class="hidden text-5xl">${fMeta.emoji}</span>
+                        </div>
+                        <div class="text-center sm:text-left space-y-1">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white border border-emerald-300 text-xs font-extrabold text-emerald-800">
+                                ${pMeta.badge} &bull; ${fMeta.emoji} ${fMeta.uaWord}
+                            </span>
+                            <div class="font-heading text-xl sm:text-2xl font-bold text-[var(--ink)]">
+                                Склади англійською: «${q.uaPrompt}»
+                            </div>
+                            <p class="text-xs font-bold text-slate-600">
+                                Натискай на кубики нижче, щоб поставити їх у слоти (або клікни по слоту, щоб прибрати).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 3 Click-to-Place Slots -->
+                    <div id="builder-slots" class="grid grid-cols-3 gap-3 max-w-xl mx-auto"></div>
+
+                    <!-- Word Brick Pool -->
+                    <div id="builder-pool" class="flex flex-wrap justify-center gap-3 max-w-2xl mx-auto"></div>
+
+                    <div class="flex justify-center">
+                        <button
+                            type="button"
+                            id="builder-check-btn"
+                            onclick="checkSentenceBlocks()"
+                            class="blox-btn px-7 py-3.5 rounded-2xl bg-[var(--accent)] hover:bg-amber-400 text-slate-950 font-heading font-bold text-lg shadow-[0_5px_0_var(--accent-dark)] cursor-pointer"
+                        >
+                            ⚡ Перевірити речення
+                        </button>
+                    </div>
+
+                    <div id="game-feedback-box" class="hidden"></div>
+                </div>
+            `;
+
+            drawBuilderBoard();
+        }
+
+        function drawBuilderBoard() {
+            if (!builderState) return;
+            const st = activeRoundState;
+            const isSolved = Boolean(st && st.solvedCurrent);
+            const slotsEl = document.getElementById('builder-slots');
+            const poolEl = document.getElementById('builder-pool');
+            const slotLabels = ['1. Хто (Підмет)', '2. Дія (feel/feels)', '3. Емоція'];
+            const usedIds = new Set(builderState.slots.filter(Boolean).map((b) => b.id));
+
+            if (slotsEl) {
+                slotsEl.innerHTML = builderState.slots.map((item, idx) => {
+                    let cls = 'bg-slate-50 border-dashed border-slate-300 text-slate-400';
+                    if (item) {
+                        cls = isSolved
+                            ? 'bg-emerald-500 text-white border-emerald-700 shadow-[0_4px_0_#047857]'
+                            : 'bg-[var(--primary)] text-white border-[var(--primary-dark)] shadow-[0_4px_0_var(--primary-dark)]';
+                    }
+                    return `
+                        <button
+                            type="button"
+                            ${isSolved ? 'disabled' : ''}
+                            onclick="removeBuilderBrick(${idx})"
+                            class="blox-btn min-h-[72px] rounded-2xl p-2 border-4 flex flex-col items-center justify-center gap-0.5 cursor-pointer ${cls}"
+                        >
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider opacity-80">${slotLabels[idx]}</span>
+                            <span class="font-heading text-lg sm:text-xl font-bold">${item ? item.text : '___'}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            if (poolEl) {
+                poolEl.innerHTML = builderState.pool.map((brick) => {
+                    const isUsed = usedIds.has(brick.id) || isSolved;
+                    return `
+                        <button
+                            type="button"
+                            ${isUsed ? 'disabled' : ''}
+                            onclick="placeBuilderBrick('${brick.id}')"
+                            class="blox-btn px-5 py-3 rounded-2xl font-heading text-xl font-bold border-2 cursor-pointer ${isUsed ? 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed' : 'bg-white hover:bg-sky-50 text-[var(--ink)] border-[var(--secondary)] shadow-[0_4px_0_var(--secondary-dark)]'}"
+                        >
+                            ${brick.text}
+                        </button>
+                    `;
+                }).join('');
+            }
+        }
+
+        function placeBuilderBrick(brickId) {
+            const st = activeRoundState;
+            if (!builderState || !st || st.solvedCurrent) return;
+            const emptyIdx = builderState.slots.indexOf(null);
+            if (emptyIdx === -1) return;
+            const brick = builderState.pool.find((b) => b.id === brickId);
+            if (!brick) return;
+            playSfx('click');
+            builderState.slots[emptyIdx] = brick;
+            drawBuilderBoard();
+        }
+
+        function removeBuilderBrick(slotIdx) {
+            const st = activeRoundState;
+            if (!builderState || !st || st.solvedCurrent) return;
+            if (!builderState.slots[slotIdx]) return;
+            playSfx('click');
+            builderState.slots[slotIdx] = null;
+            drawBuilderBoard();
+        }
+
+        function checkSentenceBlocks() {
+            const st = activeRoundState;
+            if (!builderState || !st || st.solvedCurrent) return;
+            const q = st.questions[st.index];
+            const fMeta = getFeelingById(q.feelingId);
+
+            if (builderState.slots.includes(null)) {
+                playSfx('wrong');
+                showFeedbackBox(false, 'Спочатку заповни всі 3 кубики речення!');
+                return;
+            }
+
+            const chosenWords = builderState.slots.map((b) => b.text);
+            const chosenSentence = chosenWords.join(' ') + '.';
+            const correctSentence = q.targetWords.join(' ') + '.';
+
+            if (chosenWords[0] === q.targetWords[0] && chosenWords[1] === q.targetWords[1] && chosenWords[2] === q.targetWords[2]) {
+                playSfx('correct');
+                const checkBtn = document.getElementById('builder-check-btn');
+                if (checkBtn) checkBtn.disabled = true;
+                speak(correctSentence);
+                markSolvedAndLog(
+                    `Build: "${q.uaPrompt}"`,
+                    q.key,
+                    chosenSentence,
+                    correctSentence,
+                    `Ідеально складено: <strong>${correctSentence}</strong>`
+                );
+                drawBuilderBoard();
+                return;
+            }
+
+            // Diagnose exact error without revealing the target sentence
+            let explain = '';
+            if (chosenWords[0] !== q.targetWords[0]) {
+                const pMeta = getPronounMeta(q.subjectPronoun);
+                explain = `Перевір перший кубик (хто у реченні): подивись на українську підказку «${q.uaPrompt}» (${pMeta.ua})!`;
+            } else if (chosenWords[1] !== q.targetWords[1]) {
+                explain = buildGrammarRuleExplanation(q.subjectPronoun, chosenWords[1]);
+            } else {
+                explain = `Перші два кубики стоять правильно, але остання емоція не підходить до картинки й значення «${fMeta.uaWord}»!`;
+            }
+
+            markWrongAndLog(
+                `Build: "${q.uaPrompt}"`,
+                q.key,
+                chosenSentence,
+                correctSentence,
+                explain
+            );
+        }
+
+        /* -----------------------------------------------------
+         * GAME 5: CORE MEMORY ISLANDS CONSOLE (Thematic Inside Out x Roblox)
+         * ----------------------------------------------------- */
+        let consoleMissionState = null;
+
+        function renderCoreMemoryQuestion() {
+            const st = activeRoundState;
+            const q = st.questions[st.index];
+            const pMeta = getPronounMeta(q.pronoun);
+            const verbChoices = shuffleArray(['feel', 'feels', 'feeling']);
+            const orbIds = shuffleArray([q.correctFeelingId, ...q.distractorFeelingIds]);
+            const orbOptions = orbIds.map((id) => getFeelingById(id));
+
+            consoleMissionState = {
+                selectedVerb: null,
+                selectedFeelingId: null,
+                verbChoices: verbChoices,
+                orbOptions: orbOptions
+            };
+
+            const mount = document.getElementById('game-mount');
+            mount.innerHTML = `
+                <div class="space-y-5">
+                    <!-- 5 Mind Islands Progress Strip -->
+                    <div class="grid grid-cols-5 gap-2" id="mind-islands-strip">
+                        ${st.questions.map((item, idx) => {
+                            const solvedItem = st.islandResults[idx];
+                            const isCurrent = idx === st.index && !st.solvedCurrent;
+                            let pillCls = 'bg-slate-100 border-slate-200 text-slate-400';
+                            let statusIcon = item.islandIcon;
+                            let styleAttr = '';
+                            if (solvedItem) {
+                                const f = getFeelingById(solvedItem.feelingId);
+                                pillCls = 'text-white border-white shadow-md';
+                                styleAttr = `background:${f.orbColor};color:#0F172A;`;
+                                statusIcon = f.emoji;
+                            } else if (isCurrent) {
+                                pillCls = 'bg-indigo-100 border-[var(--primary)] text-[var(--primary-dark)] ring-2 ring-indigo-300';
+                            }
+                            return `
+                                <div class="rounded-2xl p-2 border-2 text-center transition-all ${pillCls}" style="${styleAttr}">
+                                    <div class="text-xl sm:text-2xl leading-none">${statusIcon}</div>
+                                    <div class="text-[10px] font-extrabold truncate mt-1">Острів ${idx + 1}</div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <!-- Blox-Cam Server Hologram Monitor -->
+                    <div class="rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white p-5 sm:p-6 border-4 border-[var(--primary)] shadow-xl space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fuchsia-500/25 border border-fuchsia-400/50 text-fuchsia-200 text-xs font-extrabold uppercase tracking-wider">
+                                ${q.islandIcon} ${q.islandName}
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-white/10 text-sky-200 text-xs font-extrabold">
+                                ${pMeta.badge} (${pMeta.avatarText})
+                            </span>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-center gap-4 bg-white/10 border border-white/15 rounded-2xl p-4">
+                            <div id="hologram-visual-slot" class="w-28 h-28 rounded-2xl bg-slate-950/60 border-2 border-cyan-400/50 flex flex-col items-center justify-center shrink-0 p-2">
+                                <div class="text-3xl tracking-wider">${q.sceneEmojis}</div>
+                                <div class="text-[10px] font-extrabold uppercase text-cyan-300 mt-1">Blox-Cam</div>
+                            </div>
+                            <div class="text-center sm:text-left space-y-1.5">
+                                <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                                    📡 Ситуація на сервері:
+                                </div>
+                                <p class="font-heading text-lg sm:text-xl font-bold leading-snug text-white">
+                                    ${q.situationUa}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Live Formula Screen -->
+                        <div class="rounded-2xl bg-black/35 border border-white/15 px-4 py-3 text-center">
+                            <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-200 mb-1">
+                                Активна формула запуску:
+                            </div>
+                            <div id="core-preview-formula" class="font-heading text-2xl sm:text-3xl font-bold tracking-wide">
+                                <!-- Updated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dual Console: Step 1 (Verb Chip) + Step 2 (Glowing Memory Orbs) -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                        <!-- Step 1: Verb Power Switch -->
+                        <div class="rounded-3xl bg-indigo-50/70 border-4 border-indigo-200 p-4 sm:p-5 space-y-3">
+                            <div class="font-heading font-bold text-base sm:text-lg text-[var(--primary-dark)]">
+                                ⚡ Крок 1: Перемикач дієслова для «${q.pronoun}»
+                            </div>
+                            <div id="core-verb-buttons" class="grid grid-cols-3 gap-2.5">
+                                <!-- Populated by drawCoreConsoleControls() -->
+                            </div>
+                        </div>
+
+                        <!-- Step 2: 3D Memory Orbs Rack -->
+                        <div class="rounded-3xl bg-sky-50/70 border-4 border-sky-200 p-4 sm:p-5 space-y-3">
+                            <div class="font-heading font-bold text-base sm:text-lg text-[var(--secondary-dark)]">
+                                🔮 Крок 2: Обери Сферу Спогаду
+                            </div>
+                            <div id="core-orb-buttons" class="grid grid-cols-2 gap-2.5">
+                                <!-- Populated by drawCoreConsoleControls() -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center">
+                        <button
+                            type="button"
+                            id="core-launch-btn"
+                            onclick="launchCoreMemoryOrb()"
+                            class="blox-btn px-8 py-3.5 rounded-2xl bg-gradient-to-r from-[var(--accent)] to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-heading font-bold text-lg shadow-[0_5px_0_var(--accent-dark)] cursor-pointer"
+                        >
+                            🚀 Запустити Сферу Спогаду!
+                        </button>
+                    </div>
+
+                    <div id="game-feedback-box" class="hidden"></div>
+                </div>
+            `;
+
+            drawCoreConsoleControls();
+        }
+
+        function drawCoreConsoleControls() {
+            const st = activeRoundState;
+            if (!consoleMissionState || !st) return;
+            const q = st.questions[st.index];
+
+            const formulaEl = document.getElementById('core-preview-formula');
+            if (formulaEl) {
+                const verbText = consoleMissionState.selectedVerb || '[ ? ]';
+                const feelingObj = consoleMissionState.selectedFeelingId ? getFeelingById(consoleMissionState.selectedFeelingId) : null;
+                const orbText = feelingObj ? `${feelingObj.emoji} ${feelingObj.word}` : '[ 🔮 ? ]';
+                formulaEl.innerHTML = `
+                    <span class="text-white">${q.pronoun}</span>
+                    <span class="mx-1.5 px-3 py-0.5 rounded-xl ${consoleMissionState.selectedVerb ? 'bg-[var(--secondary)] text-white' : 'bg-white/15 text-sky-200'}">${verbText}</span>
+                    <span class="px-3 py-0.5 rounded-xl ${feelingObj ? 'bg-[var(--accent)] text-slate-950' : 'bg-white/15 text-amber-200'}">${orbText}</span>
+                    <span class="text-white">.</span>
+                `;
+            }
+
+            const verbBox = document.getElementById('core-verb-buttons');
+            if (verbBox) {
+                verbBox.innerHTML = consoleMissionState.verbChoices.map((v) => {
+                    const active = consoleMissionState.selectedVerb === v;
+                    return `
+                        <button
+                            type="button"
+                            ${st.solvedCurrent ? 'disabled' : ''}
+                            onclick="selectCoreVerb('${v}')"
+                            class="blox-btn py-3 px-3 rounded-2xl font-heading text-xl font-bold border-2 cursor-pointer ${active ? 'bg-[var(--primary)] text-white border-[var(--primary-dark)] shadow-[0_4px_0_var(--primary-dark)]' : 'bg-white hover:bg-indigo-100 text-[var(--ink)] border-indigo-200'}"
+                        >
+                            ${v}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const orbBox = document.getElementById('core-orb-buttons');
+            if (orbBox) {
+                orbBox.innerHTML = consoleMissionState.orbOptions.map((f) => {
+                    const active = consoleMissionState.selectedFeelingId === f.id;
+                    return `
+                        <button
+                            type="button"
+                            ${st.solvedCurrent ? 'disabled' : ''}
+                            onclick="selectCoreOrb('${f.id}')"
+                            class="blox-btn px-3 py-2.5 rounded-2xl border-2 flex items-center gap-2.5 cursor-pointer ${active ? 'bg-amber-100 border-[var(--accent)] shadow-[0_4px_0_var(--accent-dark)] scale-[1.02]' : 'bg-white hover:bg-sky-50 border-sky-200'}"
+                        >
+                            ${buildFeelingOrbHTML(f, 34)}
+                            <span class="font-heading text-lg font-bold text-[var(--ink)]">${f.word}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+        }
+
+        function selectCoreVerb(verb) {
+            if (!consoleMissionState || activeRoundState?.solvedCurrent) return;
+            playSfx('click');
+            consoleMissionState.selectedVerb = verb;
+            drawCoreConsoleControls();
+        }
+
+        function selectCoreOrb(feelingId) {
+            if (!consoleMissionState || activeRoundState?.solvedCurrent) return;
+            playSfx('orb');
+            consoleMissionState.selectedFeelingId = feelingId;
+            drawCoreConsoleControls();
+        }
+
+        function launchCoreMemoryOrb() {
+            const st = activeRoundState;
+            if (!consoleMissionState || !st || st.solvedCurrent) return;
+            const q = st.questions[st.index];
+            const targetFeeling = getFeelingById(q.correctFeelingId);
+
+            if (!consoleMissionState.selectedVerb || !consoleMissionState.selectedFeelingId) {
+                playSfx('wrong');
+                showFeedbackBox(false, 'Обери перемикач дієслова (Крок 1) і Сферу Спогаду (Крок 2) перед запуском!');
+                return;
+            }
+
+            const chosenVerb = consoleMissionState.selectedVerb;
+            const chosenFeeling = getFeelingById(consoleMissionState.selectedFeelingId);
+            const studentSentence = `${q.pronoun} ${chosenVerb} ${chosenFeeling.word}.`;
+            const correctSentence = `${q.pronoun} ${q.correctVerb} ${targetFeeling.word}.`;
+
+            if (chosenVerb !== q.correctVerb) {
+                const explain = buildGrammarRuleExplanation(q.pronoun, chosenVerb);
+                markWrongAndLog(
+                    `Island "${q.islandName}": ${q.situationUa}`,
+                    q.key,
+                    studentSentence,
+                    correctSentence,
+                    explain
+                );
+                return;
+            }
+
+            if (chosenFeeling.id !== q.correctFeelingId) {
+                const explain = `Дієслово обрано правильно! Але сфера «${chosenFeeling.word}» означає «${chosenFeeling.uaWord}». ${q.sceneClueUa}`;
+                markWrongAndLog(
+                    `Island "${q.islandName}": ${q.situationUa}`,
+                    q.key,
+                    studentSentence,
+                    correctSentence,
+                    explain
+                );
+                return;
+            }
+
+            // BOTH CORRECT -> Launch glowing orb & reveal hero image in hologram!
+            st.islandResults[st.index] = { feelingId: targetFeeling.id };
+            playSfx('launch');
+
+            const holo = document.getElementById('hologram-visual-slot');
+            if (holo) {
+                holo.innerHTML = `
+                    <img src="${targetFeeling.img}" alt="${targetFeeling.word}" class="w-full h-full object-contain animate-orb-launch" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');">
+                    <span class="hidden text-5xl">${targetFeeling.emoji}</span>
+                `;
+            }
+
+            const launchBtn = document.getElementById('core-launch-btn');
+            if (launchBtn) launchBtn.disabled = true;
+
+            // Update island strip visually
+            const strip = document.getElementById('mind-islands-strip');
+            if (strip && strip.children[st.index]) {
+                strip.children[st.index].style.background = targetFeeling.orbColor;
+                strip.children[st.index].style.color = '#0F172A';
+                strip.children[st.index].className = 'rounded-2xl p-2 border-2 border-white shadow-md text-center animate-pop';
+                strip.children[st.index].children[0].textContent = targetFeeling.emoji;
+            }
+
+            speak(correctSentence);
+            markSolvedAndLog(
+                `Island "${q.islandName}": ${q.situationUa}`,
+                q.key,
+                studentSentence,
+                correctSentence,
+                `Острів «${q.islandName}» активовано! <strong>${correctSentence}</strong>`
+            );
+            drawCoreConsoleControls();
+        }
+
+        /* =========================================================
+         * 9. TAB 3: ACHIEVEMENT BADGES (6 GRADUAL BADGES)
+         * ========================================================= */
+        function renderBadges() {
+            const grid = document.getElementById('badges-grid');
+            if (!grid) return;
+
+            const unlockedCount = appState.unlockedBadges.length;
+            const totalCount = GAME_DATA.badges.length;
+            const pct = Math.round((unlockedCount / totalCount) * 100);
+
+            const progText = document.getElementById('badges-progress-text');
+            const progBar = document.getElementById('badges-progress-bar');
+            if (progText) progText.textContent = `${unlockedCount} / ${totalCount}`;
+            if (progBar) progBar.style.width = pct + '%';
+
+            grid.innerHTML = GAME_DATA.badges.map((b) => {
+                const unlocked = appState.unlockedBadges.includes(b.id);
+                return `
+                    <div class="rounded-3xl p-5 border-4 flex flex-col gap-3 transition-all ${unlocked ? 'bg-amber-50/80 border-[var(--accent)] shadow-md' : 'bg-slate-50 border-slate-200'}">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl ${unlocked ? 'bg-white border-2 border-[var(--accent)] shadow' : 'bg-slate-200 grayscale opacity-60'}">
+                                ${b.icon}
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${unlocked ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-600'}">
+                                ${unlocked ? '✅ Відкрито' : '🔒 Закрито'}
+                            </span>
+                        </div>
+
+                        <div>
+                            <h3 class="font-heading text-xl font-bold ${unlocked ? 'text-[var(--ink)]' : 'text-slate-500'}">${b.name}</h3>
+                            <p class="text-xs sm:text-sm font-bold text-slate-600 mt-1">${b.descUa}</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            onclick="jumpToBadgeActivity('${b.id}')"
+                            class="mt-auto blox-btn px-4 py-2 rounded-xl font-heading font-bold text-sm cursor-pointer ${unlocked ? 'bg-white border-2 border-[var(--accent)] text-[var(--accent-dark)]' : 'bg-[var(--primary)] text-white shadow-[0_3px_0_var(--primary-dark)]'}"
+                        >
+                            ${b.tab === 'hub' ? 'До Сюжетного Хабу →' : (unlocked ? 'Зіграти ще →' : 'Виконати місію →')}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function jumpToBadgeActivity(badgeId) {
+            const b = GAME_DATA.badges.find((x) => x.id === badgeId);
+            if (!b) return;
+            if (b.tab === 'hub') {
+                switchTab('hub');
+            } else {
+                switchTab('arena');
+                if (b.gameId) startGame(b.gameId);
+            }
+        }
+
+        /* =========================================================
+         * 10. TAB 4: GRAND FINALE & PRINTABLE CERTIFICATE
+         * ========================================================= */
+        let certImgBroken = false;
+
+        function handleCertImgError() {
+            certImgBroken = true;
+            setCertTheme('neon_css', true);
+        }
+
+        function setCertTheme(themeId, silent) {
+            appState.certTheme = themeId;
+            saveState();
+            if (!silent) playSfx('click');
+            applyCertThemeUI();
+        }
+
+        function applyCertThemeUI() {
+            const theme = certImgBroken ? 'neon_css' : (appState.certTheme || 'blox_party');
+            const card = document.getElementById('certificate-card');
+            const bgImg = document.getElementById('cert-bg-img');
+            const cssLayer = document.getElementById('cert-css-layer');
+            const btnIll = document.getElementById('cert-theme-btn-blox_party');
+            const btnCss = document.getElementById('cert-theme-btn-neon_css');
+
+            if (theme === 'neon_css') {
+                card?.classList.add('is-css-theme');
+                bgImg?.classList.add('hidden');
+                cssLayer?.classList.remove('hidden');
+            } else {
+                card?.classList.remove('is-css-theme');
+                bgImg?.classList.remove('hidden');
+                cssLayer?.classList.add('hidden');
+            }
+
+            if (btnIll && btnCss) {
+                btnIll.className = 'blox-btn px-3 py-2.5 rounded-2xl border-2 font-heading font-bold text-sm cursor-pointer flex items-center justify-center gap-2 ' +
+                    (theme === 'blox_party' ? 'bg-[var(--primary)] text-white border-[var(--primary-dark)]' : 'bg-white text-slate-700 border-slate-300');
+                btnCss.className = 'blox-btn px-3 py-2.5 rounded-2xl border-2 font-heading font-bold text-sm cursor-pointer flex items-center justify-center gap-2 ' +
+                    (theme === 'neon_css' ? 'bg-[var(--primary)] text-white border-[var(--primary-dark)]' : 'bg-white text-slate-700 border-slate-300');
+            }
+        }
+
+        function renderFinale() {
+            const allUnlocked = appState.unlockedBadges.length === GAME_DATA.badges.length;
+            const lockedEl = document.getElementById('finale-locked-panel');
+            const unlockedEl = document.getElementById('finale-unlocked-panel');
+
+            if (!allUnlocked) {
+                lockedEl?.classList.remove('hidden');
+                unlockedEl?.classList.add('hidden');
+
+                const checklist = document.getElementById('finale-lock-checklist');
+                if (checklist) {
+                    checklist.innerHTML = GAME_DATA.badges.map((b) => {
+                        const done = appState.unlockedBadges.includes(b.id);
+                        return `
+                            <button
+                                type="button"
+                                onclick="jumpToBadgeActivity('${b.id}')"
+                                class="blox-btn rounded-2xl p-3.5 border-2 flex items-center gap-3 text-left cursor-pointer ${done ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-slate-50 hover:bg-indigo-50 border-slate-200 text-slate-700'}"
+                            >
+                                <span class="text-2xl">${done ? '✅' : '🔒'}</span>
+                                <div class="min-w-0">
+                                    <div class="font-heading font-bold text-sm truncate">${b.icon} ${b.name}</div>
+                                    <div class="text-xs font-bold opacity-80 truncate">${done ? 'Зібрано!' : 'Натисни, щоб відкрити'}</div>
+                                </div>
+                            </button>
+                        `;
+                    }).join('');
+                }
+                return;
+            }
+
+            lockedEl?.classList.add('hidden');
+            unlockedEl?.classList.remove('hidden');
+
+            const nameInput = document.getElementById('student-name');
+            if (nameInput && nameInput.value !== appState.studentName) {
+                nameInput.value = appState.studentName || '';
+            }
+            updateCertificateContent();
+            applyCertThemeUI();
+        }
+
+        function updateCertificateContent() {
+            const cleanName = (appState.studentName || '').trim();
+            const nameDisp = document.getElementById('cert-name-display');
+            const dateDisp = document.getElementById('cert-date-display');
+            const gemsBox = document.getElementById('cert-orb-gems');
+
+            if (nameDisp) {
+                nameDisp.textContent = cleanName || 'Chief Mood Operator';
+            }
+            if (dateDisp) {
+                const now = new Date();
+                dateDisp.textContent = now.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+            }
+            if (gemsBox) {
+                const gemFeelings = ['happy', 'fine', 'good', 'hungry', 'cold', 'tired'].map((id) => getFeelingById(id));
+                gemsBox.innerHTML = gemFeelings.map((f) => `
+                    <span class="mood-cert-orb-dot" style="background:${f.orbColor};" title="${f.word}">${f.emoji}</span>
+                `).join('');
+            }
+        }
+
+        function celebrateFinale() {
+            const cleanName = (appState.studentName || '').trim();
+            if (cleanName) {
+                window.__ESL_TRACKER__?.setStudentName(cleanName);
+            }
+            playSfx('fanfare');
+            fireCanvasConfetti(140);
+            speak(`Congratulations${cleanName ? ', ' + cleanName : ''}! You are the BloxMood HQ Champion!`);
+        }
+
+        function printCertificate() {
+            const nameInput = document.getElementById('student-name');
+            const cleanName = (nameInput ? nameInput.value : '').trim();
+            if (!cleanName) {
+                playSfx('wrong');
+                if (nameInput) {
+                    nameInput.focus();
+                    nameInput.classList.add('border-rose-500');
+                    setTimeout(() => nameInput.classList.remove('border-rose-500'), 1200);
+                }
+                return;
+            }
+            appState.studentName = cleanName;
+            saveState();
+            updateCertificateContent();
+            window.__ESL_TRACKER__?.setStudentName(cleanName);
+            window.print();
+        }
+
+        /* =========================================================
+         * 11. BOOTSTRAP
+         * ========================================================= */
+        function renderAll() {
+            document.getElementById('intro-story-text').textContent = GAME_DATA.story.introUa;
+            document.getElementById('hub-story-banner').textContent = GAME_DATA.story.hubTipUa;
+
+            renderStoryHeaderQuestions();
+            renderVocabCards();
+            renderGrammarConsole();
+            renderGamesMenu();
+            renderBadges();
+            renderFinale();
+            updateMuteUI();
+            updateHud();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.speechSynthesis && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+                window.speechSynthesis.onvoiceschanged = () => pickEnglishVoice();
+            }
+
+            const nameInput = document.getElementById('student-name');
+            if (nameInput) {
+                nameInput.addEventListener('input', (e) => {
+                    appState.studentName = e.target.value;
+                    saveState();
+                    updateCertificateContent();
+                });
+            }
+
+            renderAll();
+            switchTab('hub');
+
+            if (appState.introSeen) {
+                document.getElementById('intro-modal')?.classList.add('hidden');
+            }
+        });
+    </script>
+    <script src="session-sync.js"></script>
+</body>
+</html>
