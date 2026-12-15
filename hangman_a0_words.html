@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hangman A0 - English Fun</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Nunito', sans-serif; background: #faf6ee; color: #3f362c; }
+        .font-heading { font-family: 'Fredoka', sans-serif; }
+        .slot { width: 2.1rem; height: 2.9rem; border-bottom: 4px solid #3f362c; display: inline-flex; align-items: flex-end; justify-content: center;
+                font-family: 'Fredoka', sans-serif; font-size: 2rem; line-height: 1; padding-bottom: 2px; text-transform: uppercase; }
+        .slot.miss { color: #c4574d; }
+        .key { width: 2.35rem; height: 2.8rem; border-radius: .75rem; font-family: 'Fredoka', sans-serif; font-size: 1.15rem; text-transform: uppercase;
+               background: #fff; border: 2px solid #f3d98a; box-shadow: 0 2px 0 #f3d98a; transition: transform .1s; }
+        .key:hover:not(:disabled) { background: #fff7dc; }
+        .key:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+        .key.hit { background: #4e9a51; border-color: #3d7d40; color: #fff; box-shadow: none; }
+        .key.miss { background: #e5dfd3; border-color: #d3cab9; color: #a09585; box-shadow: none; }
+        .part { opacity: 0; transition: opacity .25s; }
+        .part.on { opacity: 1; }
+        .shake { animation: shake .35s; }
+        @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+        @media (min-width: 640px) { .slot { width: 2.6rem; height: 3.4rem; font-size: 2.4rem; } .key { width: 2.7rem; } }
+    </style>
+</head>
+<body class="min-h-screen">
+<div class="max-w-2xl mx-auto px-3 py-5">
+
+    <header class="flex items-center justify-between mb-4">
+        <a href="index.html" class="text-sm font-bold text-teal-700 hover:text-teal-900"><i class="fa-solid fa-arrow-left"></i> Back to hub</a>
+        <div class="font-heading text-lg text-amber-600"><i class="fa-solid fa-star"></i> <span id="score">0</span></div>
+    </header>
+
+    <!-- Start -->
+    <section id="start" class="bg-white rounded-3xl shadow-md border-2 border-amber-200 p-6 sm:p-8 text-center">
+        <div class="text-6xl mb-2">🔤🪢</div>
+        <h1 class="font-heading text-4xl font-bold text-teal-700">Hangman A0</h1>
+        <p class="mt-3 text-slate-600">Guess the secret word letter by letter. You can make 7 mistakes. All words are from the Cambridge Pre A1 Starters word list (A0 level).</p>
+        <p class="mt-2 text-slate-600">How many words will you get? It is a surprise every time.</p>
+        <button id="startBtn" class="mt-6 px-8 py-3 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-heading text-xl shadow-md transition">Start game</button>
+    </section>
+
+    <!-- Game -->
+    <section id="game" class="hidden">
+        <div class="flex items-center justify-between text-sm font-bold text-slate-500 mb-2">
+            <span>Word <span id="round">1</span></span>
+            <span>Mistakes: <span id="miss">0</span> / 7</span>
+        </div>
+
+        <div class="bg-white rounded-3xl border-2 border-amber-200 shadow-sm p-4 text-center">
+            <svg viewBox="0 0 200 190" class="h-44 sm:h-52 mx-auto" fill="none" stroke="#3f362c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 180 H110 M45 180 V15 H130 V40"/>
+                <path d="M45 55 L70 15"/>
+                <g id="parts" stroke="#c4574d">
+                    <circle class="part" cx="130" cy="58" r="18"/>
+                    <path class="part" d="M130 76 V122"/>
+                    <path class="part" d="M130 88 L106 108"/>
+                    <path class="part" d="M130 88 L154 108"/>
+                    <path class="part" d="M130 122 L110 156"/>
+                    <path class="part" d="M130 122 L150 156"/>
+                    <path class="part" stroke-width="3" d="M122 53 L127 58 M127 53 L122 58 M133 53 L138 58 M138 53 L133 58 M123 68 Q130 62 137 68"/>
+                </g>
+            </svg>
+            <p class="mt-1 text-sm font-bold text-slate-500">Hint: <span id="hint" class="text-teal-700"></span></p>
+            <div id="word" class="mt-3 flex flex-wrap justify-center gap-1.5"></div>
+        </div>
+
+        <div id="keys" class="mt-4 flex flex-wrap justify-center gap-1.5"></div>
+
+        <div id="result" class="hidden text-center mt-4 bg-white rounded-2xl border-2 border-amber-200 p-4">
+            <p id="resultText" class="font-heading text-xl"></p>
+            <button id="nextBtn" class="mt-3 px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-heading text-lg shadow">Next <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+    </section>
+
+    <!-- End -->
+    <section id="end" class="hidden bg-white rounded-3xl shadow-md border-2 border-amber-200 p-6 sm:p-8 text-center">
+        <div id="endEmoji" class="text-6xl mb-2">🏆</div>
+        <h2 class="font-heading text-3xl text-teal-700">Game over!</h2>
+        <p class="mt-2 text-lg">You guessed <b id="finalScore">0</b> of <b id="finalTotal">0</b> words.</p>
+        <p id="endMsg" class="mt-1 text-slate-600"></p>
+        <button id="againBtn" class="mt-6 px-8 py-3 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-heading text-xl shadow-md transition">Play again</button>
+    </section>
+</div>
+
+<script>
+/* Words from the Cambridge English Pre A1 Starters (YLE) word list, which is the official A0 level vocabulary. */
+const WORDS = {
+    'a part of the body': 'arm ear eye face foot hair hand head leg mouth nose body',
+    'an animal': 'bird cat cow dog duck fish frog goat horse monkey mouse sheep snake tiger zebra bear crocodile elephant giraffe hippo spider',
+    'clothes': 'hat jacket jeans shirt shoe skirt sock trousers dress shorts glasses bag',
+    'food and drink': 'apple banana bread burger cake candy carrot chicken chips egg grape juice lemon milk orange rice sausage tomato water pear potato',
+    'at home': 'bed bath chair clock door floor garden house kitchen lamp phone picture room sofa table television window computer bedroom bathroom',
+    'at school': 'book board desk pen pencil ruler rubber teacher class school paper',
+    'outside': 'beach boat bus car bike sea sand sun tree flower park shop street train plane',
+    'a toy or a game': 'ball doll kite game toy robot',
+    'a colour': 'blue brown green grey pink purple red white yellow black',
+    'a person': 'brother sister mother father mum dad grandma grandpa baby boy girl man woman friend',
+};
+const POOL = Object.entries(WORDS).flatMap(([hint, s]) => s.split(' ').map(word => ({ word, hint })));
+const MAX_MISS = 7;
+const MIN_ROUNDS = 5, MAX_ROUNDS = 10;
+
+const $ = (id) => document.getElementById(id);
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const randInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+
+let targets, total, idx, score, cur, guessed, miss, done;
+
+$('keys').innerHTML = 'abcdefghijklmnopqrstuvwxyz'.split('').map(l => `<button class="key" data-l="${l}">${l}</button>`).join('');
+
+function startGame() {
+    total = randInt(MIN_ROUNDS, MAX_ROUNDS);
+    targets = shuffle(POOL).slice(0, total); idx = 0; score = 0;
+    $('score').textContent = 0;
+    $('start').classList.add('hidden'); $('end').classList.add('hidden'); $('game').classList.remove('hidden');
+    startRound();
+}
+
+function startRound() {
+    cur = targets[idx]; guessed = new Set(); miss = 0; done = false;
+    $('round').textContent = idx + 1; $('miss').textContent = 0; $('hint').textContent = cur.hint;
+    document.querySelectorAll('#parts .part').forEach(p => p.classList.remove('on'));
+    document.querySelectorAll('.key').forEach(k => { k.disabled = false; k.className = 'key'; });
+    $('result').classList.add('hidden');
+    renderWord(false);
+}
+
+function renderWord(reveal) {
+    $('word').innerHTML = cur.word.split('').map(l => {
+        const shown = guessed.has(l);
+        return `<span class="slot ${!shown && reveal ? 'miss' : ''}">${shown || reveal ? l : ''}</span>`;
+    }).join('');
+}
+
+function guess(l) {
+    if (done || guessed.has(l)) return;
+    guessed.add(l);
+    const key = document.querySelector(`.key[data-l="${l}"]`);
+    key.disabled = true;
+    if (cur.word.includes(l)) {
+        key.classList.add('hit'); renderWord(false);
+        if ([...cur.word].every(c => guessed.has(c))) finishRound(true);
+    } else {
+        key.classList.add('miss'); miss++; $('miss').textContent = miss;
+        document.querySelectorAll('#parts .part')[miss - 1].classList.add('on');
+        $('word').classList.remove('shake'); void $('word').offsetWidth; $('word').classList.add('shake');
+        if (miss >= MAX_MISS) finishRound(false);
+    }
+}
+
+function finishRound(won) {
+    done = true;
+    document.querySelectorAll('.key').forEach(k => k.disabled = true);
+    if (won) { score++; $('score').textContent = score; } else renderWord(true);
+    $('resultText').textContent = won ? `Yes! The word is "${cur.word}"!` : `The word was "${cur.word}".`;
+    $('nextBtn').innerHTML = (idx === total - 1 ? 'See results' : 'Next') + ' <i class="fa-solid fa-arrow-right"></i>';
+    $('result').classList.remove('hidden');
+}
+
+function next() { if (idx === total - 1) return finish(); idx++; startRound(); }
+
+function finish() {
+    $('game').classList.add('hidden'); $('end').classList.remove('hidden');
+    $('finalScore').textContent = score; $('finalTotal').textContent = total;
+    const r = score / total;
+    const [emoji, msg] = r >= .85 ? ['🏆', 'Amazing! Your spelling is great.'] : r >= .6 ? ['🌟', 'Great job! Try again for a perfect score.'] : r >= .3 ? ['🔤', 'Good start. Play one more time.'] : ['🐣', 'Keep going. Every word helps you learn.'];
+    $('endEmoji').textContent = emoji; $('endMsg').textContent = msg;
+}
+
+$('keys').onclick = (e) => { const b = e.target.closest('.key'); if (b) guess(b.dataset.l); };
+document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || $('game').classList.contains('hidden')) return;
+    if (/^[a-z]$/i.test(e.key)) guess(e.key.toLowerCase());
+    else if (e.key === 'Enter' && done) next();
+});
+$('startBtn').onclick = startGame; $('againBtn').onclick = startGame; $('nextBtn').onclick = next;
+</script>
+</body>
+</html>

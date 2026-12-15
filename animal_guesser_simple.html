@@ -29,14 +29,14 @@
 
     <header class="flex items-center justify-between mb-4">
         <a href="index.html" class="text-sm font-bold text-teal-700 hover:text-teal-900"><i class="fa-solid fa-arrow-left"></i> Back to hub</a>
-        <div class="font-heading text-lg text-amber-600"><i class="fa-solid fa-star"></i> <span id="score">0</span> / 15</div>
+        <div class="font-heading text-lg text-amber-600"><i class="fa-solid fa-star"></i> <span id="score">0</span></div>
     </header>
 
     <!-- Start -->
     <section id="start" class="bg-white rounded-3xl shadow-md border-2 border-amber-200 p-6 sm:p-8 text-center">
         <div class="text-6xl mb-2">🔍🐾</div>
         <h1 class="font-heading text-4xl font-bold text-teal-700">Animal Guesser Junior</h1>
-        <p class="mt-3 text-slate-600">A secret animal is hiding. Type any animal and compare its clues with the secret one. 15 rounds.</p>
+        <p class="mt-3 text-slate-600">A secret animal is hiding. Type any animal and compare its clues with the secret one. The number of rounds is random every time.</p>
         <div class="mt-5 flex flex-wrap justify-center gap-3 text-sm font-bold">
             <span class="flex items-center gap-2"><span class="w-5 h-5 rounded g inline-block"></span> same</span>
             <span class="flex items-center gap-2"><span class="w-5 h-5 rounded y inline-block"></span> a bit the same</span>
@@ -49,7 +49,7 @@
     <!-- Game -->
     <section id="game" class="hidden">
         <div class="flex items-center justify-between text-sm font-bold text-slate-500 mb-2">
-            <span>Round <span id="round">1</span> / 15</span>
+            <span>Round <span id="round">1</span></span>
             <span>Tries: <span id="tries">0</span> / 8</span>
         </div>
         <div class="h-2 rounded-full bg-slate-200 overflow-hidden mb-4"><div id="bar" class="h-full bg-teal-500 transition-all" style="width:0%"></div></div>
@@ -84,7 +84,7 @@
     <section id="end" class="hidden bg-white rounded-3xl shadow-md border-2 border-amber-200 p-6 sm:p-8 text-center">
         <div id="endEmoji" class="text-6xl mb-2">🏆</div>
         <h2 class="font-heading text-3xl text-teal-700">Game over!</h2>
-        <p class="mt-2 text-lg">You found <b id="finalScore">0</b> of 15 animals.</p>
+        <p class="mt-2 text-lg">You found <b id="finalScore">0</b> of <b id="finalTotal">0</b> animals.</p>
         <p id="endMsg" class="mt-1 text-slate-600"></p>
         <button id="againBtn" class="mt-6 px-8 py-3 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-heading text-xl shadow-md transition">Play again</button>
     </section>
@@ -144,12 +144,15 @@ const compare = (a, b) => {
 };
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-let targets, idx, score, tries, tried, secret, done;
+const MIN_ROUNDS = 5, MAX_ROUNDS = 15;
+const randInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+let targets, total, idx, score, tries, tried, secret, done;
 
 $('animals').innerHTML = ANIMALS.map(a => a.name).sort().map(n => `<option value="${n}">`).join('');
 
 function startGame() {
-    targets = shuffle(ANIMALS).slice(0, 15); idx = 0; score = 0;
+    total = randInt(MIN_ROUNDS, MAX_ROUNDS);
+    targets = shuffle(ANIMALS).slice(0, total); idx = 0; score = 0;
     $('score').textContent = 0;
     $('start').classList.add('hidden'); $('end').classList.add('hidden'); $('game').classList.remove('hidden');
     startRound();
@@ -158,7 +161,7 @@ function startGame() {
 function startRound() {
     secret = targets[idx]; tries = 0; tried = new Set(); done = false;
     $('round').textContent = idx + 1; $('tries').textContent = 0;
-    $('bar').style.width = (idx / 15 * 100) + '%';
+    $('bar').style.width = (idx / total * 100) + '%';
     $('rows').innerHTML = ''; $('msg').textContent = ''; $('result').classList.add('hidden');
     $('guess').value = ''; $('guess').disabled = false; $('giveUp').classList.remove('hidden');
     $('guess').focus();
@@ -197,16 +200,17 @@ function finishRound(won) {
     done = true; $('guess').disabled = true; $('giveUp').classList.add('hidden');
     $('resultImg').src = secret.img; $('resultImg').alt = secret.name;
     $('resultText').textContent = won ? `Yes! It is a ${secret.name}! (${tries} ${tries === 1 ? 'try' : 'tries'})` : `The secret animal is a ${secret.name}.`;
-    $('nextBtn').innerHTML = (idx === 14 ? 'See results' : 'Next') + ' <i class="fa-solid fa-arrow-right"></i>';
+    $('nextBtn').innerHTML = (idx === total - 1 ? 'See results' : 'Next') + ' <i class="fa-solid fa-arrow-right"></i>';
     $('result').classList.remove('hidden');
 }
 
-function next() { if (idx === 14) return finish(); idx++; startRound(); }
+function next() { if (idx === total - 1) return finish(); idx++; startRound(); }
 
 function finish() {
     $('game').classList.add('hidden'); $('end').classList.remove('hidden');
-    $('finalScore').textContent = score;
-    const [emoji, msg] = score >= 13 ? ['🏆', 'Amazing! You know your animals.'] : score >= 9 ? ['🌟', 'Great job! Try again for a perfect score.'] : score >= 5 ? ['🐾', 'Good start. Play one more time.'] : ['🐣', 'Keep going. Every round teaches you new words.'];
+    $('finalScore').textContent = score; $('finalTotal').textContent = total;
+    const r = score / total;
+    const [emoji, msg] = r >= .85 ? ['🏆', 'Amazing! You know your animals.'] : r >= .6 ? ['🌟', 'Great job! Try again for a perfect score.'] : r >= .3 ? ['🐾', 'Good start. Play one more time.'] : ['🐣', 'Keep going. Every round teaches you new words.'];
     $('endEmoji').textContent = emoji; $('endMsg').textContent = msg;
 }
 
