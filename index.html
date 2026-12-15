@@ -181,8 +181,20 @@
 
             <!-- Category & Time-Period Filter Tabs (Rendered dynamically from THEME_CATEGORIES) -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0" id="category-tabs">
-                    <!-- Tabs injected by JS; see THEME_CATEGORIES below to add future themes -->
+                <div class="flex items-center gap-2 min-w-0 flex-1">
+                    <!-- "All Games" is pinned here so it always stays first -->
+                    <div class="shrink-0" id="pinned-tab"></div>
+                    <button type="button" id="tabs-prev" onclick="scrollTabs(-1)" aria-label="Scroll tabs left"
+                        class="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900/90 text-slate-200 hover:text-white hover:border-slate-500 transition cursor-pointer">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0 min-w-0 flex-1" id="category-tabs">
+                        <!-- Tabs injected by JS; see THEME_CATEGORIES below to add future themes -->
+                    </div>
+                    <button type="button" id="tabs-next" onclick="scrollTabs(1)" aria-label="Scroll tabs right"
+                        class="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900/90 text-slate-200 hover:text-white hover:border-slate-500 transition cursor-pointer">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
                 </div>
                 <div class="text-xs text-slate-400 shrink-0">
                     Showing <span id="visible-count" class="text-white font-semibold">19</span> of <span id="total-count" class="text-slate-300">19</span> lessons
@@ -1126,30 +1138,58 @@
             return 0;
         }
 
+        function buildTabButtonHtml(cat) {
+            const isActive = activeCategory === cat.id;
+            const count = getCategoryCount(cat);
+            const btnClasses = isActive
+                ? 'bg-white text-slate-950 border-white shadow-md font-bold'
+                : 'bg-slate-900/90 text-slate-300 border-slate-800 hover:border-slate-600 hover:text-white font-medium';
+            const badgeClasses = isActive
+                ? 'bg-slate-900/15 text-slate-900'
+                : 'bg-slate-800 text-slate-400';
+
+            return `
+                <button
+                    type="button"
+                    onclick="setCategory('${cat.id}')"
+                    class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs sm:text-sm whitespace-nowrap transition cursor-pointer ${btnClasses}"
+                >
+                    <i class="fa-solid ${cat.icon}"></i>
+                    <span>${cat.label}</span>
+                    <span class="px-1.5 py-0.5 rounded-md font-mono text-[11px] ${badgeClasses}">${count}</span>
+                </button>
+            `;
+        }
+
+        function scrollTabs(direction) {
+            const container = document.getElementById('category-tabs');
+            container.scrollBy({ left: direction * Math.max(160, container.clientWidth * 0.7), behavior: 'smooth' });
+        }
+
+        function updateTabArrows() {
+            const container = document.getElementById('category-tabs');
+            const prev = document.getElementById('tabs-prev');
+            const next = document.getElementById('tabs-next');
+            if (!container || !prev || !next) return;
+            const maxScroll = container.scrollWidth - container.clientWidth;
+            const overflowing = maxScroll > 2;
+            prev.classList.toggle('hidden', !overflowing);
+            next.classList.toggle('hidden', !overflowing);
+            prev.disabled = container.scrollLeft <= 2;
+            next.disabled = container.scrollLeft >= maxScroll - 2;
+            prev.classList.toggle('opacity-40', prev.disabled);
+            next.classList.toggle('opacity-40', next.disabled);
+        }
+
         function renderTabs() {
             const container = document.getElementById('category-tabs');
-            const tabsHtml = THEME_CATEGORIES.map((cat) => {
-                const isActive = activeCategory === cat.id;
-                const count = getCategoryCount(cat);
-                const btnClasses = isActive
-                    ? 'bg-white text-slate-950 border-white shadow-md font-bold'
-                    : 'bg-slate-900/90 text-slate-300 border-slate-800 hover:border-slate-600 hover:text-white font-medium';
-                const badgeClasses = isActive
-                    ? 'bg-slate-900/15 text-slate-900'
-                    : 'bg-slate-800 text-slate-400';
+            const pinned = document.getElementById('pinned-tab');
+            const savedScroll = container.scrollLeft;
 
-                return `
-                    <button
-                        type="button"
-                        onclick="setCategory('${cat.id}')"
-                        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs sm:text-sm whitespace-nowrap transition cursor-pointer ${btnClasses}"
-                    >
-                        <i class="fa-solid ${cat.icon}"></i>
-                        <span>${cat.label}</span>
-                        <span class="px-1.5 py-0.5 rounded-md font-mono text-[11px] ${badgeClasses}">${count}</span>
-                    </button>
-                `;
-            }).join('');
+            // "All Games" (first category) is pinned outside the scroller
+            const [allCat, ...otherCats] = THEME_CATEGORIES;
+            pinned.innerHTML = buildTabButtonHtml(allCat);
+            const tabsHtml = otherCats.map(buildTabButtonHtml).join('');
 
             // Visual placeholder pill indicating future theme packs
             const placeholderHtml = `
@@ -1163,6 +1203,13 @@
             `;
 
             container.innerHTML = tabsHtml + placeholderHtml;
+            container.scrollLeft = savedScroll;
+            if (!container.dataset.arrowsBound) {
+                container.dataset.arrowsBound = '1';
+                container.addEventListener('scroll', updateTabArrows, { passive: true });
+                window.addEventListener('resize', updateTabArrows);
+            }
+            updateTabArrows();
         }
 
         function buildLessonCardHtml(lesson) {
