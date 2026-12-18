@@ -1,0 +1,3463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winter Storybook: Christmas</title>
+  <style>
+    :root {
+      --primary: #2d5a3c;
+      --primary-dark: #1e3f29;
+      --primary-soft: #e6efe8;
+      --secondary: #b53d3d;
+      --secondary-dark: #872929;
+      --secondary-soft: #f9eaea;
+      --accent: #d49a35;
+      --accent-dark: #a67420;
+      --accent-soft: #fbf2dc;
+      --background: #fbf5e8;
+      --surface: #fffdf8;
+      --surface-warm: #f6eedc;
+      --border: #d8c8aa;
+      --ink: #3a2e25;
+      --ink-soft: #6b5849;
+      --ok-bg: #e7f3e9;
+      --ok-border: #3c7a4c;
+      --ok-ink: #1e4a2a;
+      --info-bg: #fdf1e6;
+      --info-border: #c57a3c;
+      --info-ink: #5a3415;
+      --shadow: 0 4px 14px rgba(58, 46, 37, 0.08);
+      --radius: 20px;
+      --font-serif: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+      --font-sans: 'Segoe UI', 'Trebuchet MS', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 18px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 48px 0;
+      background-color: var(--background);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(212, 154, 53, 0.10), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(45, 90, 60, 0.08), transparent 36%),
+        radial-gradient(circle at 50% 95%, rgba(181, 61, 61, 0.07), transparent 40%);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: var(--font-serif);
+      margin-top: 0;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    button, input {
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: default;
+      opacity: 0.72;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ---------- HEADER ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 248, 0.96);
+      border-bottom: 2px solid var(--border);
+      box-shadow: 0 2px 10px rgba(58, 46, 37, 0.06);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 48px;
+      padding: 8px 16px;
+      border-radius: 14px;
+      background: var(--surface-warm);
+      border: 2px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .hub-link:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      border: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.3rem;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--primary-dark);
+    }
+
+    .brand-sub {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      line-height: 1.2;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .speaking-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 2px solid var(--primary);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .badge-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 8px 16px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 48px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-warm);
+      border-color: var(--accent);
+    }
+
+    /* ---------- NAV TABS ---------- */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 4px 16px 14px 16px;
+    }
+
+    .tab-btn {
+      flex: 1 1 200px;
+      min-height: 56px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.25;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #fffdf8;
+    }
+
+    .tab-btn .tab-ua {
+      font-weight: 400;
+      font-size: 1rem;
+      opacity: 0.92;
+    }
+
+    /* ---------- SHARED CARDS & BUTTONS ---------- */
+    .section {
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .story-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .story-card-framed {
+      border: 3px double var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 54px;
+      padding: 12px 22px;
+      border-radius: 16px;
+      border: 2px solid transparent;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.25;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      text-align: center;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #fffdf8;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      border-color: var(--secondary-dark);
+      color: #fffdf8;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--secondary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent-dark);
+      color: #2b1f14;
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: #c28a29;
+    }
+
+    .btn-soft {
+      background: var(--surface-warm);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--primary-soft);
+    }
+
+    .btn-big {
+      min-height: 62px;
+      padding: 14px 28px;
+      font-size: 1.15rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: 2px solid transparent;
+    }
+
+    .pill-am {
+      background: #ede6f7;
+      border-color: #7c5ba6;
+      color: #41295e;
+    }
+
+    .pill-is {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .pill-are {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      color: var(--secondary-dark);
+    }
+
+    .pill-gold {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #5c3d0c;
+    }
+
+    /* ---------- STORY HERO BANNER ---------- */
+    .story-hero {
+      position: relative;
+      border-radius: var(--radius);
+      border: 3px double var(--accent);
+      overflow: hidden;
+      background: linear-gradient(135deg, #fffdf8 0%, #f5ebd5 55%, #e8efe8 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .story-hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    .story-hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 28px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .story-hero-content {
+        grid-template-columns: 1.5fr 1fr;
+        padding: 32px;
+      }
+    }
+
+    .story-hero h2 {
+      font-size: 2rem;
+      line-height: 1.18;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+
+    .story-text-en {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background: rgba(255, 253, 248, 0.88);
+      border-left: 5px solid var(--secondary);
+      padding: 14px 18px;
+      border-radius: 0 14px 14px 0;
+      margin-bottom: 12px;
+    }
+
+    .story-text-ua {
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      background: rgba(255, 253, 248, 0.82);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-frame {
+      background: rgba(255, 253, 248, 0.92);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .hero-pair {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-caption {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      margin: 0;
+    }
+
+    /* ---------- VISUAL HELPER (IMAGES + EMOJI FALLBACK) ---------- */
+    .visual-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .visual-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .visual-img {
+      object-fit: contain;
+      display: block;
+      user-select: none;
+    }
+
+    .visual-emoji {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .v-sm .visual-img { width: 58px; height: 58px; }
+    .v-sm .visual-emoji { font-size: 2.3rem; }
+    .v-md .visual-img { width: 92px; height: 92px; }
+    .v-md .visual-emoji { font-size: 3.3rem; }
+    .v-lg .visual-img { width: 128px; height: 128px; }
+    .v-lg .visual-emoji { font-size: 4.5rem; }
+
+    .v-multi-md .visual-img { width: 54px; height: 54px; }
+    .v-multi-md .visual-emoji { font-size: 2rem; }
+    .v-multi-lg .visual-img { width: 70px; height: 70px; }
+    .v-multi-lg .visual-emoji { font-size: 2.5rem; }
+    .v-multi-sm .visual-img { width: 38px; height: 38px; }
+    .v-multi-sm .visual-emoji { font-size: 1.5rem; }
+
+    .count-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      color: #4f350a;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    /* ---------- GRAMMAR GUIDE ---------- */
+    .grammar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .grammar-card {
+      background: var(--surface-warm);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .grammar-card.g-am { border-color: #7c5ba6; background: #f5f0fb; }
+    .grammar-card.g-is { border-color: var(--primary); background: var(--primary-soft); }
+    .grammar-card.g-are { border-color: var(--secondary); background: var(--secondary-soft); }
+
+    .grammar-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .grammar-rule {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .grammar-examples {
+      background: rgba(255, 253, 248, 0.9);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 1rem;
+      border: 1px solid rgba(58, 46, 37, 0.14);
+    }
+
+    .reindeer-note {
+      margin-top: 16px;
+      background: var(--accent-soft);
+      border: 3px dashed var(--accent-dark);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .reindeer-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .reindeer-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* ---------- VOCABULARY GRID ---------- */
+    .vocab-heading-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .vocab-group-title {
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+      margin: 18px 0 12px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    .vocab-group-title.plural {
+      color: var(--secondary-dark);
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .vocab-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(58, 46, 37, 0.05);
+    }
+
+    .vocab-card.singular {
+      border-top: 6px solid var(--primary);
+    }
+
+    .vocab-card.plural {
+      border-top: 6px solid var(--secondary);
+    }
+
+    .vocab-word {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .vocab-ua {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .vocab-example {
+      font-size: 1rem;
+      background: var(--surface-warm);
+      padding: 8px 12px;
+      border-radius: 12px;
+      width: 100%;
+    }
+
+    /* ---------- GAMES MENU ---------- */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .game-select-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .game-select-card.earned {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, #fffdf8 0%, #edf4ee 100%);
+    }
+
+    .game-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .game-card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+
+    .game-select-card h3 {
+      font-size: 1.3rem;
+      margin: 0;
+      color: var(--primary-dark);
+    }
+
+    .game-select-card p {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--ink-soft);
+    }
+
+    .game-select-card .btn {
+      margin-top: auto;
+      width: 100%;
+    }
+
+    /* ---------- ACTIVE GAME STAGE ---------- */
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    .stage-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stage-title-group h2 {
+      font-size: 1.5rem;
+      margin: 0;
+      color: var(--primary-dark);
+    }
+
+    .stage-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      padding: 8px 16px;
+      border-radius: 14px;
+      background: var(--surface-warm);
+      border: 2px solid var(--border);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .instruction-box {
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin: 18px 0;
+    }
+
+    .inst-en {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--ink);
+      margin: 0 0 4px 0;
+    }
+
+    .inst-ua {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    .game-play-area {
+      padding: 8px 0 12px 0;
+    }
+
+    /* ---------- FEEDBACK BOX ---------- */
+    .feedback-box {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      border: 2px solid transparent;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 1.05rem;
+    }
+
+    .feedback-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-ink);
+    }
+
+    .feedback-info {
+      background: var(--info-bg);
+      border-color: var(--info-border);
+      color: var(--info-ink);
+    }
+
+    .feedback-text {
+      flex: 1 1 280px;
+    }
+
+    .feedback-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    /* ---------- GAME 1: CHRISTMAS CARDS ---------- */
+    .flashcard-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .flip-card {
+      width: 100%;
+      max-width: 480px;
+      min-height: 290px;
+      border-radius: 24px;
+      border: 3px solid var(--accent);
+      background: linear-gradient(180deg, #fffdf8 0%, #f6eedc 100%);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+
+    .flip-card.flipped {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, #fffdf8 0%, #eaf2ec 100%);
+    }
+
+    .flip-sentence {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 0;
+    }
+
+    .flip-ua {
+      font-size: 1.2rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .verb-choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .verb-choice-btn {
+      min-width: 120px;
+      min-height: 62px;
+      font-size: 1.35rem;
+      font-family: var(--font-serif);
+    }
+
+    /* ---------- GAME 2: LISTEN & FIND ---------- */
+    .listen-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .clue-sentence {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      padding: 10px 20px;
+      border-radius: 16px;
+      background: var(--surface-warm);
+      border: 2px solid var(--border);
+    }
+
+    .choices-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .picture-choice-btn {
+      min-height: 170px;
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 3px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--ink);
+      box-shadow: 0 3px 10px rgba(58, 46, 37, 0.06);
+    }
+
+    .picture-choice-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .picture-choice-btn.picked-correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+    }
+
+    .picture-choice-btn.picked-wrong {
+      border-color: var(--info-border);
+      background: var(--info-bg);
+    }
+
+    /* ---------- GAME 3: SPELL IT ---------- */
+    .spell-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .spell-sentence {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--ink);
+      background: var(--surface-warm);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 22px;
+    }
+
+    .word-slots-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .word-slots-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .letter-slot {
+      width: 50px;
+      height: 58px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      border-bottom: 5px solid var(--primary);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-transform: lowercase;
+    }
+
+    .letter-slot.filled {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .letter-slot.current {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      border-bottom-color: var(--secondary);
+    }
+
+    .letter-bank {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 720px;
+    }
+
+    .letter-tile {
+      min-width: 56px;
+      min-height: 58px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 2px solid var(--accent-dark);
+      box-shadow: 0 3px 0 rgba(166, 116, 32, 0.35);
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-transform: lowercase;
+    }
+
+    .letter-tile:hover:not(:disabled) {
+      background: var(--accent-soft);
+    }
+
+    .letter-tile.used {
+      opacity: 0.28;
+      box-shadow: none;
+    }
+
+    /* ---------- GAME 4: IS OR ARE ---------- */
+    .gap-sentence {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: center;
+      background: var(--surface-warm);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 24px;
+    }
+
+    .gap-blank {
+      display: inline-block;
+      min-width: 84px;
+      padding: 2px 12px;
+      border-bottom: 4px dashed var(--secondary);
+      color: var(--secondary-dark);
+      background: var(--surface);
+      border-radius: 8px;
+      margin: 0 6px;
+    }
+
+    .is-are-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(140px, 240px));
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .is-are-btn {
+      min-height: 76px;
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      border-radius: 20px;
+    }
+
+    /* ---------- GAME 5: COLOUR THE SCENE ---------- */
+    .scene-prompt-bar {
+      background: var(--surface-warm);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .scene-sentence {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .scene-selection-status {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .scene-svg-wrap {
+      width: 100%;
+      background: #efe5d1;
+      border: 3px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: inset 0 2px 8px rgba(58, 46, 37, 0.12);
+    }
+
+    .scene-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .scene-item {
+      cursor: pointer;
+    }
+
+    .scene-item.selected-item .outline-ring {
+      stroke: #b53d3d !important;
+      stroke-width: 5 !important;
+      stroke-dasharray: 8 4;
+    }
+
+    .colour-palette {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .colour-btn {
+      min-height: 58px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 3px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .colour-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .colour-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid rgba(58, 46, 37, 0.45);
+      flex-shrink: 0;
+    }
+
+    /* ---------- GAME 6: WHAT'S MISSING ---------- */
+    .memory-timer-bar {
+      width: 100%;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--surface-warm);
+      border: 2px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .memory-timer-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 100%;
+      transition: width 0.2s linear;
+    }
+
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .shelf-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .shelf-slot {
+      min-height: 162px;
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      border-bottom: 8px solid #b59469;
+      background: var(--surface);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .shelf-slot.missing-hole {
+      background: var(--accent-soft);
+      border: 3px dashed var(--secondary);
+      border-bottom: 8px solid var(--secondary);
+    }
+
+    .missing-q {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--secondary);
+      line-height: 1;
+    }
+
+    .missing-choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    /* ---------- GAME 7: FIX THE SENTENCE ---------- */
+    .broken-sentence-box {
+      background: var(--surface-warm);
+      border: 3px dashed var(--secondary);
+      border-radius: 18px;
+      padding: 20px 24px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .broken-sentence {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .fix-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .fix-opt-btn {
+      width: 100%;
+      min-height: 62px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .fix-opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .fix-opt-btn.all-correct-btn {
+      font-family: var(--font-sans);
+      border-color: var(--accent-dark);
+      background: var(--accent-soft);
+    }
+
+    .fix-opt-btn.picked-correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-ink);
+    }
+
+    .fix-opt-btn.picked-wrong {
+      background: var(--info-bg);
+      border-color: var(--info-border);
+      color: var(--info-ink);
+    }
+
+    /* ---------- ROUND SUMMARY ---------- */
+    .summary-card {
+      text-align: center;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .summary-card h3 {
+      font-size: 1.8rem;
+      color: var(--primary-dark);
+      margin: 0;
+    }
+
+    .summary-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .summary-stat-box {
+      min-width: 180px;
+      padding: 14px 20px;
+      border-radius: 18px;
+      background: var(--surface-warm);
+      border: 2px solid var(--border);
+    }
+
+    .summary-stat-num {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* ---------- BADGES ---------- */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .badge-card {
+      border-radius: 20px;
+      border: 2px solid var(--border);
+      background: var(--surface-warm);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .badge-card.earned {
+      border: 3px solid var(--accent);
+      background: linear-gradient(180deg, #fffdf8 0%, #fbf2dc 100%);
+    }
+
+    .badge-icon-wrap {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .badge-card.earned .badge-icon-wrap {
+      border-color: var(--accent);
+    }
+
+    .badge-card.locked .badge-icon-wrap {
+      filter: grayscale(0.8);
+      opacity: 0.65;
+    }
+
+    /* ---------- CERTIFICATE ---------- */
+    .cert-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .name-field {
+      flex: 1 1 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .name-field label {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .name-field input {
+      min-height: 54px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 1.15rem;
+    }
+
+    .name-field input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .cert-stage {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    #printable-certificate {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #fdf9ee;
+      border: 4px double var(--accent-dark);
+      border-radius: 14px;
+      overflow: hidden;
+      container-type: inline-size;
+      box-shadow: var(--shadow);
+    }
+
+    .cert-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .cert-css-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(181, 61, 61, 0.14), transparent 28%),
+        radial-gradient(circle at 88% 14%, rgba(45, 90, 60, 0.14), transparent 28%),
+        radial-gradient(circle at 12% 86%, rgba(45, 90, 60, 0.14), transparent 28%),
+        radial-gradient(circle at 88% 86%, rgba(212, 154, 53, 0.16), transparent 28%),
+        #fdf9ee;
+      border: 14px solid #fffdf8;
+      box-shadow: inset 0 0 0 4px #2d5a3c, inset 0 0 0 10px #fdf9ee, inset 0 0 0 13px #b53d3d;
+      pointer-events: none;
+    }
+
+    .cert-safe-zone {
+      position: absolute;
+      top: 23%;
+      bottom: 18%;
+      left: 28%;
+      right: 28%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      z-index: 5;
+      padding: 1% 1.2%;
+    }
+
+    .cert-kicker {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--secondary-dark);
+      font-size: 1.8cqw;
+    }
+
+    .cert-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 4.1cqw;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .cert-presented {
+      font-size: 1.85cqw;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    .cert-student-name {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 4.4cqw;
+      line-height: 1.12;
+      color: var(--secondary-dark);
+      border-bottom: 0.35cqw dashed var(--accent-dark);
+      padding: 0 3% 0.6%;
+      min-width: 68%;
+      max-width: 98%;
+      overflow-wrap: anywhere;
+    }
+
+    .cert-body {
+      font-size: 2.0cqw;
+      line-height: 1.3;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .cert-badges-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8cqw;
+      font-size: 2.6cqw;
+    }
+
+    .cert-footer {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8%;
+      font-size: 1.65cqw;
+      color: var(--ink-soft);
+    }
+
+    .cert-line {
+      width: 45%;
+      border-top: 0.2cqw solid var(--ink-soft);
+      padding-top: 0.5cqw;
+    }
+
+    .missing-badges-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .inline-strong-is {
+      color: var(--primary-dark);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
+
+    .inline-strong-are {
+      color: var(--secondary-dark);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
+
+    .inline-strong-am {
+      color: #4b2f70;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
+
+    /* ---------- PRINT ---------- */
+    @page {
+      size: A4 landscape;
+      margin: 8mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+
+      body * {
+        visibility: hidden !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #printable-certificate,
+      #printable-certificate * {
+        visibility: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      #printable-certificate {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="site-header no-print">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="hub-link" title="Back to Hub">← Hub</a>
+        <div class="brand-title">
+          <div class="brand-badge" aria-hidden="true">🎄</div>
+          <div>
+            <h1>Winter Storybook: Christmas</h1>
+            <div class="brand-sub">Christmas words • am / is / are</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div id="speaking-indicator" class="speaking-pill hidden" aria-live="polite">🔊 Speaking...</div>
+        <button type="button" id="mute-btn" class="icon-btn" onclick="toggleAudioMute()">🔊 Voice: On</button>
+        <div class="badge-counter">🏅 Badges: <span id="hud-badge-count">0 / 7</span></div>
+        <button type="button" class="icon-btn" onclick="resetProgress()" title="Reset progress">↺ Reset</button>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Main sections">
+      <button type="button" id="tab-btn-hub" class="tab-btn active" onclick="switchTab('hub')">
+        <span>📖 Story &amp; Words</span>
+        <span class="tab-ua">Казка, 12 слів і правило</span>
+      </button>
+      <button type="button" id="tab-btn-games" class="tab-btn" onclick="switchTab('games')">
+        <span>🎮 Christmas Games</span>
+        <span class="tab-ua">7 міні-ігор по 10 завдань</span>
+      </button>
+      <button type="button" id="tab-btn-badges" class="tab-btn" onclick="switchTab('badges')">
+        <span>🏅 Badges</span>
+        <span class="tab-ua">Твої 7 різдвяних бейджів</span>
+      </button>
+      <button type="button" id="tab-btn-cert" class="tab-btn" onclick="switchTab('cert')">
+        <span>📜 Certificate</span>
+        <span class="tab-ua">Відкривається після 5 бейджів</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- =====================================
+         TAB 1: STORY & WORDS
+    ====================================== -->
+    <section id="tab-hub" class="section no-print">
+      <div class="story-hero">
+        <img src="Christmas/Christmas_bg.jpeg" alt="" class="story-hero-bg" onerror="this.style.display='none'" />
+        <div class="story-hero-content">
+          <div>
+            <h2>Welcome to the Winter Storybook!</h2>
+            <div class="story-text-en" id="story-en"></div>
+            <div class="story-text-ua" id="story-ua"></div>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" onclick="speakText(GAME_DATA.story.en)">🔊 Listen to Story</button>
+              <button type="button" class="btn btn-secondary" onclick="switchTab('games')">🎮 Play Christmas Games →</button>
+            </div>
+          </div>
+          <div class="hero-frame">
+            <div class="hero-pair" id="hero-visuals"></div>
+            <p class="hero-caption">I <span class="inline-strong-am">am</span> ready for Christmas! • It <span class="inline-strong-is">is</span> snowing! • The lights <span class="inline-strong-are">are</span> warm!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRAMMAR BOX -->
+      <div class="story-card story-card-framed">
+        <h2>✨ Magic Helper Words: am / is / are</h2>
+        <p style="color: var(--ink-soft);">Слова-помічники <strong>am, is, are</strong> допомагають описати, хто що є або який він (колір, місце, настрій).</p>
+        <div class="grammar-grid">
+          <div class="grammar-card g-am">
+            <h3><span class="pill pill-am">am</span></h3>
+            <p class="grammar-rule">Тільки для слова <strong>I</strong> (я).</p>
+            <div class="grammar-examples">
+              <strong>I am</strong> happy.<br />
+              <strong>I am</strong> Santa's helper.
+            </div>
+          </div>
+          <div class="grammar-card g-is">
+            <h3><span class="pill pill-is">is</span></h3>
+            <p class="grammar-rule">Коли предмет <strong>один</strong> (he / she / it / 1 річ).</p>
+            <div class="grammar-examples">
+              It <strong>is</strong> a star.<br />
+              He <strong>is</strong> Santa.<br />
+              The snowman <strong>is</strong> white.
+            </div>
+          </div>
+          <div class="grammar-card g-are">
+            <h3><span class="pill pill-are">are</span></h3>
+            <p class="grammar-rule">Коли предметів <strong>багато</strong> (we / you / they / 2+).</p>
+            <div class="grammar-examples">
+              They <strong>are</strong> presents.<br />
+              The lights <strong>are</strong> yellow.<br />
+              The cookies <strong>are</strong> sweet.
+            </div>
+          </div>
+        </div>
+
+        <div class="reindeer-note">
+          <div>
+            <strong>🦌 Особливе слово: reindeer (олень / олені)</strong><br />
+            У множині слово <strong>reindeer</strong> <em>не змінюється</em> (без закінчення -s)! Тому завжди дивись на картинку: один олень чи кілька.
+          </div>
+          <div class="reindeer-compare">
+            <div class="reindeer-box" id="reindeer-rule-one"></div>
+            <div class="reindeer-box" id="reindeer-rule-many"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12 WORDS DICTIONARY -->
+      <div class="story-card">
+        <div class="vocab-heading-row">
+          <h2 style="margin:0;">📚 12 Christmas Words (Словник)</h2>
+          <span style="color: var(--ink-soft);">Натисни «Listen», щоб почути слово та речення</span>
+        </div>
+
+        <h3 class="vocab-group-title">Singular — Однина (is)</h3>
+        <div id="vocab-singular-grid" class="vocab-grid"></div>
+
+        <h3 class="vocab-group-title plural">Plural — Множина (are)</h3>
+        <div id="vocab-plural-grid" class="vocab-grid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         TAB 2: CHRISTMAS GAMES
+    ====================================== -->
+    <section id="tab-games" class="section hidden no-print">
+      <div id="games-menu-view">
+        <div class="story-card" style="margin-bottom: 18px;">
+          <h2 style="margin-bottom: 6px;">🎮 Choose a Christmas Game</h2>
+          <p style="margin: 0; color: var(--ink-soft);">Обери будь-яку з 7 ігор. У кожному раунді буде 10 випадкових завдань із 30, без таймерів на швидкість. За кожну пройдену гру відкривається бейдж!</p>
+        </div>
+        <div id="games-selector-grid" class="games-grid"></div>
+      </div>
+
+      <div id="game-stage-view" class="story-card hidden">
+        <div class="stage-header">
+          <div class="stage-title-group">
+            <div class="game-card-icon" id="stage-icon">🎄</div>
+            <div>
+              <h2 id="stage-title">Game</h2>
+              <div id="stage-badge-status" style="color: var(--ink-soft);"></div>
+            </div>
+          </div>
+          <div class="stage-stats">
+            <div class="stat-pill">Task: <span id="stage-q-num">1</span> / 10</div>
+            <div class="stat-pill">First try: <span id="stage-score">0</span></div>
+            <button type="button" class="btn btn-soft" onclick="exitGameStage()">← All Games</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="stage-progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div id="stage-instruction-box" class="instruction-box">
+          <p id="stage-inst-en" class="inst-en"></p>
+          <p id="stage-inst-ua" class="inst-ua"></p>
+        </div>
+
+        <div id="game-play-area" class="game-play-area"></div>
+        <div id="game-feedback-area" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         TAB 3: BADGES
+    ====================================== -->
+    <section id="tab-badges" class="section hidden no-print">
+      <div class="story-card">
+        <h2>🏅 Your Christmas Badges (Твої бейджі)</h2>
+        <p id="badges-summary-text" style="color: var(--ink-soft);"></p>
+        <div class="progress-track" style="margin-bottom: 18px;">
+          <div id="badges-progress-fill" class="progress-fill"></div>
+        </div>
+        <div id="badges-grid" class="badges-grid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         TAB 4: CERTIFICATE
+    ====================================== -->
+    <section id="tab-cert" class="section hidden">
+      <div id="cert-locked-view" class="story-card no-print" style="text-align: center;">
+        <div style="font-size: 3rem; margin-bottom: 8px;">🔒🎄</div>
+        <h2>Your Certificate Is Waiting!</h2>
+        <p id="cert-locked-msg" style="color: var(--ink-soft);"></p>
+        <div id="cert-missing-badges" class="missing-badges-list"></div>
+        <button type="button" class="btn btn-primary btn-big" onclick="switchTab('games')">🎮 Go to Christmas Games</button>
+      </div>
+
+      <div id="cert-unlocked-view" class="hidden" style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="story-card no-print">
+          <h2>📜 Print Your Christmas Certificate!</h2>
+          <p style="color: var(--ink-soft);">Впиши своє ім'я та натисни кнопку друку — на папері чи в PDF залишиться лише сам сертифікат.</p>
+          <div class="cert-controls">
+            <div class="name-field">
+              <label for="student-name">Your name / Твоє ім'я:</label>
+              <input id="student-name" type="text" maxlength="40" placeholder="Write your name..." autocomplete="off" />
+            </div>
+            <button type="button" class="btn btn-primary btn-big" onclick="printCertificate()">🖨️ Print / Save as PDF</button>
+          </div>
+        </div>
+
+        <div class="cert-stage">
+          <div id="printable-certificate">
+            <img src="Certificates/Christmas.jpeg" alt="" class="cert-bg-img" id="cert-bg-img" onerror="handleCertBgError()" />
+            <div class="cert-css-fallback" id="cert-css-fallback"></div>
+            <div class="cert-safe-zone">
+              <div class="cert-kicker">Winter Storybook</div>
+              <h2 class="cert-title">Christmas Certificate</h2>
+              <p class="cert-presented">This certificate is proudly given to</p>
+              <div class="cert-student-name" id="cert-name-display">Christmas Friend</div>
+              <p class="cert-body">For learning Christmas words and practising<br /><strong>am / is / are</strong> in Winter Storybook!</p>
+              <div class="cert-badges-strip" id="cert-badges-strip"></div>
+              <div class="cert-footer">
+                <div class="cert-line" id="cert-date-display">December</div>
+                <div class="cert-line">Storybook Teacher ★</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ============================================================
+       GAME_DATA — Configuration & Full Pools (30 items per game)
+    ============================================================ */
+    const GAME_DATA = {
+      story: {
+        en: "It is a snowy evening in our storybook house. I am warm by the fire, the star is bright on the tree, and the presents are ready. Let us open the pages and learn Christmas words with am, is, and are!",
+        ua: "Настав сніжний вечір у нашому казковому будиночку. Мені тепло біля каміна, зірка яскраво сяє на ялинці, а подарунки вже чекають. Відкривай сторінки й вивчай різдвяні слова разом із am, is та are!"
+      },
+
+      visuals: {
+        christmas_tree: { img: "Christmas/Christmas_tree.png", emoji: "🎄", count: 1, label: "Christmas tree" },
+        star:           { img: "Christmas/Star.png",           emoji: "⭐", count: 1, label: "star" },
+        santa:          { img: "Christmas/Santa.png",          emoji: "🎅", count: 1, label: "Santa" },
+        snowman:        { img: "Christmas/Snowman.png",        emoji: "⛄", count: 1, label: "snowman" },
+        reindeer_1:     { img: "Christmas/Reindeer.png",       emoji: "🦌", count: 1, label: "1 reindeer", tag: "1 reindeer" },
+        reindeer_2:     { img: "Christmas/Reindeer.png",       emoji: "🦌", count: 2, label: "2 reindeer", tag: "2 reindeer" },
+        reindeer_3:     { img: "Christmas/Reindeer.png",       emoji: "🦌", count: 3, label: "3 reindeer", tag: "3 reindeer" },
+        card:           { img: "Christmas/Card.png",           emoji: "💌", count: 1, label: "card" },
+        presents:       { img: "Christmas/Presents.png",       emoji: "🎁", count: 1, fallbackText: "🎁🎁", label: "presents" },
+        lights:         { img: "Christmas/Lights.png",         emoji: "💡", count: 1, fallbackText: "💡✨", label: "lights" },
+        candles:        { img: "Christmas/Candles.png",        emoji: "🕯️", count: 1, fallbackText: "🕯️🕯️", label: "candles" },
+        cookies:        { img: "Christmas/Cookies.png",        emoji: "🍪", count: 1, fallbackText: "🍪🍪", label: "cookies" },
+        stockings:      { img: "Christmas/Stockings.png",      emoji: "🧦", count: 1, fallbackText: "🧦🧦", label: "stockings" },
+        bells:          { img: "Christmas/Bells.png",          emoji: "🔔", count: 1, fallbackText: "🔔🔔", label: "bells" },
+        helper_kid:     { img: "",                             emoji: "🧒", count: 1, fallbackText: "🧒", label: "I" }
+      },
+
+      vocab: [
+        { id: "christmas_tree", word: "Christmas tree", ua: "різдвяна ялинка", num: "singular", verb: "is", visual: "christmas_tree", example: "It is a Christmas tree." },
+        { id: "star",           word: "star",           ua: "зірка",           num: "singular", verb: "is", visual: "star",           example: "It is a star." },
+        { id: "santa",          word: "Santa",          ua: "Санта",           num: "singular", verb: "is", visual: "santa",          example: "He is Santa." },
+        { id: "snowman",        word: "snowman",        ua: "сніговик",        num: "singular", verb: "is", visual: "snowman",        example: "It is a snowman." },
+        { id: "reindeer",       word: "reindeer",       ua: "олень / олені",   num: "singular", verb: "is / are", visual: "reindeer_1", example: "It is a reindeer. / They are reindeer.", note: "У множині слово reindeer не змінюється!" },
+        { id: "card",           word: "card",           ua: "листівка",        num: "singular", verb: "is", visual: "card",           example: "It is a card." },
+        { id: "presents",       word: "presents",       ua: "подарунки",       num: "plural",   verb: "are", visual: "presents",      example: "They are presents." },
+        { id: "lights",         word: "lights",         ua: "вогники (гірлянда)", num: "plural", verb: "are", visual: "lights",        example: "They are lights." },
+        { id: "candles",        word: "candles",        ua: "свічки",          num: "plural",   verb: "are", visual: "candles",       example: "They are candles." },
+        { id: "cookies",        word: "cookies",        ua: "печиво (печивця)", num: "plural",  verb: "are", visual: "cookies",       example: "They are cookies." },
+        { id: "stockings",      word: "stockings",      ua: "різдвяні шкарпетки", num: "plural", verb: "are", visual: "stockings",    example: "They are stockings." },
+        { id: "bells",          word: "bells",          ua: "дзвіночки",       num: "plural",   verb: "are", visual: "bells",         example: "They are bells." }
+      ],
+
+      games: [
+        {
+          id: "cards",
+          title: "Christmas Cards",
+          icon: "🃏",
+          badgeId: "badge_cards",
+          badgeName: "Card Keeper",
+          descEn: "Flip cards, listen, and spot am / is / are.",
+          descUa: "Перевертай картки, слухай і знаходь am / is / are.",
+          instEn: "Click the card to flip and listen. Then tap the helper word from the sentence.",
+          instUa: "Натисни на картку, щоб перевернути її й послухати речення. Потім обери am, is або are."
+        },
+        {
+          id: "listen",
+          title: "Listen & Find",
+          icon: "🔊",
+          badgeId: "badge_listen",
+          badgeName: "Jingle Listener",
+          descEn: "Listen to the word and pick the right picture.",
+          descUa: "Послухай слово і речення та знайди картинку.",
+          instEn: "Tap Listen, read the am / is / are clue, and click the right picture out of four.",
+          instUa: "Натисни «Listen», подивись на підказку is / are та обери правильну картинку з чотирьох."
+        },
+        {
+          id: "spell",
+          title: "Spell It",
+          icon: "🔤",
+          badgeId: "badge_spell",
+          badgeName: "Star Speller",
+          descEn: "Build the word from mixed letters.",
+          descUa: "Склади слово з перемішаних літер із підказкою.",
+          instEn: "Tap the letters in order to complete the sentence. Need help? Use the next-letter hint.",
+          instUa: "Натискай літери по черзі, щоб доповнити речення. За потреби натисни «Підказка: наступна літера»."
+        },
+        {
+          id: "is_are",
+          title: "Is or Are?",
+          icon: "⚖️",
+          badgeId: "badge_is_are",
+          badgeName: "Grammar Lantern",
+          descEn: "Choose is or are for one or many items.",
+          descUa: "Обери is або are — особливо уважно з reindeer!",
+          instEn: "Look carefully at the picture and the sentence. Choose is or are.",
+          instUa: "Уважно подивись на картинку (один предмет чи кілька) та обери is або are."
+        },
+        {
+          id: "colour",
+          title: "Colour the Scene",
+          icon: "🎨",
+          badgeId: "badge_colour",
+          badgeName: "Cozy Artist",
+          descEn: "Colour the living room from spoken sentences.",
+          descUa: "Розфарбуй кімнату за озвученими реченнями.",
+          instEn: "Listen and read the sentence. Click the right object in the room and the right colour!",
+          instUa: "Послухай і прочитай речення. Обери потрібний предмет у вітальні та правильний колір із палітри."
+        },
+        {
+          id: "missing",
+          title: "What's Missing?",
+          icon: "🔍",
+          badgeId: "badge_missing",
+          badgeName: "Snow Detective",
+          descEn: "Remember 6 items and spot the missing one.",
+          descUa: "Запам'ятай 6 предметів і скажи, що зникло.",
+          instEn: "Look at the 6 items for 5 seconds. When one hides, click what is not here!",
+          instUa: "Запам'ятай 6 предметів за 5 секунд. Коли один зникне — обери, чого не вистачає."
+        },
+        {
+          id: "fix",
+          title: "Fix the Sentence",
+          icon: "✏️",
+          badgeId: "badge_fix",
+          badgeName: "Storybook Editor",
+          descEn: "Fix mistakes or spot sentences with no mistake.",
+          descUa: "Виправ помилку або натисни «Тут все правильно».",
+          instEn: "Choose the correct sentence from three — or tap «Тут все правильно» if there is no mistake.",
+          instUa: "Обери правильний варіант з трьох або натисни «Тут все правильно», якщо помилки немає."
+        }
+      ],
+
+      badges: [
+        { id: "badge_cards",   gameId: "cards",   icon: "🃏", name: "Card Keeper",      descUa: "За проходження гри Christmas Cards" },
+        { id: "badge_listen",  gameId: "listen",  icon: "🔔", name: "Jingle Listener",  descUa: "За проходження гри Listen & Find" },
+        { id: "badge_spell",   gameId: "spell",   icon: "⭐", name: "Star Speller",     descUa: "За проходження гри Spell It" },
+        { id: "badge_is_are",  gameId: "is_are",  icon: "🕯️", name: "Grammar Lantern",  descUa: "За проходження гри Is or Are?" },
+        { id: "badge_colour",  gameId: "colour",  icon: "🎨", name: "Cozy Artist",      descUa: "За проходження гри Colour the Scene" },
+        { id: "badge_missing", gameId: "missing", icon: "⛄", name: "Snow Detective",   descUa: "За проходження гри What's Missing?" },
+        { id: "badge_fix",     gameId: "fix",     icon: "📜", name: "Storybook Editor", descUa: "За проходження гри Fix the Sentence" }
+      ],
+
+      /* ---- GAME 1 POOL: 30 Christmas Cards ---- */
+      cardsPool: [
+        { id: "c01", visual: "star",           sentence: "It is a star.",                    ua: "Це зірка.",                           verb: "is" },
+        { id: "c02", visual: "presents",       sentence: "They are presents.",               ua: "Це подарунки.",                       verb: "are" },
+        { id: "c03", visual: "christmas_tree", sentence: "It is a Christmas tree.",          ua: "Це різдвяна ялинка.",                 verb: "is" },
+        { id: "c04", visual: "santa",          sentence: "He is Santa.",                     ua: "Це Санта.",                           verb: "is" },
+        { id: "c05", visual: "snowman",        sentence: "It is a snowman.",                 ua: "Це сніговик.",                        verb: "is" },
+        { id: "c06", visual: "reindeer_1",     sentence: "It is a reindeer.",                ua: "Це один олень.",                      verb: "is" },
+        { id: "c07", visual: "reindeer_3",     sentence: "They are reindeer.",               ua: "Це олені (кілька).",                  verb: "are" },
+        { id: "c08", visual: "card",           sentence: "It is a card.",                    ua: "Це листівка.",                        verb: "is" },
+        { id: "c09", visual: "lights",         sentence: "They are lights.",                 ua: "Це вогники.",                         verb: "are" },
+        { id: "c10", visual: "candles",        sentence: "They are candles.",                ua: "Це свічки.",                          verb: "are" },
+        { id: "c11", visual: "cookies",        sentence: "They are cookies.",                ua: "Це печиво.",                          verb: "are" },
+        { id: "c12", visual: "stockings",      sentence: "They are stockings.",              ua: "Це різдвяні шкарпетки.",              verb: "are" },
+        { id: "c13", visual: "bells",          sentence: "They are bells.",                  ua: "Це дзвіночки.",                       verb: "are" },
+        { id: "c14", visual: "helper_kid",     sentence: "I am happy at Christmas.",         ua: "Я щасливий(а) на Різдво.",            verb: "am" },
+        { id: "c15", visual: "star",           sentence: "The star is gold.",                ua: "Зірка золота.",                       verb: "is" },
+        { id: "c16", visual: "christmas_tree", sentence: "The Christmas tree is green.",     ua: "Різдвяна ялинка зелена.",             verb: "is" },
+        { id: "c17", visual: "snowman",        sentence: "The snowman is cold.",             ua: "Сніговик холодний.",                  verb: "is" },
+        { id: "c18", visual: "santa",          sentence: "Santa is kind.",                   ua: "Санта добрий.",                       verb: "is" },
+        { id: "c19", visual: "reindeer_1",     sentence: "The reindeer is brown.",           ua: "Цей олень коричневий.",               verb: "is" },
+        { id: "c20", visual: "reindeer_2",     sentence: "The reindeer are fast.",           ua: "Ці два олені швидкі.",                verb: "are" },
+        { id: "c21", visual: "card",           sentence: "The card is pretty.",              ua: "Листівка гарна.",                     verb: "is" },
+        { id: "c22", visual: "presents",       sentence: "The presents are under the tree.", ua: "Подарунки під ялинкою.",              verb: "are" },
+        { id: "c23", visual: "lights",         sentence: "The lights are bright.",           ua: "Вогники яскраві.",                    verb: "are" },
+        { id: "c24", visual: "candles",        sentence: "The candles are warm.",            ua: "Свічки теплі.",                       verb: "are" },
+        { id: "c25", visual: "cookies",        sentence: "The cookies are sweet.",           ua: "Печиво солодке.",                     verb: "are" },
+        { id: "c26", visual: "stockings",      sentence: "The stockings are red.",           ua: "Шкарпетки червоні.",                  verb: "are" },
+        { id: "c27", visual: "bells",          sentence: "The bells are shiny.",             ua: "Дзвіночки блискучі.",                 verb: "are" },
+        { id: "c28", visual: "helper_kid",     sentence: "I am Santa's friend.",             ua: "Я друг Санти.",                       verb: "am" },
+        { id: "c29", visual: "helper_kid",     sentence: "I am ready for winter.",           ua: "Я готовий(а) до зими.",               verb: "am" },
+        { id: "c30", visual: "reindeer_3",     sentence: "Three reindeer are in the snow.",  ua: "Три олені на снігу.",                 verb: "are" }
+      ],
+
+      /* ---- GAME 2 POOL: 30 Listen & Find ---- */
+      listenPool: [
+        { id: "l01", target: "christmas_tree", say: "Christmas tree. It is a Christmas tree.", clue: "It <span class='inline-strong-is'>is</span> a ___.",       word: "Christmas tree", ua: "різдвяна ялинка" },
+        { id: "l02", target: "star",           say: "Star. It is a star.",                     clue: "It <span class='inline-strong-is'>is</span> a ___.",       word: "star",           ua: "зірка" },
+        { id: "l03", target: "santa",          say: "Santa. He is Santa.",                     clue: "He <span class='inline-strong-is'>is</span> ___.",         word: "Santa",          ua: "Санта" },
+        { id: "l04", target: "snowman",        say: "Snowman. It is a snowman.",               clue: "It <span class='inline-strong-is'>is</span> a ___.",       word: "snowman",        ua: "сніговик" },
+        { id: "l05", target: "reindeer_1",     say: "Reindeer. It is a reindeer.",             clue: "It <span class='inline-strong-is'>is</span> a ___ (1).",   word: "1 reindeer",     ua: "один олень" },
+        { id: "l06", target: "reindeer_3",     say: "Reindeer. They are reindeer.",            clue: "They <span class='inline-strong-are'>are</span> ___ (3).", word: "3 reindeer",     ua: "три олені" },
+        { id: "l07", target: "card",           say: "Card. It is a card.",                     clue: "It <span class='inline-strong-is'>is</span> a ___.",       word: "card",           ua: "листівка" },
+        { id: "l08", target: "presents",       say: "Presents. They are presents.",            clue: "They <span class='inline-strong-are'>are</span> ___.",     word: "presents",       ua: "подарунки" },
+        { id: "l09", target: "lights",         say: "Lights. They are lights.",                clue: "They <span class='inline-strong-are'>are</span> ___.",     word: "lights",         ua: "вогники" },
+        { id: "l10", target: "candles",        say: "Candles. They are candles.",              clue: "They <span class='inline-strong-are'>are</span> ___.",     word: "candles",        ua: "свічки" },
+        { id: "l11", target: "cookies",        say: "Cookies. They are cookies.",              clue: "They <span class='inline-strong-are'>are</span> ___.",     word: "cookies",        ua: "печиво" },
+        { id: "l12", target: "stockings",      say: "Stockings. They are stockings.",          clue: "They <span class='inline-strong-are'>are</span> ___.",     word: "stockings",      ua: "різдвяні шкарпетки" },
+        { id: "l13", target: "bells",          say: "Bells. They are bells.",                  clue: "They <span class='inline-strong-are'>are</span> ___.",     word: "bells",          ua: "дзвіночки" },
+        { id: "l14", target: "star",           say: "The star is gold.",                       clue: "The ___ <span class='inline-strong-is'>is</span> gold.",   word: "star",           ua: "зірка" },
+        { id: "l15", target: "christmas_tree", say: "The Christmas tree is big.",              clue: "The ___ <span class='inline-strong-is'>is</span> big.",    word: "Christmas tree", ua: "різдвяна ялинка" },
+        { id: "l16", target: "snowman",        say: "The snowman is white.",                   clue: "The ___ <span class='inline-strong-is'>is</span> white.",  word: "snowman",        ua: "сніговик" },
+        { id: "l17", target: "santa",          say: "Santa is in the red coat.",               clue: "___ <span class='inline-strong-is'>is</span> in red.",     word: "Santa",          ua: "Санта" },
+        { id: "l18", target: "card",           say: "The card is on the table.",               clue: "The ___ <span class='inline-strong-is'>is</span> on the table.", word: "card",     ua: "листівка" },
+        { id: "l19", target: "presents",       say: "The presents are under the tree.",        clue: "The ___ <span class='inline-strong-are'>are</span> under the tree.", word: "presents", ua: "подарунки" },
+        { id: "l20", target: "lights",         say: "The lights are yellow.",                  clue: "The ___ <span class='inline-strong-are'>are</span> yellow.", word: "lights",       ua: "вогники" },
+        { id: "l21", target: "candles",        say: "The candles are warm.",                   clue: "The ___ <span class='inline-strong-are'>are</span> warm.",  word: "candles",       ua: "свічки" },
+        { id: "l22", target: "cookies",        say: "The cookies are sweet.",                  clue: "The ___ <span class='inline-strong-are'>are</span> sweet.", word: "cookies",       ua: "печиво" },
+        { id: "l23", target: "stockings",      say: "The stockings are red and green.",        clue: "The ___ <span class='inline-strong-are'>are</span> red and green.", word: "stockings", ua: "різдвяні шкарпетки" },
+        { id: "l24", target: "bells",          say: "The bells are gold.",                     clue: "The ___ <span class='inline-strong-are'>are</span> gold.",  word: "bells",         ua: "дзвіночки" },
+        { id: "l25", target: "reindeer_1",     say: "The reindeer is here.",                   clue: "The ___ <span class='inline-strong-is'>is</span> here.",    word: "1 reindeer",    ua: "один олень" },
+        { id: "l26", target: "reindeer_2",     say: "The reindeer are here.",                  clue: "The ___ <span class='inline-strong-are'>are</span> here.",  word: "2 reindeer",    ua: "два олені" },
+        { id: "l27", target: "cookies",        say: "The cookies are on the plate.",           clue: "The ___ <span class='inline-strong-are'>are</span> on the plate.", word: "cookies", ua: "печиво" },
+        { id: "l28", target: "bells",          say: "The bells are on the door.",              clue: "The ___ <span class='inline-strong-are'>are</span> on the door.",  word: "bells",   ua: "дзвіночки" },
+        { id: "l29", target: "stockings",      say: "The stockings are near the fire.",        clue: "The ___ <span class='inline-strong-are'>are</span> near the fire.", word: "stockings", ua: "різдвяні шкарпетки" },
+        { id: "l30", target: "candles",        say: "The candles are on the shelf.",           clue: "The ___ <span class='inline-strong-are'>are</span> on the shelf.", word: "candles", ua: "свічки" }
+      ],
+
+      /* ---- GAME 3 POOL: 30 Spell It ---- */
+      spellPool: [
+        { id: "s01", word: "star",           visual: "star",           ua: "зірка",              before: "It is a",       after: ".",               verb: "is" },
+        { id: "s02", word: "Santa",          visual: "santa",          ua: "Санта",              before: "He is",         after: ".",               verb: "is" },
+        { id: "s03", word: "card",           visual: "card",           ua: "листівка",           before: "It is a",       after: ".",               verb: "is" },
+        { id: "s04", word: "snowman",        visual: "snowman",        ua: "сніговик",           before: "It is a",       after: ".",               verb: "is" },
+        { id: "s05", word: "reindeer",       visual: "reindeer_1",     ua: "один олень",         before: "It is a",       after: ".",               verb: "is" },
+        { id: "s06", word: "reindeer",       visual: "reindeer_3",     ua: "три олені (без -s)", before: "They are",      after: ".",               verb: "are" },
+        { id: "s07", word: "Christmas tree", visual: "christmas_tree", ua: "різдвяна ялинка",    before: "It is a",       after: ".",               verb: "is" },
+        { id: "s08", word: "presents",       visual: "presents",       ua: "подарунки",          before: "They are",      after: ".",               verb: "are" },
+        { id: "s09", word: "lights",         visual: "lights",         ua: "вогники",            before: "They are",      after: ".",               verb: "are" },
+        { id: "s10", word: "candles",        visual: "candles",        ua: "свічки",             before: "They are",      after: ".",               verb: "are" },
+        { id: "s11", word: "cookies",        visual: "cookies",        ua: "печиво",             before: "They are",      after: ".",               verb: "are" },
+        { id: "s12", word: "stockings",      visual: "stockings",      ua: "різдвяні шкарпетки", before: "They are",      after: ".",               verb: "are" },
+        { id: "s13", word: "bells",          visual: "bells",          ua: "дзвіночки",          before: "They are",      after: ".",               verb: "are" },
+        { id: "s14", word: "star",           visual: "star",           ua: "зірка",              before: "The",           after: "is gold.",        verb: "is" },
+        { id: "s15", word: "snowman",        visual: "snowman",        ua: "сніговик",           before: "The",           after: "is white.",       verb: "is" },
+        { id: "s16", word: "Santa",          visual: "santa",          ua: "Санта",              before: "",              after: "is kind.",        verb: "is" },
+        { id: "s17", word: "card",           visual: "card",           ua: "листівка",           before: "The",           after: "is red.",         verb: "is" },
+        { id: "s18", word: "presents",       visual: "presents",       ua: "подарунки",          before: "The",           after: "are blue.",       verb: "are" },
+        { id: "s19", word: "lights",         visual: "lights",         ua: "вогники",            before: "The",           after: "are yellow.",     verb: "are" },
+        { id: "s20", word: "candles",        visual: "candles",        ua: "свічки",             before: "The",           after: "are warm.",       verb: "are" },
+        { id: "s21", word: "cookies",        visual: "cookies",        ua: "печиво",             before: "The",           after: "are sweet.",      verb: "are" },
+        { id: "s22", word: "stockings",      visual: "stockings",      ua: "шкарпетки",          before: "The",           after: "are green.",      verb: "are" },
+        { id: "s23", word: "bells",          visual: "bells",          ua: "дзвіночки",          before: "The",           after: "are gold.",       verb: "are" },
+        { id: "s24", word: "reindeer",       visual: "reindeer_1",     ua: "один олень",         before: "The",           after: "is on the roof.", verb: "is" },
+        { id: "s25", word: "reindeer",       visual: "reindeer_2",     ua: "два олені (без -s)", before: "The",           after: "are on the roof.",verb: "are" },
+        { id: "s26", word: "Christmas tree", visual: "christmas_tree", ua: "різдвяна ялинка",    before: "The",           after: "is green.",       verb: "is" },
+        { id: "s27", word: "star",           visual: "star",           ua: "зірка",              before: "This",          after: "is bright.",      verb: "is" },
+        { id: "s28", word: "bells",          visual: "bells",          ua: "дзвіночки",          before: "These",         after: "are loud.",       verb: "are" },
+        { id: "s29", word: "cookies",        visual: "cookies",        ua: "печиво",             before: "These",         after: "are tasty.",      verb: "are" },
+        { id: "s30", word: "card",           visual: "card",           ua: "листівка",           before: "My",            after: "is here.",        verb: "is" }
+      ],
+
+      /* ---- GAME 4 POOL: 30 Is or Are? ---- */
+      isArePool: [
+        { id: "g01", visual: "presents",       sentence: "The presents ___ red.",                 ans: "are", exp: "Presents — це множина (багато подарунків), тому обираємо «are»." },
+        { id: "g02", visual: "snowman",        sentence: "The snowman ___ white.",                ans: "is",  exp: "Snowman — один сніговик (однина), тому обираємо «is»." },
+        { id: "g03", visual: "reindeer_1",     sentence: "The reindeer ___ on the roof.",         ans: "is",  exp: "На картинці ОДИН олень. Слово reindeer не змінюється, але тут однина — тому «is»." },
+        { id: "g04", visual: "reindeer_3",     sentence: "The reindeer ___ on the roof.",         ans: "are", exp: "На картинці ТРИ олені. Слово reindeer без -s, але їх багато — тому «are»." },
+        { id: "g05", visual: "star",           sentence: "The star ___ gold.",                    ans: "is",  exp: "Star — одна зірка (однина), тому потрібно «is»." },
+        { id: "g06", visual: "christmas_tree", sentence: "The Christmas tree ___ green.",         ans: "is",  exp: "Christmas tree — одна ялинка (однина), тому обираємо «is»." },
+        { id: "g07", visual: "santa",          sentence: "Santa ___ happy.",                      ans: "is",  exp: "Santa — один (він / he), тому ставимо «is»." },
+        { id: "g08", visual: "card",           sentence: "The card ___ pink.",                    ans: "is",  exp: "Card — одна листівка, тому потрібно «is»." },
+        { id: "g09", visual: "lights",         sentence: "The lights ___ yellow.",                ans: "are", exp: "Lights — багато вогників (множина), тому потрібно «are»." },
+        { id: "g10", visual: "candles",        sentence: "The candles ___ warm.",                 ans: "are", exp: "Candles — кілька свічок (множина), тому обираємо «are»." },
+        { id: "g11", visual: "cookies",        sentence: "The cookies ___ sweet.",                ans: "are", exp: "Cookies — кілька печивць (множина), тому «are»." },
+        { id: "g12", visual: "stockings",      sentence: "The stockings ___ near the fire.",      ans: "are", exp: "Stockings — кілька шкарпеток (множина), тому «are»." },
+        { id: "g13", visual: "bells",          sentence: "The bells ___ shiny.",                  ans: "are", exp: "Bells — кілька дзвіночків (множина), тому «are»." },
+        { id: "g14", visual: "reindeer_1",     sentence: "It ___ a reindeer.",                    ans: "is",  exp: "It — це однина (один олень), тому «is»." },
+        { id: "g15", visual: "reindeer_2",     sentence: "They ___ reindeer.",                    ans: "are", exp: "They — це множина (два олені), тому «are»." },
+        { id: "g16", visual: "star",           sentence: "The star ___ on the tree.",             ans: "is",  exp: "Одна зірка на ялинці — однина, тому «is»." },
+        { id: "g17", visual: "presents",       sentence: "The presents ___ under the tree.",      ans: "are", exp: "Подарунків багато — множина, тому «are»." },
+        { id: "g18", visual: "snowman",        sentence: "The snowman ___ in the garden.",        ans: "is",  exp: "Сніговик один — однина, тому «is»." },
+        { id: "g19", visual: "lights",         sentence: "The lights ___ blue and gold.",         ans: "are", exp: "Вогників багато — множина, тому «are»." },
+        { id: "g20", visual: "card",           sentence: "My Christmas card ___ from Anna.",      ans: "is",  exp: "Card — одна листівка, тому ставимо «is»." },
+        { id: "g21", visual: "cookies",        sentence: "The cookies ___ on the plate.",         ans: "are", exp: "Печивць кілька (cookies) — множина, тому «are»." },
+        { id: "g22", visual: "reindeer_3",     sentence: "The reindeer ___ in the snow.",         ans: "are", exp: "На картинці троє оленів! Слово reindeer не має -s, але їх багато — тому «are»." },
+        { id: "g23", visual: "reindeer_1",     sentence: "The reindeer ___ near the sled.",       ans: "is",  exp: "На картинці один олень біля саней — тому «is»." },
+        { id: "g24", visual: "santa",          sentence: "Santa ___ in the living room.",         ans: "is",  exp: "Санта один — тому «is»." },
+        { id: "g25", visual: "candles",        sentence: "The candles ___ on the shelf.",         ans: "are", exp: "Свічок кілька (candles) — множина, тому «are»." },
+        { id: "g26", visual: "bells",          sentence: "The bells ___ purple.",                 ans: "are", exp: "Дзвіночків кілька (bells) — множина, тому «are»." },
+        { id: "g27", visual: "stockings",      sentence: "The stockings ___ green.",              ans: "are", exp: "Шкарпеток кілька (stockings) — множина, тому «are»." },
+        { id: "g28", visual: "christmas_tree", sentence: "The Christmas tree ___ tall.",          ans: "is",  exp: "Ялинка одна — однина, тому «is»." },
+        { id: "g29", visual: "reindeer_2",     sentence: "The reindeer ___ brown and fast.",      ans: "are", exp: "На картинці два олені — множина, тому «are»." },
+        { id: "g30", visual: "presents",       sentence: "The presents ___ big and nice.",        ans: "are", exp: "Подарунків кілька — множина, тому «are»." }
+      ],
+
+      /* ---- GAME 5: Colours & 30 Colour the Scene instructions ---- */
+      colours: [
+        { id: "red",    label: "red",    hex: "#c94242" },
+        { id: "green",  label: "green",  hex: "#3d7a4c" },
+        { id: "blue",   label: "blue",   hex: "#4a7db8" },
+        { id: "yellow", label: "yellow", hex: "#e8c448" },
+        { id: "white",  label: "white",  hex: "#f8f6f0" },
+        { id: "gold",   label: "gold",   hex: "#d49a35" },
+        { id: "pink",   label: "pink",   hex: "#dc8da6" },
+        { id: "purple", label: "purple", hex: "#8462a8" }
+      ],
+
+      sceneObjects: {
+        tree:      { name: "Christmas tree", ua: "ялинка",     verb: "is" },
+        star:      { name: "star",           ua: "зірка",      verb: "is" },
+        presents:  { name: "presents",       ua: "подарунки",  verb: "are" },
+        lights:    { name: "lights",         ua: "вогники",    verb: "are" },
+        candles:   { name: "candles",        ua: "свічки",     verb: "are" },
+        snowman:   { name: "snowman",        ua: "сніговик",   verb: "is" },
+        stockings: { name: "stockings",      ua: "шкарпетки",  verb: "are" },
+        bells:     { name: "bells",          ua: "дзвіночки",  verb: "are" },
+        card:      { name: "card",           ua: "листівка",   verb: "is" }
+      },
+
+      colourPool: [
+        { id: "p01", item: "presents",  colour: "blue",   sentence: "The presents are blue.",        ua: "Подарунки сині." },
+        { id: "p02", item: "tree",      colour: "green",  sentence: "The Christmas tree is green.",  ua: "Ялинка зелена." },
+        { id: "p03", item: "star",      colour: "gold",   sentence: "The star is gold.",             ua: "Зірка золота." },
+        { id: "p04", item: "lights",    colour: "yellow", sentence: "The lights are yellow.",        ua: "Вогники жовті." },
+        { id: "p05", item: "candles",   colour: "pink",   sentence: "The candles are pink.",         ua: "Свічки рожеві." },
+        { id: "p06", item: "snowman",   colour: "white",  sentence: "The snowman is white.",         ua: "Сніговик білий." },
+        { id: "p07", item: "stockings", colour: "red",    sentence: "The stockings are red.",        ua: "Шкарпетки червоні." },
+        { id: "p08", item: "bells",     colour: "purple", sentence: "The bells are purple.",         ua: "Дзвіночки фіолетові." },
+        { id: "p09", item: "card",      colour: "pink",   sentence: "The card is pink.",             ua: "Листівка рожева." },
+        { id: "p10", item: "presents",  colour: "red",    sentence: "The presents are red.",         ua: "Подарунки червоні." },
+        { id: "p11", item: "star",      colour: "yellow", sentence: "The star is yellow.",           ua: "Зірка жовта." },
+        { id: "p12", item: "lights",    colour: "blue",   sentence: "The lights are blue.",          ua: "Вогники сині." },
+        { id: "p13", item: "candles",   colour: "gold",   sentence: "The candles are gold.",         ua: "Свічки золоті." },
+        { id: "p14", item: "stockings", colour: "green",  sentence: "The stockings are green.",      ua: "Шкарпетки зелені." },
+        { id: "p15", item: "bells",     colour: "gold",   sentence: "The bells are gold.",           ua: "Дзвіночки золоті." },
+        { id: "p16", item: "card",      colour: "blue",   sentence: "The card is blue.",             ua: "Листівка синя." },
+        { id: "p17", item: "presents",  colour: "purple", sentence: "The presents are purple.",      ua: "Подарунки фіолетові." },
+        { id: "p18", item: "tree",      colour: "blue",   sentence: "The Christmas tree is blue.",   ua: "Ялинка синя." },
+        { id: "p19", item: "star",      colour: "white",  sentence: "The star is white.",            ua: "Зірка біла." },
+        { id: "p20", item: "lights",    colour: "pink",   sentence: "The lights are pink.",          ua: "Вогники рожеві." },
+        { id: "p21", item: "candles",   colour: "red",    sentence: "The candles are red.",          ua: "Свічки червоні." },
+        { id: "p22", item: "snowman",   colour: "blue",   sentence: "The snowman is blue.",          ua: "Сніговик синій." },
+        { id: "p23", item: "stockings", colour: "purple", sentence: "The stockings are purple.",     ua: "Шкарпетки фіолетові." },
+        { id: "p24", item: "bells",     colour: "red",    sentence: "The bells are red.",            ua: "Дзвіночки червоні." },
+        { id: "p25", item: "card",      colour: "gold",   sentence: "The card is gold.",             ua: "Листівка золота." },
+        { id: "p26", item: "presents",  colour: "green",  sentence: "The presents are green.",       ua: "Подарунки зелені." },
+        { id: "p27", item: "candles",   colour: "white",  sentence: "The candles are white.",        ua: "Свічки білі." },
+        { id: "p28", item: "lights",    colour: "gold",   sentence: "The lights are gold.",          ua: "Вогники золоті." },
+        { id: "p29", item: "card",      colour: "purple", sentence: "The card is purple.",           ua: "Листівка фіолетова." },
+        { id: "p30", item: "bells",     colour: "yellow", sentence: "The bells are yellow.",         ua: "Дзвіночки жовті." }
+      ],
+
+      /* ---- GAME 6 POOL: 30 What's Missing? ---- */
+      missingPool: [
+        { id: "m01", items: ["star", "christmas_tree", "santa", "presents", "cookies", "bells"],          missing: "star",           sentence: "The star is not here!" },
+        { id: "m02", items: ["snowman", "reindeer_1", "card", "lights", "candles", "stockings"],          missing: "reindeer_1",     sentence: "The reindeer is not here!" },
+        { id: "m03", items: ["snowman", "reindeer_3", "card", "lights", "candles", "stockings"],          missing: "reindeer_3",     sentence: "The reindeer are not here!" },
+        { id: "m04", items: ["presents", "star", "santa", "candles", "cookies", "bells"],                 missing: "presents",       sentence: "The presents are not here!" },
+        { id: "m05", items: ["christmas_tree", "snowman", "card", "lights", "stockings", "bells"],        missing: "christmas_tree", sentence: "The Christmas tree is not here!" },
+        { id: "m06", items: ["santa", "reindeer_1", "presents", "cookies", "candles", "star"],            missing: "santa",          sentence: "Santa is not here!" },
+        { id: "m07", items: ["snowman", "lights", "stockings", "bells", "card", "christmas_tree"],        missing: "snowman",        sentence: "The snowman is not here!" },
+        { id: "m08", items: ["card", "star", "presents", "cookies", "lights", "reindeer_1"],              missing: "card",           sentence: "The card is not here!" },
+        { id: "m09", items: ["lights", "candles", "stockings", "bells", "santa", "snowman"],              missing: "lights",         sentence: "The lights are not here!" },
+        { id: "m10", items: ["candles", "star", "christmas_tree", "card", "cookies", "reindeer_2"],       missing: "candles",        sentence: "The candles are not here!" },
+        { id: "m11", items: ["cookies", "presents", "santa", "lights", "bells", "snowman"],               missing: "cookies",        sentence: "The cookies are not here!" },
+        { id: "m12", items: ["stockings", "candles", "star", "reindeer_1", "card", "christmas_tree"],     missing: "stockings",      sentence: "The stockings are not here!" },
+        { id: "m13", items: ["bells", "presents", "cookies", "snowman", "santa", "lights"],               missing: "bells",          sentence: "The bells are not here!" },
+        { id: "m14", items: ["reindeer_2", "star", "card", "candles", "stockings", "presents"],           missing: "reindeer_2",     sentence: "The reindeer are not here!" },
+        { id: "m15", items: ["star", "reindeer_3", "snowman", "cookies", "bells", "christmas_tree"],      missing: "star",           sentence: "The star is not here!" },
+        { id: "m16", items: ["santa", "lights", "candles", "card", "presents", "stockings"],              missing: "santa",          sentence: "Santa is not here!" },
+        { id: "m17", items: ["christmas_tree", "bells", "cookies", "reindeer_1", "snowman", "star"],      missing: "christmas_tree", sentence: "The Christmas tree is not here!" },
+        { id: "m18", items: ["presents", "reindeer_3", "card", "lights", "santa", "candles"],             missing: "presents",       sentence: "The presents are not here!" },
+        { id: "m19", items: ["cookies", "stockings", "bells", "christmas_tree", "star", "snowman"],       missing: "cookies",        sentence: "The cookies are not here!" },
+        { id: "m20", items: ["lights", "reindeer_1", "presents", "santa", "card", "bells"],               missing: "lights",         sentence: "The lights are not here!" },
+        { id: "m21", items: ["candles", "snowman", "cookies", "stockings", "christmas_tree", "star"],     missing: "candles",        sentence: "The candles are not here!" },
+        { id: "m22", items: ["card", "bells", "reindeer_2", "lights", "presents", "santa"],               missing: "card",           sentence: "The card is not here!" },
+        { id: "m23", items: ["stockings", "christmas_tree", "snowman", "candles", "star", "cookies"],     missing: "stockings",      sentence: "The stockings are not here!" },
+        { id: "m24", items: ["bells", "card", "santa", "reindeer_3", "presents", "lights"],               missing: "bells",          sentence: "The bells are not here!" },
+        { id: "m25", items: ["snowman", "candles", "presents", "star", "bells", "stockings"],             missing: "snowman",        sentence: "The snowman is not here!" },
+        { id: "m26", items: ["reindeer_1", "christmas_tree", "cookies", "lights", "card", "santa"],       missing: "reindeer_1",     sentence: "The reindeer is not here!" },
+        { id: "m27", items: ["reindeer_3", "star", "presents", "candles", "bells", "snowman"],            missing: "reindeer_3",     sentence: "The reindeer are not here!" },
+        { id: "m28", items: ["lights", "christmas_tree", "stockings", "santa", "cookies", "card"],        missing: "lights",         sentence: "The lights are not here!" },
+        { id: "m29", items: ["candles", "reindeer_1", "bells", "presents", "star", "snowman"],            missing: "candles",        sentence: "The candles are not here!" },
+        { id: "m30", items: ["presents", "cookies", "card", "stockings", "christmas_tree", "reindeer_2"], missing: "presents",       sentence: "The presents are not here!" }
+      ],
+
+      /* ---- GAME 7 POOL: 30 Fix the Sentence (28 broken + 2 already correct without is) ---- */
+      fixPool: [
+        { id: "f01", visual: "christmas_tree", shown: "The tree green.",                 isCorrectAlready: false, options: ["The tree is green.", "The tree are green.", "The tree am green."],               correct: "The tree is green.",                 exp: "Ялинка одна, і тут немає дієслова. Треба додати «is»: The tree is green." },
+        { id: "f02", visual: "lights",         shown: "The lights is yellow.",           isCorrectAlready: false, options: ["The lights are yellow.", "The lights am yellow.", "The lights yellow."],         correct: "The lights are yellow.",             exp: "Lights — це множина (багато вогників), тому замість «is» треба «are»." },
+        { id: "f03", visual: "reindeer_1",     shown: "It a reindeer.",                  isCorrectAlready: false, options: ["It is a reindeer.", "It are a reindeer.", "It am a reindeer."],                  correct: "It is a reindeer.",                  exp: "Між «It» і «a reindeer» бракує слова-помічника «is»." },
+        { id: "f04", visual: "presents",       shown: "The presents red.",               isCorrectAlready: false, options: ["The presents are red.", "The presents is red.", "The presents am red."],         correct: "The presents are red.",              exp: "Presents — множина, і в реченні бракує «are»." },
+        { id: "f05", visual: "snowman",        shown: "The snowman are white.",          isCorrectAlready: false, options: ["The snowman is white.", "The snowman am white.", "The snowman white."],          correct: "The snowman is white.",              exp: "Сніговик один (однина), тому замість «are» треба «is»." },
+        { id: "f06", visual: "reindeer_1",     shown: "The reindeer are on the roof.",   isCorrectAlready: false, options: ["The reindeer is on the roof.", "The reindeer am on the roof.", "The reindeer on the roof."], correct: "The reindeer is on the roof.", exp: "На картинці ОДИН олень! Слово reindeer не змінюється, але тут однина — тому «is»." },
+        { id: "f07", visual: "reindeer_3",     shown: "The reindeer is on the roof.",    isCorrectAlready: false, options: ["The reindeer are on the roof.", "The reindeer am on the roof.", "The reindeers is on the roof."], correct: "The reindeer are on the roof.", exp: "На картинці ТРИ олені! Слово reindeer не має -s, але тут множина — тому «are»." },
+        { id: "f08", visual: "helper_kid",     shown: "I is happy.",                     isCorrectAlready: false, options: ["I am happy.", "I are happy.", "I happy."],                                       correct: "I am happy.",                        exp: "Зі словом «I» (я) завжди вживаємо «am», а не «is»." },
+        { id: "f09", visual: "santa",          shown: "Santa are kind.",                 isCorrectAlready: false, options: ["Santa is kind.", "Santa am kind.", "Santa kind."],                               correct: "Santa is kind.",                     exp: "Santa — один (він), тому правильно «is»." },
+        { id: "f10", visual: "cookies",        shown: "The cookies is sweet.",           isCorrectAlready: false, options: ["The cookies are sweet.", "The cookies am sweet.", "The cookies sweet."],         correct: "The cookies are sweet.",             exp: "Cookies — кілька печивць (множина), тому потрібно «are»." },
+        { id: "f11", visual: "stockings",      shown: "The stockings is red.",           isCorrectAlready: false, options: ["The stockings are red.", "The stockings am red.", "The stockings red."],         correct: "The stockings are red.",             exp: "Stockings — множина (шкарпетки), тому треба «are»." },
+        { id: "f12", visual: "bells",          shown: "The bells is gold.",              isCorrectAlready: false, options: ["The bells are gold.", "The bells am gold.", "The bells gold."],                  correct: "The bells are gold.",                exp: "Bells — кілька дзвіночків (множина), тому потрібно «are»." },
+        { id: "f13", visual: "candles",        shown: "The candles warm.",               isCorrectAlready: false, options: ["The candles are warm.", "The candles is warm.", "The candles am warm."],         correct: "The candles are warm.",              exp: "У реченні бракує «are», бо candles — це множина." },
+        { id: "f14", visual: "card",           shown: "The card pink.",                  isCorrectAlready: false, options: ["The card is pink.", "The card are pink.", "The card am pink."],                  correct: "The card is pink.",                  exp: "Card — одна листівка, і в реченні бракує «is»." },
+        { id: "f15", visual: "presents",       shown: "They presents.",                  isCorrectAlready: false, options: ["They are presents.", "They is presents.", "They am presents."],                  correct: "They are presents.",                 exp: "Зі словом «They» (вони) потрібно слово-помічник «are»." },
+        { id: "f16", visual: "star",           shown: "It star.",                        isCorrectAlready: false, options: ["It is a star.", "It are a star.", "It am star."],                                correct: "It is a star.",                      exp: "Після «It» потрібне «is» та артикль «a» перед однією зіркою." },
+        { id: "f17", visual: "star",           shown: "The star are gold.",              isCorrectAlready: false, options: ["The star is gold.", "The star am gold.", "The star gold."],                      correct: "The star is gold.",                  exp: "Star — одна зірка (однина), тому замість «are» треба «is»." },
+        { id: "f18", visual: "helper_kid",     shown: "I are warm.",                     isCorrectAlready: false, options: ["I am warm.", "I is warm.", "I warm."],                                           correct: "I am warm.",                         exp: "Для «I» завжди потрібне «am»." },
+        { id: "f19", visual: "santa",          shown: "He Santa.",                       isCorrectAlready: false, options: ["He is Santa.", "He are Santa.", "He am Santa."],                                 correct: "He is Santa.",                       exp: "Після «He» потрібно слово-помічник «is»." },
+        { id: "f20", visual: "snowman",        shown: "It snowman.",                     isCorrectAlready: false, options: ["It is a snowman.", "It are a snowman.", "It am snowman."],                       correct: "It is a snowman.",                   exp: "Правильно казати «It is a snowman.» — потрібні «is» і «a»." },
+        { id: "f21", visual: "cookies",        shown: "They is cookies.",                isCorrectAlready: false, options: ["They are cookies.", "They am cookies.", "They cookies."],                        correct: "They are cookies.",                  exp: "Зі словом «They» завжди вживаємо «are»." },
+        { id: "f22", visual: "lights",         shown: "They lights.",                    isCorrectAlready: false, options: ["They are lights.", "They is lights.", "They am lights."],                        correct: "They are lights.",                   exp: "Не вистачає «are» між «They» та «lights»." },
+        { id: "f23", visual: "candles",        shown: "The candles is on the shelf.",    isCorrectAlready: false, options: ["The candles are on the shelf.", "The candles am on the shelf.", "The candles on the shelf."], correct: "The candles are on the shelf.", exp: "Candles — множина (кілька свічок), тому треба «are»." },
+        { id: "f24", visual: "bells",          shown: "The bells purple.",               isCorrectAlready: false, options: ["The bells are purple.", "The bells is purple.", "The bells am purple."],         correct: "The bells are purple.",              exp: "Bells — це множина, бракує слова «are»." },
+        { id: "f25", visual: "stockings",      shown: "The stockings near the fire.",    isCorrectAlready: false, options: ["The stockings are near the fire.", "The stockings is near the fire.", "The stockings am near the fire."], correct: "The stockings are near the fire.", exp: "Stockings — множина, тому додаємо «are»." },
+        { id: "f26", visual: "reindeer_2",     shown: "They is reindeer.",               isCorrectAlready: false, options: ["They are reindeer.", "They am reindeer.", "They are reindeers."],                correct: "They are reindeer.",                 exp: "Зі словом «They» ставимо «are», а слово «reindeer» лишається без -s." },
+        { id: "f27", visual: "card",           shown: "The card are from Tom.",          isCorrectAlready: false, options: ["The card is from Tom.", "The card am from Tom.", "The card from Tom."],          correct: "The card is from Tom.",              exp: "Card — одна листівка (однина), тому потрібне «is»." },
+        { id: "f28", visual: "christmas_tree", shown: "The Christmas tree big.",         isCorrectAlready: false, options: ["The Christmas tree is big.", "The Christmas tree are big.", "The Christmas tree am big."], correct: "The Christmas tree is big.", exp: "Одна ялинка — бракує слова «is»." },
+        { id: "f29", visual: "helper_kid",     shown: "I love Christmas.",               isCorrectAlready: true,  options: ["I is love Christmas.", "I am love Christmas.", "I are love Christmas."],         correct: "Тут все правильно",                  exp: "У цьому реченні вже є слово дії «love» (люблю)! Тому am / is / are сюди не вставляємо." },
+        { id: "f30", visual: "cookies",        shown: "I like cookies.",                 isCorrectAlready: true,  options: ["I is like cookies.", "I am like cookies.", "I are like cookies."],               correct: "Тут все правильно",                  exp: "Тут уже є слово дії «like» (подобається)! Додавати am / is / are не потрібно." }
+      ]
+    };
+
+    /* ============================================================
+       STATE, STORAGE & AUDIO HELPERS
+    ============================================================ */
+    const STORAGE_KEY = "christmas_storybook_state_v1";
+    const ROUND_SIZE = 10;
+    const CERT_THRESHOLD = 5;
+
+    let appState = loadState();
+    let activeGame = null;
+    let memoryTimerId = null;
+    let memoryIntervalId = null;
+    let certFallbackMode = false;
+    let audioCtx = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            badges: Array.isArray(parsed.badges) ? parsed.badges : [],
+            bestScores: parsed.bestScores && typeof parsed.bestScores === "object" ? parsed.bestScores : {},
+            studentName: typeof parsed.studentName === "string" ? parsed.studentName : "",
+            muted: Boolean(parsed.muted)
+          };
+        }
+      } catch (_) {}
+      return { badges: [], bestScores: {}, studentName: "", muted: false };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (_) {}
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    function highlightVerbs(text) {
+      return escapeHtml(text)
+        .replace(/\b(am)\b/gi, '<span class="inline-strong-am">$1</span>')
+        .replace(/\b(is)\b/gi, '<span class="inline-strong-is">$1</span>')
+        .replace(/\b(are)\b/gi, '<span class="inline-strong-are">$1</span>');
+    }
+
+    function renderVisual(visualKey, sizeClass) {
+      const v = GAME_DATA.visuals[visualKey] || GAME_DATA.visuals.star;
+      const count = v.count || 1;
+      const multiClass = count > 1 ? `v-multi-${sizeClass}` : `v-${sizeClass}`;
+      const items = [];
+      for (let i = 0; i < count; i++) {
+        const fallback = count === 1 && v.fallbackText ? v.fallbackText : v.emoji;
+        if (v.img) {
+          items.push(
+            `<img src="${v.img}" alt="" class="visual-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />` +
+            `<span class="visual-emoji">${fallback}</span>`
+          );
+        } else {
+          items.push(`<span class="visual-emoji" style="display:inline-flex;">${fallback}</span>`);
+        }
+      }
+      const tagHtml = v.tag ? `<span class="count-tag">${escapeHtml(v.tag)}</span>` : "";
+      return `<div class="visual-box ${multiClass}"><div class="visual-row">${items.join("")}</div>${tagHtml}</div>`;
+    }
+
+    /* ---- Gentle Web Audio (correct chime ONLY; no punishment sound!) ---- */
+    function playGentleChime() {
+      if (appState.muted) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const notes = [523.25, 659.25];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+          gain.gain.setValueAtTime(0.08, now + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.12);
+          osc.stop(now + idx * 0.12 + 0.38);
+        });
+      } catch (_) {}
+    }
+
+    /* ---- Speech Synthesis (en-GB, slow) ---- */
+    let gbVoice = null;
+    function pickGbVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      gbVoice =
+        voices.find(v => v.lang && v.lang.toLowerCase() === "en-gb") ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en-gb")) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) ||
+        null;
+      return gbVoice;
+    }
+
+    function speakText(text) {
+      if (appState.muted || !text || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-GB";
+        u.rate = 0.78;
+        u.pitch = 1.0;
+        const v = gbVoice || pickGbVoice();
+        if (v) u.voice = v;
+        const ind = document.getElementById("speaking-indicator");
+        u.onstart = () => { if (ind) ind.classList.remove("hidden"); };
+        u.onend = () => { if (ind) ind.classList.add("hidden"); };
+        u.onerror = () => { if (ind) ind.classList.add("hidden"); };
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+
+    function toggleAudioMute() {
+      appState.muted = !appState.muted;
+      saveState();
+      if (appState.muted && "speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+        document.getElementById("speaking-indicator")?.classList.add("hidden");
+      }
+      updateMuteBtn();
+    }
+
+    function updateMuteBtn() {
+      const btn = document.getElementById("mute-btn");
+      if (btn) btn.textContent = appState.muted ? "🔇 Voice: Off" : "🔊 Voice: On";
+    }
+
+    function updateBadgeHud() {
+      const el = document.getElementById("hud-badge-count");
+      if (el) el.textContent = `${appState.badges.length} / ${GAME_DATA.badges.length}`;
+    }
+
+    function clearMemoryTimers() {
+      if (memoryTimerId) { clearTimeout(memoryTimerId); memoryTimerId = null; }
+      if (memoryIntervalId) { clearInterval(memoryIntervalId); memoryIntervalId = null; }
+    }
+
+    function unlockBadge(badgeId) {
+      if (!badgeId) return;
+      if (!appState.badges.includes(badgeId)) {
+        appState.badges.push(badgeId);
+        saveState();
+      }
+      updateBadgeHud();
+    }
+
+    function resetProgress() {
+      if (!confirm("Reset all saved badges and name? / Скинути всі бейджі та ім'я?")) return;
+      clearMemoryTimers();
+      appState = { badges: [], bestScores: {}, studentName: "", muted: appState.muted };
+      saveState();
+      const inp = document.getElementById("student-name");
+      if (inp) inp.value = "";
+      updateBadgeHud();
+      renderGamesMenu();
+      renderBadges();
+      renderCertificate();
+      if (activeGame) exitGameStage();
+    }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    function switchTab(tabId) {
+      clearMemoryTimers();
+      ["hub", "games", "badges", "cert"].forEach(id => {
+        document.getElementById("tab-" + id)?.classList.toggle("hidden", id !== tabId);
+        document.getElementById("tab-btn-" + id)?.classList.toggle("active", id === tabId);
+      });
+      if (tabId === "games") renderGamesMenu();
+      if (tabId === "badges") renderBadges();
+      if (tabId === "cert") renderCertificate();
+    }
+
+    /* ============================================================
+       TAB 1: STORY & WORDS
+    ============================================================ */
+    function renderHub() {
+      document.getElementById("story-en").innerHTML = highlightVerbs(GAME_DATA.story.en);
+      document.getElementById("story-ua").textContent = GAME_DATA.story.ua;
+      document.getElementById("hero-visuals").innerHTML =
+        renderVisual("christmas_tree", "md") +
+        renderVisual("santa", "md") +
+        renderVisual("reindeer_2", "md");
+
+      document.getElementById("reindeer-rule-one").innerHTML =
+        renderVisual("reindeer_1", "md") +
+        `<div><strong>1 reindeer → <span class="inline-strong-is">is</span></strong><br />It <span class="inline-strong-is">is</span> a reindeer.<br /><span style="color:var(--ink-soft);">один олень</span></div>`;
+
+      document.getElementById("reindeer-rule-many").innerHTML =
+        renderVisual("reindeer_3", "md") +
+        `<div><strong>3 reindeer → <span class="inline-strong-are">are</span></strong><br />They <span class="inline-strong-are">are</span> reindeer.<br /><span style="color:var(--ink-soft);">кілька оленів</span></div>`;
+
+      const buildCard = (w) => `
+        <div class="vocab-card ${w.num}">
+          ${renderVisual(w.visual, "md")}
+          <div class="vocab-word">${escapeHtml(w.word)}</div>
+          <div class="vocab-ua">${escapeHtml(w.ua)}</div>
+          <span class="pill ${w.num === 'singular' ? 'pill-is' : 'pill-are'}">${escapeHtml(w.verb)}</span>
+          <div class="vocab-example">${highlightVerbs(w.example)}</div>
+          ${w.note ? `<div style="color:var(--secondary-dark); font-weight:600;">${escapeHtml(w.note)}</div>` : ""}
+          <button type="button" class="btn btn-outline" style="width:100%;" onclick="speakText('${escapeAttr(w.word + '. ' + w.example)}')">🔊 Listen</button>
+        </div>
+      `;
+
+      document.getElementById("vocab-singular-grid").innerHTML =
+        GAME_DATA.vocab.filter(w => w.num === "singular").map(buildCard).join("");
+      document.getElementById("vocab-plural-grid").innerHTML =
+        GAME_DATA.vocab.filter(w => w.num === "plural").map(buildCard).join("");
+    }
+
+    /* ============================================================
+       TAB 2: GAMES MENU & STAGE LIFECYCLE
+    ============================================================ */
+    function renderGamesMenu() {
+      const grid = document.getElementById("games-selector-grid");
+      grid.innerHTML = GAME_DATA.games.map(g => {
+        const earned = appState.badges.includes(g.badgeId);
+        const best = appState.bestScores[g.id];
+        return `
+          <div class="game-select-card ${earned ? 'earned' : ''}">
+            <div class="game-card-top">
+              <div class="game-card-icon">${g.icon}</div>
+              <span class="pill ${earned ? 'pill-is' : 'pill-gold'}">${earned ? '✓ Earned' : '🏅 Badge'}</span>
+            </div>
+            <h3>${escapeHtml(g.title)}</h3>
+            <p><strong>${escapeHtml(g.descEn)}</strong></p>
+            <p>${escapeHtml(g.descUa)}</p>
+            ${best !== undefined ? `<p style="color:var(--primary-dark); font-weight:700;">Best first try: ${best} / 10</p>` : ""}
+            <button type="button" class="btn ${earned ? 'btn-outline' : 'btn-primary'}" onclick="startGame('${g.id}')">
+              ${earned ? '↺ Play Again (10 new)' : 'Play (10 tasks) →'}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function buildRoundQuestions(gameId) {
+      if (gameId === "cards") return shuffle(GAME_DATA.cardsPool).slice(0, ROUND_SIZE);
+      if (gameId === "listen") return shuffle(GAME_DATA.listenPool).slice(0, ROUND_SIZE);
+      if (gameId === "spell") return shuffle(GAME_DATA.spellPool).slice(0, ROUND_SIZE);
+      if (gameId === "is_are") return shuffle(GAME_DATA.isArePool).slice(0, ROUND_SIZE);
+      if (gameId === "colour") return shuffle(GAME_DATA.colourPool).slice(0, ROUND_SIZE);
+      if (gameId === "missing") return shuffle(GAME_DATA.missingPool).slice(0, ROUND_SIZE);
+      if (gameId === "fix") {
+        const broken = GAME_DATA.fixPool.filter(x => !x.isCorrectAlready);
+        const alreadyOk = GAME_DATA.fixPool.filter(x => x.isCorrectAlready);
+        return shuffle(shuffle(broken).slice(0, ROUND_SIZE - alreadyOk.length).concat(alreadyOk));
+      }
+      return [];
+    }
+
+    function startGame(gameId) {
+      clearMemoryTimers();
+      const meta = GAME_DATA.games.find(g => g.id === gameId);
+      if (!meta) return;
+      const questions = buildRoundQuestions(gameId);
+
+      activeGame = {
+        id: meta.id,
+        meta,
+        questions,
+        index: 0,
+        scoreFirstTry: 0,
+        wrongCurrent: false,
+        solvedCurrent: false,
+        sceneColours: {},
+        selectedItem: null,
+        selectedColour: null,
+        cardFlipped: false,
+        spellSlots: [],
+        spellTiles: [],
+        spellTargetLetters: [],
+        missingRevealed: true,
+        listenChoices: []
+      };
+
+      window.__ESL_TRACKER__?.startRound({
+        gameId: meta.id,
+        gameName: meta.title,
+        totalQuestions: questions.length
+      });
+
+      document.getElementById("games-menu-view").classList.add("hidden");
+      document.getElementById("game-stage-view").classList.remove("hidden");
+      document.getElementById("stage-icon").textContent = meta.icon;
+      document.getElementById("stage-title").textContent = meta.title;
+      document.getElementById("stage-inst-en").textContent = meta.instEn;
+      document.getElementById("stage-inst-ua").textContent = meta.instUa;
+      document.getElementById("stage-badge-status").textContent =
+        appState.badges.includes(meta.badgeId) ? "Badge earned ✓" : `Badge: ${meta.badgeName}`;
+
+      renderCurrentQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function exitGameStage() {
+      clearMemoryTimers();
+      window.__ESL_TRACKER__?.flushIncompleteRound("Перервано (вихід у меню)");
+      activeGame = null;
+      document.getElementById("game-stage-view").classList.add("hidden");
+      document.getElementById("games-menu-view").classList.remove("hidden");
+      renderGamesMenu();
+    }
+
+    function updateStageHeader() {
+      if (!activeGame) return;
+      document.getElementById("stage-q-num").textContent = Math.min(activeGame.index + 1, activeGame.questions.length);
+      document.getElementById("stage-score").textContent = activeGame.scoreFirstTry;
+      const pct = Math.round((activeGame.index / activeGame.questions.length) * 100);
+      document.getElementById("stage-progress-fill").style.width = pct + "%";
+    }
+
+    function hideFeedback() {
+      const box = document.getElementById("game-feedback-area");
+      box.className = "hidden";
+      box.innerHTML = "";
+    }
+
+    function showFeedback(isOk, title, messageHtml, showNext) {
+      const box = document.getElementById("game-feedback-area");
+      box.className = `feedback-box ${isOk ? "feedback-ok" : "feedback-info"}`;
+      box.innerHTML = `
+        <div class="feedback-text">
+          <div class="feedback-title">${escapeHtml(title)}</div>
+          <div>${messageHtml}</div>
+        </div>
+        ${showNext ? `<button type="button" class="btn btn-primary" onclick="nextQuestion()">${activeGame.index + 1 >= activeGame.questions.length ? 'Finish →' : 'Next →'}</button>` : ""}
+      `;
+    }
+
+    function recordWrong(questionText, key, studentAns, correctAns, explanationUa) {
+      if (!activeGame || activeGame.solvedCurrent) return;
+      activeGame.wrongCurrent = true;
+      window.__ESL_TRACKER__?.recordAttempt({
+        gameId: activeGame.id,
+        gameName: activeGame.meta.title,
+        totalQuestions: activeGame.questions.length,
+        questionKey: key,
+        question: questionText,
+        studentAnswer: studentAns,
+        correctAnswer: correctAns,
+        explanation: explanationUa,
+        isCorrect: false
+      });
+      showFeedback(false, "Let's check gently", escapeHtml(explanationUa), false);
+    }
+
+    function recordSolved(questionText, key, studentAns, correctAns, messageHtml) {
+      if (!activeGame || activeGame.solvedCurrent) return;
+      activeGame.solvedCurrent = true;
+      if (!activeGame.wrongCurrent) {
+        activeGame.scoreFirstTry += 1;
+        document.getElementById("stage-score").textContent = activeGame.scoreFirstTry;
+      }
+      playGentleChime();
+      window.__ESL_TRACKER__?.recordAttempt({
+        gameId: activeGame.id,
+        gameName: activeGame.meta.title,
+        totalQuestions: activeGame.questions.length,
+        questionKey: key,
+        question: questionText,
+        studentAnswer: studentAns,
+        correctAnswer: correctAns,
+        isCorrect: true
+      });
+      showFeedback(true, "Correct!", messageHtml, true);
+    }
+
+    function nextQuestion() {
+      clearMemoryTimers();
+      if (!activeGame) return;
+      activeGame.index += 1;
+      activeGame.wrongCurrent = false;
+      activeGame.solvedCurrent = false;
+      activeGame.cardFlipped = false;
+      activeGame.selectedItem = null;
+      activeGame.selectedColour = null;
+      hideFeedback();
+
+      if (activeGame.index >= activeGame.questions.length) {
+        finishRound();
+        return;
+      }
+      renderCurrentQuestion();
+      const q = activeGame.questions[activeGame.index];
+      if (activeGame.id === "listen" && q) speakText(q.say);
+      if (activeGame.id === "colour" && q) speakText(q.sentence);
+    }
+
+    function finishRound() {
+      clearMemoryTimers();
+      const g = activeGame;
+      document.getElementById("stage-progress-fill").style.width = "100%";
+      const prev = appState.bestScores[g.id];
+      if (prev === undefined || g.scoreFirstTry > prev) {
+        appState.bestScores[g.id] = g.scoreFirstTry;
+        saveState();
+      }
+      unlockBadge(g.meta.badgeId);
+
+      window.__ESL_TRACKER__?.endRound({
+        gameId: g.id,
+        gameName: g.meta.title,
+        scoreFirstTry: g.scoreFirstTry,
+        totalQuestions: g.questions.length
+      });
+
+      const certReady = appState.badges.length >= CERT_THRESHOLD;
+      hideFeedback();
+      document.getElementById("game-play-area").innerHTML = `
+        <div class="summary-card">
+          <div style="font-size: 3.4rem;">${GAME_DATA.badges.find(b => b.id === g.meta.badgeId).icon}</div>
+          <h3>Round Complete: ${escapeHtml(g.meta.title)}</h3>
+          <p style="color: var(--ink-soft);">Ти пройшов(ла) усі 10 завдань і маєш бейдж <strong>${escapeHtml(g.meta.badgeName)}</strong>.</p>
+          <div class="summary-stats">
+            <div class="summary-stat-box">
+              <div>First-try score</div>
+              <div class="summary-stat-num">${g.scoreFirstTry} / ${g.questions.length}</div>
+            </div>
+            <div class="summary-stat-box">
+              <div>Badges earned</div>
+              <div class="summary-stat-num">${appState.badges.length} / 7</div>
+            </div>
+          </div>
+          <div class="hero-actions" style="justify-content:center;">
+            <button type="button" class="btn btn-primary" onclick="startGame('${g.id}')">↺ Play Again (10 new)</button>
+            <button type="button" class="btn btn-soft" onclick="exitGameStage()">← Back to Games</button>
+            ${certReady ? `<button type="button" class="btn btn-accent" onclick="switchTab('cert')">📜 Open Certificate</button>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCurrentQuestion() {
+      updateStageHeader();
+      hideFeedback();
+      const q = activeGame.questions[activeGame.index];
+      const id = activeGame.id;
+      if (id === "cards") renderCardsQ(q);
+      else if (id === "listen") renderListenQ(q);
+      else if (id === "spell") renderSpellQ(q);
+      else if (id === "is_are") renderIsAreQ(q);
+      else if (id === "colour") renderColourQ(q);
+      else if (id === "missing") renderMissingQ(q);
+      else if (id === "fix") renderFixQ(q);
+    }
+
+    /* ============================================================
+       GAME 1: CHRISTMAS CARDS
+    ============================================================ */
+    function renderCardsQ(q) {
+      const area = document.getElementById("game-play-area");
+      const flipped = activeGame.cardFlipped;
+      area.innerHTML = `
+        <div class="flashcard-wrap">
+          <div class="flip-card ${flipped ? "flipped" : ""}" role="button" tabindex="0" onclick="flipChristmasCard()">
+            ${renderVisual(q.visual, "lg")}
+            ${flipped
+              ? `<p class="flip-sentence">${highlightVerbs(q.sentence)}</p>
+                 <div class="flip-ua">${escapeHtml(q.ua)}</div>
+                 <button type="button" class="btn btn-outline" onclick="event.stopPropagation(); speakText('${escapeAttr(q.sentence)}')">🔊 Listen again</button>`
+              : `<p style="color: var(--primary-dark); font-weight: 700; margin: 0;">👆 Tap card to flip &amp; listen<br /><span style="font-weight:400; color:var(--ink-soft);">Натисни на картку</span></p>`
+            }
+          </div>
+          ${flipped ? `
+            <div style="text-align:center;">
+              <p style="font-weight:700; margin-bottom:10px;">Which helper word is in this sentence? / Яке слово-помічник у цьому реченні?</p>
+              <div class="verb-choice-row">
+                ${["am", "is", "are"].map(v => `
+                  <button type="button" class="btn btn-soft verb-choice-btn" ${activeGame.solvedCurrent ? "disabled" : ""} onclick="answerCardVerb('${v}')">${v}</button>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function flipChristmasCard() {
+      const q = activeGame.questions[activeGame.index];
+      activeGame.cardFlipped = true;
+      renderCardsQ(q);
+      speakText(q.sentence);
+    }
+
+    function answerCardVerb(chosen) {
+      const q = activeGame.questions[activeGame.index];
+      if (!activeGame.cardFlipped || activeGame.solvedCurrent) return;
+      if (chosen === q.verb) {
+        recordSolved(q.sentence, q.id, chosen, q.verb, highlightVerbs(q.sentence) + " — " + escapeHtml(q.ua));
+        renderCardsQ(q);
+      } else {
+        const exp = q.verb === "am"
+          ? "Подивись на слово «I» на картці — поруч із ним стоїть «am»."
+          : q.verb === "is"
+            ? "У цьому реченні йдеться про один предмет — на картці написано «is»."
+            : "У цьому реченні йдеться про кілька предметів — на картці написано «are».";
+        recordWrong(q.sentence, q.id, chosen, q.verb, exp);
+      }
+    }
+
+    /* ============================================================
+       GAME 2: LISTEN & FIND
+    ============================================================ */
+    function renderListenQ(q) {
+      const allKeys = Object.keys(GAME_DATA.visuals).filter(k => k !== "helper_kid");
+      const others = allKeys.filter(k => k !== q.target);
+      let distractors = [];
+      if (q.target === "reindeer_1") {
+        distractors.push("reindeer_3");
+        distractors = distractors.concat(shuffle(others.filter(k => !k.startsWith("reindeer_"))).slice(0, 2));
+      } else if (q.target === "reindeer_2" || q.target === "reindeer_3") {
+        distractors.push("reindeer_1");
+        distractors = distractors.concat(shuffle(others.filter(k => !k.startsWith("reindeer_"))).slice(0, 2));
+      } else {
+        distractors = shuffle(others.filter(k => k !== "reindeer_2")).slice(0, 3);
+      }
+      activeGame.listenChoices = shuffle([q.target].concat(distractors));
+
+      const area = document.getElementById("game-play-area");
+      area.innerHTML = `
+        <div class="listen-center">
+          <button type="button" class="btn btn-primary btn-big" onclick="speakText('${escapeAttr(q.say)}')">🔊 Listen</button>
+          <div class="clue-sentence">${q.clue}</div>
+        </div>
+        <div class="choices-grid-4">
+          ${activeGame.listenChoices.map(k => `
+            <button type="button" class="picture-choice-btn" id="listen-btn-${k}" onclick="answerListen('${k}')">
+              ${renderVisual(k, "md")}
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function answerListen(chosenKey) {
+      const q = activeGame.questions[activeGame.index];
+      if (activeGame.solvedCurrent) return;
+      const btn = document.getElementById("listen-btn-" + chosenKey);
+      const chosenLabel = GAME_DATA.visuals[chosenKey]?.label || chosenKey;
+      if (chosenKey === q.target) {
+        if (btn) btn.classList.add("picked-correct");
+        document.querySelectorAll(".picture-choice-btn").forEach(b => b.disabled = true);
+        recordSolved(q.say, q.id, chosenLabel, q.word, highlightVerbs(q.say) + " (" + escapeHtml(q.ua) + ")");
+      } else {
+        if (btn) btn.classList.add("picked-wrong");
+        const exp = `Це «${chosenLabel}». Натисни «Listen» ще раз і зверни увагу на слово-підказку ${q.clue.includes("are") ? "are (багато)" : "is (один)"}!`;
+        recordWrong(q.say, q.id, chosenLabel, q.word, exp);
+      }
+    }
+
+    /* ============================================================
+       GAME 3: SPELL IT
+    ============================================================ */
+    function renderSpellQ(q) {
+      const letters = q.word.replace(/ /g, "").split("");
+      activeGame.spellTargetLetters = letters;
+      activeGame.spellSlots = new Array(letters.length).fill("");
+      activeGame.spellTiles = shuffle(letters.map((ch, idx) => ({ id: idx, ch, used: false })));
+      drawSpellBoard(q);
+    }
+
+    function drawSpellBoard(q) {
+      const words = q.word.split(" ");
+      let cursor = 0;
+      const nextEmpty = activeGame.spellSlots.findIndex(x => x === "");
+      const groupsHtml = words.map(w => {
+        const slots = [];
+        for (let i = 0; i < w.length; i++) {
+          const val = activeGame.spellSlots[cursor];
+          const cls = val ? "filled" : (cursor === nextEmpty ? "current" : "");
+          slots.push(`<span class="letter-slot ${cls}">${escapeHtml(val)}</span>`);
+          cursor++;
+        }
+        return `<div class="word-slots-group">${slots.join("")}</div>`;
+      }).join("");
+
+      const sentenceParts = [
+        q.before ? highlightVerbs(q.before) : "",
+        '<span style="color:var(--secondary-dark);">___</span>',
+        q.after ? highlightVerbs(q.after) : ""
+      ].filter(Boolean).join(" ");
+
+      const fullSentence = [q.before, q.word, q.after].filter(Boolean).join(" ").replace(" .", ".");
+      const area = document.getElementById("game-play-area");
+      area.innerHTML = `
+        <div class="spell-layout">
+          ${renderVisual(q.visual, "md")}
+          <div class="spell-sentence">${sentenceParts}</div>
+          <div style="color: var(--ink-soft); font-weight: 600;">${escapeHtml(q.ua)}</div>
+          <div class="word-slots-wrap">${groupsHtml}</div>
+          <div class="letter-bank">
+            ${activeGame.spellTiles.map((t, i) => `
+              <button type="button" class="letter-tile ${t.used ? 'used' : ''}" ${t.used || activeGame.solvedCurrent ? "disabled" : ""} onclick="clickSpellTile(${i})">${escapeHtml(t.ch)}</button>
+            `).join("")}
+          </div>
+          <div class="hero-actions" style="justify-content:center;">
+            <button type="button" class="btn btn-outline" onclick="speakText('${escapeAttr(q.word + '. ' + fullSentence)}')">🔊 Listen</button>
+            <button type="button" class="btn btn-accent" ${activeGame.solvedCurrent ? "disabled" : ""} onclick="giveNextLetterHint()">💡 Підказка: наступна літера</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function clickSpellTile(tileIndex) {
+      const q = activeGame.questions[activeGame.index];
+      if (activeGame.solvedCurrent) return;
+      const tile = activeGame.spellTiles[tileIndex];
+      if (!tile || tile.used) return;
+      const pos = activeGame.spellSlots.findIndex(x => x === "");
+      if (pos === -1) return;
+      const expected = activeGame.spellTargetLetters[pos];
+      if (tile.ch.toLowerCase() === expected.toLowerCase()) {
+        tile.used = true;
+        activeGame.spellSlots[pos] = expected;
+        drawSpellBoard(q);
+        if (pos + 1 === activeGame.spellTargetLetters.length) {
+          const fullSentence = [q.before, q.word, q.after].filter(Boolean).join(" ").replace(" .", ".");
+          speakText(fullSentence);
+          recordSolved(`Spell: ${q.word}`, q.id, q.word, q.word, highlightVerbs(fullSentence) + " (" + escapeHtml(q.ua) + ")");
+          drawSpellBoard(q);
+        }
+      } else {
+        recordWrong(
+          `Spell: ${q.word} (pos ${pos + 1})`,
+          `${q.id}_p${pos}`,
+          tile.ch,
+          expected,
+          `Тут потрібна інша літера. Послухай слово або натисни «Підказка: наступна літера».`
+        );
+      }
+    }
+
+    function giveNextLetterHint() {
+      const q = activeGame.questions[activeGame.index];
+      if (activeGame.solvedCurrent) return;
+      const pos = activeGame.spellSlots.findIndex(x => x === "");
+      if (pos === -1) return;
+      const expected = activeGame.spellTargetLetters[pos];
+      const tile = activeGame.spellTiles.find(t => !t.used && t.ch.toLowerCase() === expected.toLowerCase());
+      if (tile) tile.used = true;
+      activeGame.spellSlots[pos] = expected;
+      activeGame.wrongCurrent = true;
+      drawSpellBoard(q);
+      if (pos + 1 === activeGame.spellTargetLetters.length) {
+        const fullSentence = [q.before, q.word, q.after].filter(Boolean).join(" ").replace(" .", ".");
+        speakText(fullSentence);
+        recordSolved(`Spell: ${q.word}`, q.id, q.word, q.word, highlightVerbs(fullSentence) + " (" + escapeHtml(q.ua) + ")");
+        drawSpellBoard(q);
+      }
+    }
+
+    /* ============================================================
+       GAME 4: IS OR ARE?
+    ============================================================ */
+    function renderIsAreQ(q) {
+      const formatted = escapeHtml(q.sentence).replace("___", `<span class="gap-blank">${activeGame.solvedCurrent ? q.ans : "___"}</span>`);
+      document.getElementById("game-play-area").innerHTML = `
+        <div style="display:flex; flex-direction:column; align-items:center; gap:18px;">
+          ${renderVisual(q.visual, "lg")}
+          <div class="gap-sentence">${formatted}</div>
+          <div class="is-are-buttons">
+            <button type="button" class="btn btn-outline is-are-btn" ${activeGame.solvedCurrent ? "disabled" : ""} onclick="answerIsAre('is')">is</button>
+            <button type="button" class="btn btn-outline is-are-btn" ${activeGame.solvedCurrent ? "disabled" : ""} onclick="answerIsAre('are')">are</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerIsAre(chosen) {
+      const q = activeGame.questions[activeGame.index];
+      if (activeGame.solvedCurrent) return;
+      const full = q.sentence.replace("___", q.ans);
+      if (chosen === q.ans) {
+        speakText(full);
+        recordSolved(q.sentence, q.id, chosen, q.ans, highlightVerbs(full) + " — " + escapeHtml(q.exp));
+        renderIsAreQ(q);
+      } else {
+        recordWrong(q.sentence, q.id, chosen, q.ans, q.exp);
+      }
+    }
+
+    /* ============================================================
+       GAME 5: COLOUR THE SCENE (INLINE SVG LIVING ROOM)
+    ============================================================ */
+    function buildSceneSvg() {
+      const c = activeGame.sceneColours;
+      const fillOf = (item, fallback) => {
+        if (!c[item]) return fallback;
+        const found = GAME_DATA.colours.find(x => x.id === c[item]);
+        return found ? found.hex : fallback;
+      };
+      const sel = (item) => (activeGame.selectedItem === item ? "selected-item" : "");
+
+      return `
+        <svg viewBox="0 0 820 460" class="scene-svg" role="img" aria-label="Christmas living room">
+          <!-- Room walls and floor -->
+          <rect x="0" y="0" width="820" height="350" fill="#f3e6cc" />
+          <rect x="0" y="350" width="820" height="110" fill="#c79e6e" />
+          <line x1="0" y1="350" x2="820" y2="350" stroke="#7d5c3b" stroke-width="4" />
+          <ellipse cx="420" cy="408" rx="210" ry="32" fill="#e6cfa8" stroke="#b38c5e" stroke-width="3" />
+
+          <!-- Window with snowy view outside -->
+          <rect x="595" y="75" width="180" height="205" rx="10" fill="#7c5c3e" stroke="#4f3723" stroke-width="4" />
+          <rect x="610" y="90" width="150" height="175" fill="#bfd3e6" />
+          <!-- Static soft snowflakes -->
+          <circle cx="635" cy="115" r="3.5" fill="#fffdf8" />
+          <circle cx="725" cy="130" r="3" fill="#fffdf8" />
+          <circle cx="665" cy="150" r="2.5" fill="#fffdf8" />
+          <circle cx="745" cy="180" r="3.5" fill="#fffdf8" />
+          <path d="M610 232 Q685 218 760 232 L760 265 L610 265 Z" fill="#f8f6f0" />
+
+          <!-- SNOWMAN (outside window) -->
+          <g class="scene-item ${sel('snowman')}" data-item="snowman" onclick="selectSceneItem('snowman')">
+            <rect x="625" y="132" width="118" height="126" fill="transparent" />
+            <circle class="outline-ring" cx="685" cy="222" r="28" fill="${fillOf('snowman', '#f8f6f0')}" stroke="#4d3d30" stroke-width="3" />
+            <circle class="outline-ring" cx="685" cy="182" r="20" fill="${fillOf('snowman', '#f8f6f0')}" stroke="#4d3d30" stroke-width="3" />
+            <rect x="668" y="154" width="34" height="12" rx="3" fill="#524034" />
+            <rect x="662" y="164" width="46" height="5" rx="2" fill="#524034" />
+            <circle cx="678" cy="178" r="2.5" fill="#3a2e25" />
+            <circle cx="692" cy="178" r="2.5" fill="#3a2e25" />
+            <polygon points="685,181 702,186 685,188" fill="#d97b34" />
+            <rect x="668" y="196" width="34" height="8" rx="4" fill="#b53d3d" />
+          </g>
+          <!-- Window panes -->
+          <line x1="685" y1="90" x2="685" y2="265" stroke="#7c5c3e" stroke-width="6" pointer-events="none" />
+          <line x1="610" y1="178" x2="760" y2="178" stroke="#7c5c3e" stroke-width="6" pointer-events="none" />
+
+          <!-- Fireplace -->
+          <rect x="305" y="190" width="225" height="165" rx="8" fill="#b89f86" stroke="#5c4734" stroke-width="4" />
+          <rect x="285" y="176" width="265" height="22" rx="6" fill="#8b623e" stroke="#4f3723" stroke-width="3" />
+          <path d="M350 355 L350 255 Q417 220 485 255 L485 355 Z" fill="#463529" />
+          <path d="M398 345 Q417 275 436 345 Z" fill="#e89a38" />
+          <path d="M407 345 Q417 300 427 345 Z" fill="#f6d569" />
+
+          <!-- Side table for card -->
+          <rect x="520" y="305" width="70" height="55" rx="6" fill="#8b623e" stroke="#4f3723" stroke-width="3" />
+          <!-- CARD -->
+          <g class="scene-item ${sel('card')}" data-item="card" onclick="selectSceneItem('card')">
+            <rect x="522" y="248" width="66" height="62" fill="transparent" />
+            <rect class="outline-ring" x="536" y="262" width="38" height="44" rx="4" fill="${fillOf('card', '#f8efe2')}" stroke="#4d3d30" stroke-width="3" />
+            <polyline points="536,265 555,284 574,265" fill="none" stroke="#4d3d30" stroke-width="2.5" />
+          </g>
+
+          <!-- Garland string -->
+          <path d="M20 50 Q210 105 410 55 Q610 105 800 50" fill="none" stroke="#3f5d42" stroke-width="4" />
+
+          <!-- LIGHTS -->
+          <g class="scene-item ${sel('lights')}" data-item="lights" onclick="selectSceneItem('lights')">
+            <rect x="30" y="42" width="760" height="58" fill="transparent" />
+            <circle class="outline-ring" cx="95"  cy="70" r="13" fill="${fillOf('lights', '#f0cf65')}" stroke="#4d3d30" stroke-width="2.5" />
+            <circle class="outline-ring" cx="195" cy="80" r="13" fill="${fillOf('lights', '#f0cf65')}" stroke="#4d3d30" stroke-width="2.5" />
+            <circle class="outline-ring" cx="295" cy="72" r="13" fill="${fillOf('lights', '#f0cf65')}" stroke="#4d3d30" stroke-width="2.5" />
+            <circle class="outline-ring" cx="410" cy="56" r="13" fill="${fillOf('lights', '#f0cf65')}" stroke="#4d3d30" stroke-width="2.5" />
+            <circle class="outline-ring" cx="525" cy="72" r="13" fill="${fillOf('lights', '#f0cf65')}" stroke="#4d3d30" stroke-width="2.5" />
+            <circle class="outline-ring" cx="625" cy="80" r="13" fill="${fillOf('lights', '#f0cf65')}" stroke="#4d3d30" stroke-width="2.5" />
+            <circle class="outline-ring" cx="725" cy="70" r="13" fill="${fillOf('lights', '#f0cf65')}" stroke="#4d3d30" stroke-width="2.5" />
+          </g>
+
+          <!-- CHRISTMAS TREE -->
+          <g class="scene-item ${sel('tree')}" data-item="tree" onclick="selectSceneItem('tree')">
+            <rect x="132" y="305" width="38" height="46" rx="4" fill="#7d5331" stroke="#4f3723" stroke-width="3" />
+            <polygon class="outline-ring" points="150,122 65,245 235,245" fill="${fillOf('tree', '#54825e')}" stroke="#2f4d36" stroke-width="3" />
+            <polygon class="outline-ring" points="150,180 48,312 252,312" fill="${fillOf('tree', '#54825e')}" stroke="#2f4d36" stroke-width="3" />
+          </g>
+
+          <!-- STAR -->
+          <g class="scene-item ${sel('star')}" data-item="star" onclick="selectSceneItem('star')">
+            <circle cx="150" cy="108" r="34" fill="transparent" />
+            <polygon class="outline-ring" points="150,76 159,98 183,99 164,114 171,137 150,124 129,137 136,114 117,99 141,98" fill="${fillOf('star', '#efd16d')}" stroke="#6b4e16" stroke-width="3" />
+          </g>
+
+          <!-- PRESENTS -->
+          <g class="scene-item ${sel('presents')}" data-item="presents" onclick="selectSceneItem('presents')">
+            <rect x="44" y="320" width="218" height="72" fill="transparent" />
+            <rect class="outline-ring" x="52" y="330" width="66" height="54" rx="5" fill="${fillOf('presents', '#d7b79e')}" stroke="#4d3d30" stroke-width="3" />
+            <rect x="80" y="330" width="10" height="54" fill="#fffdf8" opacity="0.65" />
+            <rect x="52" y="352" width="66" height="9" fill="#fffdf8" opacity="0.65" />
+            <rect class="outline-ring" x="180" y="324" width="70" height="60" rx="5" fill="${fillOf('presents', '#d7b79e')}" stroke="#4d3d30" stroke-width="3" />
+            <rect x="210" y="324" width="10" height="60" fill="#fffdf8" opacity="0.65" />
+            <rect x="180" y="349" width="70" height="9" fill="#fffdf8" opacity="0.65" />
+          </g>
+
+          <!-- CANDLES (on mantel) -->
+          <g class="scene-item ${sel('candles')}" data-item="candles" onclick="selectSceneItem('candles')">
+            <rect x="315" y="114" width="90" height="66" fill="transparent" />
+            <rect class="outline-ring" x="328" y="138" width="24" height="38" rx="3" fill="${fillOf('candles', '#f2ead8')}" stroke="#4d3d30" stroke-width="3" />
+            <ellipse cx="340" cy="130" rx="6" ry="10" fill="#e8a53c" />
+            <rect class="outline-ring" x="366" y="128" width="24" height="48" rx="3" fill="${fillOf('candles', '#f2ead8')}" stroke="#4d3d30" stroke-width="3" />
+            <ellipse cx="378" cy="120" rx="6" ry="10" fill="#e8a53c" />
+          </g>
+
+          <!-- BELLS (on mantel right) -->
+          <g class="scene-item ${sel('bells')}" data-item="bells" onclick="selectSceneItem('bells')">
+            <rect x="432" y="122" width="92" height="58" fill="transparent" />
+            <path class="outline-ring" d="M442 168 L448 140 Q458 130 468 140 L474 168 Z" fill="${fillOf('bells', '#e0c078')}" stroke="#4d3d30" stroke-width="3" />
+            <circle cx="458" cy="171" r="4" fill="#4d3d30" />
+            <path class="outline-ring" d="M480 168 L486 140 Q496 130 506 140 L512 168 Z" fill="${fillOf('bells', '#e0c078')}" stroke="#4d3d30" stroke-width="3" />
+            <circle cx="496" cy="171" r="4" fill="#4d3d30" />
+          </g>
+
+          <!-- STOCKINGS (hanging from mantel) -->
+          <g class="scene-item ${sel('stockings')}" data-item="stockings" onclick="selectSceneItem('stockings')">
+            <rect x="330" y="192" width="175" height="72" fill="transparent" />
+            <path class="outline-ring" d="M350 198 L374 198 L374 238 Q374 252 356 254 L344 254 Q334 254 334 244 Q334 236 346 234 L350 234 Z" fill="${fillOf('stockings', '#d9a49c')}" stroke="#4d3d30" stroke-width="3" />
+            <path class="outline-ring" d="M405 198 L429 198 L429 238 Q429 252 411 254 L399 254 Q389 254 389 244 Q389 236 401 234 L405 234 Z" fill="${fillOf('stockings', '#d9a49c')}" stroke="#4d3d30" stroke-width="3" />
+            <path class="outline-ring" d="M460 198 L484 198 L484 238 Q484 252 466 254 L454 254 Q444 254 444 244 Q444 236 456 234 L460 234 Z" fill="${fillOf('stockings', '#d9a49c')}" stroke="#4d3d30" stroke-width="3" />
+          </g>
+
+          <!-- Small labels under key zones for clarity -->
+          <text x="150" y="418" text-anchor="middle" font-size="18" font-weight="700" fill="#3a2e25">tree &amp; presents</text>
+          <text x="415" y="418" text-anchor="middle" font-size="18" font-weight="700" fill="#3a2e25">fireplace</text>
+          <text x="685" y="305" text-anchor="middle" font-size="18" font-weight="700" fill="#3a2e25">snowman</text>
+        </svg>
+      `;
+    }
+
+    function renderColourQ(q) {
+      const itemLabel = activeGame.selectedItem ? GAME_DATA.sceneObjects[activeGame.selectedItem].name : "not chosen yet";
+      const colourLabel = activeGame.selectedColour ? activeGame.selectedColour : "not chosen yet";
+      document.getElementById("game-play-area").innerHTML = `
+        <div class="scene-prompt-bar">
+          <div class="scene-sentence">${highlightVerbs(q.sentence)}</div>
+          <button type="button" class="btn btn-primary" onclick="speakText('${escapeAttr(q.sentence)}')">🔊 Listen</button>
+        </div>
+        <div class="scene-selection-status">
+          <span class="pill pill-is">Item: ${escapeHtml(itemLabel)}</span>
+          <span class="pill pill-gold">Colour: ${escapeHtml(colourLabel)}</span>
+          <span style="color:var(--ink-soft);">1) Клікни предмет на сцені &nbsp; 2) Обери колір</span>
+        </div>
+        <div class="scene-svg-wrap" id="scene-svg-wrap">${buildSceneSvg()}</div>
+        <div class="colour-palette">
+          ${GAME_DATA.colours.map(c => `
+            <button type="button" class="colour-btn ${activeGame.selectedColour === c.id ? 'selected' : ''}" ${activeGame.solvedCurrent ? "disabled" : ""} onclick="selectSceneColour('${c.id}')">
+              <span class="colour-swatch" style="background:${c.hex};"></span>
+              <span>${escapeHtml(c.label)}</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function selectSceneItem(itemKey) {
+      if (!activeGame || activeGame.solvedCurrent) return;
+      activeGame.selectedItem = itemKey;
+      renderColourQ(activeGame.questions[activeGame.index]);
+      tryCheckColourAnswer();
+    }
+
+    function selectSceneColour(colourKey) {
+      if (!activeGame || activeGame.solvedCurrent) return;
+      activeGame.selectedColour = colourKey;
+      renderColourQ(activeGame.questions[activeGame.index]);
+      tryCheckColourAnswer();
+    }
+
+    function tryCheckColourAnswer() {
+      const q = activeGame.questions[activeGame.index];
+      if (!activeGame.selectedItem || !activeGame.selectedColour || activeGame.solvedCurrent) return;
+      const chosenItem = activeGame.selectedItem;
+      const chosenColour = activeGame.selectedColour;
+      const itemObj = GAME_DATA.sceneObjects[chosenItem];
+      const targetObj = GAME_DATA.sceneObjects[q.item];
+
+      if (chosenItem === q.item && chosenColour === q.colour) {
+        activeGame.sceneColours[q.item] = q.colour;
+        recordSolved(q.sentence, q.id, `${itemObj.name} = ${chosenColour}`, `${targetObj.name} = ${q.colour}`, highlightVerbs(q.sentence) + " — " + escapeHtml(q.ua));
+        renderColourQ(q);
+      } else {
+        let exp = "";
+        if (chosenItem !== q.item && chosenColour !== q.colour) {
+          exp = `Ти обрав(ла) «${itemObj.name}» і колір «${chosenColour}». Послухай ще раз: «${q.sentence}» (${q.ua}).`;
+        } else if (chosenItem !== q.item) {
+          exp = `Колір правильний, але ти натиснув(ла) «${itemObj.name}» (${itemObj.ua}). Потрібен предмет «${targetObj.name}» (${targetObj.verb}).`;
+        } else {
+          exp = `Предмет правильний (${targetObj.name}), але колір «${chosenColour}» не підходить. Послухай слово кольору в реченні ще раз!`;
+        }
+        activeGame.selectedColour = null;
+        if (chosenItem !== q.item) activeGame.selectedItem = null;
+        renderColourQ(q);
+        recordWrong(q.sentence, q.id, `${itemObj.name} = ${chosenColour}`, `${targetObj.name} = ${q.colour}`, exp);
+      }
+    }
+
+    /* ============================================================
+       GAME 6: WHAT'S MISSING?
+    ============================================================ */
+    function renderMissingQ(q) {
+      clearMemoryTimers();
+      activeGame.missingRevealed = true;
+      drawMissingBoard(q, 5000);
+    }
+
+    function drawMissingBoard(q, showMs) {
+      clearMemoryTimers();
+      const area = document.getElementById("game-play-area");
+      if (activeGame.missingRevealed) {
+        area.innerHTML = `
+          <div style="text-align:center; font-weight:700; margin-bottom:10px;">Remember these 6 items! / Запам'ятай ці 6 предметів!</div>
+          <div class="memory-timer-bar"><div class="memory-timer-fill" id="mem-bar-fill"></div></div>
+          <div class="shelf-grid">
+            ${q.items.map(k => {
+              const v = GAME_DATA.visuals[k];
+              const verb = (k.startsWith("reindeer_2") || k.startsWith("reindeer_3") || ["presents","lights","candles","cookies","stockings","bells"].includes(k)) ? "are" : "is";
+              return `
+                <div class="shelf-slot">
+                  ${renderVisual(k, "md")}
+                  <strong>${escapeHtml(v.label)}</strong>
+                  <span class="pill ${verb === 'is' ? 'pill-is' : 'pill-are'}">${verb}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+        const start = Date.now();
+        memoryIntervalId = setInterval(() => {
+          const left = Math.max(0, showMs - (Date.now() - start));
+          const bar = document.getElementById("mem-bar-fill");
+          if (bar) bar.style.width = ((left / showMs) * 100) + "%";
+        }, 120);
+        memoryTimerId = setTimeout(() => {
+          clearMemoryTimers();
+          if (!activeGame || activeGame.id !== "missing") return;
+          activeGame.missingRevealed = false;
+          drawMissingBoard(q, 0);
+        }, showMs);
+      } else {
+        const shuffledChoices = shuffle(q.items);
+        area.innerHTML = `
+          <div class="shelf-grid">
+            ${q.items.map(k => {
+              if (k === q.missing && !activeGame.solvedCurrent) {
+                return `<div class="shelf-slot missing-hole"><div class="missing-q">?</div><strong>What is missing?</strong></div>`;
+              }
+              const v = GAME_DATA.visuals[k];
+              const verb = (k.startsWith("reindeer_2") || k.startsWith("reindeer_3") || ["presents","lights","candles","cookies","stockings","bells"].includes(k)) ? "are" : "is";
+              return `
+                <div class="shelf-slot">
+                  ${renderVisual(k, "md")}
+                  <strong>${escapeHtml(v.label)}</strong>
+                  <span class="pill ${verb === 'is' ? 'pill-is' : 'pill-are'}">${verb}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <div style="text-align:center; margin-top:16px;">
+            <button type="button" class="btn btn-accent" ${activeGame.solvedCurrent ? "disabled" : ""} onclick="peekMissingItems()">👀 Підказка: показати ще на 2 с</button>
+          </div>
+          <div class="missing-choices">
+            ${shuffledChoices.map(k => `
+              <button type="button" class="btn btn-soft" ${activeGame.solvedCurrent ? "disabled" : ""} onclick="answerMissing('${k}')">
+                ${escapeHtml(GAME_DATA.visuals[k].label)}
+              </button>
+            `).join("")}
+          </div>
+        `;
+      }
+    }
+
+    function peekMissingItems() {
+      const q = activeGame.questions[activeGame.index];
+      if (!activeGame || activeGame.solvedCurrent) return;
+      activeGame.missingRevealed = true;
+      drawMissingBoard(q, 2000);
+    }
+
+    function answerMissing(chosenKey) {
+      const q = activeGame.questions[activeGame.index];
+      if (activeGame.solvedCurrent) return;
+      const chosenLabel = GAME_DATA.visuals[chosenKey]?.label || chosenKey;
+      const correctLabel = GAME_DATA.visuals[q.missing]?.label || q.missing;
+      if (chosenKey === q.missing) {
+        speakText(q.sentence);
+        recordSolved("What's missing?", q.id, chosenLabel, correctLabel, highlightVerbs(q.sentence));
+        drawMissingBoard(q, 0);
+      } else {
+        recordWrong("What's missing?", q.id, chosenLabel, correctLabel, `«${chosenLabel}» досі є на поличці! Подивись уважно, чого саме не вистачає.`);
+      }
+    }
+
+    /* ============================================================
+       GAME 7: FIX THE SENTENCE
+    ============================================================ */
+    function renderFixQ(q) {
+      const shuffledOpts = shuffle(q.options);
+      const area = document.getElementById("game-play-area");
+      area.innerHTML = `
+        <div style="display:flex; flex-direction:column; align-items:center; gap:14px;">
+          ${renderVisual(q.visual, "md")}
+          <div class="broken-sentence-box" style="width:100%; max-width:680px;">
+            <div class="broken-sentence">${escapeHtml(q.shown)}</div>
+          </div>
+          <div class="fix-options" style="width:100%;">
+            ${shuffledOpts.map((opt, idx) => `
+              <button type="button" class="fix-opt-btn" id="fix-opt-${idx}" ${activeGame.solvedCurrent ? "disabled" : ""} onclick="answerFix('${escapeAttr(opt)}', 'fix-opt-${idx}')">
+                <span>${escapeHtml(opt)}</span>
+                <span>→</span>
+              </button>
+            `).join("")}
+            <button type="button" class="fix-opt-btn all-correct-btn" id="fix-opt-ok" ${activeGame.solvedCurrent ? "disabled" : ""} onclick="answerFix('Тут все правильно', 'fix-opt-ok')">
+              <span>✅ Тут все правильно</span>
+              <span>✓</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerFix(chosen, btnId) {
+      const q = activeGame.questions[activeGame.index];
+      if (activeGame.solvedCurrent) return;
+      const btn = document.getElementById(btnId);
+      if (chosen === q.correct) {
+        if (btn) btn.classList.add("picked-correct");
+        document.querySelectorAll(".fix-opt-btn").forEach(b => b.disabled = true);
+        const speakSentence = q.isCorrectAlready ? q.shown : q.correct;
+        speakText(speakSentence);
+        recordSolved(q.shown, q.id, chosen, q.correct, highlightVerbs(speakSentence) + " — " + escapeHtml(q.exp));
+      } else {
+        if (btn) btn.classList.add("picked-wrong");
+        recordWrong(q.shown, q.id, chosen, q.correct, q.exp);
+      }
+    }
+
+    /* ============================================================
+       TAB 3: BADGES
+    ============================================================ */
+    function renderBadges() {
+      const count = appState.badges.length;
+      document.getElementById("badges-summary-text").textContent =
+        count >= CERT_THRESHOLD
+          ? `У тебе ${count} із 7 бейджів! Сертифікат уже відкрито — заглянь у вкладку Certificate.`
+          : `Зібрано ${count} із 7 бейджів. Ще ${CERT_THRESHOLD - count} — і відкриється святковий сертифікат!`;
+      document.getElementById("badges-progress-fill").style.width = `${Math.round((count / 7) * 100)}%`;
+
+      document.getElementById("badges-grid").innerHTML = GAME_DATA.badges.map(b => {
+        const earned = appState.badges.includes(b.id);
+        return `
+          <div class="badge-card ${earned ? 'earned' : 'locked'}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div class="badge-icon-wrap">${b.icon}</div>
+              <span class="pill ${earned ? 'pill-is' : 'pill-gold'}">${earned ? '✓ Earned' : 'Locked'}</span>
+            </div>
+            <h3 style="margin:0; font-size:1.25rem;">${escapeHtml(b.name)}</h3>
+            <p style="margin:0; color:var(--ink-soft);">${escapeHtml(b.descUa)}</p>
+            <button type="button" class="btn ${earned ? 'btn-outline' : 'btn-primary'}" style="margin-top:auto;" onclick="switchTab('games'); startGame('${b.gameId}')">
+              ${earned ? '↺ Play Again' : 'Open Game →'}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ============================================================
+       TAB 4: CERTIFICATE (unlocks after any 5 of 7 badges)
+    ============================================================ */
+    function handleCertBgError() {
+      certFallbackMode = true;
+      const img = document.getElementById("cert-bg-img");
+      const fb = document.getElementById("cert-css-fallback");
+      if (img) img.style.display = "none";
+      if (fb) fb.style.display = "block";
+    }
+
+    function renderCertificate() {
+      const unlocked = appState.badges.length >= CERT_THRESHOLD;
+      const lockedView = document.getElementById("cert-locked-view");
+      const unlockedView = document.getElementById("cert-unlocked-view");
+      if (!unlocked) {
+        lockedView.classList.remove("hidden");
+        unlockedView.classList.add("hidden");
+        const need = CERT_THRESHOLD - appState.badges.length;
+        document.getElementById("cert-locked-msg").textContent =
+          `Щоб відкрити сертифікат, потрібно зібрати будь-які 5 бейджів. Зараз у тебе ${appState.badges.length} із 5 (ще ${need}).`;
+        document.getElementById("cert-missing-badges").innerHTML = GAME_DATA.badges
+          .filter(b => !appState.badges.includes(b.id))
+          .map(b => `<button type="button" class="btn btn-soft" onclick="switchTab('games'); startGame('${b.gameId}')">${b.icon} ${escapeHtml(b.name)}</button>`)
+          .join("");
+        return;
+      }
+
+      lockedView.classList.add("hidden");
+      unlockedView.classList.remove("hidden");
+      const inp = document.getElementById("student-name");
+      if (inp && inp.value !== appState.studentName) inp.value = appState.studentName;
+      updateCertPreview();
+      if (certFallbackMode) handleCertBgError();
+    }
+
+    function updateCertPreview() {
+      const name = (appState.studentName || "").trim();
+      document.getElementById("cert-name-display").textContent = name || "Christmas Friend";
+      const d = new Date();
+      document.getElementById("cert-date-display").textContent = d.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+      document.getElementById("cert-badges-strip").innerHTML = GAME_DATA.badges
+        .filter(b => appState.badges.includes(b.id))
+        .map(b => `<span title="${escapeAttr(b.name)}">${b.icon}</span>`)
+        .join("");
+    }
+
+    function printCertificate() {
+      const inp = document.getElementById("student-name");
+      const cleanName = (inp ? inp.value : "").trim();
+      if (!cleanName) {
+        if (inp) {
+          inp.focus();
+          inp.style.borderColor = "#b53d3d";
+        }
+        return;
+      }
+      if (inp) inp.style.borderColor = "";
+      appState.studentName = cleanName;
+      saveState();
+      updateCertPreview();
+      window.__ESL_TRACKER__?.setStudentName(cleanName);
+      window.print();
+    }
+
+    /* ============================================================
+       INIT
+    ============================================================ */
+    document.addEventListener("DOMContentLoaded", () => {
+      if ("speechSynthesis" in window) {
+        pickGbVoice();
+        if (typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+          window.speechSynthesis.onvoiceschanged = pickGbVoice;
+        }
+      }
+      const inp = document.getElementById("student-name");
+      if (inp) {
+        inp.addEventListener("input", (e) => {
+          appState.studentName = e.target.value;
+          saveState();
+          updateCertPreview();
+        });
+      }
+      updateMuteBtn();
+      updateBadgeHud();
+      renderHub();
+      renderGamesMenu();
+      renderBadges();
+      renderCertificate();
+    });
+  </script>
+  <script src="session-sync.js"></script>
+</body>
+</html>
