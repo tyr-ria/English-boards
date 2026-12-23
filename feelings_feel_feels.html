@@ -98,6 +98,67 @@
             pointer-events: none;
         }
 
+
+        /* Feeling cards and group panels (Feel good / Feel bad) */
+        .group-panel { box-shadow: 0 10px 30px rgba(30, 27, 75, 0.10); }
+        .group-banner {
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.12), 0 6px 14px rgba(30, 27, 75, 0.18);
+        }
+        .group-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.28) 20%, transparent 24%);
+            background-size: 18px 18px;
+            pointer-events: none;
+        }
+        .group-banner > * { position: relative; text-shadow: 0 1px 3px rgba(15, 23, 42, 0.45); }
+        .group-emoji {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 4rem;
+            height: 4rem;
+            border-radius: 9999px;
+            font-size: 2.2rem;
+            background: rgba(255, 255, 255, 0.28);
+            box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.55);
+            animation: floatSlow 3.2s ease-in-out infinite;
+        }
+        .mood-card {
+            border: 4px solid color-mix(in srgb, var(--c) 45%, white);
+            background-image: linear-gradient(to bottom, color-mix(in srgb, var(--c) 18%, white) 0%, #FFFFFF 58%);
+            box-shadow: 0 8px 0 color-mix(in srgb, var(--c) 40%, white), 0 12px 22px rgba(30, 27, 75, 0.12);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .mood-card:hover {
+            transform: translateY(-4px) rotate(-0.6deg);
+            box-shadow: 0 12px 0 color-mix(in srgb, var(--c) 40%, white), 0 18px 30px var(--glow);
+        }
+        .mood-card:active { transform: translateY(3px); }
+        .mood-card.is-explored { border-color: #34D399; }
+        .mood-card-stage {
+            width: 9rem;
+            height: 9rem;
+            margin: 0.35rem 0 0.25rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, color-mix(in srgb, var(--c) 30%, white) 62%, color-mix(in srgb, var(--c) 55%, white) 100%);
+            box-shadow: inset 0 -6px 12px rgba(30, 27, 75, 0.10), 0 0 0 5px rgba(255, 255, 255, 0.85);
+        }
+        .mood-card-img {
+            width: 88%;
+            height: 88%;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 4px rgba(30, 27, 75, 0.25));
+            animation: floatSlow 3.2s ease-in-out infinite;
+        }
+        .mood-card:hover .mood-card-img { animation-duration: 1.4s; }
+
         /* Speaking Visual Equalizer */
         @keyframes eqPulse {
             0%, 100% { transform: scaleY(0.45); }
@@ -426,7 +487,7 @@
                         <span class="text-2xl leading-none">🔮</span>
                         <div>
                             <div class="font-heading font-bold text-sm text-[var(--secondary-dark)]">1. Хаб Емоцій</div>
-                            <p class="text-xs font-bold text-slate-600">Відкрий і прослухай 10 сфер</p>
+                            <p class="text-xs font-bold text-slate-600">Відкрий і прослухай 8 сфер</p>
                         </div>
                     </div>
                     <div class="rounded-2xl bg-amber-50 border-2 border-amber-200 p-3.5 flex items-start gap-2.5">
@@ -614,7 +675,7 @@
                             <span>Крок 1 &bull; Сюжетний Хаб</span>
                         </div>
                         <h2 class="font-heading text-2xl sm:text-3xl font-bold text-[var(--ink)]">
-                            Активація 10 Сфер Емоцій
+                            Активація 8 Сфер Емоцій: Feel good і Feel bad
                         </h2>
                         <p id="hub-story-banner" class="text-sm sm:text-base font-bold text-slate-600 max-w-2xl">
                             <!-- Filled from GAME_DATA.story.hubTipUa -->
@@ -628,7 +689,7 @@
                         </div>
                         <div>
                             <div class="text-xs font-extrabold uppercase text-[var(--secondary-dark)]">Чекліст Сфер</div>
-                            <div class="font-heading font-bold text-base text-[var(--ink)]"><span id="hub-explored-label">0 / 10</span> перевірено</div>
+                            <div class="font-heading font-bold text-base text-[var(--ink)]"><span id="hub-explored-label">0 / 8</span> перевірено</div>
                         </div>
                     </div>
                 </div>
@@ -726,7 +787,7 @@
             <div class="space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h3 class="font-heading text-xl sm:text-2xl font-bold text-[var(--ink)]">
-                        🔮 10 Сфер Емоцій (натисни кожну картку!)
+                        🔮 8 Сфер Емоцій у двох групах (натисни кожну картку!)
                     </h3>
                     <button
                         type="button"
@@ -738,7 +799,7 @@
                     </button>
                 </div>
 
-                <div id="vocab-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div id="vocab-cards-grid" class="space-y-6">
                     <!-- Populated from GAME_DATA.vocabulary -->
                 </div>
             </div>
@@ -987,7 +1048,7 @@
                             <div class="mood-cert-lower">
                                 <div class="mood-cert-panel">
                                     <p class="mood-cert-desc">
-                                        For mastering <strong>10 Feelings</strong> &amp; <strong>feel / feels</strong> across all 5 Core Memory Islands!
+                                        For mastering <strong>8 Feelings</strong> &amp; <strong>feel / feels</strong> across all 5 Core Memory Islands!
                                     </p>
                                     <div id="cert-orb-gems" class="mood-cert-orbs">
                                         <!-- 6 glowing mini orbs rendered by JS -->
@@ -1023,9 +1084,9 @@
 
             story: {
                 title: 'BloxMood HQ: Пульт Емоцій',
-                introUa: 'Ласкаво просимо до BloxMood HQ — Головної Штаб-квартири Настроїв світу Роблокс! Через раптовий глітч на Головному Пульті всі 10 Сфер Емоцій героїв Лео та Мії переплуталися. Стань Головним Оператором: перевір сфери станів, налаштуй тумблери feel / feels і запусти всі 5 Островів Спогадів!',
-                hubTipUa: 'Клікни на кожну з 10 Сфер Емоцій, щоб почути вимову, побачити реакцію Лео чи Мії та поставити галочку ✅ у чеклісті!',
-                welcomeAudioEn: 'Welcome to BloxMood Headquarters! Let us power up all ten feeling orbs!',
+                introUa: 'Ласкаво просимо до BloxMood HQ — Головної Штаб-квартири Настроїв світу Роблокс! Через раптовий глітч на Головному Пульті всі 8 Сфер Емоцій героїв Лео та Мії переплуталися. Стань Головним Оператором: перевір сфери станів, налаштуй тумблери feel / feels і запусти всі 5 Островів Спогадів!',
+                hubTipUa: 'Клікни на кожну з 8 Сфер Емоцій (2 з групи Feel good і 6 з групи Feel bad), щоб почути вимову, побачити реакцію Лео чи Мії та поставити галочку ✅ у чеклісті!',
+                welcomeAudioEn: 'Welcome to BloxMood Headquarters! Let us power up all eight feeling orbs!',
                 headerQuestions: [
                     { en: 'How do you feel?', ua: 'Як ти почуваєшся?' },
                     { en: 'How does he feel?', ua: 'Як він почувається?' },
@@ -1088,6 +1149,36 @@
                     badge: '👧 She (Вона — Міа)',
                     avatarText: 'Дівчина Міа (одна героїня)',
                     ruleUa: 'Зі словом She (вона — одна дівчина) додаємо супер-кубик -s: feels!'
+                }
+            ],
+
+            /* Feel good / Feel bad are GROUP names, not separate feelings */
+            groups: [
+                {
+                    id: 'feel_good',
+                    title: 'Feel good',
+                    emoji: '😊',
+                    ua: 'Почуваюся добре',
+                    hintUa: 'Усе гаразд, настрій світлий.',
+                    example: 'I feel happy. / I feel fine.',
+                    feelingIds: ['happy', 'fine'],
+                    gradient: 'linear-gradient(135deg, #FDE047 0%, #4ADE80 100%)',
+                    soft: '#F0FDF4',
+                    border: '#4ADE80',
+                    ink: '#14532D'
+                },
+                {
+                    id: 'feel_bad',
+                    title: 'Feel bad',
+                    emoji: '😣',
+                    ua: 'Почуваюся не дуже',
+                    hintUa: 'Усе інше: сум, злість, втома, голод, холод і спека.',
+                    example: 'I feel sad. / I feel cold. / I feel hungry.',
+                    feelingIds: ['sad', 'tired', 'angry', 'hungry', 'cold', 'hot'],
+                    gradient: 'linear-gradient(135deg, #818CF8 0%, #475569 100%)',
+                    soft: '#EEF2FF',
+                    border: '#818CF8',
+                    ink: '#1E1B4B'
                 }
             ],
 
@@ -1183,36 +1274,6 @@
                     teamSentence: 'We feel hungry.'
                 },
                 {
-                    id: 'good',
-                    word: 'good',
-                    uaWord: 'добре / гарно',
-                    character: 'Mia',
-                    pronoun: 'She',
-                    img: 'Feelings/Good.png',
-                    emoji: '😊',
-                    orbColor: '#22C55E',
-                    orbGlow: 'rgba(34, 197, 94, 0.55)',
-                    visualTraitUa: 'На цьому малюнку Міа лагідно усміхається з рум’янцем (почувається добре)!',
-                    heroSentence: 'She feels good.',
-                    selfSentence: 'I feel good.',
-                    teamSentence: 'They feel good.'
-                },
-                {
-                    id: 'bad',
-                    word: 'bad',
-                    uaWord: 'погано / зле',
-                    character: 'Mia',
-                    pronoun: 'She',
-                    img: 'Feelings/Bad.png',
-                    emoji: '😣',
-                    orbColor: '#64748B',
-                    orbGlow: 'rgba(100, 116, 139, 0.55)',
-                    visualTraitUa: 'На цьому малюнку в Мії втомлені очі з колами і сумний вираз (почувається погано)!',
-                    heroSentence: 'She feels bad.',
-                    selfSentence: 'I feel bad.',
-                    teamSentence: 'We feel bad.'
-                },
-                {
                     id: 'cold',
                     word: 'cold',
                     uaWord: 'холодно / змерз',
@@ -1249,7 +1310,7 @@
                     id: 'orb_explorer',
                     name: 'Orb Explorer',
                     icon: '🔮',
-                    descUa: 'Відкрий і прослухай усі 10 Сфер Емоцій у Сюжетному Хабі.',
+                    descUa: 'Відкрий і прослухай усі 8 Сфер Емоцій у Сюжетному Хабі.',
                     tab: 'hub',
                     gameId: null
                 },
@@ -1358,21 +1419,17 @@
                     { key: 'or_2', targetId: 'sad', audio: 'He feels sad.', promptLabel: 'Послухай голос пульта!', distractorIds: ['happy', 'fine', 'hot'], listenExplainUa: 'Шукай Лео, який дуже засмутився.' },
                     { key: 'or_3', targetId: 'tired', audio: 'He feels tired.', promptLabel: 'Послухай голос пульта!', distractorIds: ['angry', 'happy', 'hungry'], listenExplainUa: 'Послухай ще раз: хто хоче спати і ледве тримає очі відкритими?' },
                     { key: 'or_4', targetId: 'fine', audio: 'He feels fine.', promptLabel: 'Послухай голос пульта!', distractorIds: ['angry', 'cold', 'hungry'], listenExplainUa: 'Послухай слово після feels ще раз — зверни увагу на спокійний жест Лео!' },
-                    { key: 'or_5', targetId: 'angry', audio: 'He feels angry.', promptLabel: 'Послухай голос пульта!', distractorIds: ['happy', 'fine', 'good'], listenExplainUa: 'Прислухайся до сердитої інтонації — хто нахмурився?' },
-                    { key: 'or_6', targetId: 'hungry', audio: 'She feels hungry.', promptLabel: 'Послухай голос пульта!', distractorIds: ['cold', 'hot', 'bad'], listenExplainUa: 'Звучить She (Міа) — кому дуже хочеться перекусити?' },
-                    { key: 'or_7', targetId: 'good', audio: 'She feels good.', promptLabel: 'Послухай голос пульта!', distractorIds: ['sad', 'bad', 'angry'], listenExplainUa: 'Почуй She (Міа) і тепле позитивне слово!' },
-                    { key: 'or_8', targetId: 'bad', audio: 'She feels bad.', promptLabel: 'Послухай голос пульта!', distractorIds: ['good', 'happy', 'fine'], listenExplainUa: 'Почуй She (Міа) — їй зараз зовсім недобре.' },
+                    { key: 'or_5', targetId: 'angry', audio: 'He feels angry.', promptLabel: 'Послухай голос пульта!', distractorIds: ['happy', 'fine', 'sad'], listenExplainUa: 'Прислухайся до сердитої інтонації — хто нахмурився?' },
+                    { key: 'or_6', targetId: 'hungry', audio: 'She feels hungry.', promptLabel: 'Послухай голос пульта!', distractorIds: ['cold', 'hot', 'happy'], listenExplainUa: 'Звучить She (Міа) — кому дуже хочеться перекусити?' },
                     { key: 'or_9', targetId: 'cold', audio: 'She feels cold.', promptLabel: 'Послухай голос пульта!', distractorIds: ['hot', 'hungry', 'tired'], listenExplainUa: 'Почуй She (Міа) — хто труситься від морозу?' },
-                    { key: 'or_10', targetId: 'hot', audio: 'She feels hot.', promptLabel: 'Послухай голос пульта!', distractorIds: ['cold', 'sad', 'good'], listenExplainUa: 'Почуй She (Міа) — кому страшенно спекотно?' },
-                    { key: 'or_11', targetId: 'happy', audio: 'Happy! I feel happy!', promptLabel: 'Настрій I (Я): послухай!', distractorIds: ['angry', 'cold', 'bad'], listenExplainUa: 'Послухай перше слово ще раз: хто тут сяє від радості?' },
-                    { key: 'or_12', targetId: 'sad', audio: 'Sad! We feel sad.', promptLabel: 'Настрій We (Ми): послухай!', distractorIds: ['good', 'fine', 'hot'], listenExplainUa: 'Коротке слово зі звуком [с] на початку: настрій суму.' },
+                    { key: 'or_10', targetId: 'hot', audio: 'She feels hot.', promptLabel: 'Послухай голос пульта!', distractorIds: ['cold', 'sad', 'happy'], listenExplainUa: 'Почуй She (Міа) — кому страшенно спекотно?' },
+                    { key: 'or_11', targetId: 'happy', audio: 'Happy! I feel happy!', promptLabel: 'Настрій I (Я): послухай!', distractorIds: ['angry', 'cold', 'fine'], listenExplainUa: 'Послухай перше слово ще раз: хто тут сяє від радості?' },
+                    { key: 'or_12', targetId: 'sad', audio: 'Sad! We feel sad.', promptLabel: 'Настрій We (Ми): послухай!', distractorIds: ['happy', 'fine', 'hot'], listenExplainUa: 'Коротке слово зі звуком [с] на початку: настрій суму.' },
                     { key: 'or_13', targetId: 'tired', audio: 'Tired! They feel tired.', promptLabel: 'Настрій They (Вони): послухай!', distractorIds: ['happy', 'hot', 'cold'], listenExplainUa: 'Послухай перше слово ще раз — хто на картинках виглядає сонним і стомленим?' },
-                    { key: 'or_14', targetId: 'fine', audio: 'Fine! You feel fine.', promptLabel: 'Настрій You (Ти): послухай!', distractorIds: ['sad', 'bad', 'angry'], listenExplainUa: 'Коротке слово зі звуком [ф]: жест «усе чудово»!' },
-                    { key: 'or_15', targetId: 'angry', audio: 'Angry! I feel angry!', promptLabel: 'Настрій I (Я): послухай!', distractorIds: ['tired', 'good', 'cold'], listenExplainUa: 'Починається на голосний [е/а]: хто тут розгніваний?' },
+                    { key: 'or_14', targetId: 'fine', audio: 'Fine! You feel fine.', promptLabel: 'Настрій You (Ти): послухай!', distractorIds: ['sad', 'happy', 'angry'], listenExplainUa: 'Коротке слово зі звуком [ф]: жест «усе чудово»!' },
+                    { key: 'or_15', targetId: 'angry', audio: 'Angry! I feel angry!', promptLabel: 'Настрій I (Я): послухай!', distractorIds: ['tired', 'happy', 'cold'], listenExplainUa: 'Починається на голосний [е/а]: хто тут розгніваний?' },
                     { key: 'or_16', targetId: 'hungry', audio: 'Hungry! We feel hungry.', promptLabel: 'Настрій We (Ми): послухай!', distractorIds: ['tired', 'sad', 'fine'], listenExplainUa: 'Послухай слово ще раз — хто облизується від думки про смачну їжу?' },
-                    { key: 'or_17', targetId: 'good', audio: 'Good! They feel good.', promptLabel: 'Настрій They (Вони): послухай!', distractorIds: ['bad', 'tired', 'cold'], listenExplainUa: 'Послухай приємне слово ще раз — шукай лагідну усмішку Мії!' },
-                    { key: 'or_18', targetId: 'bad', audio: 'Bad! I feel bad.', promptLabel: 'Настрій I (Я): послухай!', distractorIds: ['happy', 'fine', 'hungry'], listenExplainUa: 'Коротке слово на [б]: Міа почувається погано.' },
-                    { key: 'or_19', targetId: 'cold', audio: 'Cold! They feel cold.', promptLabel: 'Настрій They (Вони): послухай!', distractorIds: ['hot', 'angry', 'good'], listenExplainUa: 'Послухай слово ще раз — хто тремтить від морозу?' },
+                    { key: 'or_19', targetId: 'cold', audio: 'Cold! They feel cold.', promptLabel: 'Настрій They (Вони): послухай!', distractorIds: ['hot', 'angry', 'happy'], listenExplainUa: 'Послухай слово ще раз — хто тремтить від морозу?' },
                     { key: 'or_20', targetId: 'hot', audio: 'Hot! You feel hot.', promptLabel: 'Настрій You (Ти): послухай!', distractorIds: ['cold', 'tired', 'sad'], listenExplainUa: 'Коротке слово з теплим видихом [х] на початку — кому спекотно?' }
                 ],
 
@@ -1390,10 +1447,6 @@
                     { key: 'bs_10', feelingId: 'angry', maskedWord: 'A N G R _', correctChunk: 'Y', options: ['Y', 'A', 'O', 'U'], wrongExplainUa: 'Наприкінці подібних англійських слів-описів звук [і] передає кінцева літера з хвостиком!' },
                     { key: 'bs_11', feelingId: 'hungry', maskedWord: '_ U N G R Y', correctChunk: 'H', options: ['H', 'G', 'C', 'B'], wrongExplainUa: 'На початку цього слова чується легкий теплий видих [х]!' },
                     { key: 'bs_12', feelingId: 'hungry', maskedWord: 'H _ N G R Y', correctChunk: 'U', options: ['U', 'O', 'E', 'I'], wrongExplainUa: 'Після першої літери чується короткий голосний звук [а] — обери іншу голосну!' },
-                    { key: 'bs_13', feelingId: 'good', maskedWord: 'G _ _ D', correctChunk: 'OO', options: ['OO', 'EE', 'AA', 'AI'], wrongExplainUa: 'Усередині звучить короткий округлий [у], який пишуть двома однаковими круглими літерами!' },
-                    { key: 'bs_14', feelingId: 'good', maskedWord: '_ O O D', correctChunk: 'G', options: ['G', 'F', 'B', 'C'], wrongExplainUa: 'Послухай початок слова: там звучить дзвінкий приголосний [ґ]!' },
-                    { key: 'bs_15', feelingId: 'bad', maskedWord: '_ A D', correctChunk: 'B', options: ['B', 'S', 'H', 'T'], wrongExplainUa: 'Дивись на Мію («погано»): слово починається з дзвінкого гучного [б]!' },
-                    { key: 'bs_16', feelingId: 'bad', maskedWord: 'B _ D', correctChunk: 'A', options: ['A', 'O', 'I', 'U'], wrongExplainUa: 'Посередині звучить короткий широкий голосний [е/а]!' },
                     { key: 'bs_17', feelingId: 'cold', maskedWord: '_ O L D', correctChunk: 'C', options: ['C', 'H', 'G', 'F'], wrongExplainUa: 'Звук [к] на початку цього зимового слова передає напівкругла приголосна!' },
                     { key: 'bs_18', feelingId: 'cold', maskedWord: 'C _ L D', correctChunk: 'O', options: ['O', 'A', 'E', 'U'], wrongExplainUa: 'Послухай голосний у середині слова: звучить округлий [оу]!' },
                     { key: 'bs_19', feelingId: 'hot', maskedWord: '_ O T', correctChunk: 'H', options: ['H', 'C', 'B', 'S'], wrongExplainUa: 'На початку слова чується легкий теплий видих [х]!' },
@@ -1407,13 +1460,10 @@
                     { key: 'ps_3', pronoun: 'I', feelingId: 'cold', correctVerb: 'feel' },
                     { key: 'ps_4', pronoun: 'I', feelingId: 'tired', correctVerb: 'feel' },
                     { key: 'ps_5', pronoun: 'You', feelingId: 'fine', correctVerb: 'feel' },
-                    { key: 'ps_6', pronoun: 'You', feelingId: 'good', correctVerb: 'feel' },
                     { key: 'ps_7', pronoun: 'You', feelingId: 'hot', correctVerb: 'feel' },
                     { key: 'ps_8', pronoun: 'You', feelingId: 'sad', correctVerb: 'feel' },
                     { key: 'ps_9', pronoun: 'We', feelingId: 'happy', correctVerb: 'feel' },
                     { key: 'ps_10', pronoun: 'We', feelingId: 'hungry', correctVerb: 'feel' },
-                    { key: 'ps_11', pronoun: 'We', feelingId: 'bad', correctVerb: 'feel' },
-                    { key: 'ps_12', pronoun: 'We', feelingId: 'good', correctVerb: 'feel' },
                     { key: 'ps_13', pronoun: 'They', feelingId: 'angry', correctVerb: 'feel' },
                     { key: 'ps_14', pronoun: 'They', feelingId: 'tired', correctVerb: 'feel' },
                     { key: 'ps_15', pronoun: 'They', feelingId: 'cold', correctVerb: 'feel' },
@@ -1423,8 +1473,6 @@
                     { key: 'ps_19', pronoun: 'He', feelingId: 'angry', correctVerb: 'feels' },
                     { key: 'ps_20', pronoun: 'He', feelingId: 'tired', correctVerb: 'feels' },
                     { key: 'ps_21', pronoun: 'She', feelingId: 'hungry', correctVerb: 'feels' },
-                    { key: 'ps_22', pronoun: 'She', feelingId: 'good', correctVerb: 'feels' },
-                    { key: 'ps_23', pronoun: 'She', feelingId: 'bad', correctVerb: 'feels' },
                     { key: 'ps_24', pronoun: 'She', feelingId: 'hot', correctVerb: 'feels' }
                 ],
 
@@ -1434,22 +1482,19 @@
                     { key: 'sb_2', subjectPronoun: 'I', feelingId: 'hungry', uaPrompt: 'Я відчуваю голод (голодний).', targetWords: ['I', 'feel', 'hungry'], distractors: ['feels', 'cold'] },
                     { key: 'sb_3', subjectPronoun: 'I', feelingId: 'cold', uaPrompt: 'Мені холодно (Я змерз).', targetWords: ['I', 'feel', 'cold'], distractors: ['feels', 'hot'] },
                     { key: 'sb_4', subjectPronoun: 'You', feelingId: 'fine', uaPrompt: 'Ти почуваєшся чудово (ок).', targetWords: ['You', 'feel', 'fine'], distractors: ['feels', 'angry'] },
-                    { key: 'sb_5', subjectPronoun: 'You', feelingId: 'good', uaPrompt: 'Ти почуваєшся добре.', targetWords: ['You', 'feel', 'good'], distractors: ['feels', 'bad'] },
                     { key: 'sb_6', subjectPronoun: 'You', feelingId: 'tired', uaPrompt: 'Ти виглядаєш втомленим (почуваєшся втомленим).', targetWords: ['You', 'feel', 'tired'], distractors: ['feels', 'happy'] },
                     { key: 'sb_7', subjectPronoun: 'We', feelingId: 'happy', uaPrompt: 'Ми почуваємося щасливими.', targetWords: ['We', 'feel', 'happy'], distractors: ['feels', 'angry'] },
                     { key: 'sb_8', subjectPronoun: 'We', feelingId: 'hungry', uaPrompt: 'Ми дуже голодні.', targetWords: ['We', 'feel', 'hungry'], distractors: ['feels', 'fine'] },
                     { key: 'sb_9', subjectPronoun: 'We', feelingId: 'hot', uaPrompt: 'Нам спекотно (Ми відчуваємо спеку).', targetWords: ['We', 'feel', 'hot'], distractors: ['feels', 'cold'] },
                     { key: 'sb_10', subjectPronoun: 'They', feelingId: 'sad', uaPrompt: 'Вони почуваються сумними.', targetWords: ['They', 'feel', 'sad'], distractors: ['feels', 'happy'] },
-                    { key: 'sb_11', subjectPronoun: 'They', feelingId: 'tired', uaPrompt: 'Вони почуваються втомленими.', targetWords: ['They', 'feel', 'tired'], distractors: ['feels', 'good'] },
-                    { key: 'sb_12', subjectPronoun: 'They', feelingId: 'bad', uaPrompt: 'Вони почуваються погано.', targetWords: ['They', 'feel', 'bad'], distractors: ['feels', 'fine'] },
+                    { key: 'sb_11', subjectPronoun: 'They', feelingId: 'tired', uaPrompt: 'Вони почуваються втомленими.', targetWords: ['They', 'feel', 'tired'], distractors: ['feels', 'happy'] },
                     { key: 'sb_13', subjectPronoun: 'He', feelingId: 'happy', uaPrompt: 'Він (Лео) почувається щасливим.', targetWords: ['He', 'feels', 'happy'], distractors: ['feel', 'sad'] },
                     { key: 'sb_14', subjectPronoun: 'He', feelingId: 'sad', uaPrompt: 'Він (Лео) почувається сумним.', targetWords: ['He', 'feels', 'sad'], distractors: ['feel', 'fine'] },
                     { key: 'sb_15', subjectPronoun: 'He', feelingId: 'angry', uaPrompt: 'Він (Лео) сердитий.', targetWords: ['He', 'feels', 'angry'], distractors: ['feel', 'happy'] },
-                    { key: 'sb_16', subjectPronoun: 'He', feelingId: 'fine', uaPrompt: 'Він (Лео) почувається ок (чудово).', targetWords: ['He', 'feels', 'fine'], distractors: ['feel', 'bad'] },
+                    { key: 'sb_16', subjectPronoun: 'He', feelingId: 'fine', uaPrompt: 'Він (Лео) почувається ок (чудово).', targetWords: ['He', 'feels', 'fine'], distractors: ['feel', 'happy'] },
                     { key: 'sb_17', subjectPronoun: 'She', feelingId: 'cold', uaPrompt: 'Їй (Мії) зараз холодно.', targetWords: ['She', 'feels', 'cold'], distractors: ['feel', 'hot'] },
                     { key: 'sb_18', subjectPronoun: 'She', feelingId: 'hot', uaPrompt: 'Їй (Мії) зараз спекотно.', targetWords: ['She', 'feels', 'hot'], distractors: ['feel', 'cold'] },
                     { key: 'sb_19', subjectPronoun: 'She', feelingId: 'hungry', uaPrompt: 'Вона (Міа) голодна.', targetWords: ['She', 'feels', 'hungry'], distractors: ['feel', 'tired'] },
-                    { key: 'sb_20', subjectPronoun: 'She', feelingId: 'good', uaPrompt: 'Вона (Міа) почувається добре.', targetWords: ['She', 'feels', 'good'], distractors: ['feel', 'bad'] }
                 ],
 
                 /* --- GAME 5: 22 THEMATIC CORE MEMORY ISLANDS CONSOLE MISSIONS --- */
@@ -1510,7 +1555,7 @@
                         pronoun: 'He',
                         correctVerb: 'feels',
                         correctFeelingId: 'happy',
-                        distractorFeelingIds: ['sad', 'bad', 'angry'],
+                        distractorFeelingIds: ['sad', 'fine', 'angry'],
                         situationUa: 'Сервер Tower of Hell: Лео першим дійшов до вершини й виграв золотий кубок!',
                         sceneClueUa: 'Золотий кубок і салют на фініші приносять величезну радість!'
                     },
@@ -1522,7 +1567,7 @@
                         pronoun: 'He',
                         correctVerb: 'feels',
                         correctFeelingId: 'angry',
-                        distractorFeelingIds: ['good', 'fine', 'happy'],
+                        distractorFeelingIds: ['sad', 'fine', 'happy'],
                         situationUa: 'Сервер BloxBuild: хтось спеціально розвалив найкрасивіший будинок Лео перед самим збереженням!',
                         sceneClueUa: 'Коли твою постройку зламали перед носом, нахмурені брови показують злість!'
                     },
@@ -1539,18 +1584,6 @@
                         sceneClueUa: 'Коли губиш улюбленця під дощем, на душі стає дуже сумно.'
                     },
                     {
-                        key: 'cm_8',
-                        islandName: 'Pizza Lobby Island',
-                        islandIcon: '🍕',
-                        sceneEmojis: '🤒 🩹 🛋️',
-                        pronoun: 'She',
-                        correctVerb: 'feels',
-                        correctFeelingId: 'bad',
-                        distractorFeelingIds: ['good', 'happy', 'fine'],
-                        situationUa: 'Сервер BloxHospital: у Мії закрутилася голова, вона злягла на диван із темними колами під очима.',
-                        sceneClueUa: 'Коли крутиться голова і сил немає зовсім, людина почувається погано!'
-                    },
-                    {
                         key: 'cm_9',
                         islandName: 'Victory Stage Island',
                         islandIcon: '🏆',
@@ -1558,21 +1591,9 @@
                         pronoun: 'I',
                         correctVerb: 'feel',
                         correctFeelingId: 'fine',
-                        distractorFeelingIds: ['angry', 'bad', 'cold'],
+                        distractorFeelingIds: ['angry', 'happy', 'cold'],
                         situationUa: 'Ти успішно пройшов легку розминку на тренувальному паркурі й показуєш 👍!',
                         sceneClueUa: 'Жест 👍 означає, що все в повному порядку й ти в нормі!'
-                    },
-                    {
-                        key: 'cm_10',
-                        islandName: 'Victory Stage Island',
-                        islandIcon: '🏆',
-                        sceneEmojis: '🌈 ☀️ 😊',
-                        pronoun: 'We',
-                        correctVerb: 'feel',
-                        correctFeelingId: 'good',
-                        distractorFeelingIds: ['bad', 'angry', 'cold'],
-                        situationUa: 'Ти з командою вийшов на сонячну галявину після відпочинку — усі приємно усміхаються!',
-                        sceneClueUa: 'Після приємного відпочинку на сонечку команда почувається добре!'
                     },
                     {
                         key: 'cm_11',
@@ -1582,7 +1603,7 @@
                         pronoun: 'We',
                         correctVerb: 'feel',
                         correctFeelingId: 'cold',
-                        distractorFeelingIds: ['hot', 'good', 'hungry'],
+                        distractorFeelingIds: ['hot', 'happy', 'hungry'],
                         situationUa: 'Ти та Міа застрягли в крижаній печері без багаття, навколо бурульки!',
                         sceneClueUa: 'У крижаній печері без вогню дуже морозно!'
                     },
@@ -1594,7 +1615,7 @@
                         pronoun: 'They',
                         correctVerb: 'feel',
                         correctFeelingId: 'hot',
-                        distractorFeelingIds: ['cold', 'sad', 'bad'],
+                        distractorFeelingIds: ['cold', 'sad', 'happy'],
                         situationUa: 'Лео та Міа біжать через пустельний сервер опівдні без води!',
                         sceneClueUa: 'У пустелі під палючим сонцем завжди спекотно!'
                     },
@@ -1630,7 +1651,7 @@
                         pronoun: 'They',
                         correctVerb: 'feel',
                         correctFeelingId: 'happy',
-                        distractorFeelingIds: ['angry', 'sad', 'bad'],
+                        distractorFeelingIds: ['angry', 'sad', 'fine'],
                         situationUa: 'Лео і Міа відкрили рідкісну скриню зі скінами й танцюють від захвату!',
                         sceneClueUa: 'Танці та сміх від подарунків — це чисте щастя!'
                     },
@@ -1642,7 +1663,7 @@
                         pronoun: 'I',
                         correctVerb: 'feel',
                         correctFeelingId: 'angry',
-                        distractorFeelingIds: ['fine', 'good', 'cold'],
+                        distractorFeelingIds: ['fine', 'happy', 'cold'],
                         situationUa: 'Wi-Fi вимкнувся за 1 секунду до твого рекорду! Хтось зараз дуже злиться!',
                         sceneClueUa: 'Коли інтернет зникає перед рекордом, накочує хвиля злості!'
                     },
@@ -1659,18 +1680,6 @@
                         sceneClueUa: 'Прощання з улюбленим івентом навіює сум.'
                     },
                     {
-                        key: 'cm_18',
-                        islandName: 'Pizza Lobby Island',
-                        islandIcon: '🍕',
-                        sceneEmojis: '💫 🤢 🛌',
-                        pronoun: 'You',
-                        correctVerb: 'feel',
-                        correctFeelingId: 'bad',
-                        distractorFeelingIds: ['good', 'happy', 'fine'],
-                        situationUa: 'Твій друг перекрутився на швидкісних американських гірках і тепер йому зовсім зле!',
-                        sceneClueUa: 'Коли нудить після каруселей, почуваєшся погано!'
-                    },
-                    {
                         key: 'cm_19',
                         islandName: 'Victory Stage Island',
                         islandIcon: '🏆',
@@ -1681,18 +1690,6 @@
                         distractorFeelingIds: ['angry', 'sad', 'hungry'],
                         situationUa: 'Лео слухає спокійну музику в лобі й показує команді жест «усе супер, я в нормі!» 👍',
                         sceneClueUa: 'Спокійний настрій і жест «усе ок» 👍 показують, що у героя все гаразд!'
-                    },
-                    {
-                        key: 'cm_20',
-                        islandName: 'Victory Stage Island',
-                        islandIcon: '🏆',
-                        sceneEmojis: '🌸 🌟 😊',
-                        pronoun: 'She',
-                        correctVerb: 'feels',
-                        correctFeelingId: 'good',
-                        distractorFeelingIds: ['bad', 'angry', 'cold'],
-                        situationUa: 'Міа виспалася, поснідала й із приємною усмішкою заходить на улюблений сервер!',
-                        sceneClueUa: 'Коли чудово відпочив і настрій гарний — почуваєшся добре!'
                     },
                     {
                         key: 'cm_21',
@@ -1714,7 +1711,7 @@
                         pronoun: 'We',
                         correctVerb: 'feel',
                         correctFeelingId: 'hungry',
-                        distractorFeelingIds: ['cold', 'tired', 'bad'],
+                        distractorFeelingIds: ['cold', 'tired', 'happy'],
                         situationUa: 'Ми з друзями побігали на арені й біжимо до кафетерію шукати піцу та бургери!',
                         sceneClueUa: 'Коли біжиш до кафетерію шукати піцу — ти голодний!'
                     }
@@ -1754,7 +1751,7 @@
                 return {
                     ...cloneObj(DEFAULT_STATE),
                     ...parsed,
-                    exploredOrbs: Array.isArray(parsed.exploredOrbs) ? parsed.exploredOrbs : [],
+                    exploredOrbs: Array.isArray(parsed.exploredOrbs) ? parsed.exploredOrbs.filter((id) => id !== 'good' && id !== 'bad') : [],
                     completedGames: Array.isArray(parsed.completedGames) ? parsed.completedGames : [],
                     unlockedBadges: Array.isArray(parsed.unlockedBadges) ? parsed.unlockedBadges : []
                 };
@@ -2160,50 +2157,75 @@
             speak(text);
         }
 
-        function renderVocabCards() {
-            const grid = document.getElementById('vocab-cards-grid');
-            if (!grid) return;
+        function buildFeelingCardHTML(item) {
+            const explored = appState.exploredOrbs.includes(item.id);
+            return `
+                <div
+                    onclick="exploreFeelingCard('${item.id}')"
+                    role="button"
+                    tabindex="0"
+                    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();exploreFeelingCard('${item.id}');}"
+                    class="mood-card blox-btn relative rounded-3xl overflow-hidden bg-white flex flex-col items-center text-center cursor-pointer select-none ${explored ? 'is-explored' : ''}"
+                    style="--c:${item.orbColor};--glow:${item.orbGlow};"
+                >
+                    <div class="mood-card-top w-full flex items-center justify-between px-3 pt-3">
+                        ${buildFeelingOrbHTML(item, 34)}
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${explored ? 'bg-emerald-500 text-white' : 'bg-white/80 text-slate-500'}">
+                            ${explored ? '✅ Активна' : 'Натисни'}
+                        </span>
+                    </div>
 
-            grid.innerHTML = GAME_DATA.vocabulary.map((item) => {
-                const explored = appState.exploredOrbs.includes(item.id);
-                return `
-                    <div
-                        onclick="exploreFeelingCard('${item.id}')"
-                        role="button"
-                        tabindex="0"
-                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();exploreFeelingCard('${item.id}');}"
-                        class="blox-btn relative rounded-3xl p-4 bg-[var(--surface)] border-4 ${explored ? 'border-emerald-400 bg-emerald-50/35' : 'border-indigo-200 hover:border-[var(--primary)]'} shadow-md hover:shadow-xl flex flex-col items-center text-center gap-2.5 cursor-pointer select-none"
-                    >
-                        <div class="w-full flex items-center justify-between">
-                            ${buildFeelingOrbHTML(item, 36)}
-                            <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${explored ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-500'}">
-                                ${explored ? '✅ Активна' : 'Натисни'}
-                            </span>
-                        </div>
+                    <div class="mood-card-stage">
+                        <img src="${item.img}" alt="${item.word}" class="mood-card-img" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');">
+                        <span class="hidden text-6xl">${item.emoji}</span>
+                    </div>
 
-                        <div class="w-28 h-28 rounded-2xl bg-slate-50 border-2 border-slate-100 p-1.5 flex items-center justify-center overflow-hidden">
-                            <img src="${item.img}" alt="${item.word}" class="w-full h-full object-contain drop-shadow" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');">
-                            <span class="hidden text-5xl">${item.emoji}</span>
-                        </div>
+                    <div class="px-3 pt-1">
+                        <div class="font-heading text-3xl font-bold tracking-wide" style="color:${item.orbColor};filter:brightness(0.72);">${item.word}</div>
+                        <div class="text-xs font-extrabold text-slate-500">${item.uaWord}</div>
+                    </div>
 
-                        <div>
-                            <div class="font-heading text-2xl font-bold text-[var(--ink)] tracking-wide">
-                                ${item.word}
-                            </div>
-                            <div class="text-xs font-extrabold text-slate-500">
-                                ${item.uaWord}
-                            </div>
-                        </div>
-
-                        <div class="w-full rounded-xl bg-indigo-50/80 border border-indigo-100 px-2.5 py-2 text-xs font-extrabold text-[var(--primary-dark)]">
+                    <div class="w-full px-3 pt-2.5 pb-3 mt-auto space-y-2">
+                        <div class="rounded-xl px-2.5 py-2 text-xs font-extrabold text-[var(--ink)]" style="background:${item.orbColor}22;border:1px solid ${item.orbColor}55;">
                             ${item.heroSentence}
                         </div>
-
-                        <div class="mt-auto inline-flex items-center gap-1.5 text-xs font-extrabold text-[var(--secondary-dark)]">
+                        <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[var(--secondary-dark)]">
                             <i class="fa-solid fa-volume-high"></i>
                             <span>Слухати</span>
                         </div>
                     </div>
+                </div>
+            `;
+        }
+
+        function renderVocabCards() {
+            const grid = document.getElementById('vocab-cards-grid');
+            if (!grid) return;
+
+            grid.innerHTML = GAME_DATA.groups.map((g) => {
+                const items = g.feelingIds.map((id) => getFeelingById(id));
+                const done = items.filter((it) => appState.exploredOrbs.includes(it.id)).length;
+                const isGood = g.id === 'feel_good';
+                return `
+                    <section class="group-panel rounded-[2rem] p-4 sm:p-5" style="background:${g.soft};border:4px solid ${g.border};">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="${isGood ? '' : 'md:col-span-3'} group-banner rounded-3xl p-4 sm:p-5 text-white flex ${isGood ? 'flex-col justify-between' : 'flex-col sm:flex-row sm:items-center sm:justify-between'} gap-3" style="background:${g.gradient};">
+                                <div class="flex items-center gap-3">
+                                    <span class="group-emoji">${g.emoji}</span>
+                                    <div>
+                                        <div class="font-heading text-3xl sm:text-4xl font-bold leading-none drop-shadow">${g.title}</div>
+                                        <div class="text-sm font-extrabold opacity-95 mt-1">${g.ua}</div>
+                                    </div>
+                                </div>
+                                <div class="text-xs sm:text-sm font-bold ${isGood ? '' : 'sm:text-right'} space-y-1">
+                                    <div class="opacity-95">${g.hintUa}</div>
+                                    <div class="inline-block rounded-full bg-white/25 px-3 py-1 font-extrabold">${g.example}</div>
+                                    <div class="font-extrabold">Сфер активовано: ${done} / ${items.length}</div>
+                                </div>
+                            </div>
+                            ${items.map(buildFeelingCardHTML).join('')}
+                        </div>
+                    </section>
                 `;
             }).join('');
 
@@ -3515,7 +3537,7 @@
                 dateDisp.textContent = now.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
             }
             if (gemsBox) {
-                const gemFeelings = ['happy', 'fine', 'good', 'hungry', 'cold', 'tired'].map((id) => getFeelingById(id));
+                const gemFeelings = ['happy', 'fine', 'sad', 'hungry', 'cold', 'tired'].map((id) => getFeelingById(id));
                 gemsBox.innerHTML = gemFeelings.map((f) => `
                     <span class="mood-cert-orb-dot" style="background:${f.orbColor};" title="${f.word}">${f.emoji}</span>
                 `).join('');
