@@ -39,6 +39,8 @@
     "the_world_inside_out_interactive_board.html": { title: "The World Inside Out: Countries", grammar: "World Countries & Facts • A0–A1" },
     "jobs_articles_a_an.html": { title: "Jobopolis: Jobs & Articles (A / An)", grammar: "Jobs & Articles a/an • Starter A0" },
     "feelings_feel_feels.html": { title: "BloxMood HQ: Feelings (Feel / Feels)", grammar: "Feelings & I/We/They feel, He/She feels • Beginner" },
+    "hangman_a0_words.html": { title: "Hangman A0", grammar: "Spelling & Vocabulary (Pre A1 Starters) • A0" },
+    "animal_guesser_simple.html": { title: "Animal Guesser Junior", grammar: "Animals Vocabulary • A0" },
     "christmas_words.html": { title: "Winter Storybook: Christmas (Am / Is / Are)", grammar: "Christmas Words & am/is/are" }
   };
 

@@ -90,6 +90,7 @@
     </section>
 </div>
 
+<script src="session-sync.js"></script>
 <script>
 /* Animals: name, image, class, diet, habitats, regions, size (1 Tiny ... 5 Huge) */
 const ALL = ['Europe', 'Asia', 'Africa', 'North America', 'South America', 'Australia'];
@@ -155,6 +156,7 @@ function startGame() {
     targets = shuffle(ANIMALS).slice(0, total); idx = 0; score = 0;
     $('score').textContent = 0;
     $('start').classList.add('hidden'); $('end').classList.add('hidden'); $('game').classList.remove('hidden');
+    window.__ESL_TRACKER__?.startRound({ gameId: 'animal_guesser', gameName: 'Animal Guesser Junior', totalQuestions: total });
     startRound();
 }
 
@@ -197,7 +199,17 @@ function submitGuess(e) {
 }
 
 function finishRound(won) {
-    done = true; $('guess').disabled = true; $('giveUp').classList.add('hidden');
+    done = true;
+    window.__ESL_TRACKER__?.recordAttempt({
+        gameId: 'animal_guesser', gameName: 'Animal Guesser Junior', totalQuestions: total,
+        questionKey: 'animal_' + idx + '_' + secret.name,
+        question: 'Guess the secret animal (' + SIZES[secret.size] + ' ' + secret.cls + ')',
+        studentAnswer: won ? secret.name : [...tried].join(', '),
+        correctAnswer: secret.name,
+        explanation: won ? '' : 'Тварину не вгадано: ' + secret.name,
+        isCorrect: won
+    });
+    $('guess').disabled = true; $('giveUp').classList.add('hidden');
     $('resultImg').src = secret.img; $('resultImg').alt = secret.name;
     $('resultText').textContent = won ? `Yes! It is a ${secret.name}! (${tries} ${tries === 1 ? 'try' : 'tries'})` : `The secret animal is a ${secret.name}.`;
     $('nextBtn').innerHTML = (idx === total - 1 ? 'See results' : 'Next') + ' <i class="fa-solid fa-arrow-right"></i>';
@@ -208,6 +220,7 @@ function next() { if (idx === total - 1) return finish(); idx++; startRound(); }
 
 function finish() {
     $('game').classList.add('hidden'); $('end').classList.remove('hidden');
+    window.__ESL_TRACKER__?.endRound({ gameId: 'animal_guesser', gameName: 'Animal Guesser Junior', scoreFirstTry: score, totalQuestions: total });
     $('finalScore').textContent = score; $('finalTotal').textContent = total;
     const r = score / total;
     const [emoji, msg] = r >= .85 ? ['🏆', 'Amazing! You know your animals.'] : r >= .6 ? ['🌟', 'Great job! Try again for a perfect score.'] : r >= .3 ? ['🐾', 'Good start. Play one more time.'] : ['🐣', 'Keep going. Every round teaches you new words.'];
