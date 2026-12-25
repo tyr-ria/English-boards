@@ -88,6 +88,7 @@
     </section>
 </div>
 
+<script src="session-sync.js"></script>
 <script>
 /* Words from the Cambridge English Pre A1 Starters (YLE) word list, which is the official A0 level vocabulary. */
 const WORDS = {
@@ -119,6 +120,7 @@ function startGame() {
     targets = shuffle(POOL).slice(0, total); idx = 0; score = 0;
     $('score').textContent = 0;
     $('start').classList.add('hidden'); $('end').classList.add('hidden'); $('game').classList.remove('hidden');
+    window.__ESL_TRACKER__?.startRound({ gameId: 'hangman', gameName: 'Hangman A0', totalQuestions: total });
     startRound();
 }
 
@@ -156,6 +158,15 @@ function guess(l) {
 
 function finishRound(won) {
     done = true;
+    window.__ESL_TRACKER__?.recordAttempt({
+        gameId: 'hangman', gameName: 'Hangman A0', totalQuestions: total,
+        questionKey: 'word_' + idx + '_' + cur.word,
+        question: 'Hangman (' + cur.hint + '): ' + cur.word.replace(/./g, '_'),
+        studentAnswer: won ? cur.word : [...guessed].join(', '),
+        correctAnswer: cur.word,
+        explanation: won ? '' : 'Слово не відгадано: ' + cur.word,
+        isCorrect: won
+    });
     document.querySelectorAll('.key').forEach(k => k.disabled = true);
     if (won) { score++; $('score').textContent = score; } else renderWord(true);
     $('resultText').textContent = won ? `Yes! The word is "${cur.word}"!` : `The word was "${cur.word}".`;
@@ -167,6 +178,7 @@ function next() { if (idx === total - 1) return finish(); idx++; startRound(); }
 
 function finish() {
     $('game').classList.add('hidden'); $('end').classList.remove('hidden');
+    window.__ESL_TRACKER__?.endRound({ gameId: 'hangman', gameName: 'Hangman A0', scoreFirstTry: score, totalQuestions: total });
     $('finalScore').textContent = score; $('finalTotal').textContent = total;
     const r = score / total;
     const [emoji, msg] = r >= .85 ? ['🏆', 'Amazing! Your spelling is great.'] : r >= .6 ? ['🌟', 'Great job! Try again for a perfect score.'] : r >= .3 ? ['🔤', 'Good start. Play one more time.'] : ['🐣', 'Keep going. Every word helps you learn.'];
