@@ -2545,6 +2545,7 @@
             <button type="button" class="btn ${earned ? 'btn-outline' : 'btn-primary'}" onclick="startGame('${g.id}')">
               ${earned ? '↺ Play Again (10 new)' : 'Play (10 tasks) →'}
             </button>
+            ${g.id === 'colour' ? `<button type="button" class="btn btn-soft" onclick="startFreeColour()">🖌️ Free colouring (no points)</button>` : ''}
           </div>
         `;
       }).join("");
@@ -2611,6 +2612,7 @@
 
       document.getElementById("games-menu-view").classList.add("hidden");
       document.getElementById("game-stage-view").classList.remove("hidden");
+      setFreeStageUi(false);
       document.getElementById("stage-icon").textContent = meta.icon;
       document.getElementById("stage-title").textContent = meta.title;
       document.getElementById("stage-inst-en").textContent = meta.instEn;
@@ -2624,7 +2626,10 @@
 
     function exitGameStage() {
       clearMemoryTimers();
-      window.__ESL_TRACKER__?.flushIncompleteRound("Перервано (вихід у меню)");
+      if (!(activeGame && activeGame.free)) {
+        window.__ESL_TRACKER__?.flushIncompleteRound("Перервано (вихід у меню)");
+      }
+      setFreeStageUi(false);
       activeGame = null;
       document.getElementById("game-stage-view").classList.add("hidden");
       document.getElementById("games-menu-view").classList.remove("hidden");
@@ -3190,6 +3195,7 @@
 
     function selectSceneItem(itemKey) {
       if (!activeGame || activeGame.solvedCurrent) return;
+      if (activeGame.free) { paintFreeItem(itemKey); return; }
       activeGame.selectedItem = itemKey;
       renderColourQ(activeGame.questions[activeGame.index]);
       tryCheckColourAnswer();
@@ -3198,8 +3204,84 @@
     function selectSceneColour(colourKey) {
       if (!activeGame || activeGame.solvedCurrent) return;
       activeGame.selectedColour = colourKey;
+      if (activeGame.free) {
+        if (activeGame.selectedItem) activeGame.sceneColours[activeGame.selectedItem] = colourKey;
+        renderFreeColour();
+        return;
+      }
       renderColourQ(activeGame.questions[activeGame.index]);
       tryCheckColourAnswer();
+    }
+
+    /* Free colouring: no sentences, no score, no badge, nothing sent to the tracker */
+    function setFreeStageUi(on) {
+      const stats = document.querySelector("#game-stage-view .stage-stats");
+      const track = document.querySelector("#game-stage-view .progress-track");
+      stats.querySelectorAll(".stat-pill").forEach(el => el.classList.toggle("hidden", on));
+      track.classList.toggle("hidden", on);
+    }
+
+    function startFreeColour() {
+      clearMemoryTimers();
+      const meta = GAME_DATA.games.find(g => g.id === "colour");
+      activeGame = {
+        id: "colour",
+        free: true,
+        meta,
+        questions: [],
+        index: 0,
+        scoreFirstTry: 0,
+        solvedCurrent: false,
+        sceneColours: {},
+        selectedItem: null,
+        selectedColour: null
+      };
+      document.getElementById("games-menu-view").classList.add("hidden");
+      document.getElementById("game-stage-view").classList.remove("hidden");
+      setFreeStageUi(true);
+      document.getElementById("stage-icon").textContent = "🖌️";
+      document.getElementById("stage-title").textContent = "Free colouring";
+      document.getElementById("stage-badge-status").textContent = "Без балів і без бейджа, просто малюй";
+      document.getElementById("stage-inst-en").textContent = "Pick a colour, then click anything in the room to paint it. Or click an object first, then pick a colour.";
+      document.getElementById("stage-inst-ua").textContent = "Обери колір і клікай на предмети, щоб їх розфарбувати. Можна й навпаки: спочатку предмет, потім колір. Кольори можна змінювати скільки хочеш.";
+      hideFeedback();
+      renderFreeColour();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function paintFreeItem(itemKey) {
+      activeGame.selectedItem = itemKey;
+      if (activeGame.selectedColour) activeGame.sceneColours[itemKey] = activeGame.selectedColour;
+      const obj = GAME_DATA.sceneObjects[itemKey];
+      if (obj && activeGame.selectedColour) speakText(`The ${obj.name} ${obj.verb} ${activeGame.selectedColour}.`);
+      renderFreeColour();
+    }
+
+    function resetFreeColour() {
+      activeGame.sceneColours = {};
+      activeGame.selectedItem = null;
+      renderFreeColour();
+    }
+
+    function renderFreeColour() {
+      const itemLabel = activeGame.selectedItem ? GAME_DATA.sceneObjects[activeGame.selectedItem].name : "not chosen yet";
+      const colourLabel = activeGame.selectedColour || "not chosen yet";
+      document.getElementById("game-play-area").innerHTML = `
+        <div class="scene-selection-status">
+          <span class="pill pill-is">Item: ${escapeHtml(itemLabel)}</span>
+          <span class="pill pill-gold">Colour: ${escapeHtml(colourLabel)}</span>
+          <button type="button" class="btn btn-soft" onclick="resetFreeColour()">↺ Clear all colours</button>
+        </div>
+        <div class="scene-svg-wrap" id="scene-svg-wrap">${buildSceneSvg()}</div>
+        <div class="colour-palette">
+          ${GAME_DATA.colours.map(c => `
+            <button type="button" class="colour-btn ${activeGame.selectedColour === c.id ? 'selected' : ''}" onclick="selectSceneColour('${c.id}')">
+              <span class="colour-swatch" style="background:${c.hex};"></span>
+              <span>${escapeHtml(c.label)}</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
     }
 
     function tryCheckColourAnswer() {
