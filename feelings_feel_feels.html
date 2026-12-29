@@ -743,10 +743,10 @@
                         </div>
                         <div>
                             <div class="font-heading font-bold text-base text-[var(--ink)]">
-                                He (Лео) &bull; She (Міа)
+                                He (Лео) &bull; She (Міа) &bull; It (котик)
                             </div>
                             <p class="text-xs sm:text-sm font-bold text-slate-600">
-                                Один герой ➔ додаємо супер-кубик <strong>-s</strong>! <em>He feels fine. She feels cold.</em>
+                                Один герой ➔ додаємо супер-кубик <strong>-s</strong>! <em>He feels fine. She feels cold. It feels happy.</em>
                             </p>
                         </div>
                     </div>
@@ -1149,10 +1149,25 @@
                     badge: '👧 She (Вона — Міа)',
                     avatarText: 'Дівчина Міа (одна героїня)',
                     ruleUa: 'Зі словом She (вона — одна дівчина) додаємо супер-кубик -s: feels!'
+                },
+                {
+                    id: 'It',
+                    label: 'It',
+                    verb: 'feels',
+                    ua: 'Воно (котик)',
+                    badge: '🐱 It (Воно — котик)',
+                    avatarText: 'Котик із дзвіночком (один герой)',
+                    ruleUa: 'Зі словом It (воно — котик, одна істота) додаємо супер-кубик -s: feels!'
                 }
             ],
 
             /* Feel good / Feel bad are GROUP names, not separate feelings */
+            /* Cat mascot: the picture is a smiling cat, so it only feels happy or fine */
+            cat: {
+                img: 'Feelings/Cat_Good_Fine_Happy.png',
+                feelingIds: ['happy', 'fine']
+            },
+
             groups: [
                 {
                     id: 'feel_good',
@@ -1385,7 +1400,7 @@
                     badgeId: 'switch_master',
                     accent: 'from-indigo-500 to-violet-600',
                     border: 'border-indigo-400',
-                    descUa: 'Обирай правильну форму дієслова для I, You, We, They, He, She!'
+                    descUa: 'Обирай правильну форму дієслова для I, You, We, They, He, She, It!'
                 },
                 {
                     id: 'sentence_blocks',
@@ -1473,7 +1488,9 @@
                     { key: 'ps_19', pronoun: 'He', feelingId: 'angry', correctVerb: 'feels' },
                     { key: 'ps_20', pronoun: 'He', feelingId: 'tired', correctVerb: 'feels' },
                     { key: 'ps_21', pronoun: 'She', feelingId: 'hungry', correctVerb: 'feels' },
-                    { key: 'ps_24', pronoun: 'She', feelingId: 'hot', correctVerb: 'feels' }
+                    { key: 'ps_24', pronoun: 'She', feelingId: 'hot', correctVerb: 'feels' },
+                    { key: 'ps_25', pronoun: 'It', feelingId: 'happy', correctVerb: 'feels' },
+                    { key: 'ps_26', pronoun: 'It', feelingId: 'fine', correctVerb: 'feels' }
                 ],
 
                 /* --- GAME 4: 20 CLICK-TO-PLACE SENTENCE BUILDER ITEMS --- */
@@ -1495,6 +1512,8 @@
                     { key: 'sb_17', subjectPronoun: 'She', feelingId: 'cold', uaPrompt: 'Їй (Мії) зараз холодно.', targetWords: ['She', 'feels', 'cold'], distractors: ['feel', 'hot'] },
                     { key: 'sb_18', subjectPronoun: 'She', feelingId: 'hot', uaPrompt: 'Їй (Мії) зараз спекотно.', targetWords: ['She', 'feels', 'hot'], distractors: ['feel', 'cold'] },
                     { key: 'sb_19', subjectPronoun: 'She', feelingId: 'hungry', uaPrompt: 'Вона (Міа) голодна.', targetWords: ['She', 'feels', 'hungry'], distractors: ['feel', 'tired'] },
+                    { key: 'sb_21', subjectPronoun: 'It', feelingId: 'happy', uaPrompt: 'Котик почувається щасливим.', targetWords: ['It', 'feels', 'happy'], distractors: ['feel', 'sad'] },
+                    { key: 'sb_22', subjectPronoun: 'It', feelingId: 'fine', uaPrompt: 'Котик почувається чудово (ок).', targetWords: ['It', 'feels', 'fine'], distractors: ['feel', 'angry'] },
                 ],
 
                 /* --- GAME 5: 22 THEMATIC CORE MEMORY ISLANDS CONSOLE MISSIONS --- */
@@ -1714,6 +1733,18 @@
                         distractorFeelingIds: ['cold', 'tired', 'happy'],
                         situationUa: 'Ми з друзями побігали на арені й біжимо до кафетерію шукати піцу та бургери!',
                         sceneClueUa: 'Коли біжиш до кафетерію шукати піцу — ти голодний!'
+                    },
+                    {
+                        key: 'cm_23',
+                        islandName: 'Pizza Lobby Island',
+                        islandIcon: '🍕',
+                        sceneEmojis: '🐱 🐟 💛',
+                        pronoun: 'It',
+                        correctVerb: 'feels',
+                        correctFeelingId: 'happy',
+                        distractorFeelingIds: ['sad', 'angry', 'cold'],
+                        situationUa: 'Сервер Adopt & Care: котик із дзвіночком отримав смачну рибку й муркоче біля тебе!',
+                        sceneClueUa: 'Коли котик муркоче й усміхається, він щасливий!'
                     }
                 ]
             }
@@ -1996,6 +2027,10 @@
             return GAME_DATA.vocabulary.find((v) => v.id === id) || GAME_DATA.vocabulary[0];
         }
 
+        function getAvatarImg(pronounId, feeling) {
+            return pronounId === 'It' ? GAME_DATA.cat.img : feeling.img;
+        }
+
         function getPronounMeta(id) {
             return GAME_DATA.pronouns.find((p) => p.id === id) || GAME_DATA.pronouns[0];
         }
@@ -2074,9 +2109,6 @@
 
         function buildGrammarRuleExplanation(pronounId, clickedVerb) {
             const p = getPronounMeta(pronounId);
-            if (clickedVerb === 'feeling') {
-                return 'Форма з закінченням -ing (feeling) сама по собі після підмета не працює! Подумай: потрібне звичайне слово стану (з кубиком -s чи без нього?).';
-            }
             if (p.verb === 'feels') {
                 return `Зверни увагу на підмет ${p.id} (${p.ua} — один герой)! У теперішньому часі після ${p.id} до дієслова обов'язково приєднується супер-кубик -s!`;
             }
@@ -2289,7 +2321,7 @@
             const uaEl = document.getElementById('console-sentence-ua');
 
             if (imgEl) {
-                imgEl.src = fMeta.img;
+                imgEl.src = getAvatarImg(pMeta.id, fMeta);
                 imgEl.alt = fMeta.word;
             }
             if (enEl) {
@@ -2833,14 +2865,14 @@
             const q = st.questions[st.index];
             const pMeta = getPronounMeta(q.pronoun);
             const fMeta = getFeelingById(q.feelingId);
-            const verbChoices = shuffleArray(['feel', 'feels', 'feeling']);
+            const verbChoices = shuffleArray(['feel', 'feels']);
 
             const mount = document.getElementById('game-mount');
             mount.innerHTML = `
                 <div class="space-y-6">
                     <div class="max-w-2xl mx-auto rounded-3xl bg-indigo-50/75 border-4 border-indigo-200 p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
                         <div class="w-32 h-32 rounded-3xl bg-white border-4 border-[var(--primary)] p-2 flex items-center justify-center shadow shrink-0">
-                            <img src="${fMeta.img}" alt="${fMeta.word}" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');">
+                            <img src="${getAvatarImg(q.pronoun || q.subjectPronoun, fMeta)}" alt="${fMeta.word}" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');">
                             <span class="hidden text-5xl">${fMeta.emoji}</span>
                         </div>
 
@@ -2859,7 +2891,7 @@
                         </div>
                     </div>
 
-                    <div id="switch-options" class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto">
+                    <div id="switch-options" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto">
                         ${verbChoices.map((verb) => `
                             <button
                                 type="button"
@@ -2950,7 +2982,7 @@
                 <div class="space-y-6">
                     <div class="max-w-2xl mx-auto rounded-3xl bg-emerald-50 border-4 border-emerald-300 p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
                         <div class="w-28 h-28 rounded-2xl bg-white border-2 border-emerald-400 p-1.5 flex items-center justify-center shrink-0">
-                            <img src="${fMeta.img}" alt="${fMeta.word}" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');">
+                            <img src="${getAvatarImg(q.pronoun || q.subjectPronoun, fMeta)}" alt="${fMeta.word}" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');">
                             <span class="hidden text-5xl">${fMeta.emoji}</span>
                         </div>
                         <div class="text-center sm:text-left space-y-1">
@@ -3120,7 +3152,7 @@
             const st = activeRoundState;
             const q = st.questions[st.index];
             const pMeta = getPronounMeta(q.pronoun);
-            const verbChoices = shuffleArray(['feel', 'feels', 'feeling']);
+            const verbChoices = shuffleArray(['feel', 'feels']);
             const orbIds = shuffleArray([q.correctFeelingId, ...q.distractorFeelingIds]);
             const orbOptions = orbIds.map((id) => getFeelingById(id));
 
@@ -3203,7 +3235,7 @@
                             <div class="font-heading font-bold text-base sm:text-lg text-[var(--primary-dark)]">
                                 ⚡ Крок 1: Перемикач дієслова для «${q.pronoun}»
                             </div>
-                            <div id="core-verb-buttons" class="grid grid-cols-3 gap-2.5">
+                            <div id="core-verb-buttons" class="grid grid-cols-2 gap-2.5">
                                 <!-- Populated by drawCoreConsoleControls() -->
                             </div>
                         </div>
@@ -3353,7 +3385,7 @@
             const holo = document.getElementById('hologram-visual-slot');
             if (holo) {
                 holo.innerHTML = `
-                    <img src="${targetFeeling.img}" alt="${targetFeeling.word}" class="w-full h-full object-contain animate-orb-launch" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');">
+                    <img src="${getAvatarImg(q.pronoun, targetFeeling)}" alt="${targetFeeling.word}" class="w-full h-full object-contain animate-orb-launch" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');">
                     <span class="hidden text-5xl">${targetFeeling.emoji}</span>
                 `;
             }
