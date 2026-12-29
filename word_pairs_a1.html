@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Pairs A1 - English Fun</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Nunito', sans-serif; background: #faf6ee; color: #3f362c; }
+        .font-heading { font-family: 'Fredoka', sans-serif; }
+        .card { background: #a0d78f; border: 3px solid #86c274; border-radius: 1rem; min-height: 4.2rem;
+                font-family: 'Fredoka', sans-serif; font-size: 1.35rem; font-weight: 600; text-transform: uppercase; letter-spacing: .02em;
+                color: #1f2a1a; box-shadow: 0 3px 0 #86c274; transition: transform .12s, background .12s, opacity .25s; }
+        .card:active { transform: translateY(2px); box-shadow: none; }
+        .card.sel { background: #ffe08a; border-color: #e2a73b; box-shadow: 0 3px 0 #e2a73b; transform: scale(1.05); }
+        .card.hint { outline: 4px solid #0d9488; }
+        .card.gone { opacity: 0; pointer-events: none; transform: scale(.7); }
+        .card.bad { animation: shake .35s; background: #f5b5ac; border-color: #e07d70; box-shadow: 0 3px 0 #e07d70; }
+        @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+        .done-item { animation: pop .3s; }
+        @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body class="min-h-screen">
+<div class="max-w-xl mx-auto px-3 py-5">
+
+    <header class="flex items-center justify-between mb-4">
+        <a href="index.html" class="text-sm font-bold text-teal-700 hover:text-teal-900"><i class="fa-solid fa-arrow-left"></i> Back to hub</a>
+        <div class="font-heading text-lg text-amber-600"><i class="fa-solid fa-star"></i> <span id="score">0</span></div>
+    </header>
+
+    <section id="start" class="bg-white rounded-3xl shadow-md border-2 border-amber-200 p-6 sm:p-8 text-center">
+        <div class="text-6xl mb-2">⛄☀️</div>
+        <h1 class="font-heading text-4xl font-bold text-teal-700">Word Pairs</h1>
+        <p class="mt-3 text-slate-600">Two small words make one new word. Tap two cards to join them: <b>snow</b> + <b>man</b> = <b>snowman</b>. Find all 6 pairs.</p>
+        <p class="mt-2 text-sm text-slate-500">In every round each card has only one partner, so there is one right answer.</p>
+        <button id="startBtn" class="mt-6 px-8 py-3 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-heading text-2xl shadow">Play <i class="fa-solid fa-play"></i></button>
+    </section>
+
+    <section id="game" class="hidden">
+        <div class="flex items-center justify-between mb-3 text-sm font-bold text-slate-600">
+            <div>Round <span id="roundNo">1</span></div>
+            <div>Found <span id="found">0</span>/6</div>
+            <button id="hintBtn" class="px-3 py-1 rounded-lg bg-white border-2 border-teal-300 text-teal-700"><i class="fa-regular fa-lightbulb"></i> Hint</button>
+        </div>
+        <div id="board" class="grid grid-cols-3 gap-3"></div>
+        <div id="msg" class="h-7 mt-3 text-center font-bold text-rose-600"></div>
+        <div id="doneList" class="mt-2 grid grid-cols-2 gap-2"></div>
+        <div id="result" class="hidden mt-5 text-center bg-white rounded-3xl border-2 border-amber-200 p-5">
+            <div class="text-4xl">🎉</div>
+            <p id="resultText" class="font-heading text-xl text-teal-700 mt-1"></p>
+            <button id="nextBtn" class="mt-3 px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-heading text-lg shadow">New round <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+    </section>
+</div>
+
+<script src="session-sync.js"></script>
+<script>
+/* [first, second, ukrainian, emoji, usedInGame]. Only simple A0-A1 parts.
+   Entries with play=0 are never shown as a pair, but they are real compounds:
+   the round builder uses them to make sure no card can fit two partners. */
+const COMPOUNDS = [
+    ['snow','man','сніговик','⛄',1], ['sun','flower','соняшник','🌻',1], ['sun','light','сонячне світло','🌞',1],
+    ['moon','light','місячне світло','🌙',1], ['rain','bow','веселка','🌈',1], ['rain','coat','дощовик','🧥',1],
+    ['butter','fly','метелик','🦋',1], ['foot','ball','футбол','⚽',1], ['basket','ball','баскетбол','🏀',1],
+    ['base','ball','бейсбол','⚾',1], ['tooth','brush','зубна щітка','🪥',1], ['bed','room','спальня','🛏️',1],
+    ['bath','room','ванна кімната','🛁',1], ['class','room','клас','🏫',1], ['door','bell','дверний дзвінок','🔔',1],
+    ['pan','cake','млинець','🥞',1], ['cup','cake','кекс','🧁',1], ['star','fish','морська зірка','⭐',1],
+    ['gold','fish','золота рибка','🐠',1], ['cat','fish','сом','🐟',1], ['post','man','листоноша','📮',1],
+    ['fire','man','пожежник','🚒',1], ['home','work','домашнє завдання','📚',1], ['hand','bag','сумка','👜',1],
+    ['tea','pot','чайник','🫖',1], ['key','board','клавіатура','⌨️',1], ['black','board','дошка','🧑‍🏫',1],
+    ['pop','corn','попкорн','🍿',1], ['snow','ball','сніжок','❄️',1], ['bed','time','час спати','😴',1],
+    ['water','melon','кавун','🍉',1], ['pine','apple','ананас','🍍',1], ['straw','berry','полуниця','🍓',1],
+    ['blue','berry','чорниця','🫐',1], ['cow','boy','ковбой','🤠',1], ['air','plane','літак','✈️',1],
+    ['birth','day','день народження','🎂',1], ['sun','day','неділя','📅',1], ['sun','set','захід сонця','🌅',1],
+    ['sun','rise','схід сонця','🌄',1], ['hair','brush','щітка для волосся','💇',1], ['book','shop','книгарня','📖',1],
+    ['play','ground','майданчик','🛝',1], ['sea','side','узбережжя','🏖️',1], ['milk','shake','молочний коктейль','🥤',1],
+    ['tooth','paste','зубна паста','🦷',1], ['ear','ring','сережка','💎',1], ['egg','cup','підставка для яйця','🥚',1],
+    ['lady','bug','сонечко','🐞',1], ['fire','fly','світлячок','✨',1], ['dragon','fly','бабка','🪰',1],
+    ['rain','drop','крапля дощу','💧',1], ['snow','flake','сніжинка','❄️',1], ['bed','side','біля ліжка','🛏️',0],
+    /* extra real compounds, used only to block ambiguous rounds */
+    ['day','light','денне світло','',0], ['sun','shine','сонячне сяйво','',0], ['sun','burn','сонячний опік','',0],
+    ['moon','shine','','',0], ['butter','cup','','',0], ['cup','board','','',0], ['star','light','','',0],
+    ['fire','light','','',0], ['fire','place','','',0], ['fire','work','','',0], ['book','case','','',0],
+    ['book','mark','','',0], ['hand','ball','','',0], ['hand','book','','',0], ['hand','brush','','',0],
+    ['foot','bridge','','',0], ['foot','print','','',0], ['snow','storm','','',0], ['rain','storm','','',0],
+    ['rain','fall','','',0], ['snow','fall','','',0], ['water','fall','','',0], ['water','color','','',0],
+    ['sea','food','','',0], ['sea','shell','','',0], ['bed','bug','','',0], ['bath','time','','',0],
+    ['play','time','','',0], ['play','room','','',0], ['class','mate','','',0], ['home','room','','',0],
+    ['air','port','','',0], ['air','line','','',0], ['star','ship','','',0], ['moon','walk','','',0],
+    ['sun','glasses','','',0], ['day','time','','',0], ['day','break','','',0], ['light','house','','',0],
+    ['key','hole','','',0], ['pan','pot','','',0], ['tea','cup','','',0], ['tea','time','','',0],
+    ['tea','spoon','','',0], ['milk','man','','',0], ['super','man','','',0], ['post','card','','',0],
+    ['post','box','','',0], ['door','man','','',0], ['door','bell','','',0], ['cow','bell','','',0],
+    ['blue','bell','','',0], ['blue','bird','','',0], ['black','bird','','',0], ['black','berry','','',0],
+    ['straw','hat','','',0], ['pine','tree','','',0], ['gold','mine','','',0], ['pop','star','','',0],
+    ['hair','cut','','',0], ['hair','band','','',0], ['tooth','pick','','',0], ['ear','phone','','',0],
+    ['egg','shell','','',0], ['egg','plant','','',0], ['fire','fighter','','',0], ['fire','ball','','',0],
+    ['snow','board','','',0], ['skate','board','','',0], ['key','ring','','',0], ['sand','box','','',0],
+    ['birth','mark','','',0], ['water','proof','','',0], ['rain','proof','','',0], ['sun','proof','','',0],
+    ['bird','house','','',0], ['dog','house','','',0], ['tree','house','','',0], ['book','worm','','',0],
+    ['cat','walk','','',0], ['butter','milk','','',0], ['cup','cake','','',0], ['foot','man','','',0],
+    ['hand','shake','','',0], ['bed','sheet','','',0], ['dragon','boat','','',0], ['fire','boat','','',0],
+];
+const PLAY = COMPOUNDS.filter(c => c[4]);
+const KNOWN = new Set(COMPOUNDS.map(c => c[0] + c[1]));
+const TRACKER_ID = 'wordpairs';
+
+const $ = (id) => document.getElementById(id);
+let round = 0, score = 0, pairs = [], cards = [], sel = null, matched = 0, mistakes = 0, pairMistakes = {}, hinted = false;
+
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* A round is safe when all 12 words are different and the only compounds
+   that can be made from them (in either order) are the 6 intended ones. */
+function roundIsSafe(set) {
+    const words = set.flatMap(c => [c[0], c[1]]);
+    if (new Set(words).size !== 12) return false;
+    const intended = new Set(set.map(c => c[0] + c[1]));
+    for (const a of words) for (const b of words) {
+        if (a !== b && KNOWN.has(a + b) && !intended.has(a + b)) return false;
+    }
+    return true;
+}
+function buildRound() {
+    for (let tries = 0; tries < 5000; tries++) {
+        const pick = shuffle(PLAY).slice(0, 6);
+        if (roundIsSafe(pick)) return pick;
+    }
+    return null;
+}
+
+function newRound() {
+    pairs = buildRound();
+    if (!pairs) { $('msg').textContent = 'Could not build a round, reload the page.'; return; }
+    round++; matched = 0; mistakes = 0; sel = null; hinted = false; pairMistakes = {};
+    cards = shuffle(pairs.flatMap((c, i) => [{ w: c[0], p: i }, { w: c[1], p: i }]));
+    $('roundNo').textContent = round; $('found').textContent = 0;
+    $('doneList').innerHTML = ''; $('result').classList.add('hidden'); $('msg').textContent = '';
+    $('board').innerHTML = cards.map((c, i) => `<button class="card" data-i="${i}">${c.w}</button>`).join('');
+}
+
+function flash(btn, cls) { btn.classList.remove(cls); void btn.offsetWidth; btn.classList.add(cls); }
+
+function pick(btn) {
+    if (btn.classList.contains('gone')) return;
+    document.querySelectorAll('.card.hint').forEach(b => b.classList.remove('hint'));
+    if (!sel) { sel = btn; btn.classList.add('sel'); return; }
+    if (sel === btn) { btn.classList.remove('sel'); sel = null; return; }
+    const a = cards[+sel.dataset.i], b = cards[+btn.dataset.i];
+    const first = sel; sel = null; first.classList.remove('sel');
+    if (a.p === b.p) return pairFound(first, btn, a.p);
+    mistakes++;
+    [first, btn].forEach(x => { flash(x, 'bad'); setTimeout(() => x.classList.remove('bad'), 450); });
+    $('msg').textContent = 'These two do not go together. Try another pair.';
+    setTimeout(() => { $('msg').textContent = ''; }, 1400);
+    for (const c of [a, b]) pairMistakes[c.p] = (pairMistakes[c.p] || 0) + 1;
+}
+
+function pairFound(x, y, p) {
+    const c = pairs[p];
+    x.classList.add('gone'); y.classList.add('gone');
+    matched++; $('found').textContent = matched;
+    const firstTry = !pairMistakes[p] && !hinted;
+    $('doneList').insertAdjacentHTML('beforeend',
+        `<div class="done-item bg-white rounded-2xl border-2 border-green-300 px-3 py-2"><div class="font-heading text-lg text-teal-700">${c[3]} ${c[0]}<span class="text-slate-400">+</span>${c[1]}</div><div class="text-sm text-slate-500"><b>${c[0] + c[1]}</b> = ${c[2]}</div></div>`);
+    window.__ESL_TRACKER__?.recordAttempt({
+        gameId: TRACKER_ID, gameName: 'Word Pairs A1', totalQuestions: 6,
+        questionKey: 'wordpairs_' + c[0] + c[1], question: c[0] + ' + ___ (' + c[2] + ')',
+        studentAnswer: c[0] + ' + ' + c[1], correctAnswer: c[0] + c[1],
+        explanation: firstTry ? '' : 'Було помилкове з\'єднання перед правильним',
+        isCorrect: firstTry
+    });
+    pairs[p].ok = firstTry;
+    if (matched === 6) finishRound();
+}
+
+function finishRound() {
+    const clean = pairs.filter(c => c.ok).length;
+    window.__ESL_TRACKER__?.endRound({ gameId: TRACKER_ID, gameName: 'Word Pairs A1', scoreFirstTry: clean, totalQuestions: 6 });
+    score += clean; $('score').textContent = score;
+    $('resultText').textContent = mistakes === 0 ? 'Perfect! 6 pairs, no mistakes!' : `All 6 pairs found! Mistakes: ${mistakes}`;
+    $('result').classList.remove('hidden');
+}
+
+$('board').onclick = (e) => { const b = e.target.closest('.card'); if (b) pick(b); };
+$('hintBtn').onclick = () => {
+    const left = pairs.map((c, i) => i).filter(i => cards.some((k, ci) => k.p === i && !$('board').children[ci].classList.contains('gone')));
+    if (!left.length) return;
+    hinted = true;
+    const i = cards.findIndex((k, ci) => k.p === left[0] && !$('board').children[ci].classList.contains('gone'));
+    document.querySelectorAll('.card.hint').forEach(b => b.classList.remove('hint'));
+    $('board').children[i].classList.add('hint');
+};
+$('startBtn').onclick = () => { $('start').classList.add('hidden'); $('game').classList.remove('hidden'); newRound(); };
+$('nextBtn').onclick = newRound;
+</script>
+</body>
+</html>
