@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wordle A0 - English Fun</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Nunito', sans-serif; background: #faf6ee; color: #3f362c; }
+        .font-heading { font-family: 'Fredoka', sans-serif; }
+        .tile { width: var(--ts); height: var(--ts); border: 2px solid #d9cfbb; border-radius: .6rem; background: #fff;
+                display: flex; align-items: center; justify-content: center; font-family: 'Fredoka', sans-serif;
+                font-size: calc(var(--ts) * .55); text-transform: uppercase; transition: transform .15s; }
+        .tile.filled { border-color: #8a7f6d; transform: scale(1.06); }
+        .tile.correct { background: #4e9a51; border-color: #4e9a51; color: #fff; }
+        .tile.present { background: #e2a73b; border-color: #e2a73b; color: #fff; }
+        .tile.absent { background: #9a917f; border-color: #9a917f; color: #fff; }
+        .key { min-width: 2rem; height: 2.8rem; padding: 0 .35rem; flex: 1 1 0; max-width: 2.7rem; border-radius: .6rem; font-family: 'Fredoka', sans-serif;
+               font-size: 1.05rem; text-transform: uppercase; background: #fff; border: 2px solid #f3d98a; box-shadow: 0 2px 0 #f3d98a; }
+        .key.wide { max-width: 4.2rem; font-size: .85rem; }
+        .key:active { transform: translateY(2px); box-shadow: none; }
+        .key.correct { background: #4e9a51; border-color: #3d7d40; color: #fff; box-shadow: none; }
+        .key.present { background: #e2a73b; border-color: #c28a22; color: #fff; box-shadow: none; }
+        .key.absent { background: #e5dfd3; border-color: #d3cab9; color: #a09585; box-shadow: none; }
+        .shake { animation: shake .35s; }
+        @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+        .lenbtn { width: 3rem; height: 3rem; border-radius: .9rem; font-family: 'Fredoka', sans-serif; font-size: 1.4rem; background: #fff; border: 2px solid #f3d98a; }
+        .lenbtn.on { background: #0d9488; border-color: #0d9488; color: #fff; }
+    </style>
+</head>
+<body class="min-h-screen">
+<div class="max-w-xl mx-auto px-3 py-5">
+
+    <header class="flex items-center justify-between mb-4">
+        <a href="index.html" class="text-sm font-bold text-teal-700 hover:text-teal-900"><i class="fa-solid fa-arrow-left"></i> Back to hub</a>
+        <div class="font-heading text-lg text-amber-600"><i class="fa-solid fa-star"></i> <span id="score">0</span></div>
+    </header>
+
+    <!-- Start -->
+    <section id="start" class="bg-white rounded-3xl shadow-md border-2 border-amber-200 p-6 sm:p-8 text-center">
+        <div class="text-6xl mb-2">🔠🟩</div>
+        <h1 class="font-heading text-4xl font-bold text-teal-700">Wordle A0</h1>
+        <p class="mt-3 text-slate-600">Guess the secret word in 6 tries. After each try the letters change colour. All words are simple A0 words.</p>
+        <div class="mt-4 flex justify-center gap-3 text-sm font-bold">
+            <span class="flex items-center gap-1"><span class="tile correct" style="--ts:1.6rem;font-size:1rem">A</span> right place</span>
+            <span class="flex items-center gap-1"><span class="tile present" style="--ts:1.6rem;font-size:1rem">B</span> wrong place</span>
+            <span class="flex items-center gap-1"><span class="tile absent" style="--ts:1.6rem;font-size:1rem">C</span> not in word</span>
+        </div>
+        <p class="mt-5 font-heading text-lg text-slate-700">How many letters?</p>
+        <div id="lens" class="mt-2 flex justify-center gap-2 flex-wrap"></div>
+        <button id="startBtn" class="mt-6 px-8 py-3 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-heading text-xl shadow-md transition">Start game</button>
+    </section>
+
+    <!-- Game -->
+    <section id="game" class="hidden">
+        <div class="flex items-center justify-between text-sm font-bold text-slate-500 mb-2">
+            <span><span id="lenLabel">5</span> letters</span>
+            <span>Try <span id="tryNo">1</span> / 6</span>
+        </div>
+        <div id="board" class="flex flex-col items-center gap-1.5"></div>
+        <p id="msg" class="h-6 mt-3 text-center text-sm font-bold text-rose-600"></p>
+        <div id="keys" class="mt-2 flex flex-col items-center gap-1.5"></div>
+
+        <div id="result" class="hidden text-center mt-4 bg-white rounded-2xl border-2 border-amber-200 p-4">
+            <p id="resultText" class="font-heading text-xl"></p>
+            <div class="mt-3 flex justify-center gap-2 flex-wrap">
+                <button id="nextBtn" class="px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-heading text-lg shadow">New word <i class="fa-solid fa-arrow-right"></i></button>
+                <button id="changeBtn" class="px-6 py-2.5 rounded-xl bg-white border-2 border-amber-300 text-slate-700 font-heading text-lg">Change length</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script src="session-sync.js"></script>
+<script>
+/* Simple A0 words (Cambridge Pre A1 Starters level), grouped by length. */
+const WORDS = {
+    3: 'cat dog cow pig hen bat ant fox bee sun sea bed bag box cup hat pen car bus van toy red leg arm ear eye lip mum dad boy man egg jam pie tea map key zoo sky',
+    4: 'bird duck fish frog goat bear lion milk cake rice book desk door lamp sofa ball doll kite game blue pink grey nose hand foot face hair head tree boat bike ship sand park shop farm ring shoe sock coat jeans'.replace(' jeans', ''),
+    5: 'horse mouse sheep snake tiger zebra apple bread chips lemon grape juice pizza water chair clock floor house phone table robot green white black brown candy phone sugar river money socks shirt skirt dress glass pants'.replace(' pants', ''),
+    6: 'monkey rabbit banana tomato potato orange carrot burger window garden school pencil rubber purple yellow sister mother father friend jacket shorts cheese flower teddy bottle pillow button spider'.replace(' button', ''),
+    7: 'giraffe chicken sausage kitchen bedroom picture brother grandma grandpa balloon rainbow holiday monster blanket cartoon',
+    8: 'elephant bathroom computer trousers sandwich football birthday umbrella notebook homework hospital mountain squirrel princess airplane',
+};
+const POOL = {};
+for (const [n, s] of Object.entries(WORDS)) POOL[n] = [...new Set(s.split(/\s+/).filter(w => w.length === +n))];
+
+const MAX_TRIES = 6;
+const $ = (id) => document.getElementById(id);
+const rows = ['qwertyuiop', 'asdfghjkl', '+zxcvbnm-'];
+
+let len = 5, word = '', guesses = [], current = '', done = false, score = 0, last = {};
+
+$('lens').innerHTML = [3, 4, 5, 6, 7, 8].map(n => `<button class="lenbtn ${n === len ? 'on' : ''}" data-n="${n}">${n}</button>`).join('');
+$('lens').onclick = (e) => { const b = e.target.closest('.lenbtn'); if (!b) return; len = +b.dataset.n; document.querySelectorAll('.lenbtn').forEach(x => x.classList.toggle('on', x === b)); };
+
+$('keys').innerHTML = rows.map(r => `<div class="flex gap-1.5 w-full justify-center">${[...r].map(c =>
+    c === '+' ? '<button class="key wide" data-k="Enter">Enter</button>' :
+    c === '-' ? '<button class="key wide" data-k="Backspace"><i class="fa-solid fa-delete-left"></i></button>' :
+    `<button class="key" data-k="${c}">${c}</button>`).join('')}</div>`).join('');
+
+function newWord() {
+    const list = POOL[len];
+    let w;
+    do { w = list[Math.floor(Math.random() * list.length)]; } while (list.length > 1 && w === last[len]);
+    last[len] = w; return w;
+}
+
+function startGame() {
+    $('start').classList.add('hidden'); $('game').classList.remove('hidden');
+    newRound();
+}
+
+function newRound() {
+    word = newWord(); guesses = []; current = ''; done = false;
+    const ts = Math.min(3.4, 20 / len);
+    $('board').style.setProperty('--ts', ts + 'rem');
+    $('board').innerHTML = Array.from({ length: MAX_TRIES }, () =>
+        `<div class="row flex gap-1.5">${'<div class="tile"></div>'.repeat(len)}</div>`).join('');
+    document.querySelectorAll('.key').forEach(k => k.classList.remove('correct', 'present', 'absent'));
+    $('lenLabel').textContent = len; $('tryNo').textContent = 1; $('msg').textContent = '';
+    $('result').classList.add('hidden');
+    window.__ESL_TRACKER__?.startRound({ gameId: 'wordle', gameName: 'Wordle A0', totalQuestions: 1 });
+}
+
+function paintRow(i) {
+    const tiles = $('board').children[i].children;
+    [...tiles].forEach((t, j) => { t.textContent = current[j] || ''; t.classList.toggle('filled', !!current[j]); });
+}
+
+function evaluate(g) {
+    const res = Array(len).fill('absent'), left = {};
+    for (let i = 0; i < len; i++) { if (g[i] === word[i]) res[i] = 'correct'; else left[word[i]] = (left[word[i]] || 0) + 1; }
+    for (let i = 0; i < len; i++) if (res[i] !== 'correct' && left[g[i]] > 0) { res[i] = 'present'; left[g[i]]--; }
+    return res;
+}
+
+function say(t) { $('msg').textContent = t; if (t) setTimeout(() => { if ($('msg').textContent === t) $('msg').textContent = ''; }, 1600); }
+
+function press(k) {
+    if (done) return;
+    if (k === 'Backspace') { current = current.slice(0, -1); paintRow(guesses.length); return; }
+    if (k === 'Enter') return submit();
+    if (/^[a-z]$/.test(k) && current.length < len) { current += k; paintRow(guesses.length); }
+}
+
+function submit() {
+    const i = guesses.length;
+    if (current.length < len) {
+        say(`Write ${len} letters`);
+        const r = $('board').children[i]; r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake');
+        return;
+    }
+    const res = evaluate(current);
+    [...$('board').children[i].children].forEach((t, j) => { t.classList.remove('filled'); t.classList.add(res[j]); });
+    const rank = { absent: 0, present: 1, correct: 2 };
+    [...current].forEach((c, j) => {
+        const k = document.querySelector(`.key[data-k="${c}"]`);
+        const old = ['correct', 'present', 'absent'].find(s => k.classList.contains(s));
+        if (!old || rank[res[j]] > rank[old]) { k.classList.remove('correct', 'present', 'absent'); k.classList.add(res[j]); }
+    });
+    guesses.push(current);
+    const won = current === word;
+    current = '';
+    $('tryNo').textContent = Math.min(guesses.length + 1, MAX_TRIES);
+    if (won || guesses.length >= MAX_TRIES) finishRound(won);
+}
+
+function finishRound(won) {
+    done = true;
+    window.__ESL_TRACKER__?.recordAttempt({
+        gameId: 'wordle', gameName: 'Wordle A0', totalQuestions: 1,
+        questionKey: 'wordle_' + len + '_' + word,
+        question: 'Wordle (' + len + ' letters): ' + word.replace(/./g, '_'),
+        studentAnswer: guesses.join(', '), correctAnswer: word,
+        explanation: won ? '' : 'Слово не відгадано: ' + word,
+        isCorrect: won
+    });
+    window.__ESL_TRACKER__?.endRound({ gameId: 'wordle', gameName: 'Wordle A0', scoreFirstTry: won ? 1 : 0, totalQuestions: 1 });
+    if (won) { score++; $('score').textContent = score; }
+    $('resultText').textContent = won ? `Yes! The word is "${word}"! (${guesses.length} ${guesses.length === 1 ? 'try' : 'tries'})` : `The word was "${word}".`;
+    $('result').classList.remove('hidden');
+}
+
+$('keys').onclick = (e) => { const b = e.target.closest('.key'); if (b) press(b.dataset.k); };
+document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || $('game').classList.contains('hidden')) return;
+    if (e.key === 'Enter' && done) { e.preventDefault(); return newRound(); }
+    if (e.key === 'Enter' || e.key === 'Backspace') { e.preventDefault(); press(e.key); }
+    else if (/^[a-z]$/i.test(e.key)) press(e.key.toLowerCase());
+});
+$('startBtn').onclick = startGame;
+$('nextBtn').onclick = newRound;
+$('changeBtn').onclick = () => { $('game').classList.add('hidden'); $('start').classList.remove('hidden'); };
+</script>
+</body>
+</html>
