@@ -987,7 +987,7 @@
                             <span class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
                                 Стиль сертифіката
                             </span>
-                            <div class="grid grid-cols-2 gap-2.5">
+                            <div class="grid grid-cols-3 gap-2.5">
                                 <button
                                     type="button"
                                     id="cert-theme-btn-blox_party"
@@ -1003,6 +1003,14 @@
                                     class="blox-btn px-3 py-2.5 rounded-2xl border-2 font-heading font-bold text-sm cursor-pointer flex items-center justify-center gap-2"
                                 >
                                     <span>✨ Неоновий CSS</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    id="cert-theme-btn-cat_party"
+                                    onclick="setCertTheme('cat_party')"
+                                    class="blox-btn px-3 py-2.5 rounded-2xl border-2 font-heading font-bold text-sm cursor-pointer flex items-center justify-center gap-2"
+                                >
+                                    <span>🐱 Котики</span>
                                 </button>
                             </div>
                         </div>
@@ -3474,6 +3482,8 @@
          * 10. TAB 4: GRAND FINALE & PRINTABLE CERTIFICATE
          * ========================================================= */
         let certImgBroken = false;
+        const CERT_DEFAULT_IMG = 'Certificates/Feelings.jpeg';
+        const CERT_CAT_IMG = 'Certificates/feelings_cat.jpeg';
 
         function handleCertImgError() {
             certImgBroken = true;
@@ -3494,6 +3504,12 @@
             const cssLayer = document.getElementById('cert-css-layer');
             const btnIll = document.getElementById('cert-theme-btn-blox_party');
             const btnCss = document.getElementById('cert-theme-btn-neon_css');
+            const btnCat = document.getElementById('cert-theme-btn-cat_party');
+
+            if (bgImg) {
+                const wanted = theme === 'cat_party' ? CERT_CAT_IMG : CERT_DEFAULT_IMG;
+                if (!bgImg.src.endsWith(wanted)) bgImg.src = wanted;
+            }
 
             if (theme === 'neon_css') {
                 card?.classList.add('is-css-theme');
@@ -3503,6 +3519,11 @@
                 card?.classList.remove('is-css-theme');
                 bgImg?.classList.remove('hidden');
                 cssLayer?.classList.add('hidden');
+            }
+
+            if (btnCat) {
+                btnCat.className = 'blox-btn px-3 py-2.5 rounded-2xl border-2 font-heading font-bold text-sm cursor-pointer flex items-center justify-center gap-2 ' +
+                    (theme === 'cat_party' ? 'bg-[var(--primary)] text-white border-[var(--primary-dark)]' : 'bg-white text-slate-700 border-slate-300');
             }
 
             if (btnIll && btnCss) {
