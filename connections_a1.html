@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connections A0-A1 - English Fun</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Nunito', sans-serif; background: #faf6ee; color: #3f362c; }
+        .font-heading { font-family: 'Fredoka', sans-serif; }
+        .card { background: #efe9dc; border: 3px solid #ddd4bf; border-radius: .9rem; min-height: 4.4rem; padding: .25rem;
+                font-family: 'Fredoka', sans-serif; font-size: 1.1rem; font-weight: 600; text-transform: uppercase; letter-spacing: .01em;
+                color: #2d2618; box-shadow: 0 3px 0 #ddd4bf; transition: transform .12s, background .12s; word-break: keep-all; }
+        @media (min-width: 400px) { .card { font-size: 1.3rem; } }
+        .card:active { transform: translateY(2px); box-shadow: none; }
+        .card.sel { background: #4b4437; border-color: #2d2618; color: #fff; box-shadow: 0 3px 0 #2d2618; transform: scale(1.04); }
+        .card.hint { outline: 4px solid #0d9488; }
+        .card.bad { animation: shake .35s; }
+        @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+        .group { animation: pop .35s; border-radius: .9rem; padding: .6rem .5rem; text-align: center; color: #2d2618; }
+        .g0 { background: #f9df6d; } .g1 { background: #a0c35a; } .g2 { background: #b0c4ef; } .g3 { background: #ba81c5; }
+        @keyframes pop { from { transform: scale(.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .dot { width: .8rem; height: .8rem; border-radius: 9999px; background: #4b4437; display: inline-block; margin-left: .2rem; transition: opacity .2s; }
+        .dot.off { opacity: .15; }
+    </style>
+</head>
+<body class="min-h-screen">
+<div class="max-w-xl mx-auto px-3 py-5">
+
+    <header class="flex items-center justify-between mb-4">
+        <a href="index.html" class="text-sm font-bold text-teal-700 hover:text-teal-900"><i class="fa-solid fa-arrow-left"></i> Back to hub</a>
+        <div class="font-heading text-lg text-amber-600"><i class="fa-solid fa-star"></i> <span id="score">0</span></div>
+    </header>
+
+    <section id="start" class="bg-white rounded-3xl shadow-md border-2 border-amber-200 p-6 sm:p-8 text-center">
+        <div class="text-6xl mb-2">🍎🌧️👩‍⚕️🔴</div>
+        <h1 class="font-heading text-4xl font-bold text-teal-700">Connections</h1>
+        <p class="mt-3 text-slate-600">There are 16 words. They make 4 groups of 4 words. Tap 4 words that go together, then press <b>Check</b>.</p>
+        <p class="mt-2 text-sm text-slate-500">Example: <b>apple, banana, pear, mango</b> are all fruit.</p>
+        <p class="mt-1 text-sm text-slate-500">Every word fits only one group in a round, so there is one right answer.</p>
+        <button id="startBtn" class="mt-6 px-8 py-3 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-heading text-2xl shadow">Play <i class="fa-solid fa-play"></i></button>
+    </section>
+
+    <section id="game" class="hidden">
+        <div class="flex items-center justify-between mb-3 text-sm font-bold text-slate-600">
+            <div>Round <span id="roundNo">1</span></div>
+            <div>Mistakes <span id="dots"></span></div>
+            <button id="hintBtn" class="px-3 py-1 rounded-lg bg-white border-2 border-teal-300 text-teal-700"><i class="fa-regular fa-lightbulb"></i> Hint</button>
+        </div>
+        <div id="groups" class="space-y-2 mb-2"></div>
+        <div id="board" class="grid grid-cols-4 gap-2"></div>
+        <div id="msg" class="h-7 mt-3 text-center font-bold text-rose-600"></div>
+        <div id="controls" class="flex justify-center gap-3 mt-1">
+            <button id="shuffleBtn" class="px-4 py-2 rounded-xl bg-white border-2 border-slate-300 text-slate-700 font-bold"><i class="fa-solid fa-shuffle"></i> Shuffle</button>
+            <button id="clearBtn" class="px-4 py-2 rounded-xl bg-white border-2 border-slate-300 text-slate-700 font-bold">Clear</button>
+            <button id="checkBtn" class="px-6 py-2 rounded-xl bg-teal-600 text-white font-heading text-lg shadow disabled:opacity-40" disabled>Check</button>
+        </div>
+        <div id="result" class="hidden mt-5 text-center bg-white rounded-3xl border-2 border-amber-200 p-5">
+            <div class="text-4xl">🎉</div>
+            <p id="resultText" class="font-heading text-xl text-teal-700 mt-1"></p>
+            <button id="nextBtn" class="mt-3 px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-heading text-lg shadow">New round <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+    </section>
+</div>
+
+<script src="session-sync.js"></script>
+<script>
+/* words: shown in the game. extra: words that also fit the group but are never shown,
+   they only exist so the round builder can avoid ambiguous rounds. */
+const CATEGORIES = [
+    { id:'fruit', name:'Fruit', uk:'фрукти', emoji:'🍎', words:['apple','banana','pear','mango','lemon','grape','peach','plum','cherry','melon'], extra:['orange','tomato','strawberry','watermelon'] },
+    { id:'veg', name:'Vegetables', uk:'овочі', emoji:'🥕', words:['carrot','potato','onion','cabbage','cucumber','pea','corn','pepper','tomato'], extra:['salad','bean'] },
+    { id:'weather', name:'Weather', uk:'погода', emoji:'🌧️', words:['rain','snow','hail','storm','wind','fog','sun','cloud'], extra:['ice','sunny','rainbow'] },
+    { id:'jobs', name:'Jobs', uk:'професії', emoji:'👩‍⚕️', words:['nurse','teacher','doctor','pilot','cook','driver','farmer','singer','baker','dancer'], extra:['police','actor','artist','waiter'] },
+    { id:'colors', name:'Colors', uk:'кольори', emoji:'🎨', words:['red','blue','green','yellow','pink','black','white','brown','purple','orange','grey'], extra:[] },
+    { id:'pets', name:'Pets', uk:'домашні улюбленці', emoji:'🐶', words:['dog','cat','rabbit','hamster','fish','parrot','turtle'], extra:['bird','mouse','puppy','kitten'] },
+    { id:'farm', name:'Farm animals', uk:'тварини на фермі', emoji:'🐄', words:['cow','pig','horse','sheep','duck','hen','goat'], extra:['chicken','donkey','rooster'] },
+    { id:'wild', name:'Wild animals', uk:'дикі тварини', emoji:'🦁', words:['lion','tiger','monkey','bear','zebra','elephant','giraffe','wolf','snake'], extra:['fox','crocodile','hippo'] },
+    { id:'body', name:'Body', uk:'частини тіла', emoji:'🖐️', words:['head','arm','leg','hand','foot','nose','ear','eye','mouth','hair'], extra:['face','finger','tooth','knee','neck'] },
+    { id:'family', name:'Family', uk:'сім\'я', emoji:'👨‍👩‍👧', words:['mother','father','sister','brother','baby','grandma','grandpa','mum','dad'], extra:['aunt','uncle','son','daughter'] },
+    { id:'clothes', name:'Clothes', uk:'одяг', emoji:'👕', words:['shirt','dress','hat','shoes','socks','jacket','skirt','coat','jeans','cap'], extra:['scarf','boots','trousers'] },
+    { id:'drinks', name:'Drinks', uk:'напої', emoji:'🥤', words:['milk','juice','water','tea','coffee','cola'], extra:['lemonade','soda'] },
+    { id:'school', name:'School things', uk:'шкільні речі', emoji:'🎒', words:['pen','pencil','book','bag','desk','ruler','eraser','notebook'], extra:['rubber','board','chair'] },
+    { id:'furniture', name:'Furniture', uk:'меблі', emoji:'🛋️', words:['bed','chair','table','sofa','lamp','desk','shelf'], extra:['armchair','wardrobe'] },
+    { id:'rooms', name:'Rooms', uk:'кімнати', emoji:'🏠', words:['kitchen','bathroom','bedroom','toilet','hall'], extra:['garden','classroom','room'] },
+    { id:'transport', name:'Transport', uk:'транспорт', emoji:'🚌', words:['car','bus','train','bike','plane','boat','taxi','ship'], extra:['truck','metro','tram'] },
+    { id:'numbers', name:'Numbers', uk:'числа', emoji:'🔢', words:['one','two','three','four','five','six','seven','eight','nine','ten'], extra:[] },
+    { id:'days', name:'Days', uk:'дні тижня', emoji:'📅', words:['monday','tuesday','friday','sunday','saturday','thursday'], extra:['wednesday','today'] },
+    { id:'sports', name:'Sports', uk:'спорт', emoji:'⚽', words:['football','tennis','swimming','basketball','running','golf','skiing'], extra:['hockey','volleyball','baseball','judo'] },
+    { id:'toys', name:'Toys', uk:'іграшки', emoji:'🧸', words:['doll','kite','robot','teddy','puzzle','car','blocks'], extra:['ball','game'] },
+    { id:'food', name:'Food', uk:'їжа', emoji:'🍞', words:['bread','cheese','egg','rice','pizza','soup','cake','butter','sandwich'], extra:['meat','fish','salad','chicken','pasta','burger'] },
+    { id:'shapes', name:'Shapes', uk:'форми', emoji:'🔺', words:['circle','square','triangle','star','heart','line'], extra:['rectangle'] },
+    { id:'seasons', name:'Seasons', uk:'пори року', emoji:'🍂', words:['spring','summer','autumn','winter'], extra:['fall'] },
+    { id:'nature', name:'In nature', uk:'природа', emoji:'🌳', words:['tree','flower','river','sea','mountain','grass','lake','forest','sky'], extra:['sun','moon','star','cloud','wind'] },
+];
+/* every word -> every category it fits (played or extra) */
+const MEMBERS = {};
+CATEGORIES.forEach(c => c.words.concat(c.extra).forEach(w => { (MEMBERS[w] = MEMBERS[w] || new Set()).add(c.id); }));
+const TRACKER_ID = 'connections';
+const COLORS = ['g0','g1','g2','g3'];
+
+const $ = (id) => document.getElementById(id);
+let round = 0, score = 0, groups = [], cards = [], selected = [], solved = 0, mistakes = 0, groupMistakes = {}, hinted = false, over = false;
+
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* A round is safe when all 16 words are different and every word fits
+   only its own group among the 4 chosen categories. */
+function buildRound() {
+    for (let tries = 0; tries < 5000; tries++) {
+        const cats = shuffle(CATEGORIES).slice(0, 4);
+        const picked = cats.map(c => ({ cat: c, words: shuffle(c.words).slice(0, 4) }));
+        const all = picked.flatMap(g => g.words);
+        if (new Set(all).size !== 16) continue;
+        const ids = new Set(cats.map(c => c.id));
+        let ok = true;
+        for (const g of picked) for (const w of all) {
+            const fits = MEMBERS[w];
+            const own = g.words.includes(w);
+            if (!own && fits.has(g.cat.id)) ok = false;
+        }
+        if (ok) return picked;
+    }
+    return null;
+}
+
+function setDots() {
+    $('dots').innerHTML = [0,1,2,3].map(i => `<span class="dot ${i < Math.min(mistakes, 4) ? '' : 'off'}"></span>`).join('');
+}
+
+function render() {
+    $('board').innerHTML = cards.map((c, i) => `<button class="card ${selected.includes(c.w) ? 'sel' : ''}" data-w="${c.w}">${c.w}</button>`).join('');
+    $('checkBtn').disabled = selected.length !== 4;
+}
+
+function newRound() {
+    groups = buildRound();
+    if (!groups) { $('msg').textContent = 'Could not build a round, reload the page.'; return; }
+    round++; solved = 0; mistakes = 0; selected = []; hinted = false; groupMistakes = {}; over = false;
+    groups.forEach(g => g.solved = false);
+    cards = shuffle(groups.flatMap((g, gi) => g.words.map(w => ({ w, g: gi }))));
+    $('roundNo').textContent = round; setDots();
+    $('groups').innerHTML = ''; $('result').classList.add('hidden'); $('msg').textContent = '';
+    $('controls').classList.remove('hidden');
+    render();
+}
+
+function say(t, ms) { $('msg').textContent = t; setTimeout(() => { if ($('msg').textContent === t) $('msg').textContent = ''; }, ms || 1600); }
+
+function check() {
+    if (selected.length !== 4) return;
+    const chosen = selected.map(w => cards.find(c => c.w === w));
+    const counts = {};
+    chosen.forEach(c => counts[c.g] = (counts[c.g] || 0) + 1);
+    const best = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+    if (best[1] === 4) return groupFound(+best[0]);
+    mistakes++; setDots();
+    document.querySelectorAll('.card.sel').forEach(b => { b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); });
+    chosen.forEach(c => groupMistakes[c.g] = (groupMistakes[c.g] || 0) + 1);
+    say(best[1] === 3 ? 'One away! Three of them go together.' : 'These do not go together. Try again.');
+}
+
+function groupFound(gi) {
+    const g = groups[gi]; g.solved = true; solved++;
+    const firstTry = !groupMistakes[gi] && !hinted;
+    g.ok = firstTry;
+    cards = cards.filter(c => c.g !== gi); selected = [];
+    $('groups').insertAdjacentHTML('beforeend',
+        `<div class="group ${COLORS[solved - 1]}"><div class="font-heading text-lg uppercase">${g.cat.emoji} ${g.cat.name}</div><div class="text-sm">${g.words.join(', ')} <span class="opacity-70">(${g.cat.uk})</span></div></div>`);
+    render();
+    window.__ESL_TRACKER__?.recordAttempt({
+        gameId: TRACKER_ID, gameName: 'Connections A0-A1', totalQuestions: 4,
+        questionKey: 'connections_' + g.cat.id, question: g.words.join(', ') + ' = ?',
+        studentAnswer: g.cat.name, correctAnswer: g.cat.name,
+        explanation: firstTry ? '' : 'Були помилкові спроби перед правильною групою',
+        isCorrect: firstTry
+    });
+    if (solved === 4) finishRound();
+}
+
+function finishRound() {
+    const clean = groups.filter(g => g.ok).length;
+    window.__ESL_TRACKER__?.endRound({ gameId: TRACKER_ID, gameName: 'Connections A0-A1', scoreFirstTry: clean, totalQuestions: 4 });
+    score += clean; $('score').textContent = score;
+    $('resultText').textContent = mistakes === 0 ? 'Perfect! 4 groups, no mistakes!' : `All 4 groups found! Mistakes: ${mistakes}`;
+    $('controls').classList.add('hidden');
+    $('result').classList.remove('hidden');
+}
+
+$('board').onclick = (e) => {
+    const b = e.target.closest('.card'); if (!b) return;
+    const w = b.dataset.w;
+    document.querySelectorAll('.card.hint').forEach(x => x.classList.remove('hint'));
+    if (selected.includes(w)) selected = selected.filter(x => x !== w);
+    else if (selected.length < 4) selected.push(w);
+    render();
+};
+$('checkBtn').onclick = check;
+$('clearBtn').onclick = () => { selected = []; render(); };
+$('shuffleBtn').onclick = () => { cards = shuffle(cards); render(); };
+$('hintBtn').onclick = () => {
+    const left = groups.findIndex(g => !g.solved); if (left < 0) return;
+    hinted = true; selected = [];
+    render();
+    const ws = groups[left].words.slice(0, 2);
+    document.querySelectorAll('.card').forEach(b => { if (ws.includes(b.dataset.w)) b.classList.add('hint'); });
+    say('These two words are in the same group.', 2500);
+};
+$('startBtn').onclick = () => { $('start').classList.add('hidden'); $('game').classList.remove('hidden'); newRound(); };
+$('nextBtn').onclick = newRound;
+</script>
+</body>
+</html>
