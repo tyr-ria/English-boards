@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monster Builder - English Fun</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Nunito', sans-serif; background: #faf6ee; color: #3f362c; }
+        .font-heading { font-family: 'Fredoka', sans-serif; }
+        .opt { min-width: 2.6rem; padding: .35rem .7rem; border-radius: .8rem; border: 2px solid #d9d0bf; background: #fff;
+               font-family: 'Fredoka', sans-serif; font-size: 1.05rem; font-weight: 600; color: #3f362c; transition: transform .1s, background .1s; }
+        .opt:active { transform: scale(.94); }
+        .opt.on { background: #ffe08a; border-color: #e2a73b; box-shadow: 0 2px 0 #e2a73b; }
+        .sw { width: 2.2rem; height: 2.2rem; border-radius: 9999px; border: 3px solid #fff; box-shadow: 0 0 0 2px #d9d0bf; }
+        .sw.on { box-shadow: 0 0 0 4px #0d9488; transform: scale(1.1); }
+        .grp { background: #fff; border: 2px solid #efe6d2; border-radius: 1rem; padding: .6rem .8rem; }
+        .grp.pulse { animation: pulse 1s 3; border-color: #0d9488; }
+        @keyframes pulse { 50% { background: #ccfbf1; } }
+        .dcard { background: #fff; border: 3px solid #e7dcc3; border-radius: 1rem; padding: .8rem 1rem; text-align: left; font-size: 1rem; line-height: 1.45; transition: transform .1s; }
+        .dcard:active { transform: scale(.98); }
+        .dcard.bad { animation: shake .35s; background: #fde2de; border-color: #e07d70; }
+        .dcard.good { background: #d9f2cf; border-color: #86c274; }
+        @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+        .bob { animation: bob 2.2s ease-in-out infinite; }
+        @keyframes bob { 50% { transform: translateY(-6px); } }
+    </style>
+</head>
+<body class="min-h-screen">
+<div class="max-w-3xl mx-auto px-3 py-5">
+
+    <header class="flex items-center justify-between mb-4">
+        <a href="index.html" class="text-sm font-bold text-teal-700 hover:text-teal-900"><i class="fa-solid fa-arrow-left"></i> Back to hub</a>
+        <div class="flex items-center gap-3">
+            <button id="menuBtn" class="hidden text-sm font-bold text-slate-500 hover:text-slate-700"><i class="fa-solid fa-bars"></i> Menu</button>
+            <div class="font-heading text-lg text-amber-600"><i class="fa-solid fa-star"></i> <span id="score">0</span></div>
+        </div>
+    </header>
+
+    <!-- START -->
+    <section id="start" class="bg-white rounded-3xl shadow-md border-2 border-amber-200 p-6 sm:p-8 text-center">
+        <div id="startMonster" class="w-32 mx-auto bob"></div>
+        <h1 class="font-heading text-4xl font-bold text-teal-700 mt-1">Monster Builder</h1>
+        <p class="mt-3 text-slate-600">Read about a monster and build it. At the end you can see your monster and the original side by side.</p>
+
+        <div class="mt-5 font-heading text-slate-500">Choose a game</div>
+        <div id="modePick" class="mt-2 grid sm:grid-cols-3 gap-3 text-left"></div>
+
+        <div class="mt-5 font-heading text-slate-500">Choose a level</div>
+        <div id="levelPick" class="mt-2 flex flex-wrap justify-center gap-2"></div>
+        <p id="levelNote" class="mt-2 text-sm text-slate-500"></p>
+
+        <button id="startBtn" class="mt-6 px-8 py-3 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-heading text-2xl shadow">Play <i class="fa-solid fa-play"></i></button>
+
+        <div id="zooWrap" class="hidden mt-8 pt-6 border-t-2 border-dashed border-amber-200">
+            <div class="font-heading text-xl text-teal-700"><i class="fa-solid fa-paw"></i> My monster zoo <span id="zooCount" class="text-slate-400"></span></div>
+            <p class="text-sm text-slate-500">Every monster you build with no mistakes moves into the zoo.</p>
+            <div id="zoo" class="mt-3 grid grid-cols-4 sm:grid-cols-6 gap-2"></div>
+        </div>
+    </section>
+
+    <!-- BUILD GAME -->
+    <section id="build" class="hidden">
+        <div class="flex items-center justify-between mb-2 text-sm font-bold text-slate-600">
+            <div>Monster <span id="roundNo">1</span> · <span id="lvlName"></span></div>
+            <button id="hintBtn" class="px-3 py-1 rounded-lg bg-white border-2 border-teal-300 text-teal-700"><i class="fa-regular fa-lightbulb"></i> Hint</button>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 items-start">
+            <div>
+                <div class="bg-white rounded-3xl border-2 border-amber-200 p-4">
+                    <div id="descBox"></div>
+                </div>
+                <div id="stageWrap" class="mt-3 bg-gradient-to-b from-sky-100 to-emerald-100 rounded-3xl border-2 border-sky-200 p-2">
+                    <div id="stage" class="w-56 sm:w-64 mx-auto"></div>
+                </div>
+            </div>
+            <div>
+                <div id="controls" class="space-y-2"></div>
+                <div id="msg" class="h-6 mt-2 text-center font-bold text-rose-600 text-sm"></div>
+                <button id="checkBtn" class="w-full mt-1 px-6 py-3 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-heading text-xl shadow"><i class="fa-solid fa-check"></i> Check my monster</button>
+            </div>
+        </div>
+
+        <div id="result" class="hidden mt-5 bg-white rounded-3xl border-2 border-amber-200 p-5">
+            <p id="resultText" class="font-heading text-2xl text-teal-700 text-center"></p>
+            <div class="mt-3 grid grid-cols-2 gap-3 text-center">
+                <div><div class="font-heading text-slate-500 mb-1">Your monster</div><div id="cmpMine" class="w-full max-w-[220px] mx-auto bg-sky-50 rounded-2xl"></div></div>
+                <div><div class="font-heading text-slate-500 mb-1">Original</div><div id="cmpOrig" class="w-full max-w-[220px] mx-auto bg-emerald-50 rounded-2xl"></div></div>
+            </div>
+            <div id="cmpList" class="mt-4 grid sm:grid-cols-2 gap-2 text-sm"></div>
+            <div class="text-center">
+                <button id="nextBtn" class="mt-4 px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-heading text-lg shadow">New monster <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESCRIBE GAME -->
+    <section id="describe" class="hidden">
+        <div class="flex items-center justify-between mb-2 text-sm font-bold text-slate-600">
+            <div>Monster <span id="dNo">1</span>/5 · <span id="dLvl"></span></div>
+            <div>Correct first try: <span id="dOk">0</span></div>
+        </div>
+        <div class="text-center font-heading text-lg text-slate-600">Which description fits this monster?</div>
+        <div class="mt-2 bg-gradient-to-b from-sky-100 to-emerald-100 rounded-3xl border-2 border-sky-200 p-2">
+            <div id="dStage" class="w-56 sm:w-64 mx-auto"></div>
+        </div>
+        <div id="dOpts" class="mt-4 grid gap-3"></div>
+        <div id="dMsg" class="h-6 mt-2 text-center font-bold text-rose-600 text-sm"></div>
+        <div id="dEnd" class="hidden mt-3 bg-white rounded-3xl border-2 border-amber-200 p-5 text-center">
+            <div class="text-4xl">🎉</div>
+            <p id="dEndText" class="font-heading text-xl text-teal-700 mt-1"></p>
+            <button id="dAgain" class="mt-3 px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-heading text-lg shadow">Play again <i class="fa-solid fa-rotate-right"></i></button>
+        </div>
+    </section>
+</div>
+
+<script src="session-sync.js"></script>
+<script>
+const TRACKER_ID = 'monsterbuilder';
+const $ = (id) => document.getElementById(id);
+const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+const rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* ---------- data ---------- */
+const COLORS = { red: '#ef4444', blue: '#3b82f6', green: '#22c55e', yellow: '#facc15', purple: '#a855f7', orange: '#fb923c', pink: '#f472b6', brown: '#a16207' };
+const COLOR_UA = { red: 'червоний', blue: 'синій', green: 'зелений', yellow: 'жовтий', purple: 'фіолетовий', orange: 'помаранчевий', pink: 'рожевий', brown: 'коричневий' };
+const COLOR_NAMES = Object.keys(COLORS);
+const MOUTHS = { happy: ['😊 happy', 'веселий'], sad: ['😢 sad', 'сумний'], teeth: ['😁 teeth', 'із зубами'], tongue: ['😛 tongue', 'з язиком'] };
+const TOPS = { none: ['none', 'нічого'], horns: ['horns', 'роги'], pigtails: ['pigtails', 'косички'], antennae: ['antennas', 'антени'], hat: ['hat', 'капелюх'] };
+const TOP_MAX = { horns: 3, pigtails: 2, antennae: 3 };
+const NUM = ['no', 'one', 'two', 'three', 'four'];
+
+const LEVELS = {
+    easy:   { name: 'Easy',   note: 'Colour, eyes, nose, hands and legs.', feats: ['body', 'eyes', 'nose', 'hands', 'legs'] },
+    medium: { name: 'Medium', note: 'Adds a mouth and something on the head.', feats: ['body', 'eyes', 'nose', 'hands', 'legs', 'mouth', 'top'] },
+    hard:   { name: 'Hard',   note: 'Adds a tail. Some monsters have no hands or no legs.', feats: ['body', 'eyes', 'nose', 'hands', 'legs', 'mouth', 'top', 'tail'] },
+};
+const FEAT_LABEL = { body: 'Body colour', eyes: 'Eyes', nose: 'Nose', hands: 'Hands', legs: 'Legs', mouth: 'Mouth', top: 'On the head', tail: 'Tail' };
+const MODES = {
+    build:  { icon: '🧩', title: 'Read and build', text: 'Read the description and build the monster.' },
+    listen: { icon: '🎧', title: 'Listen and build', text: 'The text is hidden. Listen, then build.' },
+    describe: { icon: '🔍', title: 'Which description?', text: 'Look at the monster and choose the right text.' },
+};
+
+/* ---------- monster model ----------
+   spec = { body, eyes, nose, hands, legs, mouth, top:{type,n,color}, tail:'yes'|'no' }  */
+function topKey(t) { if (!t || !t.type) return '?'; if (t.type === 'none') return 'none'; if (t.type === 'hat') return 'hat:' + (t.color || '?'); return t.type + ':' + (t.n || '?'); }
+function val(s, k) { return k === 'top' ? topKey(s.top) : (s[k] === undefined ? '?' : String(s[k])); }
+function sameSpec(a, b, feats) { return feats.every(k => val(a, k) === val(b, k)); }
+
+function randTop(level) {
+    const types = level === 'medium' ? ['none', 'horns', 'horns', 'pigtails', 'pigtails', 'antennae', 'antennae', 'hat', 'hat'] : ['none', 'horns', 'pigtails', 'antennae', 'hat'];
+    const type = rnd(types);
+    if (type === 'none') return { type };
+    if (type === 'hat') return { type, color: rnd(COLOR_NAMES) };
+    return { type, n: rint(1, TOP_MAX[type]) };
+}
+function randFeat(k, level) {
+    switch (k) {
+        case 'body': case 'nose': return rnd(COLOR_NAMES);
+        case 'eyes': return rint(1, 4);
+        case 'hands': return level === 'easy' ? rint(1, 4) : (Math.random() < .15 ? 0 : rint(1, 4));
+        case 'legs': return level === 'hard' ? (Math.random() < .12 ? 0 : rint(1, 4)) : rint(1, 4);
+        case 'mouth': return rnd(Object.keys(MOUTHS));
+        case 'top': return randTop(level);
+        case 'tail': return rnd(['yes', 'no']);
+    }
+}
+function specOk(s) { return s.nose !== s.body && !(s.top && s.top.type === 'hat' && s.top.color === s.body); }
+function randSpec(level) {
+    const feats = LEVELS[level].feats;
+    for (;;) {
+        const s = {};
+        feats.forEach(k => s[k] = randFeat(k, level));
+        if (specOk(s)) return s;
+    }
+}
+function mutate(s, level, count) {
+    const feats = LEVELS[level].feats;
+    for (let tries = 0; tries < 200; tries++) {
+        const t = JSON.parse(JSON.stringify(s));
+        shuffle(feats).slice(0, count).forEach(k => { for (let i = 0; i < 40; i++) { t[k] = randFeat(k, level); if (val(t, k) !== val(s, k)) break; } });
+        if (specOk(t) && !sameSpec(t, s, feats) && feats.filter(k => val(t, k) !== val(s, k)).length === count) return t;
+    }
+    return null;
+}
+
+/* ---------- description ---------- */
+const an = (c) => (/^[aeiou]/.test(c) ? 'an ' : 'a ') + c;
+function cnt(n, w) { if (n === 0) return 'no ' + w + 's'; return NUM[n] + ' ' + w + (n === 1 ? '' : 's'); }
+/* v is an array of numbers that picks between phrasing variants, so the same v gives the same wording */
+function describe(s, feats, v) {
+    const p = (i, arr) => arr[v[i] % arr.length];
+    const out = [];
+    out.push(p(0, [`This is ${an(s.body)} monster.`, `It is ${an(s.body)} monster.`, `The monster is ${s.body}.`]));
+    const eyes = cnt(s.eyes, 'eye'), nose = an(s.nose) + ' nose';
+    out.push(p(1, [`It has ${eyes} and ${nose}.`, `It has ${nose} and ${eyes}.`, `It has ${eyes}. Its nose is ${s.nose}.`, `Its nose is ${s.nose}. It has ${eyes}.`]));
+    const hands = cnt(s.hands, 'hand'), legs = cnt(s.legs === undefined ? 2 : s.legs, 'leg');
+    out.push(p(2, [`It has ${hands} and ${legs}.`, `It has ${legs} and ${hands}.`, `It has ${hands}. It has ${legs}.`]));
+    if (feats.includes('mouth')) {
+        const m = { happy: ['It has a happy mouth.', 'Its mouth is happy.'], sad: ['It has a sad mouth.', 'Its mouth is sad.'],
+                    teeth: ['It has a big mouth with teeth.', 'Its mouth is big and it has teeth.'], tongue: ['It has a mouth with a long tongue.', 'Its tongue is long.'] };
+        out.push(p(3, m[s.mouth]));
+    }
+    if (feats.includes('top')) {
+        const t = s.top;
+        let line;
+        if (t.type === 'none') line = p(4, ['There is nothing on its head.', 'Its head is empty.']);
+        else if (t.type === 'hat') line = p(4, [`It has ${an(t.color)} hat on its head.`, `It wears ${an(t.color)} hat.`]);
+        else {
+            const w = { horns: 'horn', pigtails: 'pigtail', antennae: 'antenna' }[t.type];
+            line = p(4, [`It has ${cnt(t.n, w)} on its head.`, `On its head it has ${cnt(t.n, w)}.`]);
+        }
+        out.push(line);
+    }
+    if (feats.includes('tail')) out.push(s.tail === 'yes' ? p(5, ['It has a tail.', 'It has a long tail.']) : p(5, ['It has no tail.', 'There is no tail.']));
+    return out.join(' ');
+}
+function describeUA(s, feats) {
+    const topUA = (t) => t.type === 'none' ? 'нічого' : t.type === 'hat' ? 'капелюх, ' + COLOR_UA[t.color] : TOPS[t.type][1] + ': ' + t.n;
+    const parts = [`Колір: ${COLOR_UA[s.body]}`, `Очі: ${s.eyes}`, `Ніс: ${COLOR_UA[s.nose]}`, `Руки: ${s.hands}`, `Ноги: ${s.legs}`];
+    if (feats.includes('mouth')) parts.push(`Рот: ${MOUTHS[s.mouth][1]}`);
+    if (feats.includes('top')) parts.push(`На голові: ${topUA(s.top)}`);
+    if (feats.includes('tail')) parts.push(`Хвіст: ${s.tail === 'yes' ? 'є' : 'немає'}`);
+    return parts.join('. ') + '.';
+}
+const newVariants = () => Array.from({ length: 6 }, () => rint(0, 11));
+
+/* ---------- drawing ---------- */
+const INK = '#3f362c';
+function edgeY(x) { return 180 - 92 * Math.sqrt(Math.max(0, 1 - ((x - 150) / 86) ** 2)); }
+const POS = { 1: [150], 2: [115, 185], 3: [100, 150, 200], 4: [88, 128, 172, 212] };
+function drawMonster(s) {
+    const col = s.body ? COLORS[s.body] : '#d6d3d1';
+    const st = `stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
+    const parts = [];
+    // tail
+    if (s.tail === 'yes') parts.push(`<path d="M228 250 C275 255 285 205 262 180" fill="none" stroke="${INK}" stroke-width="18" stroke-linecap="round"/><path d="M228 250 C275 255 285 205 262 180" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round"/>`);
+    // legs
+    const legs = s.legs || 0;
+    (POS[legs] || []).forEach(x => parts.push(`<rect x="${x - 9}" y="250" width="18" height="48" rx="6" fill="${col}" ${st}/><ellipse cx="${x}" cy="302" rx="17" ry="8" fill="${col}" ${st}/>`));
+    // arms
+    const hands = s.hands || 0;
+    const arms = [[72, 185, 28, 150], [228, 185, 272, 150], [74, 218, 30, 252], [226, 218, 270, 252]].slice(0, hands);
+    const order = hands === 1 ? [arms[0]] : arms;
+    order.forEach(([x1, y1, x2, y2]) => parts.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${INK}" stroke-width="16" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="8" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="13" fill="${col}" ${st}/>`));
+    // things on the head (behind the body)
+    const t = s.top || {};
+    if (t.type === 'horns' && t.n) (POS[t.n]).forEach(x => { const y = edgeY(x); parts.push(`<path d="M${x - 13} ${y + 10} L${x + (x - 150) * .15} ${y - 32} L${x + 13} ${y + 10} Z" fill="#fde68a" ${st}/>`); });
+    if (t.type === 'antennae' && t.n) (POS[t.n]).forEach(x => { const y = edgeY(x), ex = x + (x - 150) * .3; parts.push(`<line x1="${x}" y1="${y + 6}" x2="${ex}" y2="${y - 38}" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><circle cx="${ex}" cy="${y - 42}" r="9" fill="#f87171" ${st}/>`); });
+    if (t.type === 'pigtails' && t.n) ({ 1: [196], 2: [104, 196] }[t.n]).forEach(x => { const y = edgeY(x), d = x < 150 ? -1 : 1;
+        parts.push(`<path d="M${x} ${y + 6} C${x + d * 30} ${y - 10} ${x + d * 55} ${y + 20} ${x + d * 40} ${y + 58}" fill="none" stroke="#4b2e1a" stroke-width="16" stroke-linecap="round"/><circle cx="${x}" cy="${y + 4}" r="8" fill="#ec4899" ${st}/>`); });
+    // body
+    parts.push(`<ellipse cx="150" cy="180" rx="86" ry="92" fill="${col}" ${st}/>`);
+    if (t.type === 'hat' && t.color) parts.push(`<path d="M108 106 L150 26 L192 106 Q150 120 108 106 Z" fill="${COLORS[t.color]}" ${st}/><circle cx="150" cy="24" r="9" fill="#fff" ${st}/>`);
+    // eyes
+    const eyes = s.eyes || 0, r = { 1: 27, 2: 23, 3: 18, 4: 14 }[eyes];
+    if (eyes) POS[eyes].forEach(x => parts.push(`<circle cx="${x}" cy="150" r="${r}" fill="#fff" ${st}/><circle cx="${x + 2}" cy="152" r="${r * .45}" fill="${INK}"/><circle cx="${x + r * .2}" cy="${150 - r * .1}" r="${r * .14}" fill="#fff"/>`));
+    // nose
+    if (s.nose) parts.push(`<ellipse cx="150" cy="193" rx="14" ry="11" fill="${COLORS[s.nose]}" ${st}/>`);
+    // mouth: unset parts of the level show a plain smile
+    const m = s.mouth === undefined && s.__plain ? 'happy' : s.mouth;
+    if (m === 'happy') parts.push(`<path d="M118 224 Q150 252 182 224" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`);
+    if (m === 'sad') parts.push(`<path d="M120 242 Q150 216 180 242" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`);
+    if (m === 'teeth') parts.push(`<path d="M114 222 Q150 276 186 222 Z" fill="#7f1d1d" ${st}/><path d="M124 223 L141 223 L132 241 Z M159 223 L176 223 L167 241 Z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`);
+    if (m === 'tongue') parts.push(`<path d="M118 222 Q150 262 182 222 Z" fill="#7f1d1d" ${st}/><path d="M136 240 Q150 276 164 240 Q150 232 136 240 Z" fill="#f472b6" ${st}/>`);
+    return `<svg viewBox="0 0 300 330" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" role="img" aria-label="monster">${parts.join('')}</svg>`;
+}
+const drawFull = (s) => drawMonster(Object.assign({ __plain: true }, s));
+
+/* ---------- global state ---------- */
+let mode = 'build', level = 'easy', score = 0, round = 0;
+let target = null, feats = [], variants = [], mine = {}, hinted = false, checked = false, textShown = true, uaShown = false;
+
+/* ---------- start screen ---------- */
+function renderStart() {
+    $('modePick').innerHTML = Object.entries(MODES).map(([k, m]) =>
+        `<button data-mode="${k}" class="opt !p-3 !rounded-2xl text-left ${k === mode ? 'on' : ''}"><div class="text-2xl">${m.icon}</div><div class="font-heading text-lg">${m.title}</div><div class="text-xs font-normal text-slate-500 font-sans">${m.text}</div></button>`).join('');
+    $('levelPick').innerHTML = Object.entries(LEVELS).map(([k, l]) =>
+        `<button data-level="${k}" class="opt ${k === level ? 'on' : ''}">${l.name}</button>`).join('');
+    $('levelNote').textContent = LEVELS[level].note;
+    const zoo = loadZoo();
+    $('zooWrap').classList.toggle('hidden', !zoo.length);
+    $('zooCount').textContent = zoo.length ? `(${zoo.length})` : '';
+    $('zoo').innerHTML = zoo.map(s => `<div class="bg-emerald-50 rounded-xl p-1">${drawFull(s)}</div>`).join('');
+}
+$('modePick').onclick = (e) => { const b = e.target.closest('[data-mode]'); if (b) { mode = b.dataset.mode; renderStart(); } };
+$('levelPick').onclick = (e) => { const b = e.target.closest('[data-level]'); if (b) { level = b.dataset.level; renderStart(); } };
+$('startBtn').onclick = () => { score = 0; round = 0; $('score').textContent = 0; mode === 'describe' ? startDescribe() : startBuild(); };
+$('menuBtn').onclick = showStart;
+function show(id) {
+    ['start', 'build', 'describe'].forEach(s => $(s).classList.toggle('hidden', s !== id));
+    $('menuBtn').classList.toggle('hidden', id === 'start');
+}
+function showStart() { speechCancel(); show('start'); renderStart(); }
+
+/* ---------- zoo ---------- */
+function loadZoo() { try { return JSON.parse(localStorage.getItem('monsterZoo') || '[]'); } catch (_) { return []; } }
+function saveToZoo(s) {
+    try { const z = loadZoo(); z.push(s); localStorage.setItem('monsterZoo', JSON.stringify(z.slice(-18))); } catch (_) {}
+}
+
+/* ---------- speech ---------- */
+const canSpeak = 'speechSynthesis' in window;
+function speechCancel() { if (canSpeak) speechSynthesis.cancel(); }
+function speak(text) {
+    if (!canSpeak) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = 0.85;
+    speechSynthesis.speak(u);
+}
+
+/* ---------- build mode ---------- */
+function startBuild() { show('build'); newMonster(); }
+function newMonster() {
+    speechCancel();
+    round++;
+    feats = LEVELS[level].feats;
+    target = randSpec(level);
+    variants = newVariants();
+    mine = {}; hinted = false; checked = false; uaShown = false;
+    textShown = mode !== 'listen';
+    $('roundNo').textContent = round; $('lvlName').textContent = LEVELS[level].name;
+    $('result').classList.add('hidden'); $('msg').textContent = '';
+    $('checkBtn').classList.remove('hidden'); $('hintBtn').classList.remove('hidden');
+    renderDesc(); renderStage(); renderControls();
+    if (mode === 'listen') setTimeout(() => speak(describe(target, feats, variants)), 300);
+}
+function renderDesc() {
+    const text = describe(target, feats, variants);
+    const btn = 'px-3 py-1.5 rounded-xl border-2 text-sm font-bold';
+    $('descBox').innerHTML =
+        (textShown ? `<p class="text-lg leading-relaxed font-semibold">${text}</p>` : `<p class="text-lg text-slate-500 text-center py-3">🎧 Listen to the description and build the monster.</p>`) +
+        (uaShown ? `<p class="mt-2 text-sm text-slate-600 bg-amber-50 rounded-xl p-2">🇺🇦 ${describeUA(target, feats)}</p>` : '') +
+        `<div class="mt-3 flex flex-wrap gap-2">` +
+        (canSpeak ? `<button data-act="listen" class="${btn} border-teal-300 text-teal-700 bg-white"><i class="fa-solid fa-volume-high"></i> Listen</button>` : '') +
+        (!textShown ? `<button data-act="show" class="${btn} border-amber-300 text-amber-700 bg-white"><i class="fa-regular fa-eye"></i> Show text</button>` : '') +
+        `<button data-act="ua" class="${btn} border-slate-300 text-slate-600 bg-white">🇺🇦 ${uaShown ? 'Hide' : 'Help'}</button></div>`;
+}
+$('descBox').onclick = (e) => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    if (b.dataset.act === 'listen') speak(describe(target, feats, variants));
+    if (b.dataset.act === 'show') textShown = true;
+    if (b.dataset.act === 'ua') uaShown = !uaShown;
+    renderDesc();
+};
+function renderStage() {
+    const view = Object.assign({ __plain: true }, mine);
+    $('stage').innerHTML = drawMonster(view);
+}
+
+function colorRow(k) {
+    return `<div class="flex flex-wrap gap-2">` + COLOR_NAMES.map(c =>
+        `<button class="sw ${val(mine, k) === c ? 'on' : ''}" style="background:${COLORS[c]}" data-k="${k}" data-v="${c}" title="${c}" aria-label="${c}"></button>`).join('') + `</div>`;
+}
+function countRow(k, from) {
+    return `<div class="flex flex-wrap gap-2">` + [0, 1, 2, 3, 4].filter(n => n >= from).map(n =>
+        `<button class="opt ${val(mine, k) === String(n) ? 'on' : ''}" data-k="${k}" data-v="${n}">${n}</button>`).join('') + `</div>`;
+}
+function renderControls() {
+    const rows = feats.map(k => {
+        let body = '';
+        if (k === 'body' || k === 'nose') body = colorRow(k);
+        else if (k === 'eyes') body = countRow(k, 1);
+        else if (k === 'hands' || k === 'legs') body = countRow(k, 0);
+        else if (k === 'mouth') body = `<div class="flex flex-wrap gap-2">` + Object.entries(MOUTHS).map(([m, l]) => `<button class="opt ${mine.mouth === m ? 'on' : ''}" data-k="mouth" data-v="${m}">${l[0]}</button>`).join('') + `</div>`;
+        else if (k === 'tail') body = `<div class="flex gap-2">` + ['yes', 'no'].map(v => `<button class="opt ${mine.tail === v ? 'on' : ''}" data-k="tail" data-v="${v}">${v}</button>`).join('') + `</div>`;
+        else if (k === 'top') {
+            const t = mine.top || {};
+            body = `<div class="flex flex-wrap gap-2">` + Object.entries(TOPS).map(([tp, l]) => `<button class="opt ${t.type === tp ? 'on' : ''}" data-k="top" data-v="${tp}">${l[0]}</button>`).join('') + `</div>`;
+            if (TOP_MAX[t.type]) body += `<div class="flex gap-2 mt-2">` + Array.from({ length: TOP_MAX[t.type] }, (_, i) => i + 1).map(n => `<button class="opt ${t.n === n ? 'on' : ''}" data-k="topn" data-v="${n}">${n}</button>`).join('') + `</div>`;
+            if (t.type === 'hat') body += `<div class="mt-2">` + COLOR_NAMES.map(c => `<button class="sw mr-2 mb-1 ${t.color === c ? 'on' : ''}" style="background:${COLORS[c]}" data-k="hatc" data-v="${c}" aria-label="${c}"></button>`).join('') + `</div>`;
+        }
+        return `<div class="grp" data-grp="${k}"><div class="font-heading text-sm text-slate-500 mb-1.5">${FEAT_LABEL[k]}</div>${body}</div>`;
+    });
+    $('controls').innerHTML = rows.join('');
+    if (checked) $('controls').querySelectorAll('button').forEach(b => b.disabled = true);
+}
+$('controls').onclick = (e) => {
+    const b = e.target.closest('[data-k]'); if (!b || checked) return;
+    const k = b.dataset.k, v = b.dataset.v;
+    if (['eyes', 'hands', 'legs'].includes(k)) mine[k] = +v;
+    else if (k === 'top') { mine.top = { type: v, n: TOP_MAX[v] ? (mine.top && mine.top.type === v ? mine.top.n : undefined) : undefined, color: v === 'hat' ? (mine.top && mine.top.color) : undefined }; }
+    else if (k === 'topn') mine.top.n = +v;
+    else if (k === 'hatc') mine.top.color = v;
+    else mine[k] = v;
+    $('msg').textContent = '';
+    renderStage(); renderControls();
+};
+$('hintBtn').onclick = () => {
+    if (checked) return;
+    const wrong = feats.find(k => val(mine, k) !== val(target, k));
+    if (!wrong) { $('msg').textContent = 'Everything looks right. Press Check!'; return; }
+    hinted = true;
+    const g = document.querySelector(`[data-grp="${wrong}"]`);
+    if (g) { g.classList.remove('pulse'); void g.offsetWidth; g.classList.add('pulse'); g.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+};
+
+function valueText(s, k) {
+    const v = val(s, k);
+    if (v === '?') return 'nothing chosen';
+    if (k === 'top') { const t = s.top; return t.type === 'none' ? 'nothing' : t.type === 'hat' ? (t.color + ' hat') : (t.n ? t.n + ' ' + TOPS[t.type][0] : TOPS[t.type][0] + ' (how many?)'); }
+    if (k === 'eyes' || k === 'hands' || k === 'legs') return v;
+    if (k === 'tail') return v === 'yes' ? 'a tail' : 'no tail';
+    return v;
+}
+$('checkBtn').onclick = () => {
+    if (checked) return;
+    const missing = feats.filter(k => val(mine, k) === '?' || (k === 'top' && (mine.top.type === 'hat' ? !mine.top.color : (TOP_MAX[mine.top.type] && !mine.top.n))));
+    if (missing.length) {
+        $('msg').textContent = 'Not finished yet: ' + missing.map(k => FEAT_LABEL[k].toLowerCase()).join(', ') + '.';
+        missing.forEach(k => { const g = document.querySelector(`[data-grp="${k}"]`); g.classList.remove('pulse'); void g.offsetWidth; g.classList.add('pulse'); });
+        return;
+    }
+    checked = true; speechCancel(); textShown = true; renderDesc();
+    let ok = 0;
+    const rows = feats.map(k => {
+        const good = val(mine, k) === val(target, k);
+        if (good) ok++;
+        window.__ESL_TRACKER__?.recordAttempt({
+            gameId: TRACKER_ID, gameName: 'Monster Builder', totalQuestions: feats.length,
+            questionKey: 'monster_' + round + '_' + k, question: FEAT_LABEL[k] + ': ' + describe(target, feats, variants),
+            studentAnswer: valueText(mine, k), correctAnswer: valueText(target, k),
+            explanation: good ? '' : 'Опис: ' + describeUA(target, feats), isCorrect: good
+        });
+        return `<div class="flex items-center gap-2 rounded-xl px-3 py-2 ${good ? 'bg-green-50 border border-green-200' : 'bg-rose-50 border border-rose-200'}">
+            <span class="${good ? 'text-green-600' : 'text-rose-600'}"><i class="fa-solid ${good ? 'fa-check' : 'fa-xmark'}"></i></span>
+            <span><b>${FEAT_LABEL[k]}:</b> ${good ? valueText(target, k) : `<s class="text-slate-400">${valueText(mine, k)}</s> → <b>${valueText(target, k)}</b>`}</span></div>`;
+    });
+    window.__ESL_TRACKER__?.endRound({ gameId: TRACKER_ID, gameName: 'Monster Builder', scoreFirstTry: ok, totalQuestions: feats.length });
+    score += ok; $('score').textContent = score;
+    const perfect = ok === feats.length;
+    $('resultText').textContent = perfect ? (hinted ? 'Perfect monster! (with a hint)' : 'Perfect monster! 🎉') : `${ok} of ${feats.length} are right. Look at the original!`;
+    if (perfect && !hinted) saveToZoo(target);
+    $('cmpMine').innerHTML = drawMonster(Object.assign({ __plain: true }, mine));
+    $('cmpOrig').innerHTML = drawFull(target);
+    $('cmpList').innerHTML = rows.join('');
+    $('result').classList.remove('hidden');
+    $('checkBtn').classList.add('hidden'); $('hintBtn').classList.add('hidden');
+    renderControls();
+    $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+$('nextBtn').onclick = () => { newMonster(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+
+/* ---------- describe mode: pick the right text for a monster ---------- */
+let dRound = 0, dOk = 0, dTries = 0, dTarget = null, dFeats = [], dLocked = false;
+function startDescribe() { show('describe'); dRound = 0; dOk = 0; $('dEnd').classList.add('hidden'); $('dOk').textContent = 0; $('dLvl').textContent = LEVELS[level].name; nextDescribe(); }
+function nextDescribe() {
+    dRound++; dTries = 0; dLocked = false;
+    dFeats = LEVELS[level].feats;
+    dTarget = randSpec(level);
+    const v = newVariants();
+    const diff = level === 'easy' ? 2 : 1;
+    const texts = new Set([describe(dTarget, dFeats, v)]);
+    const opts = [{ text: describe(dTarget, dFeats, v), right: true, spec: dTarget }];
+    for (let guard = 0; opts.length < 3 && guard < 100; guard++) {
+        const m = mutate(dTarget, level, diff);
+        if (!m) continue;
+        const t = describe(m, dFeats, v);
+        if (texts.has(t)) continue;
+        texts.add(t); opts.push({ text: t, right: false, spec: m });
+    }
+    $('dNo').textContent = dRound;
+    $('dStage').innerHTML = drawFull(dTarget);
+    $('dMsg').textContent = '';
+    $('dOpts').innerHTML = shuffle(opts).map((o, i) => `<button class="dcard" data-right="${o.right ? 1 : 0}">${o.text}</button>`).join('');
+}
+$('dOpts').onclick = (e) => {
+    const b = e.target.closest('.dcard'); if (!b || dLocked) return;
+    dTries++;
+    const right = b.dataset.right === '1';
+    window.__ESL_TRACKER__?.recordAttempt({
+        gameId: TRACKER_ID + '_describe', gameName: 'Monster Builder (Describe)', totalQuestions: 5,
+        questionKey: 'monsterdesc_' + dRound, question: 'Choose the description of monster #' + dRound,
+        studentAnswer: b.textContent, correctAnswer: [...$('dOpts').children].find(x => x.dataset.right === '1').textContent,
+        explanation: right ? '' : 'Опис монстра: ' + describeUA(dTarget, dFeats), isCorrect: right
+    });
+    if (!right) {
+        b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad');
+        $('dMsg').textContent = 'Look at the monster again. One thing is different.';
+        return;
+    }
+    dLocked = true; b.classList.add('good');
+    if (dTries === 1) { dOk++; score++; $('dOk').textContent = dOk; $('score').textContent = score; }
+    $('dMsg').textContent = '';
+    setTimeout(() => {
+        if (dRound < 5) return nextDescribe();
+        window.__ESL_TRACKER__?.endRound({ gameId: TRACKER_ID + '_describe', gameName: 'Monster Builder (Describe)', scoreFirstTry: dOk, totalQuestions: 5 });
+        $('dOpts').innerHTML = ''; $('dEnd').classList.remove('hidden');
+        $('dEndText').textContent = dOk === 5 ? 'Perfect! 5 of 5 on the first try!' : `${dOk} of 5 on the first try.`;
+    }, 900);
+};
+$('dAgain').onclick = startDescribe;
+
+/* ---------- init ---------- */
+$('startMonster').innerHTML = drawFull({ body: 'green', eyes: 3, nose: 'orange', hands: 2, legs: 2, mouth: 'teeth', top: { type: 'pigtails', n: 2 }, tail: 'no' });
+renderStart();
+</script>
+</body>
+</html>
