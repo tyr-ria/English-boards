@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country Guesser - English Fun</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Nunito', sans-serif; background: #faf6ee; color: #3f362c; }
+        .font-heading { font-family: 'Fredoka', sans-serif; }
+        .grid-row { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1.2fr 1.2fr 0.9fr; gap: 6px; margin-bottom: 6px; }
+        .cell { border-radius: 12px; color: #fff; font-weight: 800; font-size: 12px; line-height: 1.2; min-height: 58px;
+                display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px 4px; word-break: break-word;
+                animation: flip .45s ease both; }
+        .cell.name { font-family: 'Fredoka', sans-serif; font-size: 15px; }
+        .g { background: #4e9a51; } .y { background: #dfae32; color: #4a3a0c; } .r { background: #c4574d; }
+        @keyframes flip { from { opacity: 0; transform: rotateX(80deg); } to { opacity: 1; transform: none; } }
+        .head { text-align: center; font-size: 11px; font-weight: 800; letter-spacing: .05em; color: #7a6a5a; text-transform: uppercase; }
+        .head i { display: block; font-size: 20px; margin-bottom: 2px; }
+        .dots { display: flex; gap: 3px; flex-wrap: wrap; justify-content: center; margin-bottom: 3px; }
+        .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,.9); box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+        .cn { font-size: 10px; font-weight: 700; }
+        @media (min-width: 640px) { .cell { font-size: 14px; min-height: 64px; } .cell.name { font-size: 18px; } }
+    </style>
+</head>
+<body class="min-h-screen">
+<div class="max-w-2xl mx-auto px-3 py-5">
+
+    <header class="flex items-center justify-between mb-4">
+        <a href="index.html" class="text-sm font-bold text-teal-700 hover:text-teal-900"><i class="fa-solid fa-arrow-left"></i> Back to hub</a>
+        <div class="font-heading text-lg text-amber-600"><i class="fa-solid fa-star"></i> <span id="score">0</span></div>
+    </header>
+
+    <section id="start" class="bg-white rounded-3xl shadow-md border-2 border-amber-200 p-6 sm:p-8 text-center">
+        <div class="text-6xl mb-2">🌍🧭</div>
+        <h1 class="font-heading text-4xl font-bold text-teal-700">Country Guesser</h1>
+        <p class="mt-3 text-slate-600">A secret country is hiding. Type any country and compare its clues with the secret one. The country and the number of rounds are random every time.</p>
+        <div class="mt-5 flex flex-wrap justify-center gap-3 text-sm font-bold">
+            <span class="flex items-center gap-2"><span class="w-5 h-5 rounded g inline-block"></span> same</span>
+            <span class="flex items-center gap-2"><span class="w-5 h-5 rounded y inline-block"></span> a bit the same</span>
+            <span class="flex items-center gap-2"><span class="w-5 h-5 rounded r inline-block"></span> different</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-arrow-up"></i><i class="fa-solid fa-arrow-down"></i> the secret country has more or less</span>
+        </div>
+        <button id="startBtn" class="mt-6 px-8 py-3 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-heading text-xl shadow-md transition">Start game</button>
+    </section>
+
+    <section id="game" class="hidden">
+        <div class="flex items-center justify-between text-sm font-bold text-slate-500 mb-2">
+            <span>Round <span id="round">1</span></span>
+            <span>Tries: <span id="tries">0</span> / 8</span>
+        </div>
+        <div class="h-2 rounded-full bg-slate-200 overflow-hidden mb-4"><div id="bar" class="h-full bg-teal-500 transition-all" style="width:0%"></div></div>
+
+        <form id="form" class="flex gap-2 mb-1" autocomplete="off">
+            <input id="guess" list="countries" placeholder="Type a country, for example: Poland"
+                   class="flex-1 min-w-0 rounded-xl border-2 border-amber-200 bg-white px-4 py-3 font-heading text-lg focus:outline-none focus:border-teal-500">
+            <datalist id="countries"></datalist>
+            <button class="px-5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-heading text-lg shadow">Guess</button>
+        </form>
+        <p id="msg" class="h-6 text-sm font-bold text-rose-600 mb-2"></p>
+
+        <div class="grid-row mb-2">
+            <div class="head">Guess</div>
+            <div class="head"><i class="fa-solid fa-earth-europe"></i>Continent</div>
+            <div class="head"><i class="fa-solid fa-users"></i>People</div>
+            <div class="head"><i class="fa-solid fa-flag"></i>Flag colours</div>
+            <div class="head"><i class="fa-solid fa-mountain-sun"></i>Land</div>
+            <div class="head"><i class="fa-solid fa-ruler-combined"></i>Size</div>
+        </div>
+        <div id="rows"></div>
+
+        <div id="result" class="hidden text-center mt-4 bg-white rounded-2xl border-2 border-amber-200 p-4">
+            <img id="resultImg" src="" alt="" class="h-20 mx-auto object-contain mb-2 rounded shadow">
+            <p id="resultText" class="font-heading text-xl"></p>
+            <button id="nextBtn" class="mt-3 px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-heading text-lg shadow">Next <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="text-center mt-4"><button id="giveUp" class="text-sm font-bold text-slate-500 hover:text-slate-800 underline">I give up, show the country</button></div>
+    </section>
+
+    <section id="end" class="hidden bg-white rounded-3xl shadow-md border-2 border-amber-200 p-6 sm:p-8 text-center">
+        <div id="endEmoji" class="text-6xl mb-2">🏆</div>
+        <h2 class="font-heading text-3xl text-teal-700">Game over!</h2>
+        <p class="mt-2 text-lg">You found <b id="finalScore">0</b> of <b id="finalTotal">0</b> countries.</p>
+        <p id="endMsg" class="mt-1 text-slate-600"></p>
+        <button id="againBtn" class="mt-6 px-8 py-3 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-heading text-xl shadow-md transition">Play again</button>
+    </section>
+</div>
+
+<script src="session-sync.js"></script>
+<script>
+/* Countries: name, flag code, continent, people (millions), area (1000 km2), flag colours, land */
+const C = (name, code, continent, people, area, colors, land) => ({ name, code, continent, people, area, colors, land });
+const COUNTRIES = [
+    C("Ukraine", "ua", "Europe", 38, 604, ["blue", "yellow"], ["plains", "mountains", "coast"]),
+    C("Poland", "pl", "Europe", 38, 313, ["white", "red"], ["plains", "lakes", "coast"]),
+    C("Germany", "de", "Europe", 84, 358, ["black", "red", "yellow"], ["plains", "mountains", "forest"]),
+    C("France", "fr", "Europe", 68, 551, ["blue", "white", "red"], ["plains", "mountains", "coast"]),
+    C("Spain", "es", "Europe", 48, 506, ["red", "yellow"], ["mountains", "coast", "plains"]),
+    C("Italy", "it", "Europe", 59, 301, ["green", "white", "red"], ["mountains", "coast"]),
+    C("United Kingdom", "gb", "Europe", 68, 244, ["red", "white", "blue"], ["islands", "hills", "coast"]),
+    C("Ireland", "ie", "Europe", 5, 70, ["green", "white", "orange"], ["islands", "hills", "coast"]),
+    C("Portugal", "pt", "Europe", 10, 92, ["green", "red"], ["coast", "hills"]),
+    C("Greece", "gr", "Europe", 10, 132, ["blue", "white"], ["islands", "mountains", "coast"]),
+    C("Norway", "no", "Europe", 5, 385, ["red", "white", "blue"], ["mountains", "coast", "forest"]),
+    C("Sweden", "se", "Europe", 10, 450, ["blue", "yellow"], ["forest", "lakes", "coast"]),
+    C("Finland", "fi", "Europe", 6, 338, ["white", "blue"], ["forest", "lakes"]),
+    C("Netherlands", "nl", "Europe", 18, 42, ["red", "white", "blue"], ["plains", "coast"]),
+    C("Switzerland", "ch", "Europe", 9, 41, ["red", "white"], ["mountains", "lakes"]),
+    C("Turkey", "tr", "Asia", 86, 784, ["red", "white"], ["mountains", "coast", "plains"]),
+    C("Russia", "ru", "Europe", 144, 17098, ["white", "blue", "red"], ["plains", "forest", "mountains", "ice"]),
+    C("China", "cn", "Asia", 1410, 9597, ["red", "yellow"], ["mountains", "plains", "desert", "rivers"]),
+    C("Japan", "jp", "Asia", 124, 378, ["white", "red"], ["islands", "mountains", "coast"]),
+    C("South Korea", "kr", "Asia", 52, 100, ["white", "red", "blue", "black"], ["mountains", "coast"]),
+    C("India", "in", "Asia", 1430, 3287, ["orange", "white", "green", "blue"], ["mountains", "plains", "desert", "rivers"]),
+    C("Thailand", "th", "Asia", 72, 513, ["red", "white", "blue"], ["jungle", "coast", "mountains"]),
+    C("Vietnam", "vn", "Asia", 100, 331, ["red", "yellow"], ["jungle", "coast", "rivers"]),
+    C("Indonesia", "id", "Asia", 280, 1905, ["red", "white"], ["islands", "jungle", "volcanoes"]),
+    C("Philippines", "ph", "Asia", 115, 300, ["blue", "red", "white", "yellow"], ["islands", "volcanoes", "jungle"]),
+    C("Mongolia", "mn", "Asia", 3, 1564, ["red", "blue", "yellow"], ["plains", "desert", "mountains"]),
+    C("Kazakhstan", "kz", "Asia", 20, 2725, ["blue", "yellow"], ["plains", "desert", "mountains"]),
+    C("Saudi Arabia", "sa", "Asia", 37, 2150, ["green", "white"], ["desert"]),
+    C("Israel", "il", "Asia", 10, 22, ["white", "blue"], ["desert", "coast"]),
+    C("Nepal", "np", "Asia", 30, 147, ["red", "blue", "white"], ["mountains"]),
+    C("Egypt", "eg", "Africa", 112, 1001, ["red", "white", "black"], ["desert", "rivers", "coast"]),
+    C("Morocco", "ma", "Africa", 37, 447, ["red", "green"], ["mountains", "desert", "coast"]),
+    C("Nigeria", "ng", "Africa", 224, 924, ["green", "white"], ["plains", "jungle", "rivers"]),
+    C("Kenya", "ke", "Africa", 55, 580, ["black", "red", "green", "white"], ["plains", "mountains", "coast"]),
+    C("Ethiopia", "et", "Africa", 126, 1104, ["green", "yellow", "red", "blue"], ["mountains", "plains"]),
+    C("South Africa", "za", "Africa", 60, 1221, ["red", "blue", "green", "yellow", "black", "white"], ["plains", "mountains", "coast"]),
+    C("Tanzania", "tz", "Africa", 67, 945, ["green", "yellow", "black", "blue"], ["plains", "mountains", "lakes"]),
+    C("Madagascar", "mg", "Africa", 30, 587, ["white", "red", "green"], ["islands", "jungle", "coast"]),
+    C("Algeria", "dz", "Africa", 46, 2382, ["green", "white", "red"], ["desert", "mountains"]),
+    C("Ghana", "gh", "Africa", 34, 239, ["red", "yellow", "green", "black"], ["plains", "coast", "jungle"]),
+    C("Canada", "ca", "North America", 40, 9985, ["red", "white"], ["forest", "lakes", "mountains", "ice"]),
+    C("United States", "us", "North America", 335, 9834, ["red", "white", "blue"], ["plains", "mountains", "desert", "coast"]),
+    C("Mexico", "mx", "North America", 129, 1964, ["green", "white", "red"], ["mountains", "desert", "jungle", "coast"]),
+    C("Cuba", "cu", "North America", 11, 110, ["blue", "white", "red"], ["islands", "coast"]),
+    C("Jamaica", "jm", "North America", 3, 11, ["green", "yellow", "black"], ["islands", "mountains", "coast"]),
+    C("Costa Rica", "cr", "North America", 5, 51, ["blue", "white", "red"], ["jungle", "volcanoes", "coast"]),
+    C("Brazil", "br", "South America", 216, 8516, ["green", "yellow", "blue", "white"], ["jungle", "rivers", "coast", "plains"]),
+    C("Argentina", "ar", "South America", 46, 2780, ["blue", "white", "yellow"], ["plains", "mountains", "coast"]),
+    C("Chile", "cl", "South America", 20, 756, ["red", "white", "blue"], ["mountains", "desert", "coast"]),
+    C("Peru", "pe", "South America", 34, 1285, ["red", "white"], ["mountains", "jungle", "coast"]),
+    C("Colombia", "co", "South America", 52, 1142, ["yellow", "blue", "red"], ["mountains", "jungle", "coast"]),
+    C("Bolivia", "bo", "South America", 12, 1099, ["red", "yellow", "green"], ["mountains", "jungle", "lakes"]),
+    C("Ecuador", "ec", "South America", 18, 284, ["yellow", "blue", "red"], ["mountains", "jungle", "islands"]),
+    C("Venezuela", "ve", "South America", 29, 916, ["yellow", "blue", "red"], ["mountains", "jungle", "coast"]),
+    C("Australia", "au", "Oceania", 26, 7692, ["blue", "red", "white"], ["desert", "plains", "coast"]),
+    C("New Zealand", "nz", "Oceania", 5, 268, ["blue", "red", "white"], ["islands", "mountains", "volcanoes"]),
+    C("Fiji", "fj", "Oceania", 1, 18, ["blue", "red", "white"], ["islands", "coast"])
+];
+const MAX_TRIES = 8;
+const ALIASES = { usa: 'united states', america: 'united states', uk: 'united kingdom', britain: 'united kingdom', england: 'united kingdom', holland: 'netherlands' };
+const COLOR_HEX = { red: '#e03b3b', white: '#ffffff', blue: '#2f6fd6', green: '#2e9e4f', yellow: '#f5c518', black: '#222222', orange: '#f28a1e' };
+const SIZES = ['', 'Tiny', 'Small', 'Medium', 'Big', 'Huge'];
+
+const sizeLevel = (a) => a < 100 ? 1 : a < 400 ? 2 : a < 1000 ? 3 : a < 3000 ? 4 : 5;
+const peopleLevel = (p) => p < 5 ? 1 : p < 20 ? 2 : p < 60 ? 3 : p < 150 ? 4 : 5;
+const showPeople = (p) => p >= 1000 ? (p / 1000).toFixed(1).replace('.0', '') + ' billion' : p + ' million';
+
+const $ = (id) => document.getElementById(id);
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const compare = (a, b) => {
+    const common = a.filter(x => b.includes(x)).length;
+    return common === 0 ? 'r' : (common === a.length && common === b.length ? 'g' : 'y');
+};
+const levelCls = (a, b) => a === b ? 'g' : Math.abs(a - b) === 1 ? 'y' : 'r';
+const arrowFor = (a, b) => a < b ? ' ↑' : a > b ? ' ↓' : '';
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const flagUrl = (c) => 'https://flagcdn.com/w160/' + c.code + '.png';
+
+const MIN_ROUNDS = 5, MAX_ROUNDS = 15;
+const randInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+let targets, total, idx, score, tries, tried, secret, done;
+
+$('countries').innerHTML = COUNTRIES.map(c => c.name).sort().map(n => `<option value="${n}">`).join('');
+
+function startGame() {
+    total = randInt(MIN_ROUNDS, MAX_ROUNDS);
+    targets = shuffle(COUNTRIES).slice(0, total); idx = 0; score = 0;
+    $('score').textContent = 0;
+    $('start').classList.add('hidden'); $('end').classList.add('hidden'); $('game').classList.remove('hidden');
+    window.__ESL_TRACKER__?.startRound({ gameId: 'country_guesser', gameName: 'Country Guesser', totalQuestions: total });
+    startRound();
+}
+
+function startRound() {
+    secret = targets[idx]; tries = 0; tried = new Set(); done = false;
+    $('round').textContent = idx + 1; $('tries').textContent = 0;
+    $('bar').style.width = (idx / total * 100) + '%';
+    $('rows').innerHTML = ''; $('msg').textContent = ''; $('result').classList.add('hidden');
+    $('guess').value = ''; $('guess').disabled = false; $('giveUp').classList.remove('hidden');
+    $('guess').focus();
+}
+
+function cell(cls, html, delay, extra) { return `<div class="cell ${cls} ${extra || ''}" style="animation-delay:${delay}ms">${html}</div>`; }
+const dots = (colors) => '<div class="dots">' + colors.map(c => `<span class="dot" style="background:${COLOR_HEX[c]}" title="${c}"></span>`).join('') + '</div>' +
+    '<div class="cn">' + colors.map(cap).join(', ') + '</div>';
+
+function submitGuess(e) {
+    e.preventDefault();
+    if (done) return;
+    let name = $('guess').value.trim().toLowerCase();
+    name = ALIASES[name] || name;
+    const g = COUNTRIES.find(c => c.name.toLowerCase() === name);
+    if (!g) { $('msg').textContent = name ? `"${$('guess').value.trim()}" is not in the list. Pick a country from the hints.` : ''; return; }
+    if (tried.has(g.name)) { $('msg').textContent = `You already tried ${g.name}.`; return; }
+    tried.add(g.name); tries++; $('tries').textContent = tries; $('msg').textContent = ''; $('guess').value = '';
+
+    const win = g === secret;
+    const pl = peopleLevel(g.people), pls = peopleLevel(secret.people);
+    const sl = sizeLevel(g.area), sls = sizeLevel(secret.area);
+    const row = document.createElement('div');
+    row.className = 'grid-row';
+    row.innerHTML =
+        cell(win ? 'g name' : 'r name', (win ? '🎉 ' : '') + g.name, 0) +
+        cell(g.continent === secret.continent ? 'g' : 'r', g.continent, 100) +
+        cell(levelCls(pl, pls), showPeople(g.people) + arrowFor(pl, pls), 200) +
+        cell(compare(g.colors, secret.colors), dots(g.colors), 300) +
+        cell(compare(g.land, secret.land), g.land.map((x, i) => i ? x : cap(x)).join(', '), 400) +
+        cell(levelCls(sl, sls), SIZES[sl] + arrowFor(sl, sls), 500);
+    $('rows').prepend(row);
+
+    if (win) { score++; $('score').textContent = score; finishRound(true); }
+    else if (tries >= MAX_TRIES) finishRound(false);
+}
+
+function finishRound(won) {
+    done = true;
+    window.__ESL_TRACKER__?.recordAttempt({
+        gameId: 'country_guesser', gameName: 'Country Guesser', totalQuestions: total,
+        questionKey: 'country_' + idx + '_' + secret.name,
+        question: 'Guess the secret country (' + secret.continent + ', ' + SIZES[sizeLevel(secret.area)] + ')',
+        studentAnswer: won ? secret.name : [...tried].join(', '),
+        correctAnswer: secret.name,
+        explanation: won ? '' : 'Країну не вгадано: ' + secret.name,
+        isCorrect: won
+    });
+    $('guess').disabled = true; $('giveUp').classList.add('hidden');
+    $('resultImg').src = flagUrl(secret); $('resultImg').alt = 'Flag of ' + secret.name;
+    $('resultText').textContent = won ? `Yes! It is ${secret.name}! (${tries} ${tries === 1 ? 'try' : 'tries'})` : `The secret country is ${secret.name}.`;
+    $('nextBtn').innerHTML = (idx === total - 1 ? 'See results' : 'Next') + ' <i class="fa-solid fa-arrow-right"></i>';
+    $('result').classList.remove('hidden');
+}
+
+function next() { if (idx === total - 1) return finish(); idx++; startRound(); }
+
+function finish() {
+    $('game').classList.add('hidden'); $('end').classList.remove('hidden');
+    window.__ESL_TRACKER__?.endRound({ gameId: 'country_guesser', gameName: 'Country Guesser', scoreFirstTry: score, totalQuestions: total });
+    $('finalScore').textContent = score; $('finalTotal').textContent = total;
+    const r = score / total;
+    const [emoji, msg] = r >= .85 ? ['🏆', 'Amazing! You know the world.'] : r >= .6 ? ['🌟', 'Great job! Try again for a perfect score.'] : r >= .3 ? ['🧭', 'Good start. Play one more time.'] : ['🐣', 'Keep going. Every round teaches you new words.'];
+    $('endEmoji').textContent = emoji; $('endMsg').textContent = msg;
+}
+
+$('form').onsubmit = submitGuess;
+$('startBtn').onclick = startGame; $('againBtn').onclick = startGame; $('nextBtn').onclick = next;
+$('giveUp').onclick = () => { if (!done) finishRound(false); };
+</script>
+</body>
+</html>
